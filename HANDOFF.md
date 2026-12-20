@@ -16,6 +16,9 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 - `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js`: one file per line, each exporting `{ refs, line }`.
 - `build.js`: run `node build.js`. It merges the data into `index.html` and fails if a figure cites a source id that does not exist.
 - `index.html`: the built page. Do not edit by hand.
+- `src/data/news.json`: links for the news page (`#news`), added by the `railway-news` skill. `src/data/news.js` holds the categories and the list of approved sites.
+- `news-tools.js`: `node news-tools.js add <file.json>` checks and adds links; `urls` and `publishers` list what is known.
+- `.claude/skills/railway-news/SKILL.md`: the news run. Type `/railway-news`.
 - `.claude/launch.json`: local preview on port 5197.
 
 ## Rules the data must follow
@@ -26,6 +29,18 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 - `asOfBasis: 'reported'` means the date is when it was reported, not an as-of date.
 - Read the exact sentence on the source page before adding a figure. Research agents summarise, and their quotes have been wrong or partial before.
 - Copy style: plain words, sentence case, no em or en dashes, no dot separators.
+
+## News page
+
+- The page shows the links in `news.json` plus every article the tracker cites (all but Wikipedia).
+- Categories: `progress`, `schedule`, `funding`, `planning`, `news`. A `progress` link must carry the exact sentence in `quote`.
+- A cited article gets its category from how the tracker uses it: behind a completion figure it is `progress`, behind only an opening target it is `schedule`, otherwise `news`. It shows the tracker's claim text, not a headline.
+- `node news-tools.js add` opens every link and adds it only if the page opens, shows the headline, gives the same date and, for `progress`, contains the quote word for word. `recheck` does the same for every link already listed.
+- Backfilled on 2026-12-20: 396 links from 2000 to 2026. Inquirer, PNA, DOTr, PCO, NEDA, DEPDev, PPP Center, Official Gazette, the Embassy of Japan and BusinessMirror block automated reading, so none of their articles are listed. PDF reports cannot be checked either.
+- `"unchecked": true` marks a link the check could not confirm. The page shows it with a "Not checked" mark and a "Checked links only" filter hides it. Its `title` is our description, not the headline; its date may be a year, a month or empty; it needs no summary or quote. 116 were added on 2026-12-20 (103 articles from blocking sites, 13 PDF reports). The 43 cited references also show as not checked.
+- Do not use the Internet Archive or similar to get around a site's block.
+- The news run never changes a figure. It reports new figures for review.
+- PCO releases come in through the government news feed (`ws.e.gov.ph/pub/news`, the one bettergov.ph shows), which is open even though pco.gov.ph is not. `node news-tools.js feed <since>` lists railway articles, `article <id>` prints one. They are linked as `https://bettergov.ph/news/<id>` and checked against the feed. The feed has no search, so a long backfill is slow (about 5 minutes for 5 months).
 
 ## Published copies
 

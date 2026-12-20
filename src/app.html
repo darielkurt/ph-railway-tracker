@@ -211,6 +211,28 @@ body.locked{overflow:hidden}
 .vt{font-weight:700}
 .filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab .ct{font-weight:500;opacity:.7;margin-left:4px}
+
+/* News page */
+.nfilters{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.nfilters .tabs{margin:0;flex:1 1 auto}
+.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.news li{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.news li:last-child{border-bottom:0}
+.news li.yr{padding:14px 28px 10px;background:var(--surface-2);font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--ink-2);position:sticky;top:0;z-index:1}
+.news .nm{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink-3)}
+.news .nt{font-weight:700;font-size:16.5px;line-height:1.35;color:var(--ink);text-decoration:none;text-wrap:pretty}
+.news .nt:hover{text-decoration:underline;text-underline-offset:3px}
+.news p{font-size:14.5px;color:var(--ink-2);max-width:75ch}
+.news .tag{font-size:12px;padding:1px 8px}
+.pill.n-progress{color:var(--b-done)} .pill.n-schedule{color:var(--b-early)} .pill.n-funding{color:var(--b-mid)} .pill.n-news{color:var(--b-pre)} .pill.n-planning{color:var(--ink-2)}
+.unck{border:1px dashed var(--b-na);border-radius:6px;padding:0 7px;font-weight:600;color:var(--ink-2)}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.nnote{font-size:13px;color:var(--ink-3);max-width:80ch;margin:-8px 0 24px}
+.news-empty{padding:40px 28px;color:var(--ink-3);font-weight:600}
+@media (max-width:860px){.news li{padding:20px 22px}}
 .callout{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:18px 22px;font-size:14px}
 
 footer{border-top:1px solid var(--line);background:var(--navy);color:#dbe4f7;font-size:13.5px}
@@ -246,6 +268,7 @@ footer p{max-width:60ch}
     <div><strong>Philippine Railway Progress Tracker</strong><span>Every figure sourced</span></div>
   </a>
   <span class="updated" id="updated"></span>
+  <a class="btn" href="#news">News</a>
   <button class="btn primary" id="openRefs" type="button">View all sources</button>
 </div></header>
 
@@ -424,6 +447,44 @@ function renderDashboard(){
   wireStrips();
 }
 
+/* ---------- News page: #news, or #news/<line id> ---------- */
+var newsCat='all', newsLine='all', newsChecked=false;
+function renderNews(){
+  var N=D.news||{categories:[],items:[]}, labels={};
+  N.categories.forEach(function(c){labels[c.id]=c.label;});
+  var inLine=N.items.filter(function(it){return (newsLine==='all'||it.lines.indexOf(newsLine)>=0)&&!(newsChecked&&it.unchecked);});
+  var count={}; inLine.forEach(function(it){count[it.category]=(count[it.category]||0)+1;});
+  var shown=inLine.filter(function(it){return newsCat==='all'||it.category===newsCat;});
+  function chip(id,label,n){return '<button type="button" class="tab" data-cat="'+esc(id)+'" aria-pressed="'+(newsCat===id)+'">'+esc(label)+'<span class="ct num">'+n+'</span></button>';}
+  var h='<section class="hero"><div class="wrap"><h1>Railway news</h1>'+
+    '<p>Links to news reports and official releases about the four lines, newest first. A link is tagged Progress when the article reports a completion figure or a construction milestone.</p></div></section>'+
+    '<main><div class="wrap"><div class="nfilters"><div class="tabs" role="group" aria-label="Filter by category">'+chip('all','All',inLine.length)+
+    N.categories.map(function(c){return chip(c.id,c.label,count[c.id]||0);}).join('')+'</div>'+
+    '<select id="newsLine" aria-label="Filter by line"><option value="all">All lines</option>'+
+    D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(newsLine===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
+    '<label class="chk"><input type="checkbox" id="newsChecked"'+(newsChecked?' checked':'')+'> Checked links only</label></div>'+
+    '<p class="nnote"><b>Not checked</b> means the headline, date and content have not been confirmed against the live page by the tracker\'s automatic check. Most of these are from sites that block automated reading, or are PDF reports. The text shown is the tracker\'s own description, not the headline.</p>';
+  if(!shown.length) h+='<div class="news"><p class="news-empty">No links match these filters yet.</p></div>';
+  var lastYear=null;
+  if(shown.length) h+='<ul class="news">'+shown.map(function(it){
+    var yr=String(it.date||'').slice(0,4)||'Date unreported', head='';
+    if(yr!==lastYear){ lastYear=yr; head='<li class="yr">'+esc(yr)+'</li>'; }
+    var names=it.lines.map(function(id){var L=lineById(id);return L?'<span class="tag">'+esc(L.shortName)+'</span>':'';}).join('');
+    return head+'<li><div class="nm"><span class="pill n-'+esc(it.category)+'">'+esc(labels[it.category]||it.category)+'</span>'+names+
+      '<span>'+esc(fmtDate(it.date)||'Date unreported')+'</span><span>'+esc(it.source)+'</span>'+(it.cited?'<span>Cited in the tracker</span>':'')+(it.unchecked?'<span class="unck">Not checked</span>':'')+'</div>'+
+      '<a class="nt" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.title||it.summary)+'</a>'+
+      (it.title&&it.summary?'<p>'+esc(it.summary)+'</p>':'')+'</li>';
+  }).join('')+'</ul>';
+  h+='</div></main>';
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('[data-cat]').forEach(function(b){b.addEventListener('click',function(){
+    newsCat=b.getAttribute('data-cat'); renderNews();
+    var again=$('app').querySelector('[data-cat="'+newsCat+'"]'); if(again) again.focus();
+  });});
+  $('newsChecked').addEventListener('change',function(e){newsChecked=e.target.checked;renderNews();$('newsChecked').focus();});
+  $('newsLine').addEventListener('change',function(e){newsLine=e.target.value;renderNews();$('newsLine').focus();});
+}
+
 /* ---------- Line view ---------- */
 var map=null, markers={}, currentLine=null, currentStation=null;
 function renderLine(L){
@@ -431,7 +492,7 @@ function renderLine(L){
   var v=pct(L.completion);
   var h='<main><div class="wrap"><nav class="tabs" aria-label="Railway lines"><a class="tab" href="#">Back to dashboard</a>'+
     D.lines.map(function(x){return '<a class="tab" href="#'+esc(x.id)+'"'+(x.id===L.id?' aria-current="page"':'')+'>'+esc(x.shortName)+'</a>';}).join('')+'</nav>'+
-    '<div class="lv-head"><h2>'+esc(L.name)+'</h2><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span></div>'+
+    '<div class="lv-head"><h2>'+esc(L.name)+'</h2><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span><a class="btn" href="#news/'+esc(L.id)+'">News about this line</a></div>'+
     '<div class="summary">'+
       '<div><div class="k">Overall completion</div><div class="v num">'+ptxt(L.completion)+'</div>'+(v!=null?'<div class="src">'+esc(asOfTxt(L.completion))+(L.completion.note?'. '+esc(L.completion.note):'')+'</div>'+srcLinks(L.completion):'')+'</div>'+
       '<div><div class="k">Partial opening target</div><div class="v sm">'+(text(L.targetPartial)?esc(text(L.targetPartial)):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.targetPartial)+'</div>'+
@@ -608,12 +669,14 @@ document.addEventListener('click',function(e){
   openDrawer('refs','<div class="d-head"><div><h3 id="refsTitle">Sources for this figure</h3><p>'+ids.length+' sources.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div><div class="d-body">'+refListHTML(ids)+'</div>');
 });
 
-/* ---------- Routing: #nscr, #mmsp ... ; no hash = dashboard ---------- */
+/* ---------- Routing: #nscr, #mmsp ... ; #news ; no hash = dashboard ---------- */
 function route(){
   closeDrawers();
-  var L=lineById((location.hash||'').replace('#',''));
+  var hash=(location.hash||'').replace('#','');
+  var L=lineById(hash);
   if(map){map.remove();map=null;}
-  if(L){ renderLine(L); if(pendingStation){ var ps=pendingStation; pendingStation=null; openStation(ps); } } else { currentLine=null; renderDashboard(); }
+  if(hash==='news'||hash.indexOf('news/')===0){ currentLine=null; newsLine=lineById(hash.slice(5))?hash.slice(5):'all'; renderNews(); }
+  else if(L){ renderLine(L); if(pendingStation){ var ps=pendingStation; pendingStation=null; openStation(ps); } } else { currentLine=null; renderDashboard(); }
   window.scrollTo(0,0);
 }
 $('updated').textContent='Last updated '+fmtDate(D.meta.lastUpdated);

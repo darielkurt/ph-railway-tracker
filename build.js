@@ -23,6 +23,43 @@ const missing = new Set();
 })(data.lines);
 if (missing.size) { console.error('Unknown sourceIds:', [...missing]); process.exit(1); }
 
+// News feed: the links in src/data/news.json plus every article the tracker already cites.
+const newsCfg = require(path.join(dir, 'src/data/news.js'));
+const { urlKey, check } = require(path.join(dir, 'news-tools.js'));
+const newsErrs = check(newsCfg.items, newsCfg, data.lines.map(l => l.id));
+if (newsErrs.length) { console.error(newsErrs.join('\n')); process.exit(1); }
+// How the tracker uses each cited source decides its category: a source behind a completion
+// figure is "progress", one behind only an opening target is "schedule", the rest "news".
+const RANK = { progress: 3, schedule: 2, news: 1 };
+const CTX = { completion: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
+const use = {};
+data.lines.forEach(L => (function walk(o, ctx) {
+  if (!o || typeof o !== 'object') return;
+  if (Array.isArray(o)) return o.forEach(x => walk(x, ctx));
+  for (const k of Object.keys(o)) {
+    if (k === 'sourceIds') o[k].forEach(id => {
+      const u = use[id] || (use[id] = { cat: 'news', lines: new Set() });
+      if (RANK[ctx] > RANK[u.cat]) u.cat = ctx;
+      u.lines.add(L.id);
+    });
+    else walk(o[k], CTX[k] || ctx);
+  }
+})(L, 'news'));
+const byUrl = new Map();
+newsCfg.items.forEach(it => byUrl.set(urlKey(it.url), { url: it.url, title: it.title, summary: it.summary, source: it.source, date: it.date, category: it.category, lines: it.lines, unchecked: it.unchecked || undefined }));
+Object.keys(data.references).forEach(id => {
+  const r = data.references[id];
+  if (r.type === 'Reference' || !r.url) return;
+  const k = urlKey(r.url), u = use[id];
+  const lines = u ? [...u.lines] : data.lines.filter(l => l.id.split('-')[0] === id.split('-')[0]).map(l => l.id);
+  if (byUrl.has(k)) byUrl.get(k).cited = true;
+  else byUrl.set(k, { url: r.url, summary: r.claim, source: r.source, date: r.date, category: u ? u.cat : 'news', lines, cited: !!u, unchecked: true });
+});
+data.news = {
+  categories: Object.keys(newsCfg.categories).map(id => ({ id, label: newsCfg.categories[id].label })),
+  items: [...byUrl.values()].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))),
+};
+
 const doc = `/* =====================================================================
    RAILWAY_DATA: the only place railway facts live. To update the tracker,
    replace this whole block. The UI code below never needs to change.
@@ -58,6 +95,10 @@ const doc = `/* ================================================================
                                    { status: "Delivered", sourceIds }
                                    { ongoing: true, sourceIds }  -> "Exact % Unreported"
                                    (missing)                     -> "Unreported"
+   news               built from src/data/news.json and the cited references:
+                      { categories[] { id, label }, items[] { url, title (headline,
+                        optional), summary, source, date, category, lines[], cited,
+                        unchecked (not confirmed against the live page) } }
    alignments[]       lists of station ids to join with a route line; use more
                       than one list for a branch. Default: all stations in order.
 
@@ -76,4 +117,4 @@ const RAILWAY_DATA = ${JSON.stringify(data, null, 1)};`;
 const html = fs.readFileSync(path.join(dir, 'src/app.html'), 'utf8').replace('/*__RAILWAY_DATA__*/', () => doc);
 fs.writeFileSync(path.join(dir, 'index.html'), html);
 const n = data.lines.reduce((a, l) => a + l.stations.length, 0);
-console.log('Built index.html:', data.lines.length, 'lines,', n, 'stations,', Object.keys(data.references).length, 'references,', Math.round(html.length / 1024) + ' KB');
+console.log('Built index.html:', data.lines.length, 'lines,', n, 'stations,', Object.keys(data.references).length, 'references,', data.news.items.length, 'news links,', Math.round(html.length / 1024) + ' KB');
