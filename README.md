@@ -1,0 +1,126 @@
+# Philippine Railway Progress Tracker
+
+This repository holds the source code and data for the Philippine Railway Progress Tracker, a public page that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every figure links to where it came from.
+
+## About this project
+
+Railway updates in the Philippines are spread across agency reports, press releases and news articles, and the numbers often disagree. This tracker puts them in one place so any Filipino can see what is built, what is open and what is still planned.
+
+Our goals:
+
+- **Plain and easy to use**: one page, plain words, works without an account
+- **Sourced figures only**: a number shows only if a source backs it. Everything else reads "Unreported"
+- **Honest about disagreement**: when sources differ, the page shows the range and says who said what
+- **Easy to check**: every figure opens the article or report behind it
+- **Open**: the code and the data are in this repository for anyone to read, correct or reuse
+
+## Origins and attribution
+
+The idea and the approach are modelled on [BetterGov.ph](https://bettergov.ph), the volunteer-run portal for Philippine government information. This project is not part of BetterGov.ph. Government press releases on the news page link to BetterGov.ph's copy of the government news feed.
+
+The map uses [Leaflet](https://leafletjs.com) and [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles. Station positions come from Wikipedia and are approximate.
+
+## Lines covered
+
+| Line | Page |
+| --- | --- |
+| North-South Commuter Railway (NSCR) | `#nscr` |
+| Metro Manila Subway (MMSP) | `#mmsp` |
+| MRT-7 | `#mrt7` |
+| LRT-1 Cavite Extension | `#lrt1-cavite` |
+
+## Features
+
+- **Dashboard**: one card per line with status, completion, a strip of station dots, segments and opening targets
+- **Line view**: a map, a station list, a panel for each station and a drawer listing every source
+- **News page** (`#news`): links to railway articles, sorted into progress, schedule, funding, planning and news
+- **Checked links**: a news link is added only after the page opens and matches the headline, date and quote. Links that could not be checked are marked "Not checked"
+
+## How to run
+
+You need [Node.js](https://nodejs.org) to build and Python 3 to preview. There is nothing to install.
+
+Build the page:
+
+```bash
+node build.js
+```
+
+Preview it:
+
+```bash
+python3 -m http.server 5197 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:5197`.
+
+## How it is put together
+
+It is one static page: plain JavaScript, no framework and no build tools beyond one script.
+
+| Path | What it is |
+| --- | --- |
+| `src/app.html` | The page template and all the interface code |
+| `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures and sources |
+| `src/data/news.json` | The links on the news page |
+| `src/data/news.js` | News categories and the list of approved news sites |
+| `build.js` | Merges the data into `index.html`. Fails if a figure cites a source that does not exist |
+| `index.html` | The built page. Do not edit it by hand |
+| `news-tools.js` | Checks and adds news links |
+
+## Rules for the data
+
+These rules matter more than anything else in the project.
+
+- Never guess or estimate a number. A figure needs a value and a source listed in the line's `refs`.
+- Read the exact sentence on the source page before adding a figure.
+- When sources disagree, keep both. Use `range: [low, high]` and say who said what in `note`.
+- Say what a figure covers with `basis`: `station`, `group`, `package` or `phase`.
+- Write in plain words and sentence case.
+
+## News links
+
+```bash
+node news-tools.js add <file.json>
+```
+
+This opens each link and adds it only if the page opens, shows the headline, gives the same date and, for a progress link, contains the quoted sentence word for word.
+
+Other commands:
+
+| Command | What it does |
+| --- | --- |
+| `node news-tools.js verify <file.json>` | Checks links without adding them |
+| `node news-tools.js recheck` | Checks every link already listed |
+| `node news-tools.js urls` | Lists the links already known |
+| `node news-tools.js publishers` | Lists the approved news sites |
+| `node news-tools.js feed <since YYYY-MM-DD> [until]` | Lists railway articles from the government news feed |
+| `node news-tools.js article <id or link>` | Prints one article from the feed |
+
+Some sites block automated reading. We do not use web archives to get around a block. Those links are listed as "Not checked" instead.
+
+## Known gaps
+
+- Not yet tested on a phone.
+- No MRT-7 station has its own figure. The first 12 share one group figure.
+- Six stations have no map position, and route lines are drawn straight between stations.
+- Some official sites block automated reading, so some official figures come through news reports.
+
+## Contributing
+
+Corrections are the most useful thing you can send. If a figure is wrong or out of date, open an issue with a link to the source and the exact sentence that gives the number.
+
+For code or data changes:
+
+1. Edit the files in `src/`, not `index.html`.
+2. Run `node build.js` and make sure it passes.
+3. Open a pull request and say which source backs each new figure.
+
+## License
+
+- **Code**: [MIT License](LICENSE)
+- **Data and text**: [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE-DATA.md)
+
+You are free to reuse both. Please credit the Philippine Railway Progress Tracker and link back to this repository.
+
+Article headlines and the linked articles belong to their publishers. Map tiles and map data belong to OpenStreetMap contributors.
