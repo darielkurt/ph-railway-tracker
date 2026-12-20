@@ -208,6 +208,12 @@ body.locked{overflow:hidden}
 .tags{display:flex;gap:10px;flex-wrap:wrap}
 .tag{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;background:var(--surface-2)}
 .tag.x-int{background:transparent}
+.photo{margin:0}
+.photo .ph-img{position:relative;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .ph-tag{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--surface);font-size:12px;font-weight:600;padding:4px 10px;border-radius:4px}
+.photo figcaption{margin-top:10px;font-size:14px;color:var(--ink)}
+.photo figcaption .src{display:block;margin-top:4px}
 .check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .check li{display:flex;gap:14px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14px}
 .check li:last-child{border-bottom:0}
@@ -602,6 +608,7 @@ function openStation(id,from){
   var basis=s.completion&&s.completion.basis;
   var h='<div class="d-head"><div><h3 id="insName">'+esc(s.name)+'</h3><p>'+esc(s.city||'City unreported')+', '+esc(L.shortName)+(segName(L,s.segmentId)?', '+esc(segName(L,s.segmentId)):'')+'</p></div>'+
     '<button class="x" type="button" aria-label="Close station details" data-close>×</button></div><div class="d-body">'+
+    photoHTML(s)+
     '<div><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="badge num '+band(v)+(shared(s)?' shared':'')+'" style="font-size:20px;padding:4px 12px">'+ptxt(s.completion)+'</span>'+
       '<span class="kv">'+(v!=null?(BASIS[basis]||BASIS.station)+(s.completion.asOf?', '+esc(asOfTxt(s.completion)):''):'No public completion figure for this station')+'</span></div>'+
       (v!=null&&s.completion.note?'<p class="kv" style="margin-top:14px">'+esc(s.completion.note)+'</p>':'')+
@@ -630,6 +637,23 @@ function openStation(id,from){
   var row=document.querySelector('.srow.on'), sl=row&&row.closest('.slist');
   if(sl&&sl.scrollHeight>sl.clientHeight) sl.scrollTop+=row.getBoundingClientRect().top-sl.getBoundingClientRect().top-sl.clientHeight/2;
 }
+// A station's first photo, with its date and credit. A photo with no author, licence, date
+// or source is never shown. If the file does not load (a host that serves the page alone),
+// the photo gives way to the "No photo yet" line.
+var NO_PHOTO='<p class="src">No photo yet.</p>';
+function photoHTML(s){
+  var p=(s.photos||[]).filter(function(x){return x.file&&x.author&&x.licence&&x.takenOn&&x.sourceUrl;})[0];
+  if(!p) return NO_PHOTO;
+  var tag=p.kind==='render'?'Artist\'s impression':p.shows==='old-station'?'Old station on this site':'';
+  var lic=p.licenceUrl?'<a href="'+esc(p.licenceUrl)+'" target="_blank" rel="noopener">'+esc(p.licence)+'</a>':esc(p.licence);
+  return '<figure class="photo"><div class="ph-img"><img src="photos/'+esc(p.file)+'" alt="'+esc(p.caption)+'" loading="lazy" data-photo>'+
+    (tag?'<span class="ph-tag">'+tag+'</span>':'')+'</div>'+
+    '<figcaption>'+esc(p.caption)+'<span class="src">'+(p.kind==='render'?'Published ':'Taken ')+esc(fmtDate(p.takenOn))+'. '+
+    (p.kind==='render'?'Image':'Photo')+': '+esc(p.author)+', '+lic+', <a href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>';
+}
+document.addEventListener('error',function(e){
+  var t=e.target; if(t&&t.hasAttribute&&t.hasAttribute('data-photo')){var f=t.closest('.photo'); if(f) f.outerHTML=NO_PHOTO;}
+},true);
 function refListHTML(ids){
   ids=ids.filter(function(id){return D.references[id];});
   if(!ids.length) return '<p class="unrep">No public source found yet for this station.</p>';

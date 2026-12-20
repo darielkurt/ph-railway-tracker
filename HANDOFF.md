@@ -30,6 +30,18 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 - Read the exact sentence on the source page before adding a figure. Research agents summarise, and their quotes have been wrong or partial before.
 - Copy style: plain words, sentence case, no em or en dashes, no dot separators.
 
+## Station photos
+
+- Photos come from Wikimedia Commons only. Files sit in `photos/<line>/<station>.jpg` (960 px wide); their caption, date, author, licence and source are in `src/data/photos.json`. `src/data/photos.js` holds the rules and the station-to-Wikipedia list.
+- A photo shows only with an author, a licence, a date and a source link. The build fails if one is missing or the file is not there. No stock or generated images. A station with none reads "No photo yet".
+- `node photo-tools.js find [line]` lists reusable Commons photos per station into `photos/candidates.json` and `photos/review.html` (neither is committed). It takes about 30 minutes because Wikimedia limits requests; a stopped run resumes.
+- `node photo-tools.js add <picks.json>` downloads the picked photos and writes `photos.json`. It reads licence, author and date from Commons itself.
+- Picked on 2026-12-20: 50 of 76 stations. 21 NSCR photos show the old PNR station on the site and carry `"shows": "old-station"`, which the page labels. Replace them as photos of the new stations appear.
+- No photo: most subway stations (no Wikipedia article or Commons category yet), New Clark City, Clark International Airport, Angeles, Calumpit, Senate-DepEd, Cabuyao, Banlic, San Jose del Monte, Las Piñas, Talaba, Niog.
+- Dates are when the photo was taken, as Commons records it. Some give only a year.
+- The Philippines has no freedom of panorama, and Commons sometimes deletes photos of recent buildings for that reason. Our copies stay, but check a photo's Commons page still exists before relying on its licence.
+- Photos are separate files. A single-file copy of the page (the Claude artifact) cannot load them and falls back to "No photo yet".
+
 ## News page
 
 - The page shows the links in `news.json` plus every article the tracker cites (all but Wikipedia).

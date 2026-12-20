@@ -20,6 +20,7 @@ The code is covered by the MIT License in `LICENSE`.
 
 - Article headlines, quotes and the linked articles themselves. These belong to their publishers.
 - Map tiles and map data from OpenStreetMap, and the Leaflet library. These have their own licenses.
+- The photos in `photos/`. Each belongs to its photographer and keeps its own license (CC BY, CC BY-SA, CC0 or public domain). The author, license and source of every photo are listed in `src/data/photos.json` and shown beside the photo on the page. To reuse a photo, follow that photo's license, not this one.
 - Facts and figures on their own. Nobody owns these.
 
 ## How to give credit

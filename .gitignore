@@ -1,0 +1,4 @@
+# Photo finder output. Rebuilt by: node photo-tools.js find
+photos/candidates.json
+photos/review.html
+photos/shortlist-*

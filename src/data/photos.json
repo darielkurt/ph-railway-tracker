@@ -1,0 +1,623 @@
+{
+ "mrt7-north-avenue": [
+  {
+   "file": "mrt7/north-avenue.jpg",
+   "caption": "The common station at North Avenue, seen from the street",
+   "takenOn": "2026",
+   "author": "Ralff Nestor Nacor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unified_Grand_Central_Station,_Q.C.,_Aug_2026.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-qmc": [
+  {
+   "file": "mrt7/qmc.jpg",
+   "caption": "The station building under construction, behind site fencing",
+   "takenOn": "2026-04-30",
+   "author": "PSA",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRT_Line_7_Quezon_Memorial_Circle_station_on_April_30,_2026.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-university-avenue": [
+  {
+   "file": "mrt7/university-avenue.jpg",
+   "caption": "The station under construction, seen from the Philcoa side",
+   "takenOn": "2026-05-03",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S03_University_Avenue_station_May_3,_2026_under-construction_Philcoa_side_01.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-tandang-sora": [
+  {
+   "file": "mrt7/tandang-sora.jpg",
+   "caption": "The station and its footbridge under construction",
+   "takenOn": "2026-05-09",
+   "author": "PSA",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRT_Line_7_Tandang_Sora_station_construction_-_May_9,_2026.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-don-antonio": [
+  {
+   "file": "mrt7/don-antonio.jpg",
+   "caption": "The station with a train on the viaduct",
+   "takenOn": "2025-11-30",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Don_Antonio_station_construction_30Nov2025_14.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-batasan": [
+  {
+   "file": "mrt7/batasan.jpg",
+   "caption": "The station and viaduct over Commonwealth Avenue",
+   "takenOn": "2026-05-01",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S06_Batasan_station_under-construction_May_1,_2026_Sandiganbayan_COA_side_02.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-manggahan": [
+  {
+   "file": "mrt7/manggahan.jpg",
+   "caption": "The station under construction",
+   "takenOn": "2026-05-03",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S07_Manggahan_station_construction_INC_Commonwealth_%26_Litex_Manggahan_Side_13.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-dona-carmen": [
+  {
+   "file": "mrt7/dona-carmen.jpg",
+   "caption": "The station building beside the viaduct",
+   "takenOn": "2026-05-01",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S08_MRT-7_Do%C3%B1a_Carmen_under-construction_May_1,_2026_05.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-regalado": [
+  {
+   "file": "mrt7/regalado.jpg",
+   "caption": "The station and viaduct seen from the street",
+   "takenOn": "2025-11-30",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Regalado_Avenue_station_30Nov2025_01.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-mindanao-avenue": [
+  {
+   "file": "mrt7/mindanao-avenue.jpg",
+   "caption": "The station under construction, with work on the building beside it",
+   "takenOn": "2026-05-02",
+   "author": "PSA",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRT_Line_7_Mindanao_Avenue_station_construction_01_-_May_2,_2026.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-quirino": [
+  {
+   "file": "mrt7/quirino.jpg",
+   "caption": "The station building under construction",
+   "takenOn": "2026-05-01",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S11_Quirino_station_under-construction_May_1,_2026_04.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-sacred-heart": [
+  {
+   "file": "mrt7/sacred-heart.jpg",
+   "caption": "Steel frame of the station going up beside the viaduct",
+   "takenOn": "2026-05-01",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_station_under-construction_May_1,_2026_02.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mrt7-tala": [
+  {
+   "file": "mrt7/tala.jpg",
+   "caption": "Viaduct columns at the station site. No station building is visible yet",
+   "takenOn": "2026-05-01",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S11_Tala_station_under-construction_May_1,_2026_03.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-clark": [
+  {
+   "file": "nscr/clark.jpg",
+   "caption": "Station construction seen from the road",
+   "takenOn": "2023-03-02",
+   "author": "Ayamano2021",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSCR_Clark_2_near_sm.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-san-fernando": [
+  {
+   "file": "nscr/san-fernando.jpg",
+   "caption": "The old San Fernando station building under scaffolding",
+   "takenOn": "2023-05-27",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_PNR_San_Fernando_Station_(Capitol_Boulevard,_San_Fernando,_Pampanga;_05-27-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-apalit": [
+  {
+   "file": "nscr/apalit.jpg",
+   "caption": "The station under construction, with its roof frame up",
+   "takenOn": "2026-06-20",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apalit_station_%26_viaducts_June_20_2026_Sampaga_San_Vicente_construction_01.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-malolos": [
+  {
+   "file": "nscr/malolos.jpg",
+   "caption": "The station under construction",
+   "takenOn": "2026-09-15",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malolos_Railway_Station_2026-09-15_construction_installations_Bulacan_kapitolyo_05.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-guiguinto": [
+  {
+   "file": "nscr/guiguinto.jpg",
+   "caption": "The station and viaduct under construction",
+   "takenOn": "2026-05-31",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guiguinto_station_May_31_2026_construction_Barangay_Tabang_01.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-balagtas": [
+  {
+   "file": "nscr/balagtas.jpg",
+   "caption": "The viaduct, with the station roof behind it",
+   "takenOn": "2026-05-31",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balagtas_station_May_31_2026_construction_02.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-bocaue": [
+  {
+   "file": "nscr/bocaue.jpg",
+   "caption": "The viaduct, with the station under scaffolding on the right",
+   "takenOn": "2026-07-30",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newly_Completed_Bocaue_railway_fabricated_viaducts_July_30_2026_Barangay_Tur%C3%B4_2nd_Fortunato_Halili_Avenue_01.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-marilao": [
+  {
+   "file": "nscr/marilao.jpg",
+   "caption": "Station construction along the highway",
+   "takenOn": "2023-04-30",
+   "author": "JDipterocarpus",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Marilao_station_654.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-meycauayan": [
+  {
+   "file": "nscr/meycauayan.jpg",
+   "caption": "Viaduct construction beside the old station building",
+   "takenOn": "2021-12-25",
+   "author": "FBenjr123",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Meycauayan_station_gantry_cranes_15.jpg",
+   "kind": "photo"
+  }
+ ],
+ "nscr-valenzuela": [
+  {
+   "file": "nscr/valenzuela.jpg",
+   "caption": "The old station building wrapped for protection during construction",
+   "takenOn": "2022-03-24",
+   "author": "Obandoeño12345",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Valenzuela_railway_station_Dalandanan_02.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-caloocan": [
+  {
+   "file": "nscr/caloocan.jpg",
+   "caption": "Platform of the old PNR Caloocan station",
+   "takenOn": "2022-11-11",
+   "author": "SwarmCheng",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caloocan_station_07.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-solis": [
+  {
+   "file": "nscr/solis.jpg",
+   "caption": "The old PNR Solis station, no longer in use",
+   "takenOn": "2025-04-13",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Solis_station_13Apr2025_01.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-tutuban": [
+  {
+   "file": "nscr/tutuban.jpg",
+   "caption": "A PNR train at the old Tutuban station",
+   "takenOn": "2019-12-21",
+   "author": "LMP 2001",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tutuban_PNR_station_2019-12-21.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-blumentritt": [
+  {
+   "file": "nscr/blumentritt.jpg",
+   "caption": "A PNR train at the old Blumentritt station",
+   "takenOn": "2024",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Blumentritt_Station_(Rizal_Avenue,_Santa_Cruz,_Manila;_03-27-2024).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-espana": [
+  {
+   "file": "nscr/espana.jpg",
+   "caption": "The old PNR España station",
+   "takenOn": "2024",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Espa%C3%B1a_Station_(Sampaloc,_Manila;_03-23-2024).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-santa-mesa": [
+  {
+   "file": "nscr/santa-mesa.jpg",
+   "caption": "A PNR train at the old Santa Mesa station",
+   "takenOn": "2024",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Santa_Mesa_Station_platform,_INKA_8104_train_(Anonas_Street,_Santa_Mesa,_Manila;_03-27-2024).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-paco": [
+  {
+   "file": "nscr/paco.jpg",
+   "caption": "A PNR train at the old Paco station",
+   "takenOn": "2023-03-19",
+   "author": "Video13",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ermita_Paco_Manila_41.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-buendia": [
+  {
+   "file": "nscr/buendia.jpg",
+   "caption": "The old PNR Buendia station after it closed",
+   "takenOn": "2024-03-01",
+   "author": "Jonashtand",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:202403_The_defunct_Buendia_PNR_station,_Manila_02.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-edsa": [
+  {
+   "file": "nscr/edsa.jpg",
+   "caption": "Passengers at the old PNR EDSA station",
+   "takenOn": "2024",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_EDSA_Magallanes_Station_NB_platform_unloading_(Makati;_03-25-2024).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-fti": [
+  {
+   "file": "nscr/fti.jpg",
+   "caption": "Platform of the old PNR FTI station",
+   "takenOn": "2019-06-12",
+   "author": "DPCMeow",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNRFTIstationplatform.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-bicutan": [
+  {
+   "file": "nscr/bicutan.jpg",
+   "caption": "A PNR train at the old Bicutan station",
+   "takenOn": "2024",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Bicutan_Station,_EMU_04_train_(General_Santos_Avenue,_Taguig;_03-25-2024).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-sucat": [
+  {
+   "file": "nscr/sucat.jpg",
+   "caption": "The old PNR Sucat station",
+   "takenOn": "2017-11-26",
+   "author": "Judgefloro",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:6340Sucat_railway_station_05.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-alabang": [
+  {
+   "file": "nscr/alabang.jpg",
+   "caption": "A PNR train at the old Alabang station",
+   "takenOn": "2023",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Alabang_Station_(T._Molina,_Muntinlupa;_06-28-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-muntinlupa": [
+  {
+   "file": "nscr/muntinlupa.jpg",
+   "caption": "The old PNR Muntinlupa station",
+   "takenOn": "2023",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Muntinlupa_Station_(Rizal_Street,_Muntinlupa;_06-28-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-san-pedro": [
+  {
+   "file": "nscr/san-pedro.jpg",
+   "caption": "The old PNR San Pedro station",
+   "takenOn": "2023",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_San_Pedro_Laguna_Station_(G._Garcia,_San_Pedro,_Laguna;_06-28-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-pacita": [
+  {
+   "file": "nscr/pacita.jpg",
+   "caption": "Platform of the old PNR Pacita Main Gate station",
+   "takenOn": "2019",
+   "author": "Cyber Onion",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photo_of_PMG_on_its_platform,_facing_south.jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-binan": [
+  {
+   "file": "nscr/binan.jpg",
+   "caption": "Platform of the old PNR Biñan station",
+   "takenOn": "2023",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Bi%C3%B1an_Station_platform_(Gen._Malvar,_Bi%C3%B1an,_Laguna;_06-28-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-santa-rosa": [
+  {
+   "file": "nscr/santa-rosa.jpg",
+   "caption": "Platform of the old PNR Santa Rosa station",
+   "takenOn": "2023",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Santa_Rosa_Station_platform_(Rizal_Boulevard,_Santa_Rosa,_Laguna;_06-28-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "nscr-calamba": [
+  {
+   "file": "nscr/calamba.jpg",
+   "caption": "The old PNR Calamba station",
+   "takenOn": "2023",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Calamba_Station_(JP_Rizal,_Calamba,_Laguna;_06-28-2023).jpg",
+   "kind": "photo",
+   "shows": "old-station"
+  }
+ ],
+ "mmsp-quirino-highway": [
+  {
+   "file": "mmsp/quirino-highway.jpg",
+   "caption": "Subway construction site at Quirino Highway",
+   "takenOn": "2023-04-19",
+   "author": "Gdfrdymldo1999",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quirino_Subway_Construction_08.jpg",
+   "kind": "photo"
+  }
+ ],
+ "mmsp-ortigas": [
+  {
+   "file": "mmsp/ortigas.jpg",
+   "caption": "Station construction site at Ortigas",
+   "takenOn": "2025-12-30",
+   "author": "Markus Golez",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_Ortigas_station_construction_30Dec2025_02.jpg",
+   "kind": "photo"
+  }
+ ],
+ "lrt1-redemptorist": [
+  {
+   "file": "lrt1/redemptorist.jpg",
+   "caption": "Platform level of the station",
+   "takenOn": "2024",
+   "author": "Bagoto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT_Redemptorist-Aseana_station.jpg",
+   "kind": "photo"
+  }
+ ],
+ "lrt1-mia-road": [
+  {
+   "file": "lrt1/mia-road.jpg",
+   "caption": "A train at the platform",
+   "takenOn": "2024-11-16",
+   "author": "FLOCKTHEORY",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MIAPlatform-A.jpg",
+   "kind": "photo"
+  }
+ ],
+ "lrt1-pitx": [
+  {
+   "file": "lrt1/pitx.jpg",
+   "caption": "The platforms seen from above",
+   "takenOn": "2026",
+   "author": "Ralff Nestor Nacor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_PITX_Station_Platform,_Sep_2026_(1).jpg",
+   "kind": "photo"
+  }
+ ],
+ "lrt1-ninoy-aquino": [
+  {
+   "file": "lrt1/ninoy-aquino.jpg",
+   "caption": "Station entrance",
+   "takenOn": "2026",
+   "author": "Ralff Nestor Nacor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Ninoy_Aquino_Station,_Para%C3%B1aque,_Mar_2026.jpg",
+   "kind": "photo"
+  }
+ ],
+ "lrt1-dr-santos": [
+  {
+   "file": "lrt1/dr-santos.jpg",
+   "caption": "Station entrance",
+   "takenOn": "2026",
+   "author": "Ralff Nestor Nacor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Dr._Santos_Station,_Para%C3%B1aque,_Oct_2026_(1).jpg",
+   "kind": "photo"
+  }
+ ],
+ "lrt1-zapote": [
+  {
+   "file": "lrt1/zapote.jpg",
+   "caption": "The satellite depot site at Zapote, where the station is planned",
+   "takenOn": "2024-07-07",
+   "author": "LMP 2001",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Zapote_Satellite_Depot_2024-07-07.jpg",
+   "kind": "photo"
+  }
+ ]
+}

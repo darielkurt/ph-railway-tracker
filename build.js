@@ -23,6 +23,13 @@ const missing = new Set();
 })(data.lines);
 if (missing.size) { console.error('Unknown sourceIds:', [...missing]); process.exit(1); }
 
+// Photos: src/data/photos.js, joined to each station. A photo missing its author, licence,
+// date, source link or file stops the build.
+const photoCfg = require(path.join(dir, 'src/data/photos.js'));
+const photoErrs = require(path.join(dir, 'photo-tools.js')).check(photoCfg.photos, data.lines.flatMap(l => l.stations.map(s => s.id)));
+if (photoErrs.length) { console.error(photoErrs.join('\n')); process.exit(1); }
+data.lines.forEach(l => l.stations.forEach(s => { if ((photoCfg.photos[s.id] || []).length) s.photos = photoCfg.photos[s.id]; }));
+
 // News feed: the links in src/data/news.json plus every article the tracker already cites.
 const newsCfg = require(path.join(dir, 'src/data/news.js'));
 const { urlKey, check } = require(path.join(dir, 'news-tools.js'));
@@ -89,7 +96,11 @@ const doc = `/* ================================================================
                         structure "Elevated" | "Underground" | "At-Grade" | null,
                         packageId, contractor, interchanges[], amenities[],
                         lat, lng (null = not on the map), coordApprox,
-                        status, note, completion, components{}, sourceIds[] }
+                        status, note, completion, components{}, sourceIds[],
+                        photos[] (optional, from src/data/photos.js) }
+   photos[]           best first: { file (under photos/), caption, takenOn, author,
+                        licence, licenceUrl, sourceUrl, kind "photo" | "render",
+                        shows "old-station" (optional) }. No photos = "No photo yet".
    components{}       keys: civil, roofing, elevators, platformDoors, trackwork
                       each one of: { value: 70, sourceIds }      -> "70%"
                                    { status: "Delivered", sourceIds }
