@@ -29,6 +29,12 @@ const photoCfg = require(path.join(dir, 'src/data/photos.js'));
 const photoErrs = require(path.join(dir, 'photo-tools.js')).check(photoCfg.photos, data.lines.flatMap(l => l.stations.map(s => s.id)));
 if (photoErrs.length) { console.error(photoErrs.join('\n')); process.exit(1); }
 data.lines.forEach(l => l.stations.forEach(s => { if ((photoCfg.photos[s.id] || []).length) s.photos = photoCfg.photos[s.id]; }));
+// The dashboard's photo for a line must be a real photo of the new works at one of its stations.
+Object.keys(photoCfg.lead || {}).forEach(id => {
+  const l = data.lines.find(x => x.id === id), s = l && l.stations.find(x => x.id === photoCfg.lead[id]), p = s && (s.photos || [])[0];
+  if (!p || p.shows || p.kind !== 'photo') { console.error('Lead photo for ' + id + ' must be a station on that line whose first photo shows the new works: ' + photoCfg.lead[id]); process.exit(1); }
+  l.leadStation = s.id;
+});
 
 // News feed: the links in src/data/news.json plus every article the tracker already cites.
 const newsCfg = require(path.join(dir, 'src/data/news.js'));
@@ -100,7 +106,9 @@ const doc = `/* ================================================================
                         photos[] (optional, from src/data/photos.js) }
    photos[]           best first: { file (under photos/), caption, takenOn, author,
                         licence, licenceUrl, sourceUrl, kind "photo" | "render",
-                        shows "old-station" (optional) }. No photos = "No photo yet".
+                        shows "old-station" (optional), thumb (optional small copy) }.
+                        No photos = "No photo yet". A line's leadStation (optional) names
+                        the station whose photo shows on the dashboard.
    components{}       keys: civil, roofing, elevators, platformDoors, trackwork
                       each one of: { value: 70, sourceIds }      -> "70%"
                                    { status: "Delivered", sourceIds }

@@ -110,7 +110,7 @@ main{padding:28px 0 96px}
 .dgs{display:flex;flex-direction:column;gap:56px}
 .dg{border-top:3px solid var(--ink);padding-top:24px}
 .dg-head{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
-.dg-head>div:first-child{flex:1 1 320px;min-width:0}
+.dg-head>div:first-child,.dg-head>.dg-ph+div{flex:1 1 320px;min-width:0}
 .dg-head h2{font-size:26px;font-weight:700;letter-spacing:-.015em}
 .dg-head h2 a{color:inherit;text-decoration:none}
 .dg-head .abbr{color:var(--ink-3);font-weight:500}
@@ -208,6 +208,13 @@ body.locked{overflow:hidden}
 .tags{display:flex;gap:10px;flex-wrap:wrap}
 .tag{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;background:var(--surface-2)}
 .tag.x-int{background:transparent}
+.srow .th{flex:0 0 54px;height:40px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.srow .th img{display:block;width:100%;height:100%;object-fit:cover}
+.dg-ph{flex:0 0 240px;margin:0}
+.dg-ph button{display:block;width:100%;padding:0;border:0;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2;cursor:pointer}
+.dg-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.dg-ph figcaption{margin-top:8px;font-size:12px;color:var(--ink-3)}
+.dg-ph figcaption b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
 .photo{margin:0}
 .photo .ph-img{position:relative;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
@@ -278,6 +285,7 @@ footer p{max-width:60ch}
   .seg .p,.seg .t{grid-column:1/-1}
 }
 @media (max-width:600px){
+  .dg-ph{flex:1 1 100%}
   .drawer{top:auto;bottom:0;height:88%;height:88dvh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(102%)}
   .facts{grid-template-columns:1fr}
   .d-body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
@@ -342,7 +350,9 @@ footer p{max-width:60ch}
                         photos[] (optional, from src/data/photos.js) }
    photos[]           best first: { file (under photos/), caption, takenOn, author,
                         licence, licenceUrl, sourceUrl, kind "photo" | "render",
-                        shows "old-station" (optional) }. No photos = "No photo yet".
+                        shows "old-station" (optional), thumb (optional small copy) }.
+                        No photos = "No photo yet". A line's leadStation (optional) names
+                        the station whose photo shows on the dashboard.
    components{}       keys: civil, roofing, elevators, platformDoors, trackwork
                       each one of: { value: 70, sourceIds }      -> "70%"
                                    { status: "Delivered", sourceIds }
@@ -548,7 +558,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSCR_Clark_2_near_sm.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/clark-small.jpg"
       }
      ]
     },
@@ -568,6 +579,19 @@ const RAILWAY_DATA = {
      "sourceIds": [
       "nscr-1",
       "nscr-2"
+     ],
+     "photos": [
+      {
+       "file": "nscr/angeles.jpg",
+       "caption": "The Angeles station site early in construction",
+       "takenOn": "2022-10-26",
+       "author": "Beeveevee",
+       "licence": "CC BY-SA 4.0",
+       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Angeles_station_04.jpg",
+       "kind": "photo",
+       "thumb": "nscr/angeles-small.jpg"
+      }
      ]
     },
     {
@@ -590,14 +614,14 @@ const RAILWAY_DATA = {
      "photos": [
       {
        "file": "nscr/san-fernando.jpg",
-       "caption": "The old San Fernando station building under scaffolding",
-       "takenOn": "2023-05-27",
-       "author": "Patrickroque01",
+       "caption": "Early works at the San Fernando station site",
+       "takenOn": "2021-12-23",
+       "author": "FBenjr123",
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_PNR_San_Fernando_Station_(Capitol_Boulevard,_San_Fernando,_Pampanga;_05-27-2023).jpg",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_San_Fernando_station_Pampanga_03.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "thumb": "nscr/san-fernando-small.jpg"
       }
      ]
     },
@@ -627,7 +651,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apalit_station_%26_viaducts_June_20_2026_Sampaga_San_Vicente_construction_01.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/apalit-small.jpg"
       }
      ]
     },
@@ -647,6 +672,19 @@ const RAILWAY_DATA = {
      "sourceIds": [
       "nscr-1",
       "nscr-2"
+     ],
+     "photos": [
+      {
+       "file": "nscr/calumpit.jpg",
+       "caption": "Calumpit station under construction",
+       "takenOn": "2026-06-18",
+       "author": "P1898",
+       "licence": "CC BY 4.0",
+       "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calumpit_railway_station_June_18_2026_construction_08.jpg",
+       "kind": "photo",
+       "thumb": "nscr/calumpit-small.jpg"
+      }
      ]
     },
     {
@@ -696,7 +734,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malolos_Railway_Station_2026-09-15_construction_installations_Bulacan_kapitolyo_05.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/malolos-small.jpg"
       }
      ]
     },
@@ -747,7 +786,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guiguinto_station_May_31_2026_construction_Barangay_Tabang_01.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/guiguinto-small.jpg"
       }
      ]
     },
@@ -796,7 +836,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balagtas_station_May_31_2026_construction_02.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/balagtas-small.jpg"
       }
      ]
     },
@@ -849,7 +890,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newly_Completed_Bocaue_railway_fabricated_viaducts_July_30_2026_Barangay_Tur%C3%B4_2nd_Fortunato_Halili_Avenue_01.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/bocaue-small.jpg"
       }
      ]
     },
@@ -902,7 +944,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Marilao_station_654.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/marilao-small.jpg"
       }
      ]
     },
@@ -955,7 +998,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Meycauayan_station_gantry_cranes_15.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "nscr/meycauayan-small.jpg"
       }
      ]
     },
@@ -1010,7 +1054,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Valenzuela_railway_station_Dalandanan_02.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/valenzuela-small.jpg"
       }
      ]
     },
@@ -1043,7 +1088,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caloocan_station_07.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/caloocan-small.jpg"
       }
      ]
     },
@@ -1078,7 +1124,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Solis_station_13Apr2025_01.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/solis-small.jpg"
       }
      ]
     },
@@ -1113,7 +1160,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tutuban_PNR_station_2019-12-21.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/tutuban-small.jpg"
       }
      ]
     },
@@ -1146,7 +1194,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Blumentritt_Station_(Rizal_Avenue,_Santa_Cruz,_Manila;_03-27-2024).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/blumentritt-small.jpg"
       }
      ]
     },
@@ -1177,7 +1226,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Espa%C3%B1a_Station_(Sampaloc,_Manila;_03-23-2024).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/espana-small.jpg"
       }
      ]
     },
@@ -1211,7 +1261,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Santa_Mesa_Station_platform,_INKA_8104_train_(Anonas_Street,_Santa_Mesa,_Manila;_03-27-2024).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/santa-mesa-small.jpg"
       }
      ]
     },
@@ -1242,7 +1293,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ermita_Paco_Manila_41.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/paco-small.jpg"
       }
      ]
     },
@@ -1273,7 +1325,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:202403_The_defunct_Buendia_PNR_station,_Manila_02.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/buendia-small.jpg"
       }
      ]
     },
@@ -1308,7 +1361,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_EDSA_Magallanes_Station_NB_platform_unloading_(Makati;_03-25-2024).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/edsa-small.jpg"
       }
      ]
     },
@@ -1362,7 +1416,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNRFTIstationplatform.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/fti-small.jpg"
       }
      ]
     },
@@ -1395,7 +1450,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Bicutan_Station,_EMU_04_train_(General_Santos_Avenue,_Taguig;_03-25-2024).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/bicutan-small.jpg"
       }
      ]
     },
@@ -1426,7 +1482,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:6340Sucat_railway_station_05.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/sucat-small.jpg"
       }
      ]
     },
@@ -1457,7 +1514,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Alabang_Station_(T._Molina,_Muntinlupa;_06-28-2023).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/alabang-small.jpg"
       }
      ]
     },
@@ -1488,7 +1546,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Muntinlupa_Station_(Rizal_Street,_Muntinlupa;_06-28-2023).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/muntinlupa-small.jpg"
       }
      ]
     },
@@ -1519,7 +1578,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_San_Pedro_Laguna_Station_(G._Garcia,_San_Pedro,_Laguna;_06-28-2023).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/san-pedro-small.jpg"
       }
      ]
     },
@@ -1550,7 +1610,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photo_of_PMG_on_its_platform,_facing_south.jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/pacita-small.jpg"
       }
      ]
     },
@@ -1581,7 +1642,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Bi%C3%B1an_Station_platform_(Gen._Malvar,_Bi%C3%B1an,_Laguna;_06-28-2023).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/binan-small.jpg"
       }
      ]
     },
@@ -1615,7 +1677,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Santa_Rosa_Station_platform_(Rizal_Boulevard,_Santa_Rosa,_Laguna;_06-28-2023).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/santa-rosa-small.jpg"
       }
      ]
     },
@@ -1686,7 +1749,8 @@ const RAILWAY_DATA = {
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Calamba_Station_(JP_Rizal,_Calamba,_Laguna;_06-28-2023).jpg",
        "kind": "photo",
-       "shows": "old-station"
+       "shows": "old-station",
+       "thumb": "nscr/calamba-small.jpg"
       }
      ]
     }
@@ -1732,7 +1796,8 @@ const RAILWAY_DATA = {
      "nscr-banlic",
      "nscr-calamba"
     ]
-   ]
+   ],
+   "leadStation": "nscr-malolos"
   },
   {
    "id": "mmsp",
@@ -1913,7 +1978,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quirino_Subway_Construction_08.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mmsp/quirino-highway-small.jpg"
       }
      ]
     },
@@ -2105,7 +2171,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_Ortigas_station_construction_30Dec2025_02.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mmsp/ortigas-small.jpg"
       }
      ]
     },
@@ -2329,7 +2396,8 @@ const RAILWAY_DATA = {
      "mmsp-senate-deped",
      "mmsp-naia-t3"
     ]
-   ]
+   ],
+   "leadStation": "mmsp-quirino-highway"
   },
   {
    "id": "mrt7",
@@ -2463,7 +2531,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unified_Grand_Central_Station,_Q.C.,_Aug_2026.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/north-avenue-small.jpg"
       }
      ]
     },
@@ -2505,7 +2574,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRT_Line_7_Quezon_Memorial_Circle_station_on_April_30,_2026.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/qmc-small.jpg"
       }
      ]
     },
@@ -2547,7 +2617,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S03_University_Avenue_station_May_3,_2026_under-construction_Philcoa_side_01.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/university-avenue-small.jpg"
       }
      ]
     },
@@ -2589,7 +2660,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRT_Line_7_Tandang_Sora_station_construction_-_May_9,_2026.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/tandang-sora-small.jpg"
       }
      ]
     },
@@ -2631,7 +2703,8 @@ const RAILWAY_DATA = {
        "licence": "CC0",
        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Don_Antonio_station_construction_30Nov2025_14.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/don-antonio-small.jpg"
       }
      ]
     },
@@ -2675,7 +2748,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S06_Batasan_station_under-construction_May_1,_2026_Sandiganbayan_COA_side_02.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/batasan-small.jpg"
       }
      ]
     },
@@ -2717,7 +2791,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S07_Manggahan_station_construction_INC_Commonwealth_%26_Litex_Manggahan_Side_13.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/manggahan-small.jpg"
       }
      ]
     },
@@ -2759,7 +2834,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S08_MRT-7_Do%C3%B1a_Carmen_under-construction_May_1,_2026_05.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/dona-carmen-small.jpg"
       }
      ]
     },
@@ -2801,7 +2877,8 @@ const RAILWAY_DATA = {
        "licence": "CC0",
        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Regalado_Avenue_station_30Nov2025_01.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/regalado-small.jpg"
       }
      ]
     },
@@ -2843,7 +2920,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRT_Line_7_Mindanao_Avenue_station_construction_01_-_May_2,_2026.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/mindanao-avenue-small.jpg"
       }
      ]
     },
@@ -2885,7 +2963,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S11_Quirino_station_under-construction_May_1,_2026_04.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/quirino-small.jpg"
       }
      ]
     },
@@ -2929,7 +3008,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_station_under-construction_May_1,_2026_02.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/sacred-heart-small.jpg"
       }
      ]
     },
@@ -2964,7 +3044,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S11_Tala_station_under-construction_May_1,_2026_03.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "mrt7/tala-small.jpg"
       }
      ]
     },
@@ -2989,7 +3070,8 @@ const RAILWAY_DATA = {
      ],
      "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by Q4 2028."
     }
-   ]
+   ],
+   "leadStation": "mrt7-tandang-sora"
   },
   {
    "id": "lrt1-cavite",
@@ -3156,7 +3238,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT_Redemptorist-Aseana_station.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "lrt1/redemptorist-small.jpg"
       }
      ]
     },
@@ -3233,7 +3316,8 @@ const RAILWAY_DATA = {
        "licence": "CC0",
        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MIAPlatform-A.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "lrt1/mia-road-small.jpg"
       }
      ]
     },
@@ -3312,7 +3396,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_PITX_Station_Platform,_Sep_2026_(1).jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "lrt1/pitx-small.jpg"
       }
      ]
     },
@@ -3389,7 +3474,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Ninoy_Aquino_Station,_Para%C3%B1aque,_Mar_2026.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "lrt1/ninoy-aquino-small.jpg"
       }
      ]
     },
@@ -3466,7 +3552,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Dr._Santos_Station,_Para%C3%B1aque,_Oct_2026_(1).jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "lrt1/dr-santos-small.jpg"
       }
      ]
     },
@@ -3533,7 +3620,8 @@ const RAILWAY_DATA = {
        "licence": "CC BY-SA 4.0",
        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Zapote_Satellite_Depot_2024-07-07.jpg",
-       "kind": "photo"
+       "kind": "photo",
+       "thumb": "lrt1/zapote-small.jpg"
       }
      ]
     },
@@ -3579,7 +3667,8 @@ const RAILWAY_DATA = {
      "status": "Pre-construction",
      "note": "Right-of-way reported 100% acquired (Feb 2026)."
     }
-   ]
+   ],
+   "leadStation": "lrt1-pitx"
   }
  ],
  "references": {
@@ -10302,6 +10391,9 @@ function wireStrips(){
     var d=c.getAttribute('data-default').replace('Select a station to open it.','Tap a station to see its name.');
     c.setAttribute('data-default',d); c.textContent=d;
   });
+  $('app').querySelectorAll('.dg-ph button').forEach(function(b){b.addEventListener('click',function(){
+    pendingStation=b.getAttribute('data-st'); location.hash=b.getAttribute('data-line');
+  });});
   $('app').querySelectorAll('.rt-st').forEach(function(b){
     var cap=b.closest('.dg').querySelector('.rt-cap');
     function show(){ cap.innerHTML='<b>'+esc(b.getAttribute('data-cap'))+'</b>'+(touch?'. Tap again to open.':''); }
@@ -10324,7 +10416,7 @@ function renderDashboard(){
   D.lines.forEach(function(L){
     var H=headline(L), first=L.stations[0], lastS=L.stations[L.stations.length-1];
     var def=esc(first.name)+' to '+esc(lastS.name)+', '+L.stations.length+' stations. Select a station to open it.';
-    h+='<article class="dg"><header class="dg-head"><div><h2><a href="#'+esc(L.id)+'">'+esc(L.name)+'</a> <span class="abbr">'+esc(L.shortName)+'</span></h2>'+
+    h+='<article class="dg"><header class="dg-head">'+leadHTML(L)+'<div><h2><a href="#'+esc(L.id)+'">'+esc(L.name)+'</a> <span class="abbr">'+esc(L.shortName)+'</span></h2>'+
       '<p class="dg-sum"><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span>'+esc(L.summary||'')+'</p></div>'+
       '<div class="dg-num"><div class="v num'+(H.na?' na':'')+'">'+H.txt+'</div><div class="s">'+esc(H.sub)+'</div>'+
       (H.part?'<div class="s">Whole line: Unreported</div>':'')+(H.note?'<div class="s">'+esc(H.note)+'</div>':'')+'<div>'+srcLinks(H.o)+'</div></div></header>'+
@@ -10409,7 +10501,8 @@ function renderLine(L){
   L.stations.forEach(function(s){
     if(s.segmentId!==last){ last=s.segmentId; var n=segName(L,s.segmentId); if(n) h+='<div class="sgroup">'+esc(n)+'</div>'; }
     var sv=pct(s.completion);
-    h+='<button type="button" class="srow" data-st="'+esc(s.id)+'"><i class="dot '+band(sv)+(shared(s)?' shared':'')+'"></i><span class="nm">'+esc(s.name)+'<small>'+esc(s.city||'')+'</small></span>'+(sv==null?'<span class="vh">Unreported</span>':'<span class="badge num '+band(sv)+(shared(s)?' shared':'')+'">'+ptxt(s.completion)+'</span>')+'</button>';
+    var tp=shownPhoto(s);
+    h+='<button type="button" class="srow" data-st="'+esc(s.id)+'"><span class="th">'+(tp&&tp.thumb?'<img src="photos/'+esc(tp.thumb)+'" alt="" loading="lazy" data-thumb>':'')+'</span><i class="dot '+band(sv)+(shared(s)?' shared':'')+'"></i><span class="nm">'+esc(s.name)+'<small>'+esc(s.city||'')+'</small></span>'+(sv==null?'<span class="vh">Unreported</span>':'<span class="badge num '+band(sv)+(shared(s)?' shared':'')+'">'+ptxt(s.completion)+'</span>')+'</button>';
   });
   h+='</div></section></div></div></main>';
   $('app').innerHTML=h;
@@ -10513,18 +10606,30 @@ function openStation(id,from){
 // or source is never shown. If the file does not load (a host that serves the page alone),
 // the photo gives way to the "No photo yet" line.
 var NO_PHOTO='<p class="src">No photo yet.</p>';
+function shownPhoto(s){ return (s.photos||[]).filter(function(x){return x.file&&x.author&&x.licence&&x.takenOn&&x.sourceUrl;})[0]; }
+function licLink(p){ return p.licenceUrl?'<a href="'+esc(p.licenceUrl)+'" target="_blank" rel="noopener">'+esc(p.licence)+'</a>':esc(p.licence); }
+// One photo per line on the dashboard, with its own date and credit. Selecting it opens the station.
+function leadHTML(L){
+  var s=L.stations.filter(function(x){return x.id===L.leadStation;})[0], p=s&&shownPhoto(s);
+  if(!p) return '';
+  return '<figure class="dg-ph"><button type="button" data-line="'+esc(L.id)+'" data-st="'+esc(s.id)+'" aria-label="Open '+esc(s.name)+' station"><img src="photos/'+esc(p.file)+'" alt="'+esc(p.caption)+'" loading="lazy" data-lead></button>'+
+    '<figcaption><b>'+esc(s.name)+' station, '+esc(fmtDate(p.takenOn))+'</b>Photo: '+esc(p.author)+', '+licLink(p)+', <a href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>';
+}
 function photoHTML(s){
-  var p=(s.photos||[]).filter(function(x){return x.file&&x.author&&x.licence&&x.takenOn&&x.sourceUrl;})[0];
+  var p=shownPhoto(s);
   if(!p) return NO_PHOTO;
   var tag=p.kind==='render'?'Artist\'s impression':p.shows==='old-station'?'Old station on this site':'';
-  var lic=p.licenceUrl?'<a href="'+esc(p.licenceUrl)+'" target="_blank" rel="noopener">'+esc(p.licence)+'</a>':esc(p.licence);
+  var lic=licLink(p);
   return '<figure class="photo"><div class="ph-img"><img src="photos/'+esc(p.file)+'" alt="'+esc(p.caption)+'" loading="lazy" data-photo>'+
     (tag?'<span class="ph-tag">'+tag+'</span>':'')+'</div>'+
     '<figcaption>'+esc(p.caption)+'<span class="src">'+(p.kind==='render'?'Published ':'Taken ')+esc(fmtDate(p.takenOn))+'. '+
     (p.kind==='render'?'Image':'Photo')+': '+esc(p.author)+', '+lic+', <a href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>';
 }
 document.addEventListener('error',function(e){
-  var t=e.target; if(t&&t.hasAttribute&&t.hasAttribute('data-photo')){var f=t.closest('.photo'); if(f) f.outerHTML=NO_PHOTO;}
+  var t=e.target; if(!t||!t.hasAttribute) return;
+  if(t.hasAttribute('data-photo')){var f=t.closest('.photo'); if(f) f.outerHTML=NO_PHOTO;}
+  else if(t.hasAttribute('data-thumb')) t.remove();
+  else if(t.hasAttribute('data-lead')){var g=t.closest('.dg-ph'); if(g) g.remove();}
 },true);
 function refListHTML(ids){
   ids=ids.filter(function(id){return D.references[id];});

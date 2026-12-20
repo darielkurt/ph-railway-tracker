@@ -16,12 +16,17 @@
 //     kind       "photo" | "render" (an artist's impression, labelled as such on the page)
 //     shows      "old-station" when the photo is of an earlier station on the same site,
 //                such as the old PNR stop an NSCR station replaces (optional) }
+//     thumb      a small copy for the station list, written by the tool (optional)
+//
+// lead{}    line id -> the station whose photo stands for the line on the dashboard.
+//           Picked by hand: a recent photo that shows the new works, never an old station.
 //
 // wiki{}    station id -> its English Wikipedia article. `node photo-tools.js find` starts
 //           from here. Some articles cover an older station on the same site; the finder
 //           gives each photo's date so the two are not mixed up.
 module.exports = {
   photos: require('./photos.json'),
+  lead: { 'nscr': 'nscr-malolos', 'mmsp': 'mmsp-quirino-highway', 'mrt7': 'mrt7-tandang-sora', 'lrt1-cavite': 'lrt1-pitx' },
   wiki: {
     'nscr-new-clark-city': 'New Clark City station',
     'nscr-clark-airport': 'Clark International Airport station',

@@ -11,6 +11,12 @@
 //                                     { "<station id>": { "title": "<Commons file name>", "caption": "...",
 //                                       "kind": "photo" | "render", "shows": "old-station" (optional) } }.
 //                                     Licence, author and date are read again from Commons, never typed in.
+//   node photo-tools.js search [line]    look for photos by words, not by article: the station's name
+//                                     plus the line's name, across all of Commons. This finds
+//                                     construction photos filed outside the station's own category.
+//                                     Writes photos/search.json and photos/search.html. Changes no data.
+//   node photo-tools.js thumbs            make the small copy of any photo that lacks one ("add" does
+//                                     this itself; this is for photos added by hand).
 // "find" starts from each station's Wikipedia article (src/data/photos.js, wiki{}), follows
 // it to the station's Commons category, and reads each photo's licence, author and date from
 // Commons itself. Only photos under a licence that allows reuse are listed.
@@ -20,6 +26,7 @@ const dir = __dirname;
 const LINE_FILES = ['nscr', 'mmsp', 'mrt7', 'lrt1'];
 const UA = 'railway-tracker-photo-finder/1.0 (static site build tool)';
 const KINDS = ['photo', 'render'];
+const PHOTOS_JSON = path.join(dir, 'src/data/photos.json');
 const NEED = ['file', 'caption', 'takenOn', 'author', 'licence', 'sourceUrl', 'kind'];
 
 // ---- Build check ----
@@ -34,7 +41,7 @@ function check(photos, stationIds) {
       if (p.kind && !KINDS.includes(p.kind)) errs.push(at + ': kind must be one of ' + KINDS.join(', '));
       if (p.takenOn && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(p.takenOn)) errs.push(at + ': takenOn must be YYYY, YYYY-MM or YYYY-MM-DD');
       if (p.licence && !/public domain|cc0/i.test(p.licence) && !p.licenceUrl) errs.push(at + ': missing licenceUrl');
-      if (p.file && !fs.existsSync(path.join(dir, 'photos', p.file))) errs.push(at + ': file not found: photos/' + p.file);
+      ['file', 'thumb'].forEach(k => { if (p[k] && !fs.existsSync(path.join(dir, 'photos', p[k]))) errs.push(at + ': file not found: photos/' + p[k]); });
     });
   });
   return errs;
@@ -211,6 +218,46 @@ async function find(only, fresh) {
   console.log('\nWrote photos/candidates.json and photos/review.html');
 }
 
+// Words that mark a photo as being about the line, for the word search.
+const LINE_WORDS = {
+  nscr: ['NSCR', '"North–South Commuter Railway"'],
+  mmsp: ['"Metro Manila Subway"'],
+  mrt7: ['"MRT-7"', '"MRT Line 7"'],
+  lrt1: ['"LRT-1"', '"Cavite Extension"'],
+};
+async function search(only) {
+  const lines = LINE_FILES.map(n => require(path.join(dir, 'src/data', n + '.js')).line).filter(l => !only || l.id.split('-')[0] === only);
+  if (!lines.length) throw new Error('Unknown line: ' + only);
+  const shown = fs.existsSync(PHOTOS_JSON) ? JSON.parse(fs.readFileSync(PHOTOS_JSON, 'utf8')) : {};
+  // Search is limited harder than the rest of Commons, so go slowly and save after every station.
+  const today = new Date().toISOString().slice(0, 10), report = [], file = path.join(dir, 'photos/search.json');
+  fs.mkdirSync(path.join(dir, 'photos'), { recursive: true });
+  const kept = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).stations : [];
+  const save = () => { const ids = new Set(report.map(r => r.id)); fs.writeFileSync(file, JSON.stringify({ foundOn: today, stations: kept.filter(r => !ids.has(r.id)).concat(report) }, null, 1) + '\n'); };
+  for (const line of lines) for (const s of line.stations) {
+    const had = kept.find(r => r.id === s.id && r.foundOn === today);
+    if (had) { report.push(had); continue; }
+    const name = s.name.replace(/\s*\(.*\)$/, ''), titles = new Set();
+    for (const w of LINE_WORDS[line.id.split('-')[0]] || []) {
+      await sleep(2000);
+      const j = await api('commons.wikimedia.org', { action: 'query', list: 'search', srnamespace: '6', srlimit: '50', srsearch: '"' + name + '" ' + w });
+      (j.query.search || []).forEach(x => titles.add(x.title));
+    }
+    const info = await fileInfo([...titles]);
+    const now = (shown[s.id] || [])[0];
+    const row = { id: s.id, name: s.name, line: line.id, status: s.status || '', foundOn: today, article: null, category: null, skipped: 0,
+      note: now ? 'On the page now: ' + now.takenOn + (now.shows ? ' (' + now.shows + ')' : '') : 'No photo on the page', photos: [] };
+    [...titles].forEach(t => { const f = info[t]; if (usable(f)) row.skipped++; else row.photos.push(Object.assign({ foundIn: 'search' }, f)); });
+    row.photos.sort((x, y) => y.takenOn.localeCompare(x.takenOn));
+    report.push(row);
+    save();
+    console.log(row.id.padEnd(24), String(row.photos.length).padStart(3), 'photos', row.photos.length ? ' newest ' + row.photos[0].takenOn : '');
+  }
+  save();
+  fs.writeFileSync(path.join(dir, 'photos/search.html'), reviewPage(report));
+  console.log('\nWrote photos/search.json and photos/search.html');
+}
+
 // A contact sheet for picking photos. Thumbnails load from Commons; nothing is copied.
 function reviewPage(rows) {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -229,7 +276,6 @@ function reviewPage(rows) {
 }
 
 // ---- Add picked photos ----
-const PHOTOS_JSON = path.join(dir, 'src/data/photos.json');
 const SHOW_WIDTH = 960;   // wide enough for the station panel on a sharp screen
 async function download(url, to) {
   let last = '';
@@ -269,8 +315,28 @@ async function add(file) {
     added++;
     console.log('added', id.padEnd(24), f.takenOn.padEnd(11), f.licence.padEnd(13), f.author);
   }
+  await thumbs();
   console.log('\n' + added + ' added, ' + problems.length + ' not added');
   if (problems.length) { console.log(problems.join('\n')); process.exit(1); }
+}
+
+// A small copy of each photo, for the station list. Taken from Commons, not shrunk here,
+// so the tool needs nothing installed.
+const THUMB_WIDTH = 250;
+async function thumbs() {
+  const photos = JSON.parse(fs.readFileSync(PHOTOS_JSON, 'utf8'));
+  const todo = Object.values(photos).flat().filter(p => !p.thumb && /commons\.wikimedia\.org\/wiki\/File:/.test(p.sourceUrl));
+  const title = p => decodeURIComponent(p.sourceUrl.split('/wiki/')[1]).replace(/_/g, ' ');
+  const info = await fileInfo(todo.map(title), THUMB_WIDTH);
+  for (const p of todo) {
+    const f = info[title(p)];
+    if (!f || !f.thumb) { console.log('no small copy for', p.file); continue; }
+    const rel = p.file.replace(/(\.\w+)$/, '-small$1');
+    await download(f.thumb, path.join(dir, 'photos', rel));
+    p.thumb = rel;
+    fs.writeFileSync(PHOTOS_JSON, JSON.stringify(photos, null, 1) + '\n');
+    console.log('small copy', rel);
+  }
 }
 
 module.exports = { check };
@@ -279,6 +345,8 @@ if (require.main === module) {
   const args = process.argv.slice(2), cmd = args[0], fresh = args.includes('--fresh'), arg = args.slice(1).find(a => a !== '--fresh');
   const fail = e => { console.error(e.message); process.exit(1); };
   if (cmd === 'find') find(arg, fresh).catch(fail);
+  else if (cmd === 'thumbs') thumbs().catch(fail);
+  else if (cmd === 'search') search(arg).catch(fail);
   else if (cmd === 'add' && arg) add(arg).catch(fail);
-  else { console.log('Usage: node photo-tools.js find [nscr|mmsp|mrt7|lrt1] [--fresh]\n       node photo-tools.js add <picks.json>'); process.exit(cmd ? 1 : 0); }
+  else { console.log('Usage: node photo-tools.js find [nscr|mmsp|mrt7|lrt1] [--fresh]\n       node photo-tools.js search [nscr|mmsp|mrt7|lrt1]\n       node photo-tools.js thumbs\n       node photo-tools.js add <picks.json>'); process.exit(cmd ? 1 : 0); }
 }
