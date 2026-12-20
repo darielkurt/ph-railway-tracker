@@ -1,4 +1,4 @@
-// News feed settings. The links themselves live in news.json.
+// News feed settings. The links themselves are in news.json.
 // Add links with `node news-tools.js add <file.json>` (see .claude/skills/railway-news).
 module.exports = {
   // Order here is the order of the filter buttons on the page.

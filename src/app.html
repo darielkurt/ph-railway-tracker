@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philippine Railway Progress Tracker</title>
-<meta name="claude:search" content="A public tracker of Philippine railway construction: North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. The landing dashboard shows each line's status, segments and target opening dates; each line has a route map with stations coloured by completion and a station inspector with a component checklist. Every figure links to its source, and anything without a public source reads Unreported.">
+<meta name="claude:search" content="A public tracker of Philippine railway construction: North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. The landing dashboard shows each line's status, segments and target opening dates; each line has a route map with stations coloured by completion and a station panel with a component checklist. Every figure links to its source, and anything without a public source reads Unreported.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-/* Layout idea: a transit diagram. Navy masthead, white page, no boxes on the dashboard: each line is a
+/* Layout idea: a transit diagram. Navy masthead, white page, no boxes on the dashboard. Each line is a
    strip map with every station named. Blue only ever means the 50 to 89% band; buttons and links are ink.
-   Line view = map + station list, inspector slides in from the right (bottom sheet on phones). */
+   The line view is a map and a station list. The station panel slides in from the right (bottom sheet on phones). */
 :root{
   --navy:#08286e;
   --bg:#f3f6fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
@@ -120,7 +120,7 @@ main{padding:28px 0 96px}
 .dg-num .v{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em}
 .dg-num .v.na{font-size:22px;color:var(--ink-3);letter-spacing:0}
 .dg-num .s{font-size:12px;color:var(--ink-3);margin-top:6px}
-/* The strip: one stop per station, grouped by section, names at an angle above. */
+/* The strip: one stop per station, grouped by segment, names at an angle above. */
 .dg-scroll{overflow-x:auto;margin-top:8px}
 .dg-map{display:flex;gap:14px;padding:150px 84px 0 4px}
 .dg-seg{min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -142,7 +142,7 @@ main{padding:28px 0 96px}
 .rt-cap b{color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.rt-st:hover i{transform:scale(1.3)}}
 @media (prefers-reduced-motion:reduce){.rt-st i{transition:none}}
-/* Section rows under the strip */
+/* Segment rows under the strip */
 .segs{margin:20px 0 0;border-top:1px solid var(--line)}
 .seg{display:grid;grid-template-columns:minmax(0,1.6fr) 110px minmax(110px,.9fr) minmax(0,1.2fr);gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
 .seg:last-child{border-bottom:0}
@@ -272,11 +272,11 @@ footer p{max-width:60ch}
   .dg-num{text-align:left}
   .dg-num .v{font-size:36px}
   .dg-foot .go{margin-left:0}
-  /* Phones: each section gets its own row of dots, so nothing scrolls sideways. Names show in the caption. */
+  /* Phones: each segment gets its own row of dots, so nothing scrolls sideways. Names show in the caption. */
   .dg-map{flex-wrap:wrap;gap:18px 10px;padding:8px 0 0;min-width:0!important}
   .dg-seg{flex:1 1 100%!important}
   .dg-nm{display:none}
-  /* Stops wrap inside a section so each keeps a finger-sized width; every stop draws its own piece of line. */
+  /* Stops wrap inside a segment so each keeps a finger-sized width; every stop draws its own piece of line. */
   .dg-stops{flex-wrap:wrap;background:none;row-gap:2px}
   .rt-st{flex:1 0 30px;max-width:48px;background:linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
   .rt-st i{width:14px;height:14px}
@@ -335,11 +335,11 @@ var COMPONENTS = [
   ['civil','Civil & structural works'],
   ['roofing','Roofing / canopy'],
   ['elevators','Elevators & escalators'],
-  ['platformDoors','Platform railings / screen doors'],
-  ['trackwork','Trackwork & signalling']
+  ['platformDoors','Platform railings or screen doors'],
+  ['trackwork','Trackwork and signalling']
 ];
-var SHORT_BANDS = [['pre','0%'],['early','1 to 49%'],['mid','50 to 89%'],['done','90 to 100%'],['shared mid','Ring: figure shared by a group'],['na','No public figure']];
-var BANDS = [['pre','0%, pre-construction'],['early','1 to 49%, early works'],['mid','50 to 89%, structure and fit-out'],['done','90 to 100%, complete'],['shared mid','Ring: figure shared by a group of stations'],['na','No public figure']];
+var SHORT_BANDS = [['pre','0%'],['early','1 to 49%'],['mid','50 to 89%'],['done','90 to 100%'],['shared mid','Ring: figure shared by a group'],['na','Unreported']];
+var BANDS = [['pre','0%, pre-construction'],['early','1 to 49%, early works'],['mid','50 to 89%, structure and fit-out'],['done','90 to 100%, complete'],['shared mid','Ring: figure shared by a group of stations'],['na','Unreported']];
 var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function $(id){return document.getElementById(id);}
@@ -404,10 +404,10 @@ function collectIds(o,out){
 }
 
 /* ---------- Dashboard ---------- */
-// One strip map per line: a stop per station, grouped by section. Selecting a stop opens that station in the line view.
+// One strip map per line: a stop per station, grouped by segment. Selecting a stop opens that station in the line view.
 var pendingStation=null;
 // One answer for "how far along is this line", used by the dashboard and the line view.
-// With no whole-line figure, lead with the newest section figure and say so.
+// With no whole-line figure, lead with the newest segment figure and say so.
 function headline(L){
   if(pct(L.completion)!=null) return {txt:ptxt(L.completion),sub:'whole line, '+asOfTxt(L.completion),o:L.completion,note:L.completion.note};
   var best=null;
@@ -415,7 +415,7 @@ function headline(L){
   if(!best) return {txt:'Unreported',sub:'whole line',o:null,na:true};
   return {txt:ptxt(best.completion),sub:best.name+' only'+(best.completion.asOf?', '+asOfTxt(best.completion):''),o:best.completion,part:true};
 }
-// A section's status shows only when it differs from the line's. An unreported section gets no bar.
+// A segment's status shows only when it differs from the line's. An unreported segment gets no bar.
 function segsHTML(L){
   var h='<div class="segs">';
   (L.segments||[]).forEach(function(S){
@@ -500,7 +500,7 @@ function renderNews(){
     '<select id="newsLine" aria-label="Filter by line"><option value="all">All lines</option>'+
     D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(newsLine===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
     '<label class="chk"><input type="checkbox" id="newsChecked"'+(newsChecked?' checked':'')+'> Checked links only</label></div>'+
-    '<p class="nnote"><b>Not checked</b> means the headline, date and content have not been confirmed against the live page by the tracker\'s automatic check. Most of these are from sites that block automated reading, or are PDF reports. The text shown is the tracker\'s own description, not the headline.</p>';
+    '<p class="nnote"><b>Not checked</b> means the tracker\'s automatic check could not confirm the headline, date and content against the live page. Most of these are from sites that block automated reading, or are PDF reports. The text shown is the tracker\'s own description, not the headline.</p>';
   if(!shown.length) h+='<div class="news"><p class="news-empty">No links match these filters yet.</p></div>';
   var lastYear=null;
   if(shown.length) h+='<ul class="news">'+shown.map(function(it){
@@ -590,7 +590,7 @@ function drawMap(L){
   probe.src=TILE_URL.replace('{z}','10').replace('{x}','855').replace('{y}','472');
 }
 function addLabels(L,LF){
-  // Without a street map, label a spread of stations so the route still reads.
+  // Without a street map, label a spread of stations so the route is still readable.
   var located=L.stations.filter(function(s){return typeof s.lat==='number';});
   var step=Math.max(1,Math.ceil(located.length/9));
   located.forEach(function(s,i){
@@ -600,7 +600,7 @@ function addLabels(L,LF){
   });
 }
 
-/* ---------- Station inspector ---------- */
+/* ---------- Station panel ---------- */
 function compValue(c){
   if(c&&hasSrc(c)){
     if(typeof c.value==='number') return {t:(Math.round(c.value*100)/100)+'%',u:false};
@@ -638,7 +638,7 @@ function openStation(id,from){
       COMPONENTS.map(function(c){var cv=compValue(comps[c[0]]);
         return '<li><span class="c-n">'+c[1]+(comps[c[0]]&&comps[c[0]].note?'<small>'+esc(comps[c[0]].note)+'</small>':'')+'</span><span class="c-v '+(cv.u?'u':'')+'">'+esc(cv.t)+'</span></li>';}).join('')+
       (function(){var r=L.rollingStock, ok=r&&hasSrc(r);
-        return '<li><span class="c-n">Rolling stock / trainset delivery<small>For the whole line'+(ok&&r.detail?'. '+esc(r.detail):'')+'</small></span><span class="c-v '+(ok?'':'u')+'">'+(ok?esc(r.status):'Unreported')+'</span></li>';})()+
+        return '<li><span class="c-n">Trainset delivery<small>For the whole line'+(ok&&r.detail?'. '+esc(r.detail):'')+'</small></span><span class="c-v '+(ok?'':'u')+'">'+(ok?esc(r.status):'Unreported')+'</span></li>';})()+
       '</ul></div>'+
     '<div><h4>Sources for this station</h4>'+refListHTML(Object.keys(ids))+'</div>'+
     (s.coordApprox!==false?'<p class="src">Map position is approximate.</p>':'')+
@@ -651,7 +651,7 @@ function openStation(id,from){
 }
 // A station's first photo, with its date and credit. A photo with no author, licence, date
 // or source is never shown. If the file does not load (a host that serves the page alone),
-// the photo gives way to the "No photo yet" line.
+// the page shows the "No photo yet" line.
 var NO_PHOTO='<p class="src">No photo yet.</p>';
 function shownPhoto(s){ return (s.photos||[]).filter(function(x){return x.file&&x.author&&x.licence&&x.takenOn&&x.sourceUrl;})[0]; }
 function licLink(p){ return p.licenceUrl?'<a href="'+esc(p.licenceUrl)+'" target="_blank" rel="noopener">'+esc(p.licence)+'</a>':esc(p.licence); }
@@ -685,7 +685,7 @@ function refListHTML(ids){
     return '<li><div class="rc">'+esc(r.claim)+'</div><div class="rm"><span>'+esc(r.source)+'</span><span>'+esc(fmtDate(r.date)||'Date unreported')+'</span><span class="vt">'+esc(r.type)+'</span></div><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a></li>';}).join('')+'</ul>';
 }
 
-/* ---------- References drawer ---------- */
+/* ---------- Sources drawer ---------- */
 var refFilter='all';
 function openRefs(){
   lastFocus=document.activeElement;
@@ -693,7 +693,7 @@ function openRefs(){
   var all=Object.keys(D.references);
   var ids=refFilter==='all'?all:all.filter(function(id){return usage[refFilter]&&usage[refFilter][id];});
   ids.sort(function(a,b){return String(D.references[b].date||'').localeCompare(String(D.references[a].date||''));});
-  var h='<div class="d-head"><div><h3 id="refsTitle">Sources</h3><p>'+all.length+' citations. Newest first.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div>'+
+  var h='<div class="d-head"><div><h3 id="refsTitle">Sources</h3><p>'+all.length+' sources. Newest first.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div>'+
     '<div class="d-body"><div class="filters"><label for="refLine" class="kv"><b>Show</b></label><select id="refLine"><option value="all">All lines</option>'+
     D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(refFilter===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
     '<span class="src">'+ids.length+' shown</span></div>'+refListHTML(ids)+'</div>';
@@ -701,7 +701,7 @@ function openRefs(){
   $('refLine').addEventListener('change',function(e){refFilter=e.target.value;openRefs();});
 }
 
-/* ---------- Drawer plumbing ---------- */
+/* ---------- Opening and closing drawers ---------- */
 function openDrawer(id,html){
   ['inspector','refs'].forEach(function(d){ if(d!==id) $(d).classList.remove('on'); });
   var el=$(id); el.innerHTML=html; el.classList.add('on'); $('scrim').classList.add('on');

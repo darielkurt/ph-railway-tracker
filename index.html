@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philippine Railway Progress Tracker</title>
-<meta name="claude:search" content="A public tracker of Philippine railway construction: North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. The landing dashboard shows each line's status, segments and target opening dates; each line has a route map with stations coloured by completion and a station inspector with a component checklist. Every figure links to its source, and anything without a public source reads Unreported.">
+<meta name="claude:search" content="A public tracker of Philippine railway construction: North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. The landing dashboard shows each line's status, segments and target opening dates; each line has a route map with stations coloured by completion and a station panel with a component checklist. Every figure links to its source, and anything without a public source reads Unreported.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-/* Layout idea: a transit diagram. Navy masthead, white page, no boxes on the dashboard: each line is a
+/* Layout idea: a transit diagram. Navy masthead, white page, no boxes on the dashboard. Each line is a
    strip map with every station named. Blue only ever means the 50 to 89% band; buttons and links are ink.
-   Line view = map + station list, inspector slides in from the right (bottom sheet on phones). */
+   The line view is a map and a station list. The station panel slides in from the right (bottom sheet on phones). */
 :root{
   --navy:#08286e;
   --bg:#f3f6fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
@@ -120,7 +120,7 @@ main{padding:28px 0 96px}
 .dg-num .v{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em}
 .dg-num .v.na{font-size:22px;color:var(--ink-3);letter-spacing:0}
 .dg-num .s{font-size:12px;color:var(--ink-3);margin-top:6px}
-/* The strip: one stop per station, grouped by section, names at an angle above. */
+/* The strip: one stop per station, grouped by segment, names at an angle above. */
 .dg-scroll{overflow-x:auto;margin-top:8px}
 .dg-map{display:flex;gap:14px;padding:150px 84px 0 4px}
 .dg-seg{min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -142,7 +142,7 @@ main{padding:28px 0 96px}
 .rt-cap b{color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.rt-st:hover i{transform:scale(1.3)}}
 @media (prefers-reduced-motion:reduce){.rt-st i{transition:none}}
-/* Section rows under the strip */
+/* Segment rows under the strip */
 .segs{margin:20px 0 0;border-top:1px solid var(--line)}
 .seg{display:grid;grid-template-columns:minmax(0,1.6fr) 110px minmax(110px,.9fr) minmax(0,1.2fr);gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
 .seg:last-child{border-bottom:0}
@@ -272,11 +272,11 @@ footer p{max-width:60ch}
   .dg-num{text-align:left}
   .dg-num .v{font-size:36px}
   .dg-foot .go{margin-left:0}
-  /* Phones: each section gets its own row of dots, so nothing scrolls sideways. Names show in the caption. */
+  /* Phones: each segment gets its own row of dots, so nothing scrolls sideways. Names show in the caption. */
   .dg-map{flex-wrap:wrap;gap:18px 10px;padding:8px 0 0;min-width:0!important}
   .dg-seg{flex:1 1 100%!important}
   .dg-nm{display:none}
-  /* Stops wrap inside a section so each keeps a finger-sized width; every stop draws its own piece of line. */
+  /* Stops wrap inside a segment so each keeps a finger-sized width; every stop draws its own piece of line. */
   .dg-stops{flex-wrap:wrap;background:none;row-gap:2px}
   .rt-st{flex:1 0 30px;max-width:48px;background:linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
   .rt-st i{width:14px;height:14px}
@@ -318,7 +318,7 @@ footer p{max-width:60ch}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* =====================================================================
-   RAILWAY_DATA: the only place railway facts live. To update the tracker,
+   RAILWAY_DATA: the only place that holds railway facts. To update the tracker,
    replace this whole block. The UI code below never needs to change.
 
    RULE: a figure is shown only if it has a value AND at least one sourceId
@@ -327,8 +327,8 @@ footer p{max-width:60ch}
 
    meta.lastUpdated   "YYYY-MM-DD"
    references{}       id -> { claim, source, date "YYYY-MM-DD" | "YYYY-MM" | "",
-                        type "Official Report" | "News Article" |
-                             "Contractor/Drone Update" | "Reference", url }
+                        type "Official report" | "News article" |
+                             "Contractor or drone update" | "Reference", url }
    lines[]            id (also the page address, e.g. #nscr), name, shortName,
                       status, summary, note,
                       completion, targetPartial, targetFull, rollingStock,
@@ -343,7 +343,7 @@ footer p{max-width:60ch}
    segments[]         { id, name, note, status, completion, targetLabel,
                         targetOpening { text, sourceIds[] } }
    stations[]         in route order: { id, name, city, segmentId,
-                        structure "Elevated" | "Underground" | "At-Grade" | null,
+                        structure "Elevated" | "Underground" | "At grade" | null,
                         packageId, contractor, interchanges[], amenities[],
                         lat, lng (null = not on the map), coordApprox,
                         status, note, completion, components{}, sourceIds[],
@@ -386,7 +386,7 @@ const RAILWAY_DATA = {
    "shortName": "NSCR",
    "status": "Under construction",
    "summary": "147 km from Clark, Pampanga to Calamba, Laguna. No section carries passengers yet.",
-   "note": "No public source gives a whole-line completion figure for 2026. The DOTr chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Opening dates for Valenzuela to Malolos differ between sources: December 2027 (Palace, JICA), Q1 2028 and March or April 2028 (DOTr officials in later reports).",
+   "note": "No public source gives a whole-line completion figure for 2026. The Department of Transportation (DOTr) chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Opening dates for Valenzuela to Malolos differ between sources: December 2027 (Palace, Japan International Cooperation Agency), January to March 2028 and March or April 2028 (DOTr officials in later reports).",
    "completion": {
     "value": null,
     "sourceIds": []
@@ -401,7 +401,7 @@ const RAILWAY_DATA = {
     ]
    },
    "targetFull": {
-    "text": "Q3 2033",
+    "text": "Jul to Sep 2033",
     "sourceIds": [
      "nscr-8",
      "nscr-9"
@@ -431,7 +431,7 @@ const RAILWAY_DATA = {
       ]
      },
      "targetOpening": {
-      "text": "Q4 2028",
+      "text": "Oct to Dec 2028",
       "sourceIds": [
        "nscr-8",
        "nscr-14"
@@ -448,7 +448,7 @@ const RAILWAY_DATA = {
       "sourceIds": []
      },
      "targetOpening": {
-      "text": "Valenzuela to Malolos: Dec 2027 to Apr 2028. Rest: Q4 2031",
+      "text": "Valenzuela to Malolos: Dec 2027 to Apr 2028. Rest: Oct to Dec 2031",
       "sourceIds": [
        "nscr-8",
        "nscr-3",
@@ -466,7 +466,7 @@ const RAILWAY_DATA = {
       "sourceIds": []
      },
      "targetOpening": {
-      "text": "Alabang to Calamba: Q4 2031",
+      "text": "Alabang to Calamba: Oct to Dec 2031",
       "sourceIds": [
        "nscr-8",
        "nscr-17"
@@ -1805,7 +1805,7 @@ const RAILWAY_DATA = {
    "shortName": "MMSP",
    "status": "Under construction",
    "summary": "33 km underground from Valenzuela to Bicutan, with a spur to NAIA Terminal 3. 17 stations.",
-   "note": "The DOTr gave two figures in July 2026: about 60% overall project progress and 32% construction progress. They measure different things. Full-opening dates differ between sources, from Q3 2031 to 2032.",
+   "note": "The Department of Transportation (DOTr) gave two figures in July 2026: about 60% overall project progress and 32% construction progress. They measure different things. Full-opening dates differ between sources. The earliest is July to September 2031 and the latest is 2032.",
    "completion": {
     "value": 60,
     "approx": true,
@@ -1818,14 +1818,14 @@ const RAILWAY_DATA = {
     "note": "Overall project progress. Construction progress alone was 32%."
    },
    "targetPartial": {
-    "text": "Demo run by Q1 2028, East Valenzuela to Quirino Highway",
+    "text": "Demo run by Jan to Mar 2028, East Valenzuela to Quirino Highway",
     "sourceIds": [
      "mmsp-10",
      "mmsp-12"
     ]
    },
    "targetFull": {
-    "text": "Q3 2031 to 2032 (sources differ)",
+    "text": "Jul to Sep 2031, or 2032 (sources differ)",
     "sourceIds": [
      "mmsp-3",
      "mmsp-10",
@@ -1857,7 +1857,7 @@ const RAILWAY_DATA = {
      },
      "targetLabel": "Target",
      "targetOpening": {
-      "text": "Demo run to Quirino Highway by Q1 2028",
+      "text": "Demo run to Quirino Highway by Jan to Mar 2028",
       "sourceIds": [
        "mmsp-10",
        "mmsp-12"
@@ -1874,7 +1874,7 @@ const RAILWAY_DATA = {
       "sourceIds": []
      },
      "targetOpening": {
-      "text": "Q3 2031 to 2032",
+      "text": "Jul to Sep 2031, or 2032",
       "sourceIds": [
        "mmsp-3",
        "mmsp-10"
@@ -2405,7 +2405,7 @@ const RAILWAY_DATA = {
    "shortName": "MRT-7",
    "status": "Under construction",
    "summary": "22 km from North Avenue, Quezon City to San Jose del Monte, Bulacan. 14 stations. Not yet operating.",
-   "note": "Sources differ on the whole line: the DOTr said 89% in July 2026, and San Miguel said 84.42% on its August 2026 earnings call. No public source gives a figure for any single station. The first 12 stations show the one group figure that exists, about 87% (DOTr chief, May 2026). He also said seven of them, counting from Tandang Sora, were around 95%, but did not name them, so the tracker assigns that figure to no station.",
+   "note": "Sources differ on the whole line. The Department of Transportation (DOTr) said 89% in July 2026, and San Miguel said 84.42% on its August 2026 earnings call. No public source gives a figure for any single station. The first 12 stations show the one group figure that exists, about 87% (DOTr chief, May 2026). He also said seven of them, counting from Tandang Sora, were around 95%, but did not name them, so the tracker assigns that figure to no station.",
    "completion": {
     "range": [
      84.42,
@@ -2417,10 +2417,10 @@ const RAILWAY_DATA = {
      "mrt7-14",
      "mrt7-15"
     ],
-    "note": "DOTr: 89% (Jul 28, 2026). San Miguel: 84.42% (Aug 17, 2026). An earlier report gave 86.5% as of March 2026."
+    "note": "DOTr: 89% (Jul 28, 2026). San Miguel: 84.42% (Aug 17, 2026). Gulf News gave 86.5% as of March 2026."
    },
    "targetPartial": {
-    "text": "Q2 2027, North Avenue to Sacred Heart (12 stations)",
+    "text": "Apr to Jun 2027, North Avenue to Sacred Heart (12 stations)",
     "sourceIds": [
      "mrt7-6",
      "mrt7-8"
@@ -2436,7 +2436,7 @@ const RAILWAY_DATA = {
    },
    "rollingStock": {
     "status": "35 of 36 trainsets delivered",
-    "detail": "As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. Rolling stock progress was reported at 89.91% in March 2026.",
+    "detail": "As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. The Philippine Star reported rolling stock progress at 89.91% in March 2026.",
     "sourceIds": [
      "mrt7-w1",
      "mrt7-13",
@@ -2460,7 +2460,7 @@ const RAILWAY_DATA = {
       ]
      },
      "targetOpening": {
-      "text": "Q2 2027",
+      "text": "Apr to Jun 2027",
       "sourceIds": [
        "mrt7-6",
        "mrt7-8"
@@ -2521,11 +2521,11 @@ const RAILWAY_DATA = {
       ],
       "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
      },
-     "note": "Connects to the Common Station, a separate DOTr project that was 67.98% complete as of February 2026 and aims for partial operations in Q1 2028.",
+     "note": "Connects to the Common Station, a separate DOTr project that was 67.98% complete as of February 2026 and aims for partial operations in January to March 2028.",
      "photos": [
       {
        "file": "mrt7/north-avenue.jpg",
-       "caption": "The common station at North Avenue, seen from the street",
+       "caption": "The Common Station at North Avenue, seen from the street",
        "takenOn": "2026",
        "author": "Ralff Nestor Nacor",
        "licence": "CC BY-SA 4.0",
@@ -2758,7 +2758,7 @@ const RAILWAY_DATA = {
      "name": "Manggahan",
      "city": "Quezon City",
      "segmentId": "mrt7-first12",
-     "structure": "At-Grade",
+     "structure": "At grade",
      "packageId": null,
      "contractor": null,
      "interchanges": [],
@@ -3034,7 +3034,7 @@ const RAILWAY_DATA = {
       "mrt7-8",
       "mrt7-20"
      ],
-     "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by Q4 2028.",
+     "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.",
      "photos": [
       {
        "file": "mrt7/tala.jpg",
@@ -3068,7 +3068,7 @@ const RAILWAY_DATA = {
       "mrt7-8",
       "mrt7-20"
      ],
-     "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by Q4 2028."
+     "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028."
     }
    ],
    "leadStation": "mrt7-tandang-sora"
@@ -3079,7 +3079,7 @@ const RAILWAY_DATA = {
    "shortName": "LRT-1 Cavite",
    "status": "Partially operational",
    "summary": "11.7 km from Baclaran to Niog, Bacoor. The first five stations opened on Nov 16, 2024. Work on the rest has not started.",
-   "note": "As of Aug 31, 2026 the LRTA reported Phase 2 at 0% with no construction contractor appointed. No report of an actual construction start was found. Dates for the full extension differ: before 2028 (LRTA commitment) or 2031 (other listings).",
+   "note": "As of Aug 31, 2026 the Light Rail Transit Authority (LRTA) reported Phase 2 at 0% with no construction contractor appointed. The tracker found no report that construction has started. Dates for the full extension differ: before 2028 (LRTA commitment) or 2031 (other listings).",
    "completion": {
     "value": 74.74,
     "asOf": "2026-08-31",
@@ -3103,7 +3103,7 @@ const RAILWAY_DATA = {
    },
    "rollingStock": {
     "status": "Delivered",
-    "detail": "30 four-car trains (120 cars); rolling stock reported 100%",
+    "detail": "30 four-car trainsets (120 cars); the LRTA reported rolling stock at 100%",
     "sourceIds": [
      "lrt1-1"
     ]
@@ -3195,35 +3195,35 @@ const RAILWAY_DATA = {
      "components": {
       "civil": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "roofing": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "elevators": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "platformDoors": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "trackwork": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
@@ -3273,35 +3273,35 @@ const RAILWAY_DATA = {
      "components": {
       "civil": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "roofing": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "elevators": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "platformDoors": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "trackwork": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
@@ -3353,35 +3353,35 @@ const RAILWAY_DATA = {
      "components": {
       "civil": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "roofing": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "elevators": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "platformDoors": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "trackwork": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
@@ -3431,35 +3431,35 @@ const RAILWAY_DATA = {
      "components": {
       "civil": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "roofing": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "elevators": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "platformDoors": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "trackwork": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
@@ -3509,35 +3509,35 @@ const RAILWAY_DATA = {
      "components": {
       "civil": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "roofing": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "elevators": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "platformDoors": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
       },
       "trackwork": {
        "status": "Completed",
-       "note": "Phase 1 reported 100% complete and in service",
+       "note": "The LRTA reported Phase 1 100% complete and in service",
        "sourceIds": [
         "lrt1-1"
        ]
@@ -3590,7 +3590,7 @@ const RAILWAY_DATA = {
      "name": "Zapote",
      "city": "Bacoor, Cavite",
      "segmentId": "lrt1-p2",
-     "structure": "At-Grade",
+     "structure": "At grade",
      "packageId": "Package 2",
      "contractor": "None appointed",
      "interchanges": [],
@@ -3665,7 +3665,7 @@ const RAILWAY_DATA = {
       "lrt1-8"
      ],
      "status": "Pre-construction",
-     "note": "Right-of-way reported 100% acquired (Feb 2026)."
+     "note": "The Manila Times reported the right-of-way 100% acquired (Feb 2026)."
     }
    ],
    "leadStation": "lrt1-pitx"
@@ -3690,168 +3690,168 @@ const RAILWAY_DATA = {
    "claim": "Balagtas 98%; Guiguinto and Malolos about 93%; other Valenzuela to Malolos stations 65 to 70%; seven-station average above 80%; March or April 2028 target; track installation underway",
    "source": "Daily Tribune",
    "date": "2026-12-07",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/12/07/seven-bulacan-rail-stations-target-2028-operations"
   },
   "nscr-4": {
    "claim": "Balagtas 98%; six other Valenzuela to Malolos stations 70 to 90%",
    "source": "The Philippine Star",
    "date": "2026-12-08",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/nation/2026/12/08/2575277/nscr-valenzuela-malolos-rail-stations-98-complete"
   },
   "nscr-5": {
    "claim": "Valenzuela to Malolos to be completed Q1 2028",
    "source": "Daily Tribune",
    "date": "2026-11-16",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/11/16/dotr-eyes-completion-of-nscr"
   },
   "nscr-6": {
    "claim": "Malanday depot and seven Valenzuela to Malolos stations \"nearly 90 percent\"",
    "source": "Context.ph",
    "date": "2026-11-29",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://context.ph/2026/11/29/fast-tracked-nscr-nears-completion-promising-25-minute-valenzuela-to-malolos-trips-by-2028/"
   },
   "nscr-7": {
    "claim": "CP06 bidding opened: 8.063 km elevated section with Solis and Tutuban stations; bids due Feb 24, 2027",
    "source": "Context.ph",
    "date": "2026-11-26",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://context.ph/2026/11/26/dotr-opens-bidding-for-major-metro-manila-segment-of-nscr/"
   },
   "nscr-8": {
    "claim": "Palace timeline: Dec 2027 Valenzuela to Malolos; Q4 2028 Malolos to Clark; Q4 2031 Clark to Solis and Alabang to Calamba; Q3 2033 full line",
    "source": "Daily Tribune",
    "date": "2026-09-17",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/09/17/palace-nscr-full-operations-delayed-by-one-year"
   },
   "nscr-9": {
    "claim": "Third trainset turned over at Malanday depot; fourth has arrived; 13 sets in first order; seven expected by Sep 2027",
    "source": "JICA Philippines",
    "date": "2026-09-25",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_NSCR_ThirdTrainsetTurnover.html"
   },
   "nscr-10": {
    "claim": "Package N-04 87.34% as of Aug 2026; Clark airport underground station 73.29%",
    "source": "Context.ph",
    "date": "2026-09-30",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://context.ph/2026/09/30/nscr-on-track-to-partial-2027-opening/"
   },
   "nscr-11": {
    "claim": "Clark underground station 73.29% (DOTr); 51 commuter and 7 airport express trainsets planned",
    "source": "BusinessMirror",
    "date": "2026-09-30",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://businessmirror.com.ph/2026/09/30/clark-underground-station-of-nscr-is-73-29-done-dotr/"
   },
   "nscr-14": {
    "claim": "Malolos to Clark construction 70.06%; contractors by section; October 2028 partial opening",
    "source": "The Manila Times",
    "date": "2026-05-27",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.manilatimes.net/2026/05/27/regions/adb-eyes-north-south-rail-as-ph-banner-project/2351759"
   },
   "nscr-17": {
    "claim": "4 of 19 South Commuter station sites cleared as of Dec 2025 (EDSA, Cabuyao, Santa Rosa, Banlic depot); package S-03B details",
    "source": "Daily Tribune",
    "date": "2026-03-07",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway"
   },
   "nscr-18": {
    "claim": "First girder installed under package N-04; first rail welding at Mabalacat depot",
    "source": "Daily Tribune",
    "date": "2026-02-02",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/02/02/nscr-extension-advances-as-girders-rise-rail-welding-begins"
   },
   "nscr-23": {
    "claim": "South Commuter: 54.6 km Blumentritt to Calamba, 18 stations",
    "source": "Asian Development Bank",
    "date": "",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://www.adb.org/where-we-work/philippines/south-commuter-railway-project"
   },
   "mmsp-1": {
    "claim": "About 60% overall project progress, 32% construction progress; Valenzuela to Quirino Highway and North Avenue to Tandang Sora tunnels complete; demo run by 2028",
    "source": "The Manila Times",
    "date": "2026-07-27",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.manilatimes.net/2026/07/27/news/national/metro-subway-demo-run-set-for-2028-dotr/2391680"
   },
   "mmsp-2": {
    "claim": "\"Around 60 percent complete\" (DOTr); Tandang Sora station under construction",
    "source": "The Philippine Star",
    "date": "2026-07-27",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/nation/2026/07/27/2544983/metro-manila-subway-construction-60-percent-complete-dotr"
   },
   "mmsp-3": {
-   "claim": "NAIA Terminal 3 station groundbreaking; completion targeted Q3 2031; 30 eight-car trains",
+   "claim": "NAIA Terminal 3 station groundbreaking; completion targeted Q3 2031; 30 eight-car trainsets",
    "source": "The Philippine Star",
    "date": "2026-09-17",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station"
   },
   "mmsp-4": {
    "claim": "Tunnel boring machine reached Quezon Avenue from North Avenue (package CP102)",
    "source": "JICA Philippines",
    "date": "2026-09-23",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_MMSP_TunnelBreakthroughCP102.html"
   },
   "mmsp-6": {
    "claim": "Package CP101 62% overall: tunnelling 71%, station construction 62%, depot buildings 27%; final tunnel boring machine launched",
    "source": "The Tunnelling Journal",
    "date": "2026-11-16",
-   "type": "Contractor/Drone Update",
+   "type": "Contractor or drone update",
    "url": "https://tunnellingjournal.com/final-tbm-launched-for-metro-manila-cp101/"
   },
   "mmsp-8": {
    "claim": "NAIA spur contract (CP109) awarded to Taisei-DMCI; CP108 the only package not yet awarded",
    "source": "The Philippine Star",
    "date": "2026-04-06",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/business/2026/04/06/2518877/dmci-bags-p16-billion-contract-build-naia-subway-line"
   },
   "mmsp-9": {
    "claim": "Kalayaan and BGC groundbreaking; Shaw Boulevard excavation 40.77%; Ortigas demolition 88.15%",
    "source": "The Philippine Star",
    "date": "2026-02-14",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/headlines/2026/02/14/2507894/metro-manila-subway-project-moving-quickly-president-marcos"
   },
   "mmsp-10": {
    "claim": "Demo run targeted Q1 2028, East Valenzuela to Quirino Highway; full operations 2032 or Q4 2031",
    "source": "GMA Integrated News",
    "date": "2026-01-24",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/"
   },
   "mmsp-12": {
-   "claim": "Demo run Q1 2028; full operations 2031; 30 train sets",
+   "claim": "Demo run Q1 2028; full operations 2031; 30 trainsets",
    "source": "Philippine News Agency via SunStar",
    "date": "2026-03-27",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://www.sunstar.com.ph/manila/metro-manila-subway-construction-on-track"
   },
   "mmsp-14": {
    "claim": "Package CP105 (Kalayaan Avenue and BGC stations) awarded to Nishimatsu-DMCI",
    "source": "The Philippine Star",
    "date": "2025-11-21",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/nation/2025/11/21/2488884/taguig-subway-deal-awarded-dmci-partner"
   },
   "mmsp-15": {
    "claim": "Diaphragm wall works started for the underground FTI station",
    "source": "The Philippine Star",
    "date": "2025-10-24",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/business/2025/10/24/2482005/first-balfour-leighton-asia-start-crucial-part-philippines-largest-railway-project"
   },
   "mmsp-18": {
@@ -3865,102 +3865,102 @@ const RAILWAY_DATA = {
    "claim": "MRT-7 86.5% complete as of March 2026; 12 stations in Q2 2027; last two by 2028",
    "source": "Gulf News",
    "date": "2026-08-04",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://gulfnews.com/business/energy/manila-mrt-7-nears-finish-line-as-government-approves-changes-35-minute-commute-in-sight-instead-of-3-hrs-1.500630676"
   },
   "mrt7-5": {
    "claim": "About 87% for the first 12 stations and around 95% for seven of them, counting from Tandang Sora (DOTr chief); all 14 stations kept; Tala and San Jose del Monte in 2028",
    "source": "Daily Tribune",
    "date": "2026-05-31",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/05/31/dotr-debunks-sjdm-station-removal-from-mrt-7-says-full-route-to-be-finished-in-2028"
   },
   "mrt7-6": {
    "claim": "DOTr commits to 12 stations operating by Q2 2027; Tala and San Jose del Monte in 2028",
    "source": "GMA News",
    "date": "2026-09-03",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.gmanetwork.com/news/topstories/metro/1000982/dotr-commits-to-have-12-mrt-7-stations-operational-by-q2-2027/story/"
   },
   "mrt7-8": {
    "claim": "12 of 14 stations by Q2 2027; Tala and San Jose del Monte delayed to 2028 by right-of-way issues",
    "source": "DZRH",
    "date": "2026-07-23",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr"
   },
   "mrt7-12": {
    "claim": "Train test run on Commonwealth Avenue on Apr 27, 2026",
    "source": "Daily Tribune",
    "date": "2026-04-28",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/amp/story/2026/04/28/mrt7-train-2"
   },
   "mrt7-13": {
-   "claim": "Fleet of 36 train sets (108 cars); 22 km; 14 stations",
+   "claim": "Fleet of 36 trainsets (108 cars); 22 km; 14 stations",
    "source": "SMC Infrastructure",
    "date": "",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://smcinfrastructure.com.ph/our-businesses/railways/mass-rail-transit-7-mrt7"
   },
   "mrt7-14": {
    "claim": "DOTr: MRT-7 is 89% complete",
    "source": "BusinessWorld",
    "date": "2026-07-28",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://bworldonline.com/economy/2026/07/28/766521/nscr-mrt-7-on-track-to-start-some-operations-by-2027-dotr/"
   },
   "mrt7-15": {
    "claim": "San Miguel: MRT-7 overall completion 84.42%, civil works and site development ongoing (Q2 2026 earnings call, Aug 17, 2026)",
    "source": "San Miguel Corporation earnings call transcript (StockAnalysis)",
    "date": "2026-08-17",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://stockanalysis.com/quote/pse/SMC/transcripts/686853-q2-2026/"
   },
   "mrt7-16": {
    "claim": "Batasan station almost complete at a DOTr inspection; gates, ticket counters and platforms ready",
    "source": "Top Gear Philippines",
    "date": "2025-06-13",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.topgear.com.ph/news/motoring-news/mrt-7-to-open-by-2027-a6888-20250613"
   },
   "mrt7-17": {
    "claim": "Common Station 67.98% complete as of February 2026; MRT-7 85.44% as of February 2026",
    "source": "Philippine Daily Inquirer",
    "date": "2026-04-11",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://business.inquirer.net/584590/lrmc-set-to-take-over-common-station-project"
   },
   "mrt7-18": {
-   "claim": "Common station partial operations targeted for Q1 2028; full completion 2030",
+   "claim": "Common Station partial operations targeted for Q1 2028; full completion 2030",
    "source": "Manila Bulletin",
    "date": "2026-07-30",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://mb.com.ph/2026/07/30/after-years-of-delays-common-station-gets-new-partial-2028-opening-target"
   },
   "mrt7-19": {
    "claim": "Sacred Heart station still under construction on Jul 28, 2026 (photo report)",
    "source": "Daily Tribune",
    "date": "2026-07-28",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2026/07/28/mrt-7-sacred-heart-station"
   },
   "mrt7-20": {
    "claim": "DOTr: civil works for Tala and San Jose del Monte stations to start in 2026 and finish by Q4 2028",
    "source": "Daily Tribune",
    "date": "2025-08-26",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://tribune.net.ph/2025/08/25/final-mrt-7-stops-set"
   },
   "mrt7-21": {
    "claim": "San Miguel has completed 82.1% of MRT-7; rolling stock 89.91%, civil works 80.84%",
    "source": "The Philippine Star",
    "date": "2026-03-06",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.philstar.com/business/2026/03/06/2512268/mrt-7-pins-location-bus-terminal-link"
   },
   "mrt7-w1": {
-   "claim": "MRT-7 station list, structure types, cities; 35 train sets delivered as of Mar 4, 2025",
+   "claim": "MRT-7 station list, structure types, cities; 35 trainsets delivered as of Mar 4, 2025",
    "source": "Wikipedia: MRT Line 7 (Metro Manila)",
    "date": "2026-12-11",
    "type": "Reference",
@@ -3977,35 +3977,35 @@ const RAILWAY_DATA = {
    "claim": "LRT-1 Cavite Extension overall 74.74%; Phase 1 100%; Phase 2 0.00%; rolling stock 100%; depot 100%; right-of-way 96.68%; no contractor yet for Packages 2 and 3",
    "source": "LRTA: Status Report of Key Projects as of Aug 31, 2026",
    "date": "2026-08-31",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf"
   },
   "lrt1-2": {
    "claim": "Land donation agreement signed for the Las Piñas station site",
    "source": "LRTA",
    "date": "2026-09-14",
-   "type": "Official Report",
+   "type": "Official report",
    "url": "https://www.lrta.gov.ph/lrta-villar-group-sign-moa-for-right-of-way-donation-for-lrt-1-las-pinas-station/"
   },
   "lrt1-4": {
    "claim": "LRTA commits to finish the whole extension before 2028; five Phase 1 stations operating; Las Piñas, Zapote and Niog pending",
    "source": "GMA News",
    "date": "2026-09-10",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/"
   },
   "lrt1-7": {
    "claim": "DOTr to Congress: Phase 2 construction to start before the end of 2026",
    "source": "Manila Bulletin",
    "date": "2026-09-03",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://mb.com.ph/2026/09/03/cavite-leg-of-lrt-1-extension-to-break-ground-before-years-end-lopez-assures-solons"
   },
   "lrt1-8": {
    "claim": "Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%",
    "source": "The Manila Times via Newswav",
    "date": "2026-02-26",
-   "type": "News Article",
+   "type": "News article",
    "url": "https://newswav.com/article/lrt-line-1-cavite-extension-right-of-way-almost-complete-A2602_rvWszr"
   },
   "lrt1-w5": {
@@ -4441,7 +4441,7 @@ const RAILWAY_DATA = {
    },
    {
     "url": "https://philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station",
-    "summary": "NAIA Terminal 3 station groundbreaking; completion targeted Q3 2031; 30 eight-car trains",
+    "summary": "NAIA Terminal 3 station groundbreaking; completion targeted Q3 2031; 30 eight-car trainsets",
     "source": "The Philippine Star",
     "date": "2026-09-17",
     "category": "progress",
@@ -4660,7 +4660,7 @@ const RAILWAY_DATA = {
    },
    {
     "url": "https://mb.com.ph/2026/07/30/after-years-of-delays-common-station-gets-new-partial-2028-opening-target",
-    "summary": "Common station partial operations targeted for Q1 2028; full completion 2030",
+    "summary": "Common Station partial operations targeted for Q1 2028; full completion 2030",
     "source": "Manila Bulletin",
     "date": "2026-07-30",
     "category": "news",
@@ -4979,7 +4979,7 @@ const RAILWAY_DATA = {
    },
    {
     "url": "https://www.sunstar.com.ph/manila/metro-manila-subway-construction-on-track",
-    "summary": "Demo run Q1 2028; full operations 2031; 30 train sets",
+    "summary": "Demo run Q1 2028; full operations 2031; 30 trainsets",
     "source": "Philippine News Agency via SunStar",
     "date": "2026-03-27",
     "category": "schedule",
@@ -10258,7 +10258,7 @@ const RAILWAY_DATA = {
    },
    {
     "url": "https://smcinfrastructure.com.ph/our-businesses/railways/mass-rail-transit-7-mrt7",
-    "summary": "Fleet of 36 train sets (108 cars); 22 km; 14 stations",
+    "summary": "Fleet of 36 trainsets (108 cars); 22 km; 14 stations",
     "source": "SMC Infrastructure",
     "date": "",
     "category": "progress",
@@ -10288,11 +10288,11 @@ var COMPONENTS = [
   ['civil','Civil & structural works'],
   ['roofing','Roofing / canopy'],
   ['elevators','Elevators & escalators'],
-  ['platformDoors','Platform railings / screen doors'],
-  ['trackwork','Trackwork & signalling']
+  ['platformDoors','Platform railings or screen doors'],
+  ['trackwork','Trackwork and signalling']
 ];
-var SHORT_BANDS = [['pre','0%'],['early','1 to 49%'],['mid','50 to 89%'],['done','90 to 100%'],['shared mid','Ring: figure shared by a group'],['na','No public figure']];
-var BANDS = [['pre','0%, pre-construction'],['early','1 to 49%, early works'],['mid','50 to 89%, structure and fit-out'],['done','90 to 100%, complete'],['shared mid','Ring: figure shared by a group of stations'],['na','No public figure']];
+var SHORT_BANDS = [['pre','0%'],['early','1 to 49%'],['mid','50 to 89%'],['done','90 to 100%'],['shared mid','Ring: figure shared by a group'],['na','Unreported']];
+var BANDS = [['pre','0%, pre-construction'],['early','1 to 49%, early works'],['mid','50 to 89%, structure and fit-out'],['done','90 to 100%, complete'],['shared mid','Ring: figure shared by a group of stations'],['na','Unreported']];
 var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function $(id){return document.getElementById(id);}
@@ -10357,10 +10357,10 @@ function collectIds(o,out){
 }
 
 /* ---------- Dashboard ---------- */
-// One strip map per line: a stop per station, grouped by section. Selecting a stop opens that station in the line view.
+// One strip map per line: a stop per station, grouped by segment. Selecting a stop opens that station in the line view.
 var pendingStation=null;
 // One answer for "how far along is this line", used by the dashboard and the line view.
-// With no whole-line figure, lead with the newest section figure and say so.
+// With no whole-line figure, lead with the newest segment figure and say so.
 function headline(L){
   if(pct(L.completion)!=null) return {txt:ptxt(L.completion),sub:'whole line, '+asOfTxt(L.completion),o:L.completion,note:L.completion.note};
   var best=null;
@@ -10368,7 +10368,7 @@ function headline(L){
   if(!best) return {txt:'Unreported',sub:'whole line',o:null,na:true};
   return {txt:ptxt(best.completion),sub:best.name+' only'+(best.completion.asOf?', '+asOfTxt(best.completion):''),o:best.completion,part:true};
 }
-// A section's status shows only when it differs from the line's. An unreported section gets no bar.
+// A segment's status shows only when it differs from the line's. An unreported segment gets no bar.
 function segsHTML(L){
   var h='<div class="segs">';
   (L.segments||[]).forEach(function(S){
@@ -10453,7 +10453,7 @@ function renderNews(){
     '<select id="newsLine" aria-label="Filter by line"><option value="all">All lines</option>'+
     D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(newsLine===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
     '<label class="chk"><input type="checkbox" id="newsChecked"'+(newsChecked?' checked':'')+'> Checked links only</label></div>'+
-    '<p class="nnote"><b>Not checked</b> means the headline, date and content have not been confirmed against the live page by the tracker\'s automatic check. Most of these are from sites that block automated reading, or are PDF reports. The text shown is the tracker\'s own description, not the headline.</p>';
+    '<p class="nnote"><b>Not checked</b> means the tracker\'s automatic check could not confirm the headline, date and content against the live page. Most of these are from sites that block automated reading, or are PDF reports. The text shown is the tracker\'s own description, not the headline.</p>';
   if(!shown.length) h+='<div class="news"><p class="news-empty">No links match these filters yet.</p></div>';
   var lastYear=null;
   if(shown.length) h+='<ul class="news">'+shown.map(function(it){
@@ -10543,7 +10543,7 @@ function drawMap(L){
   probe.src=TILE_URL.replace('{z}','10').replace('{x}','855').replace('{y}','472');
 }
 function addLabels(L,LF){
-  // Without a street map, label a spread of stations so the route still reads.
+  // Without a street map, label a spread of stations so the route is still readable.
   var located=L.stations.filter(function(s){return typeof s.lat==='number';});
   var step=Math.max(1,Math.ceil(located.length/9));
   located.forEach(function(s,i){
@@ -10553,7 +10553,7 @@ function addLabels(L,LF){
   });
 }
 
-/* ---------- Station inspector ---------- */
+/* ---------- Station panel ---------- */
 function compValue(c){
   if(c&&hasSrc(c)){
     if(typeof c.value==='number') return {t:(Math.round(c.value*100)/100)+'%',u:false};
@@ -10591,7 +10591,7 @@ function openStation(id,from){
       COMPONENTS.map(function(c){var cv=compValue(comps[c[0]]);
         return '<li><span class="c-n">'+c[1]+(comps[c[0]]&&comps[c[0]].note?'<small>'+esc(comps[c[0]].note)+'</small>':'')+'</span><span class="c-v '+(cv.u?'u':'')+'">'+esc(cv.t)+'</span></li>';}).join('')+
       (function(){var r=L.rollingStock, ok=r&&hasSrc(r);
-        return '<li><span class="c-n">Rolling stock / trainset delivery<small>For the whole line'+(ok&&r.detail?'. '+esc(r.detail):'')+'</small></span><span class="c-v '+(ok?'':'u')+'">'+(ok?esc(r.status):'Unreported')+'</span></li>';})()+
+        return '<li><span class="c-n">Trainset delivery<small>For the whole line'+(ok&&r.detail?'. '+esc(r.detail):'')+'</small></span><span class="c-v '+(ok?'':'u')+'">'+(ok?esc(r.status):'Unreported')+'</span></li>';})()+
       '</ul></div>'+
     '<div><h4>Sources for this station</h4>'+refListHTML(Object.keys(ids))+'</div>'+
     (s.coordApprox!==false?'<p class="src">Map position is approximate.</p>':'')+
@@ -10604,7 +10604,7 @@ function openStation(id,from){
 }
 // A station's first photo, with its date and credit. A photo with no author, licence, date
 // or source is never shown. If the file does not load (a host that serves the page alone),
-// the photo gives way to the "No photo yet" line.
+// the page shows the "No photo yet" line.
 var NO_PHOTO='<p class="src">No photo yet.</p>';
 function shownPhoto(s){ return (s.photos||[]).filter(function(x){return x.file&&x.author&&x.licence&&x.takenOn&&x.sourceUrl;})[0]; }
 function licLink(p){ return p.licenceUrl?'<a href="'+esc(p.licenceUrl)+'" target="_blank" rel="noopener">'+esc(p.licence)+'</a>':esc(p.licence); }
@@ -10638,7 +10638,7 @@ function refListHTML(ids){
     return '<li><div class="rc">'+esc(r.claim)+'</div><div class="rm"><span>'+esc(r.source)+'</span><span>'+esc(fmtDate(r.date)||'Date unreported')+'</span><span class="vt">'+esc(r.type)+'</span></div><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a></li>';}).join('')+'</ul>';
 }
 
-/* ---------- References drawer ---------- */
+/* ---------- Sources drawer ---------- */
 var refFilter='all';
 function openRefs(){
   lastFocus=document.activeElement;
@@ -10646,7 +10646,7 @@ function openRefs(){
   var all=Object.keys(D.references);
   var ids=refFilter==='all'?all:all.filter(function(id){return usage[refFilter]&&usage[refFilter][id];});
   ids.sort(function(a,b){return String(D.references[b].date||'').localeCompare(String(D.references[a].date||''));});
-  var h='<div class="d-head"><div><h3 id="refsTitle">Sources</h3><p>'+all.length+' citations. Newest first.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div>'+
+  var h='<div class="d-head"><div><h3 id="refsTitle">Sources</h3><p>'+all.length+' sources. Newest first.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div>'+
     '<div class="d-body"><div class="filters"><label for="refLine" class="kv"><b>Show</b></label><select id="refLine"><option value="all">All lines</option>'+
     D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(refFilter===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
     '<span class="src">'+ids.length+' shown</span></div>'+refListHTML(ids)+'</div>';
@@ -10654,7 +10654,7 @@ function openRefs(){
   $('refLine').addEventListener('change',function(e){refFilter=e.target.value;openRefs();});
 }
 
-/* ---------- Drawer plumbing ---------- */
+/* ---------- Opening and closing drawers ---------- */
 function openDrawer(id,html){
   ['inspector','refs'].forEach(function(d){ if(d!==id) $(d).classList.remove('on'); });
   var el=$(id); el.innerHTML=html; el.classList.add('on'); $('scrim').classList.add('on');

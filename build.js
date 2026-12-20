@@ -11,7 +11,7 @@ const data = {
   references: Object.assign({}, ...parts.map(p => p.refs)),
 };
 
-// Guard: every sourceId must exist in references.
+// Check: every sourceId must exist in references.
 const missing = new Set();
 (function walk(o) {
   if (!o || typeof o !== 'object') return;
@@ -74,7 +74,7 @@ data.news = {
 };
 
 const doc = `/* =====================================================================
-   RAILWAY_DATA: the only place railway facts live. To update the tracker,
+   RAILWAY_DATA: the only place that holds railway facts. To update the tracker,
    replace this whole block. The UI code below never needs to change.
 
    RULE: a figure is shown only if it has a value AND at least one sourceId
@@ -83,8 +83,8 @@ const doc = `/* ================================================================
 
    meta.lastUpdated   "YYYY-MM-DD"
    references{}       id -> { claim, source, date "YYYY-MM-DD" | "YYYY-MM" | "",
-                        type "Official Report" | "News Article" |
-                             "Contractor/Drone Update" | "Reference", url }
+                        type "Official report" | "News article" |
+                             "Contractor or drone update" | "Reference", url }
    lines[]            id (also the page address, e.g. #nscr), name, shortName,
                       status, summary, note,
                       completion, targetPartial, targetFull, rollingStock,
@@ -99,7 +99,7 @@ const doc = `/* ================================================================
    segments[]         { id, name, note, status, completion, targetLabel,
                         targetOpening { text, sourceIds[] } }
    stations[]         in route order: { id, name, city, segmentId,
-                        structure "Elevated" | "Underground" | "At-Grade" | null,
+                        structure "Elevated" | "Underground" | "At grade" | null,
                         packageId, contractor, interchanges[], amenities[],
                         lat, lng (null = not on the map), coordApprox,
                         status, note, completion, components{}, sourceIds[],

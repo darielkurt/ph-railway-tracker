@@ -1,6 +1,6 @@
 ---
 name: railway-news
-description: Collect new article links about the four tracked Philippine railway lines from the approved news sites, tag each one (progress, schedule, funding, news) and add them to the tracker's news page. Use for "get the railway news", "update the news page", "run the news check", or a daily news run.
+description: Collect new article links about the four tracked Philippine railway lines from the approved news sites, tag each one (progress, schedule, funding, planning, news) and add them to the tracker's news page. Use for "get the railway news", "update the news page", "run the news check", or a daily news run.
 ---
 
 # Railway news run
@@ -24,7 +24,14 @@ This run only collects and tags links. It never changes a figure in `src/data/ns
 
    Keep only results from the publishers list. Drop anything already in the `urls` output. Drop opinion columns, press-release reposts of an article already listed, and pieces that only mention a line in passing.
 
-3. **Open and read every candidate.** Take the headline, the publication date and the content from the page itself, not from the search result. If a page will not open (dotr.gov.ph and ppp.gov.ph block automated reading), add it as unchecked: set `"unchecked": true`, put a short plain description in `title` (not the headline, since you could not read it), give `date` only as far as you know it (`"2026-12-19"`, `"2026-12"`, `"2026"` or `""`), and leave out `summary` and `quote`. Tag it from what the search result shows. Also list it under "Could not open" in the report. Do not use the Internet Archive or any other route around a site's block.
+3. **Open and read every candidate.** Take the headline, the publication date and the content from the page itself, not from the search result. Some pages will not open. dotr.gov.ph and ppp.gov.ph block automated reading. Add such a page as unchecked:
+   - Set `"unchecked": true`.
+   - Put a short plain description in `title`. Do not use the headline, since you could not read it.
+   - Give `date` only as far as you know it: `"2026-12-19"`, `"2026-12"`, `"2026"` or `""`.
+   - Leave out `summary` and `quote`.
+   - Tag it from what the search result shows.
+
+   Also list it under "Could not open" in the report. Do not use the Internet Archive or any other route around a site's block.
 
 4. **Tag it.** One category per link. Check them in this order and take the first that fits:
    - `progress`: the article gives a completion figure, or a construction milestone that happened (station topped off, tunnel breakthrough, track laid, trains delivered, test run, segment opened). You must copy the exact sentence into `quote`. If you cannot point to one sentence, it is not `progress`.

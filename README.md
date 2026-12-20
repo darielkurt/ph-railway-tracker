@@ -31,7 +31,7 @@ The map uses [Leaflet](https://leafletjs.com) and [OpenStreetMap](https://www.op
 
 ## Features
 
-- **Dashboard**: one card per line with status, completion, a strip of station dots, segments and opening targets
+- **Dashboard**: one strip map per line with status, completion, every station, segments and opening targets
 - **Line view**: a map, a station list, a panel for each station and a drawer listing every source
 - **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. Stations without one read "No photo yet". The station list shows a small copy and the dashboard shows one photo per line
 - **News page** (`#news`): links to railway articles, sorted into progress, schedule, funding, planning and news

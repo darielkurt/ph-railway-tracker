@@ -72,7 +72,7 @@ function publisherOf(u, publishers) {
   return d ? publishers[d] : null;
 }
 
-// Returns a list of problems. Empty list = the items are fine.
+// Returns a list of problems. An empty list means the items are fine.
 function check(items, cfg, lineIds) {
   const errs = [], seen = new Set(), today = new Date().toISOString().slice(0, 10);
   items.forEach((it, i) => {
@@ -177,7 +177,7 @@ async function verifyOne(it) {
   return probs;
 }
 // Sites are checked side by side, but each site gets one request at a time with a pause,
-// because some (Philstar) block a burst of requests. Returns a list of problems; empty = all verified.
+// because some (Philstar) block a burst of requests. Returns a list of problems. An empty list means every link was verified.
 async function verifyAll(items) {
   const errs = [], bySite = {};
   const site = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
