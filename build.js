@@ -1,5 +1,5 @@
 // Assembles index.html from src/app.html and the data fragments.
-// Run: node build.js
+// Run: node build.js        (add a folder name, e.g. `node build.js dist`, to also write the publishable site there)
 const fs = require('fs');
 const path = require('path');
 const dir = __dirname;
@@ -135,5 +135,15 @@ const RAILWAY_DATA = ${JSON.stringify(data, null, 1)};`;
 
 const html = fs.readFileSync(path.join(dir, 'src/app.html'), 'utf8').replace('/*__RAILWAY_DATA__*/', () => doc);
 fs.writeFileSync(path.join(dir, 'index.html'), html);
+// `node build.js dist` also writes the folder the web host publishes: the page and the
+// station photos only, so notes, tools and source files stay off the live site.
+if (process.argv[2]) {
+  const out = path.resolve(dir, process.argv[2]);
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(path.join(out, 'photos'), { recursive: true });
+  fs.writeFileSync(path.join(out, 'index.html'), html);
+  fs.readdirSync(path.join(dir, 'photos'), { withFileTypes: true }).filter(e => e.isDirectory())
+    .forEach(e => fs.cpSync(path.join(dir, 'photos', e.name), path.join(out, 'photos', e.name), { recursive: true }));
+}
 const n = data.lines.reduce((a, l) => a + l.stations.length, 0);
 console.log('Built index.html:', data.lines.length, 'lines,', n, 'stations,', Object.keys(data.references).length, 'references,', data.news.items.length, 'news links,', Math.round(html.length / 1024) + ' KB');

@@ -4,3 +4,6 @@ photos/review.html
 photos/shortlist-*
 photos/search.json
 photos/search.html
+
+# Publishable site. Rebuilt by: node build.js dist
+dist/

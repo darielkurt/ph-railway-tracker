@@ -55,6 +55,17 @@ python3 -m http.server 5197 --bind 127.0.0.1
 
 Then open `http://127.0.0.1:5197`.
 
+## How it is published
+
+The site is hosted on Cloudflare Pages. Every push to `master` rebuilds and publishes it.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `node build.js dist` |
+| Output folder | `dist` |
+
+`node build.js dist` builds the page as usual and also writes a `dist` folder holding only the page and the station photos. Notes, tools and source files are not published.
+
 ## How it is put together
 
 It is one static page: plain JavaScript, no framework and no build tools beyond one script.
