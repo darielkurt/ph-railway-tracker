@@ -6,7 +6,7 @@ Moved here on 2026-12-20 from a scratch folder in another repo. Nothing is commi
 
 A public tracker of Philippine railway construction, modelled on bettergov.ph. The goal is a site any Filipino can use. It is one static page: vanilla JS, Leaflet 1.9.4 from cdnjs, OpenStreetMap tiles, Figtree font.
 
-- Landing dashboard: one card per line with status, completion, a strip of station dots, segments and opening targets.
+- Landing dashboard: no cards. Each line is a strip map with every station named (names hide on phones, where each section gets its own row of dots), then its sections and opening targets. Blue means only the 50 to 89% band; buttons and links are dark ink.
 - Line view (`#nscr`, `#mmsp`, `#mrt7`, `#lrt1-cavite`): map, station list, station panel, sources drawer.
 - 4 lines, 76 stations, 52 sources.
 
