@@ -44,12 +44,12 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 
 ## Published copies
 
-- Tracker (private Claude artifact): https://claude.ai/artifact/UrqgMvQCLUdrcFBGCWKQdu , slug `e19c3015-2bd6-450d-98b2-7df4af92ecd8`, last version `1797349342-e403`. Street-map tiles do not load inside an artifact; the route still draws.
+- Tracker (private Claude artifact): https://claude.ai/artifact/UrqgMvQCLUdrcFBGCWKQdu , slug `e19c3015-2bd6-450d-98b2-7df4af92ecd8`, last version `1797777893-0c91`. Street-map tiles do not load inside an artifact; the route still draws.
 - Five-look picker from the design round (private, can be deleted): https://claude.ai/artifact/U8ir8JKNJGhGFmpuCnpeB8
 
 ## Known gaps
 
-- Never tested on a phone. The one-finger map scroll, bottom sheet and hover fixes are untested there.
+- Never tested on a real phone, only at phone width in a desktop browser. On touch screens the first tap on a strip stop names it and the second opens it.
 - The subway view and the dark theme were not re-checked after the last styling changes.
 - No MRT-7 station has its own figure. The first 12 share one group figure (about 87%).
 - Station positions come from Wikipedia and are approximate. Six stations have none.
