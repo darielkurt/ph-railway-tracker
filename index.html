@@ -1,0 +1,3635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philippine Railway Progress Tracker</title>
+<meta name="claude:search" content="A public tracker of Philippine railway construction: North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. The landing dashboard shows each line's status, segments and target opening dates; each line has a route map with stations coloured by completion and a station inspector with a component checklist. Every figure links to its source, and anything without a public source reads Unreported.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Layout idea: civic portal. Navy masthead, white work surface, one card per line on the dashboard;
+   line view = map + station list, inspector slides in from the right (bottom sheet on phones). */
+:root{
+  --navy:#08286e; --accent:#0b4fd9; --accent-ink:#ffffff;
+  --bg:#f3f6fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
+  --ink:#0c1b33; --ink-2:#44526b; --ink-3:#5a6780;
+  --b-pre:#8a94a6; --b-early:#c97a00; --b-mid:#0b4fd9; --b-done:#178048; --b-na:#8a94a6;
+  --warn-bg:#fff4dc; --warn-ink:#7a4b00;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px; --shadow:0 1px 2px rgba(12,27,51,.06),0 4px 14px rgba(12,27,51,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --navy:#061a47; --accent:#6f9bff; --accent-ink:#06122e;
+    --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
+    --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
+    --b-pre:#8a94a6; --b-early:#f0a93a; --b-mid:#6f9bff; --b-done:#44c080; --b-na:#8a94a6;
+    --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --navy:#061a47; --accent:#6f9bff; --accent-ink:#06122e;
+  --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
+  --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
+  --b-pre:#8a94a6; --b-early:#f0a93a; --b-mid:#6f9bff; --b-done:#44c080; --b-na:#8a94a6;
+  --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead */
+.strip{background:var(--navy);color:#fff;font-size:13px}
+.strip .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.strip b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
+.brand svg{flex:none}
+.brand strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.brand span{display:block;font-size:12px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.updated{font-size:13px;color:var(--ink-2)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn,.tab,.x{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active,.tab:active,.x:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}.srow:hover{background:var(--surface-2)}}
+@media (prefers-reduced-motion:reduce){.btn,.tab,.x{transition:none}}
+
+/* Hero */
+.hero{background:var(--accent);color:var(--accent-ink)}
+.hero .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.015em}
+.hero p{max-width:65ch;opacity:.92}
+main{padding:48px 0 96px}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:32px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.tab[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Dashboard cards */
+.cards{display:flex;flex-direction:column;gap:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card-head{display:flex;gap:28px;align-items:flex-start;padding:32px 32px 24px;flex-wrap:wrap}
+.card-title{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.card-title h2{font-size:21px;font-weight:800}
+.card-title .abbr{color:var(--ink-3);font-weight:600}
+.card-title p{color:var(--ink-2);font-size:14.5px;max-width:65ch}
+.big{flex:0 0 auto;text-align:right;min-width:130px}
+.big .v{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.big .v.na{font-size:20px;color:var(--ink-3)}
+.big .s{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--b-na)}
+.bar.na{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,transparent 6px 12px);border:1px dashed var(--line)}
+.card .bar.lead{margin:0 32px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.s-op{color:var(--b-done)} .pill.s-uc{color:var(--b-mid)} .pill.s-partial{color:var(--b-done)}
+.pill.s-delay{color:var(--b-early)} .pill.s-pre{color:var(--b-pre)}
+.segs{margin:28px 0 0;border-top:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:minmax(0,1.6fr) auto minmax(110px,.9fr) minmax(0,1.2fr);gap:24px;align-items:center;padding:20px 32px;border-bottom:1px solid var(--line);font-size:14.5px}
+.seg .n{font-weight:600}
+.seg .n small{display:block;margin-top:4px;font-weight:400;color:var(--ink-3);font-size:12.5px}
+.seg .p{display:flex;flex-direction:column;gap:8px}
+.seg .p span{font-weight:700}
+.seg .t{color:var(--ink-2);font-size:13.5px}
+.seg .t b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.card-foot{display:flex;gap:24px 44px;align-items:center;padding:26px 32px 30px;flex-wrap:wrap}
+.kv{font-size:13.5px;color:var(--ink-2)}
+.kv b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.kv strong{color:var(--ink);font-weight:700}
+.counts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--b-na)}
+.dot.pre{background:var(--b-pre)} .dot.early{background:var(--b-early)} .dot.mid{background:var(--b-mid)} .dot.done{background:var(--b-done)}
+.dot.na{background:transparent;border:2px solid var(--b-na)}
+/* A ring means the figure is shared by a group of stations or a contract package. */
+.dot.shared,.rt-st.shared i{background-image:radial-gradient(circle,var(--surface) 0 36%,transparent 40%)}
+.badge.shared.pre,.badge.shared.early,.badge.shared.mid,.badge.shared.done{background:transparent;border:1.5px solid currentColor}
+.badge.shared.pre{color:var(--b-pre)} .badge.shared.early{color:var(--b-early)} .badge.shared.mid{color:var(--b-mid)} .badge.shared.done{color:var(--b-done)}
+.card-foot .btn{margin-left:auto}
+.src{font-size:12px;color:var(--ink-3)}
+.src a{color:var(--ink-3)}
+.unrep{color:var(--ink-3);font-weight:600}
+.srcbtn{border:0;background:none;padding:6px 0;font-size:12.5px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
+.big .v.part{font-size:28px}
+
+/* Route strip on dashboard cards: one dot per station */
+.rt-wrap{overflow-x:auto;margin:30px 0 0;padding:6px 32px 4px}
+.rt-track{display:flex;gap:10px;width:100%}
+.rt-seg{display:flex;flex-direction:column;gap:12px;min-width:128px}
+.rt-dots{display:flex;background:linear-gradient(var(--ink-2),var(--ink-2)) center/100% 4px no-repeat}
+.rt-st{flex:1 1 0;min-width:24px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center}
+.rt-st i{width:16px;height:16px;border-radius:50%;background:var(--b-na);box-shadow:0 0 0 3px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rt-st.pre i{background:var(--b-pre)} .rt-st.early i{background:var(--b-early)} .rt-st.mid i{background:var(--b-mid)} .rt-st.done i{background:var(--b-done)}
+.rt-st.na i{background:var(--surface);border:3px solid var(--b-na)}
+.rt-st:active i{transform:scale(.9)}
+.rt-st:focus-visible{outline-offset:-2px}
+.rt-lab{font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line);padding:10px 3px 0;line-height:1.4}
+.rt-lab b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+.rt-cap{margin:16px 32px 0;font-size:14px;color:var(--ink-2);min-height:22px}
+.rt-cap b{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.rt-st:hover i{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.rt-st i{transition:none}}
+
+/* Line view */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:32px}
+.summary>div{background:var(--surface);padding:22px 24px}
+.summary .k{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.summary .v{font-size:20px;font-weight:800;margin:8px 0 6px}
+.summary .v.sm{font-size:15.5px;font-weight:700}
+.lv-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.lv-head h2{font-size:24px;font-weight:800;margin-right:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.panel h3{font-size:14px;padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#map{height:560px;background:var(--surface-2)}
+.legend{display:flex;gap:10px 22px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.mapnote{padding:12px 22px;font-size:12.5px;background:var(--warn-bg);color:var(--warn-ink)}
+.mapnote.plain{background:var(--surface-2);color:var(--ink-2);border-bottom:1px solid var(--line)}
+.slist{max-height:640px;overflow:auto}
+.sgroup{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:16px 22px 10px;background:var(--surface-2);border-bottom:1px solid var(--line);position:sticky;top:0}
+.srow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 22px;font-size:14.5px}
+.srow.on{background:var(--surface-2)}
+.srow .nm{flex:1;min-width:0}
+.srow .nm small{display:block;color:var(--ink-3);font-size:12.5px}
+.badge{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;color:#fff;background:var(--b-na);white-space:nowrap}
+.badge.pre{background:var(--b-pre)} .badge.early{background:var(--b-early)} .badge.mid{background:var(--b-mid)} .badge.done{background:var(--b-done)}
+.badge.na{background:transparent;color:var(--ink-3);border:1.5px dashed var(--b-na)}
+:root[data-theme="dark"] .badge:not(.na):not(.shared){color:#06122e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge:not(.na):not(.shared){color:#06122e}}
+.leaflet-container{font-family:var(--font);background:var(--surface-2)}
+.leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;color:#0c1b33}
+.leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;font-weight:600;font-size:11.5px;color:var(--ink-2);padding:0}
+.leaflet-tooltip.lbl::before{display:none}
+
+/* Drawers */
+.scrim{position:fixed;inset:0;background:rgba(6,18,46,.45);z-index:1500;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
+body.locked{overflow:hidden}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:1600;transform:translateX(102%);transition:transform .2s cubic-bezier(.32,.72,0,1),visibility 0s linear .2s;display:flex;flex-direction:column;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s}
+.drawer.wide{width:min(760px,100%)}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer.on,.scrim,.scrim.on{transition:none}}
+.d-head{padding:28px 28px 24px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.d-head>div{flex:1;min-width:0}
+.d-head h3{font-size:21px;font-weight:800}
+.d-head p{color:var(--ink-2);font-size:14px;margin-top:6px}
+.x{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:44px;height:44px;font-size:20px;line-height:1;flex:none}
+.d-body{overflow:auto;padding:28px 28px 48px;display:flex;flex-direction:column;gap:36px}
+.d-body h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;background:var(--surface-2)}
+.tag.x-int{border-color:var(--accent);color:var(--accent);background:transparent}
+.check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.check li{display:flex;gap:14px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.check li:last-child{border-bottom:0}
+.check .c-n{flex:1;min-width:0}
+.check .c-n small{display:block;color:var(--ink-3);font-size:12px}
+.check .c-v{font-weight:700;text-align:right;font-size:14px}
+.check .c-v.u{color:var(--ink-3);font-weight:600}
+.reflist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.reflist li{border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px}
+.reflist .rc{font-weight:600}
+.reflist .rm{color:var(--ink-3);font-size:12.5px;margin:8px 0;display:flex;gap:4px 14px;flex-wrap:wrap}
+.reflist a{word-break:break-all;font-size:13px}
+.vt{font-weight:700}
+.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.callout{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:18px 22px;font-size:14px}
+
+footer{border-top:1px solid var(--line);background:var(--navy);color:#dbe4f7;font-size:13.5px}
+footer .wrap{padding-top:48px;padding-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+footer h5{margin:0 0 12px;font-size:13px;color:#fff;letter-spacing:.05em;text-transform:uppercase}
+footer p{max-width:60ch}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  #map{height:420px}
+  .slist{max-height:none}
+  .seg{grid-template-columns:1fr auto;row-gap:14px}
+  .wrap{padding:0 20px}
+  .card-head{padding:24px 22px 20px}.rt-wrap{padding:6px 22px 4px}.rt-cap{margin:16px 22px 0}.card .bar.lead{margin:0 22px}.seg{padding:18px 22px}.card-foot{padding:22px 22px 26px}
+  .hero .wrap{padding-top:40px;padding-bottom:40px}
+  .seg .p,.seg .t{grid-column:1/-1}
+  .big{text-align:left}
+  .card-foot .btn{margin-left:0;width:100%;justify-content:center}
+  .updated{order:3;width:100%}
+}
+@media (max-width:600px){
+  .drawer{top:auto;bottom:0;height:88%;height:88dvh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(102%)}
+  .facts{grid-template-columns:1fr}
+  .d-body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><b>BETA</b><span>Independent, volunteer-built tracker. Not an official government website.</span></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="home">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#0b4fd9"/><path d="M12 8h14a3 3 0 0 1 3 3v12a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V11a3 3 0 0 1 3-3z" fill="#fff"/><rect x="12" y="11" width="14" height="7" rx="1.5" fill="#0b4fd9"/><circle cx="14.5" cy="22.5" r="1.6" fill="#0b4fd9"/><circle cx="23.5" cy="22.5" r="1.6" fill="#0b4fd9"/><path d="M13 27l-3 4M25 27l3 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><strong>Philippine Railway Progress Tracker</strong><span>Every figure sourced</span></div>
+  </a>
+  <span class="updated" id="updated"></span>
+  <button class="btn primary" id="openRefs" type="button">View all sources</button>
+</div></header>
+
+<div id="app"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="inspector" role="dialog" aria-modal="true" aria-labelledby="insName" tabindex="-1"></aside>
+<aside class="drawer wide" id="refs" role="dialog" aria-modal="true" aria-labelledby="refsTitle" tabindex="-1"></aside>
+
+<footer><div class="wrap">
+  <div><h5>How to read this</h5><p>The tracker copies each percentage from the public source linked beside it, with the date that source gave. Where no public source gives a figure, the tracker says Unreported. It estimates nothing.</p></div>
+  <div><h5>Station colours</h5><p>Gray is 0%, before construction. Amber is 1 to 49%. Blue is 50 to 89%. Green is 90 to 100%. A ring means the figure is shared by a group of stations. A hollow gray circle means no public figure.</p></div>
+  <div><h5>About</h5><p>This is an independent project with no tie to the DOTr or any government agency. Station map positions are approximate unless marked otherwise.</p></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* =====================================================================
+   RAILWAY_DATA: the only place railway facts live. To update the tracker,
+   replace this whole block. The UI code below never needs to change.
+
+   RULE: a figure is shown only if it has a value AND at least one sourceId
+   that exists in "references". Anything else renders as "Unreported".
+   Never estimate. If a source gives no number, leave the value out.
+
+   meta.lastUpdated   "YYYY-MM-DD"
+   references{}       id -> { claim, source, date "YYYY-MM-DD" | "YYYY-MM" | "",
+                        type "Official Report" | "News Article" |
+                             "Contractor/Drone Update" | "Reference", url }
+   lines[]            id (also the page address, e.g. #nscr), name, shortName,
+                      status, summary, note,
+                      completion, targetPartial, targetFull, rollingStock,
+                      segments[], stations[], alignments[] (optional)
+   completion         { value: number | null, range: [low, high] (optional),
+                        approx: true (shows "~"), asOf: date,
+                        asOfBasis: "reported" when the source gives only its
+                        publication date, basis: "station" | "package" |
+                        "group" | "phase", note, sourceIds[] }
+   targetPartial/Full { text, sourceIds[] }
+   rollingStock       { status, detail, sourceIds[] }   (line-level)
+   segments[]         { id, name, note, status, completion, targetLabel,
+                        targetOpening { text, sourceIds[] } }
+   stations[]         in route order: { id, name, city, segmentId,
+                        structure "Elevated" | "Underground" | "At-Grade" | null,
+                        packageId, contractor, interchanges[], amenities[],
+                        lat, lng (null = not on the map), coordApprox,
+                        status, note, completion, components{}, sourceIds[] }
+   components{}       keys: civil, roofing, elevators, platformDoors, trackwork
+                      each one of: { value: 70, sourceIds }      -> "70%"
+                                   { status: "Delivered", sourceIds }
+                                   { ongoing: true, sourceIds }  -> "Exact % Unreported"
+                                   (missing)                     -> "Unreported"
+   alignments[]       lists of station ids to join with a route line; use more
+                      than one list for a branch. Default: all stations in order.
+
+   Example station:
+   { "id": "nscr-balagtas", "name": "Balagtas", "city": "Balagtas, Bulacan",
+     "segmentId": "nscr-p1", "structure": "Elevated", "packageId": "CP02",
+     "contractor": "Sumitomo Mitsui Construction", "interchanges": [],
+     "amenities": [], "lat": 14.82521, "lng": 120.90603, "coordApprox": true,
+     "completion": { "value": 98, "basis": "station", "asOf": "2026-12-07",
+                     "asOfBasis": "reported", "sourceIds": ["nscr-3"] },
+     "components": { "trackwork": { "ongoing": true, "sourceIds": ["nscr-3"] } },
+     "sourceIds": ["nscr-1"] }
+   ===================================================================== */
+const RAILWAY_DATA = {
+ "meta": {
+  "lastUpdated": "2026-12-15"
+ },
+ "lines": [
+  {
+   "id": "nscr",
+   "name": "North-South Commuter Railway",
+   "shortName": "NSCR",
+   "status": "Under construction",
+   "summary": "147 km from Clark, Pampanga to Calamba, Laguna. No section carries passengers yet.",
+   "note": "No public source gives a whole-line completion figure for 2026. The DOTr chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Opening dates for Valenzuela to Malolos differ between sources: December 2027 (Palace, JICA), Q1 2028 and March or April 2028 (DOTr officials in later reports).",
+   "completion": {
+    "value": null,
+    "sourceIds": []
+   },
+   "targetPartial": {
+    "text": "Dec 2027 to Apr 2028, Valenzuela to Malolos (sources differ)",
+    "sourceIds": [
+     "nscr-8",
+     "nscr-9",
+     "nscr-5",
+     "nscr-3"
+    ]
+   },
+   "targetFull": {
+    "text": "Q3 2033",
+    "sourceIds": [
+     "nscr-8",
+     "nscr-9"
+    ]
+   },
+   "rollingStock": {
+    "status": "3 of 13 trainsets delivered",
+    "detail": "First order; a 4th has arrived in the country. 51 commuter sets planned.",
+    "asOf": "2026-09-25",
+    "sourceIds": [
+     "nscr-9",
+     "nscr-11"
+    ]
+   },
+   "segments": [
+    {
+     "id": "nscr-p2",
+     "name": "Malolos to Clark",
+     "note": "PNR Clark Phase 2. 53 km",
+     "status": "Under construction",
+     "completion": {
+      "value": 70.06,
+      "asOf": "2026-05-27",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-14"
+      ]
+     },
+     "targetOpening": {
+      "text": "Q4 2028",
+      "sourceIds": [
+       "nscr-8",
+       "nscr-14"
+      ]
+     }
+    },
+    {
+     "id": "nscr-p1",
+     "name": "Tutuban to Malolos",
+     "note": "PNR Clark Phase 1. 38 km. Depot and seven Valenzuela to Malolos stations \"nearly 90 percent\" (Nov 2026)",
+     "status": "Under construction",
+     "completion": {
+      "value": null,
+      "sourceIds": []
+     },
+     "targetOpening": {
+      "text": "Valenzuela to Malolos: Dec 2027 to Apr 2028. Rest: Q4 2031",
+      "sourceIds": [
+       "nscr-8",
+       "nscr-3",
+       "nscr-6"
+      ]
+     }
+    },
+    {
+     "id": "nscr-south",
+     "name": "Manila to Calamba",
+     "note": "South Commuter. About 55 km. 4 of 19 station sites cleared as of Dec 2025",
+     "status": "Early works",
+     "completion": {
+      "value": null,
+      "sourceIds": []
+     },
+     "targetOpening": {
+      "text": "Alabang to Calamba: Q4 2031",
+      "sourceIds": [
+       "nscr-8",
+       "nscr-17"
+      ]
+     }
+    }
+   ],
+   "stations": [
+    {
+     "id": "nscr-new-clark-city",
+     "name": "New Clark City",
+     "city": "Capas, Tarlac",
+     "segmentId": "nscr-p2",
+     "structure": null,
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": null,
+     "lng": null,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1"
+     ],
+     "status": "Proposed"
+    },
+    {
+     "id": "nscr-clark-airport",
+     "name": "Clark International Airport",
+     "city": "Mabalacat, Pampanga",
+     "segmentId": "nscr-p2",
+     "structure": "Underground",
+     "packageId": "N-04",
+     "contractor": "EEI / Acciona",
+     "interchanges": [
+      "Clark International Airport"
+     ],
+     "amenities": [],
+     "lat": 15.19881,
+     "lng": 120.55656,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "value": 73.29,
+      "basis": "station",
+      "asOf": "2026-09",
+      "sourceIds": [
+       "nscr-10",
+       "nscr-11"
+      ]
+     },
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "First main support girder installed (reported Feb 2026)",
+       "sourceIds": [
+        "nscr-18"
+       ]
+      }
+     },
+     "note": "The whole N-04 package was 87.34% as of Aug 2026."
+    },
+    {
+     "id": "nscr-clark",
+     "name": "Clark",
+     "city": "Mabalacat, Pampanga",
+     "segmentId": "nscr-p2",
+     "structure": "Elevated",
+     "packageId": "N-03 or N-04 (package boundary)",
+     "contractor": "Italian-Thai Development (N-03) / EEI-Acciona (N-04)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 15.1758,
+     "lng": 120.5816,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-angeles",
+     "name": "Angeles",
+     "city": "Angeles City, Pampanga",
+     "segmentId": "nscr-p2",
+     "structure": "Elevated",
+     "packageId": "N-03",
+     "contractor": "Italian-Thai Development",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 15.14489,
+     "lng": 120.59097,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-san-fernando",
+     "name": "San Fernando",
+     "city": "San Fernando, Pampanga",
+     "segmentId": "nscr-p2",
+     "structure": "Elevated",
+     "packageId": "N-02",
+     "contractor": "Acciona / DL E&C",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 15.02683,
+     "lng": 120.68671,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-apalit",
+     "name": "Apalit",
+     "city": "Apalit, Pampanga",
+     "segmentId": "nscr-p2",
+     "structure": "Elevated",
+     "packageId": "N-01",
+     "contractor": "Megawide / Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.9448,
+     "lng": 120.74935,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-calumpit",
+     "name": "Calumpit",
+     "city": "Calumpit, Bulacan",
+     "segmentId": "nscr-p2",
+     "structure": "Elevated",
+     "packageId": "N-01",
+     "contractor": "Megawide / Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.91628,
+     "lng": 120.76593,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-malolos",
+     "name": "Malolos",
+     "city": "Malolos, Bulacan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP02",
+     "contractor": "Sumitomo Mitsui Construction",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.8553,
+     "lng": 120.8133,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "value": 93,
+      "approx": true,
+      "basis": "station",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ],
+      "note": "About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range."
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "nscr-guiguinto",
+     "name": "Guiguinto",
+     "city": "Guiguinto, Bulacan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP02",
+     "contractor": "Sumitomo Mitsui Construction",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.82997,
+     "lng": 120.88395,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "value": 93,
+      "approx": true,
+      "basis": "station",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ],
+      "note": "About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range."
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "nscr-balagtas",
+     "name": "Balagtas",
+     "city": "Balagtas, Bulacan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP02",
+     "contractor": "Sumitomo Mitsui Construction",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.82521,
+     "lng": 120.90603,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "value": 98,
+      "basis": "station",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ]
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "nscr-bocaue",
+     "name": "Bocaue",
+     "city": "Bocaue, Bulacan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP01 or CP02 (package boundary)",
+     "contractor": "Taisei / DMCI (CP01) / Sumitomo Mitsui Construction (CP02)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.80034,
+     "lng": 120.93155,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "range": [
+       65,
+       70
+      ],
+      "basis": "group",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ],
+      "note": "Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%."
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "nscr-marilao",
+     "name": "Marilao",
+     "city": "Marilao, Bulacan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP01",
+     "contractor": "Taisei / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.76373,
+     "lng": 120.94968,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "range": [
+       65,
+       70
+      ],
+      "basis": "group",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ],
+      "note": "Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%."
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "nscr-meycauayan",
+     "name": "Meycauayan",
+     "city": "Meycauayan, Bulacan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP01",
+     "contractor": "Taisei / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.73861,
+     "lng": 120.96056,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "range": [
+       65,
+       70
+      ],
+      "basis": "group",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ],
+      "note": "Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%."
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "nscr-valenzuela",
+     "name": "Valenzuela (Malanday)",
+     "city": "Valenzuela",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP01",
+     "contractor": "Taisei / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.70859,
+     "lng": 120.96028,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "completion": {
+      "range": [
+       65,
+       70
+      ],
+      "basis": "group",
+      "asOf": "2026-12-07",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "nscr-3",
+       "nscr-4"
+      ],
+      "note": "Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%."
+     },
+     "components": {
+      "trackwork": {
+       "ongoing": true,
+       "note": "Track installation underway on Valenzuela to Malolos",
+       "sourceIds": [
+        "nscr-3"
+       ]
+      }
+     },
+     "note": "The Malanday main depot is beside this station."
+    },
+    {
+     "id": "nscr-caloocan",
+     "name": "Caloocan",
+     "city": "Caloocan",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP06",
+     "contractor": "Not yet awarded (bidding)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.65694,
+     "lng": 120.97361,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-7"
+     ],
+     "status": "Construction pending"
+    },
+    {
+     "id": "nscr-solis",
+     "name": "Solis",
+     "city": "Manila",
+     "segmentId": "nscr-p1",
+     "structure": "Elevated",
+     "packageId": "CP06",
+     "contractor": "Not yet awarded (bidding)",
+     "interchanges": [
+      "LRT-1 Abad Santos"
+     ],
+     "amenities": [],
+     "lat": 14.62715,
+     "lng": 120.97558,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-7"
+     ],
+     "status": "Construction pending"
+    },
+    {
+     "id": "nscr-tutuban",
+     "name": "Tutuban",
+     "city": "Manila",
+     "segmentId": "nscr-p1",
+     "structure": null,
+     "packageId": "CP05 or CP06 (sources differ)",
+     "contractor": "Not yet awarded (bidding)",
+     "interchanges": [
+      "LRT-2 Tutuban (planned)"
+     ],
+     "amenities": [],
+     "lat": 14.6114,
+     "lng": 120.9732,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-7"
+     ],
+     "status": "Construction pending"
+    },
+    {
+     "id": "nscr-blumentritt",
+     "name": "Blumentritt",
+     "city": "Manila",
+     "segmentId": "nscr-south",
+     "structure": "Elevated",
+     "packageId": "S-01",
+     "contractor": "PT Adhi Karya / PT PP",
+     "interchanges": [
+      "LRT-1 Blumentritt"
+     ],
+     "amenities": [],
+     "lat": 14.62259,
+     "lng": 120.98478,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-espana",
+     "name": "España",
+     "city": "Manila",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-02",
+     "contractor": "Acciona / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.61221,
+     "lng": 120.99689,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-santa-mesa",
+     "name": "Santa Mesa",
+     "city": "Manila",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-02",
+     "contractor": "Acciona / DMCI",
+     "interchanges": [
+      "LRT-2 Pureza",
+      "Pasig River Ferry"
+     ],
+     "amenities": [],
+     "lat": 14.60076,
+     "lng": 121.01035,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-paco",
+     "name": "Paco",
+     "city": "Manila",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-02 or S-03a (package boundary)",
+     "contractor": "Acciona-DMCI / Leighton-First Balfour",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.57917,
+     "lng": 120.99917,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-buendia",
+     "name": "Buendia",
+     "city": "Makati",
+     "segmentId": "nscr-south",
+     "structure": "Elevated",
+     "packageId": "S-03a or S-03b (sources differ)",
+     "contractor": "Leighton Contractors (Asia) / First Balfour",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.55735,
+     "lng": 121.0081,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-edsa",
+     "name": "EDSA",
+     "city": "Makati",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-03a or S-03b (sources differ)",
+     "contractor": "Leighton Contractors (Asia) / First Balfour",
+     "interchanges": [
+      "MRT-3 Magallanes"
+     ],
+     "amenities": [],
+     "lat": 14.54176,
+     "lng": 121.0165,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-17"
+     ],
+     "status": "Station site cleared (Dec 2025)"
+    },
+    {
+     "id": "nscr-senate-deped",
+     "name": "Senate-DepEd",
+     "city": "Taguig",
+     "segmentId": "nscr-south",
+     "structure": "Elevated",
+     "packageId": "S-03b",
+     "contractor": "Leighton Contractors (Asia) / First Balfour",
+     "interchanges": [
+      "Metro Manila Subway"
+     ],
+     "amenities": [],
+     "lat": 14.5239,
+     "lng": 121.02614,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ],
+     "note": "Formerly Nichols."
+    },
+    {
+     "id": "nscr-fti",
+     "name": "FTI",
+     "city": "Taguig",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-03b or S-03c (package boundary)",
+     "contractor": "Leighton-First Balfour / Adhi Karya-PP",
+     "interchanges": [
+      "Metro Manila Subway"
+     ],
+     "amenities": [],
+     "lat": 14.5068,
+     "lng": 121.03536,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-bicutan",
+     "name": "Bicutan",
+     "city": "Parañaque",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-03c",
+     "contractor": "PT Adhi Karya / PT PP",
+     "interchanges": [
+      "Metro Manila Subway"
+     ],
+     "amenities": [],
+     "lat": 14.48748,
+     "lng": 121.04571,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-sucat",
+     "name": "Sucat",
+     "city": "Muntinlupa",
+     "segmentId": "nscr-south",
+     "structure": "Elevated",
+     "packageId": "S-03c or S-04 (package boundary)",
+     "contractor": "Adhi Karya-PP / Hyundai E&C-Dong-ah",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.45214,
+     "lng": 121.05093,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-alabang",
+     "name": "Alabang",
+     "city": "Muntinlupa",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-04",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.41957,
+     "lng": 121.04768,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-muntinlupa",
+     "name": "Muntinlupa",
+     "city": "Muntinlupa",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-04",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.38951,
+     "lng": 121.0475,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-san-pedro",
+     "name": "San Pedro",
+     "city": "San Pedro, Laguna",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-04 or S-05 (package boundary)",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.36167,
+     "lng": 121.05528,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-pacita",
+     "name": "Pacita",
+     "city": "San Pedro, Laguna",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-05",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.34694,
+     "lng": 121.06361,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-binan",
+     "name": "Biñan",
+     "city": "Biñan, Laguna",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-05",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.3314,
+     "lng": 121.08118,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    },
+    {
+     "id": "nscr-santa-rosa",
+     "name": "Santa Rosa",
+     "city": "Santa Rosa, Laguna",
+     "segmentId": "nscr-south",
+     "structure": "Elevated",
+     "packageId": "S-05",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.3061,
+     "lng": 121.1098,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-17"
+     ],
+     "status": "Station site cleared (Dec 2025)",
+     "note": "Map point is the old PNR station; the new station is planned elsewhere in the city."
+    },
+    {
+     "id": "nscr-cabuyao",
+     "name": "Cabuyao",
+     "city": "Cabuyao, Laguna",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-05 or S-06 (package boundary)",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.28,
+     "lng": 121.1262,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-17"
+     ],
+     "status": "Station site cleared (Dec 2025)"
+    },
+    {
+     "id": "nscr-banlic",
+     "name": "Banlic",
+     "city": "Calamba, Laguna",
+     "segmentId": "nscr-south",
+     "structure": "Elevated",
+     "packageId": "S-06",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.22389,
+     "lng": 121.14889,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2",
+      "nscr-17"
+     ],
+     "note": "The Banlic depot (package S-07) is nearby; its site was cleared as of Dec 2025."
+    },
+    {
+     "id": "nscr-calamba",
+     "name": "Calamba",
+     "city": "Calamba, Laguna",
+     "segmentId": "nscr-south",
+     "structure": null,
+     "packageId": "S-06",
+     "contractor": "Hyundai E&C / Dong-ah Geological",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.20695,
+     "lng": 121.15808,
+     "coordApprox": true,
+     "sourceIds": [
+      "nscr-1",
+      "nscr-2"
+     ]
+    }
+   ],
+   "alignments": [
+    [
+     "nscr-clark-airport",
+     "nscr-clark",
+     "nscr-angeles",
+     "nscr-san-fernando",
+     "nscr-apalit",
+     "nscr-calumpit",
+     "nscr-malolos",
+     "nscr-guiguinto",
+     "nscr-balagtas",
+     "nscr-bocaue",
+     "nscr-marilao",
+     "nscr-meycauayan",
+     "nscr-valenzuela",
+     "nscr-caloocan",
+     "nscr-solis",
+     "nscr-tutuban"
+    ],
+    [
+     "nscr-solis",
+     "nscr-blumentritt",
+     "nscr-espana",
+     "nscr-santa-mesa",
+     "nscr-paco",
+     "nscr-buendia",
+     "nscr-edsa",
+     "nscr-senate-deped",
+     "nscr-fti",
+     "nscr-bicutan",
+     "nscr-sucat",
+     "nscr-alabang",
+     "nscr-muntinlupa",
+     "nscr-san-pedro",
+     "nscr-pacita",
+     "nscr-binan",
+     "nscr-santa-rosa",
+     "nscr-cabuyao",
+     "nscr-banlic",
+     "nscr-calamba"
+    ]
+   ]
+  },
+  {
+   "id": "mmsp",
+   "name": "Metro Manila Subway",
+   "shortName": "MMSP",
+   "status": "Under construction",
+   "summary": "33 km underground from Valenzuela to Bicutan, with a spur to NAIA Terminal 3. 17 stations.",
+   "note": "The DOTr gave two figures in July 2026: about 60% overall project progress and 32% construction progress. They measure different things. Full-opening dates differ between sources, from Q3 2031 to 2032.",
+   "completion": {
+    "value": 60,
+    "approx": true,
+    "asOf": "2026-07-27",
+    "asOfBasis": "reported",
+    "sourceIds": [
+     "mmsp-1",
+     "mmsp-2"
+    ],
+    "note": "Overall project progress. Construction progress alone was 32%."
+   },
+   "targetPartial": {
+    "text": "Demo run by Q1 2028, East Valenzuela to Quirino Highway",
+    "sourceIds": [
+     "mmsp-10",
+     "mmsp-12"
+    ]
+   },
+   "targetFull": {
+    "text": "Q3 2031 to 2032 (sources differ)",
+    "sourceIds": [
+     "mmsp-3",
+     "mmsp-10",
+     "mmsp-12"
+    ]
+   },
+   "rollingStock": {
+    "status": "Ordered",
+    "detail": "30 eight-car trainsets. No delivery reported.",
+    "sourceIds": [
+     "mmsp-3",
+     "mmsp-18"
+    ]
+   },
+   "segments": [
+    {
+     "id": "mmsp-cp101",
+     "name": "East Valenzuela to North Avenue",
+     "note": "Package CP101, with the Valenzuela depot. Tunnelling 71%, stations 62%, depot buildings 27%",
+     "status": "Under construction",
+     "completion": {
+      "value": 62,
+      "basis": "package",
+      "asOf": "2026-11-16",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mmsp-6"
+      ]
+     },
+     "targetLabel": "Target",
+     "targetOpening": {
+      "text": "Demo run to Quirino Highway by Q1 2028",
+      "sourceIds": [
+       "mmsp-10",
+       "mmsp-12"
+      ]
+     }
+    },
+    {
+     "id": "mmsp-main",
+     "name": "Quezon Avenue to Bicutan",
+     "note": "Packages CP102 to CP108. First tunnel reached Quezon Avenue in Sep 2026",
+     "status": "Under construction",
+     "completion": {
+      "value": null,
+      "sourceIds": []
+     },
+     "targetOpening": {
+      "text": "Q3 2031 to 2032",
+      "sourceIds": [
+       "mmsp-3",
+       "mmsp-10"
+      ]
+     }
+    },
+    {
+     "id": "mmsp-naia",
+     "name": "NAIA Terminal 3 spur",
+     "note": "Package CP109. Groundbreaking Sep 2026",
+     "status": "Early works",
+     "completion": {
+      "value": null,
+      "sourceIds": []
+     },
+     "targetOpening": {
+      "text": null,
+      "sourceIds": []
+     }
+    }
+   ],
+   "stations": [
+    {
+     "id": "mmsp-east-valenzuela",
+     "name": "East Valenzuela",
+     "city": "Valenzuela",
+     "segmentId": "mmsp-cp101",
+     "structure": "Underground",
+     "packageId": "CP101",
+     "contractor": "Shimizu / Fujita / Takenaka / EEI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.7012,
+     "lng": 121.01609,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-1"
+     ],
+     "completion": {
+      "value": 62,
+      "basis": "package",
+      "asOf": "2026-11-16",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mmsp-6"
+      ]
+     },
+     "components": {
+      "civil": {
+       "value": 62,
+       "note": "Station construction across package CP101",
+       "sourceIds": [
+        "mmsp-6"
+       ]
+      }
+     },
+     "note": "Inside the Valenzuela depot. Tunnels to Quirino Highway are fully excavated."
+    },
+    {
+     "id": "mmsp-quirino-highway",
+     "name": "Quirino Highway",
+     "city": "Quezon City",
+     "segmentId": "mmsp-cp101",
+     "structure": "Underground",
+     "packageId": "CP101",
+     "contractor": "Shimizu / Fujita / Takenaka / EEI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.68951,
+     "lng": 121.02834,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-1"
+     ],
+     "completion": {
+      "value": 62,
+      "basis": "package",
+      "asOf": "2026-11-16",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mmsp-6"
+      ]
+     },
+     "components": {
+      "civil": {
+       "value": 62,
+       "note": "Station construction across package CP101",
+       "sourceIds": [
+        "mmsp-6"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-tandang-sora",
+     "name": "Tandang Sora",
+     "city": "Quezon City",
+     "segmentId": "mmsp-cp101",
+     "structure": "Underground",
+     "packageId": "CP101",
+     "contractor": "Shimizu / Fujita / Takenaka / EEI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.6751,
+     "lng": 121.0322,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-1",
+      "mmsp-2"
+     ],
+     "completion": {
+      "value": 62,
+      "basis": "package",
+      "asOf": "2026-11-16",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mmsp-6"
+      ]
+     },
+     "components": {
+      "civil": {
+       "value": 62,
+       "note": "Station construction across package CP101",
+       "sourceIds": [
+        "mmsp-6"
+       ]
+      }
+     },
+     "note": "Tunnels to North Avenue are complete."
+    },
+    {
+     "id": "mmsp-north-avenue",
+     "name": "North Avenue",
+     "city": "Quezon City",
+     "segmentId": "mmsp-cp101",
+     "structure": "Underground",
+     "packageId": "CP101",
+     "contractor": "Shimizu / Fujita / Takenaka / EEI",
+     "interchanges": [
+      "LRT-1",
+      "MRT-3",
+      "MRT-7"
+     ],
+     "amenities": [],
+     "lat": 14.657,
+     "lng": 121.0362,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-1"
+     ],
+     "completion": {
+      "value": 62,
+      "basis": "package",
+      "asOf": "2026-11-16",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mmsp-6"
+      ]
+     },
+     "components": {
+      "civil": {
+       "value": 62,
+       "note": "Station construction across package CP101",
+       "sourceIds": [
+        "mmsp-6"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-quezon-avenue",
+     "name": "Quezon Avenue",
+     "city": "Quezon City",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "CP102",
+     "contractor": "Nishimatsu / DMCI",
+     "interchanges": [
+      "MRT-3 Quezon Avenue"
+     ],
+     "amenities": [],
+     "lat": 14.6454,
+     "lng": 121.0377,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-4"
+     ],
+     "note": "The southbound tunnel from North Avenue broke through here in Sep 2026."
+    },
+    {
+     "id": "mmsp-east-avenue",
+     "name": "East Avenue",
+     "city": "Quezon City",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "CP102",
+     "contractor": "Nishimatsu / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.6365,
+     "lng": 121.0514,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ]
+    },
+    {
+     "id": "mmsp-anonas",
+     "name": "Anonas",
+     "city": "Quezon City",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "CP103",
+     "contractor": "Sumitomo Mitsui Construction",
+     "interchanges": [
+      "LRT-2 Anonas"
+     ],
+     "amenities": [],
+     "lat": 14.6274,
+     "lng": 121.0639,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ]
+    },
+    {
+     "id": "mmsp-camp-aguinaldo",
+     "name": "Camp Aguinaldo",
+     "city": "Quezon City",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "CP103",
+     "contractor": "Sumitomo Mitsui Construction",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.612,
+     "lng": 121.0698,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ]
+    },
+    {
+     "id": "mmsp-ortigas",
+     "name": "Ortigas",
+     "city": "Pasig",
+     "segmentId": "mmsp-main",
+     "structure": "Underground",
+     "packageId": "CP104",
+     "contractor": "Tokyu / Tobishima / Megawide",
+     "interchanges": [
+      "MRT-4 (planned)"
+     ],
+     "amenities": [],
+     "lat": 14.58742,
+     "lng": 121.06426,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ],
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "Site demolition 88.15% (reported Feb 14, 2026)",
+       "sourceIds": [
+        "mmsp-9"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-shaw",
+     "name": "Shaw Boulevard",
+     "city": "Pasig",
+     "segmentId": "mmsp-main",
+     "structure": "Underground",
+     "packageId": "CP104",
+     "contractor": "Tokyu / Tobishima / Megawide",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.5765,
+     "lng": 121.0621,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ],
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "Excavation 40.77% (reported Feb 14, 2026)",
+       "sourceIds": [
+        "mmsp-9"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-kalayaan",
+     "name": "Kalayaan Avenue",
+     "city": "Taguig",
+     "segmentId": "mmsp-main",
+     "structure": "Underground",
+     "packageId": "CP105",
+     "contractor": "Nishimatsu / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.558436,
+     "lng": 121.056018,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ],
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "Groundbreaking Feb 13, 2026",
+       "sourceIds": [
+        "mmsp-9",
+        "mmsp-14"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-bgc",
+     "name": "Bonifacio Global City",
+     "city": "Taguig",
+     "segmentId": "mmsp-main",
+     "structure": "Underground",
+     "packageId": "CP105",
+     "contractor": "Nishimatsu / DMCI",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.549355,
+     "lng": 121.05483,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ],
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "Groundbreaking Feb 13, 2026",
+       "sourceIds": [
+        "mmsp-9",
+        "mmsp-14"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-lawton",
+     "name": "Lawton",
+     "city": "Taguig",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "CP108",
+     "contractor": "Not yet awarded",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.5354,
+     "lng": 121.0393,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-8"
+     ],
+     "status": "Contract not yet awarded"
+    },
+    {
+     "id": "mmsp-senate-deped",
+     "name": "Senate-DepEd",
+     "city": "Taguig",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "CP108",
+     "contractor": "Not yet awarded",
+     "interchanges": [
+      "NSCR"
+     ],
+     "amenities": [],
+     "lat": 14.5235,
+     "lng": 121.0263,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-8"
+     ],
+     "status": "Contract not yet awarded"
+    },
+    {
+     "id": "mmsp-fti",
+     "name": "FTI",
+     "city": "Taguig",
+     "segmentId": "mmsp-main",
+     "structure": "Underground",
+     "packageId": "S-03b (NSCR package)",
+     "contractor": "Leighton Contractors (Asia) / First Balfour",
+     "interchanges": [
+      "NSCR"
+     ],
+     "amenities": [],
+     "lat": 14.5064,
+     "lng": 121.0355,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ],
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "Diaphragm wall works started (reported Oct 24, 2025)",
+       "sourceIds": [
+        "mmsp-15"
+       ]
+      }
+     }
+    },
+    {
+     "id": "mmsp-bicutan",
+     "name": "Bicutan",
+     "city": "Parañaque",
+     "segmentId": "mmsp-main",
+     "structure": null,
+     "packageId": "S-03b (NSCR package)",
+     "contractor": "Leighton Contractors (Asia) / First Balfour",
+     "interchanges": [
+      "NSCR"
+     ],
+     "amenities": [],
+     "lat": 14.4879,
+     "lng": 121.0454,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18"
+     ]
+    },
+    {
+     "id": "mmsp-naia-t3",
+     "name": "NAIA Terminal 3",
+     "city": "Pasay",
+     "segmentId": "mmsp-naia",
+     "structure": "Underground",
+     "packageId": "CP109",
+     "contractor": "Taisei / DMCI",
+     "interchanges": [
+      "NAIA Terminal 3"
+     ],
+     "amenities": [],
+     "lat": 14.5207,
+     "lng": 121.0148,
+     "coordApprox": true,
+     "sourceIds": [
+      "mmsp-18",
+      "mmsp-8"
+     ],
+     "components": {
+      "civil": {
+       "ongoing": true,
+       "note": "Groundbreaking Sep 2026",
+       "sourceIds": [
+        "mmsp-3"
+       ]
+      }
+     }
+    }
+   ],
+   "alignments": [
+    [
+     "mmsp-east-valenzuela",
+     "mmsp-quirino-highway",
+     "mmsp-tandang-sora",
+     "mmsp-north-avenue",
+     "mmsp-quezon-avenue",
+     "mmsp-east-avenue",
+     "mmsp-anonas",
+     "mmsp-camp-aguinaldo",
+     "mmsp-ortigas",
+     "mmsp-shaw",
+     "mmsp-kalayaan",
+     "mmsp-bgc",
+     "mmsp-lawton",
+     "mmsp-senate-deped",
+     "mmsp-fti",
+     "mmsp-bicutan"
+    ],
+    [
+     "mmsp-senate-deped",
+     "mmsp-naia-t3"
+    ]
+   ]
+  },
+  {
+   "id": "mrt7",
+   "name": "MRT Line 7",
+   "shortName": "MRT-7",
+   "status": "Under construction",
+   "summary": "22 km from North Avenue, Quezon City to San Jose del Monte, Bulacan. 14 stations. Not yet operating.",
+   "note": "Sources differ on the whole line: the DOTr said 89% in July 2026, and San Miguel said 84.42% on its August 2026 earnings call. No public source gives a figure for any single station. The first 12 stations show the one group figure that exists, about 87% (DOTr chief, May 2026). He also said seven of them, counting from Tandang Sora, were around 95%, but did not name them, so the tracker assigns that figure to no station.",
+   "completion": {
+    "range": [
+     84.42,
+     89
+    ],
+    "asOf": "2026-08-17",
+    "asOfBasis": "reported",
+    "sourceIds": [
+     "mrt7-14",
+     "mrt7-15"
+    ],
+    "note": "DOTr: 89% (Jul 28, 2026). San Miguel: 84.42% (Aug 17, 2026). An earlier report gave 86.5% as of March 2026."
+   },
+   "targetPartial": {
+    "text": "Q2 2027, North Avenue to Sacred Heart (12 stations)",
+    "sourceIds": [
+     "mrt7-6",
+     "mrt7-8"
+    ]
+   },
+   "targetFull": {
+    "text": "2028",
+    "sourceIds": [
+     "mrt7-6",
+     "mrt7-8",
+     "mrt7-5"
+    ]
+   },
+   "rollingStock": {
+    "status": "35 of 36 trainsets delivered",
+    "detail": "As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. Rolling stock progress was reported at 89.91% in March 2026.",
+    "sourceIds": [
+     "mrt7-w1",
+     "mrt7-13",
+     "mrt7-12",
+     "mrt7-21"
+    ]
+   },
+   "segments": [
+    {
+     "id": "mrt7-first12",
+     "name": "North Avenue to Sacred Heart",
+     "note": "12 stations",
+     "status": "Under construction",
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ]
+     },
+     "targetOpening": {
+      "text": "Q2 2027",
+      "sourceIds": [
+       "mrt7-6",
+       "mrt7-8"
+      ]
+     }
+    },
+    {
+     "id": "mrt7-last2",
+     "name": "Tala to San Jose del Monte",
+     "note": "2 stations. Delayed by right-of-way issues",
+     "status": "Under construction",
+     "completion": {
+      "value": null,
+      "sourceIds": []
+     },
+     "targetOpening": {
+      "text": "2028",
+      "sourceIds": [
+       "mrt7-8",
+       "mrt7-6"
+      ]
+     }
+    }
+   ],
+   "stations": [
+    {
+     "id": "mrt7-north-avenue",
+     "name": "North Avenue",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [
+      "LRT-1",
+      "MRT-3",
+      "Metro Manila Subway (planned)"
+     ],
+     "amenities": [],
+     "lat": 14.65583333,
+     "lng": 121.02805556,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4",
+      "mrt7-17",
+      "mrt7-18"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     },
+     "note": "Connects to the Common Station, a separate DOTr project that was 67.98% complete as of February 2026 and aims for partial operations in Q1 2028."
+    },
+    {
+     "id": "mrt7-qmc",
+     "name": "Quezon Memorial Circle",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Below ground level (depressed)",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.6523,
+     "lng": 121.0475,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-university-avenue",
+     "name": "University Avenue",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Below ground level (depressed)",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.65503,
+     "lng": 121.05491,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-tandang-sora",
+     "name": "Tandang Sora",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.66342,
+     "lng": 121.06742,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-don-antonio",
+     "name": "Don Antonio",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.67699,
+     "lng": 121.08263,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-batasan",
+     "name": "Batasan",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.68508,
+     "lng": 121.08625,
+     "coordApprox": true,
+     "status": "Almost complete (Jun 2025)",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4",
+      "mrt7-16"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     },
+     "note": "At a DOTr inspection in June 2025 the gates, ticket counters and platforms were ready for use."
+    },
+    {
+     "id": "mrt7-manggahan",
+     "name": "Manggahan",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "At-Grade",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.6975,
+     "lng": 121.08722222,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-dona-carmen",
+     "name": "Doña Carmen",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.7051,
+     "lng": 121.07827,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-regalado",
+     "name": "Regalado Avenue",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.70649,
+     "lng": 121.06811,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-mindanao-avenue",
+     "name": "Mindanao Avenue",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.73278,
+     "lng": 121.06111,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-quirino",
+     "name": "Quirino",
+     "city": "Quezon City",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.73546,
+     "lng": 121.06692,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     }
+    },
+    {
+     "id": "mrt7-sacred-heart",
+     "name": "Sacred Heart",
+     "city": "Caloocan",
+     "segmentId": "mrt7-first12",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.75388889,
+     "lng": 121.08502778,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-w4",
+      "mrt7-19"
+     ],
+     "completion": {
+      "value": 87,
+      "approx": true,
+      "basis": "group",
+      "asOf": "2026-05-31",
+      "asOfBasis": "reported",
+      "sourceIds": [
+       "mrt7-5"
+      ],
+      "note": "The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone."
+     },
+     "note": "Temporary end of the line until Tala and San Jose del Monte open. Still under construction on Jul 28, 2026."
+    },
+    {
+     "id": "mrt7-tala",
+     "name": "Tala",
+     "city": "Caloocan",
+     "segmentId": "mrt7-last2",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [
+      "Tala bus terminal"
+     ],
+     "amenities": [],
+     "lat": null,
+     "lng": null,
+     "coordApprox": true,
+     "status": "Under construction",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-8",
+      "mrt7-20"
+     ],
+     "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by Q4 2028."
+    },
+    {
+     "id": "mrt7-sjdm",
+     "name": "San Jose del Monte",
+     "city": "San Jose del Monte, Bulacan",
+     "segmentId": "mrt7-last2",
+     "structure": "Elevated",
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": null,
+     "lng": null,
+     "coordApprox": true,
+     "status": "Under preparation",
+     "sourceIds": [
+      "mrt7-w1",
+      "mrt7-8",
+      "mrt7-20"
+     ],
+     "note": "The DOTr said in August 2025 that civil works would start in 2026 and finish by Q4 2028."
+    }
+   ]
+  },
+  {
+   "id": "lrt1-cavite",
+   "name": "LRT-1 Cavite Extension",
+   "shortName": "LRT-1 Cavite",
+   "status": "Partially operational",
+   "summary": "11.7 km from Baclaran to Niog, Bacoor. The first five stations opened on Nov 16, 2024. Work on the rest has not started.",
+   "note": "As of Aug 31, 2026 the LRTA reported Phase 2 at 0% with no construction contractor appointed. No report of an actual construction start was found. Dates for the full extension differ: before 2028 (LRTA commitment) or 2031 (other listings).",
+   "completion": {
+    "value": 74.74,
+    "asOf": "2026-08-31",
+    "sourceIds": [
+     "lrt1-1"
+    ]
+   },
+   "targetPartial": {
+    "text": "Opened Nov 16, 2024 (5 stations)",
+    "sourceIds": [
+     "lrt1-1",
+     "lrt1-4"
+    ]
+   },
+   "targetFull": {
+    "text": "2028 to 2031 (sources differ)",
+    "sourceIds": [
+     "lrt1-4",
+     "lrt1-w5"
+    ]
+   },
+   "rollingStock": {
+    "status": "Delivered",
+    "detail": "30 four-car trains (120 cars); rolling stock reported 100%",
+    "sourceIds": [
+     "lrt1-1"
+    ]
+   },
+   "segments": [
+    {
+     "id": "lrt1-p1",
+     "name": "Phase 1: Redemptorist-Aseana to Dr. Santos",
+     "note": "5 stations",
+     "status": "Operational",
+     "completion": {
+      "value": 100,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "targetLabel": "Opened",
+     "targetOpening": {
+      "text": "Nov 16, 2024",
+      "sourceIds": [
+       "lrt1-1",
+       "lrt1-4"
+      ]
+     }
+    },
+    {
+     "id": "lrt1-p2",
+     "name": "Phase 2: Las Piñas and Zapote",
+     "note": "No contractor appointed. Right-of-way under 70% (Feb 2026)",
+     "status": "Pre-construction",
+     "completion": {
+      "value": 0,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "targetOpening": {
+      "text": null,
+      "sourceIds": []
+     }
+    },
+    {
+     "id": "lrt1-p3",
+     "name": "Phase 3: to Niog",
+     "note": "Includes Talaba, added in 2025. Niog right-of-way 100% acquired",
+     "status": "Pre-construction",
+     "completion": {
+      "value": null,
+      "sourceIds": []
+     },
+     "targetOpening": {
+      "text": null,
+      "sourceIds": []
+     }
+    }
+   ],
+   "stations": [
+    {
+     "id": "lrt1-redemptorist",
+     "name": "Redemptorist-Aseana",
+     "city": "Parañaque",
+     "segmentId": "lrt1-p1",
+     "structure": "Elevated",
+     "packageId": "Package 1",
+     "contractor": "Bouygues (civil works) / Alstom (signalling)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.53028,
+     "lng": 120.99294,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w7",
+      "lrt1-4"
+     ],
+     "status": "Operational",
+     "completion": {
+      "value": 100,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "components": {
+      "civil": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "roofing": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "elevators": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "platformDoors": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "trackwork": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "lrt1-mia-road",
+     "name": "MIA Road",
+     "city": "Parañaque",
+     "segmentId": "lrt1-p1",
+     "structure": "Elevated",
+     "packageId": "Package 1",
+     "contractor": "Bouygues (civil works) / Alstom (signalling)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.51843,
+     "lng": 120.99299,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w7",
+      "lrt1-4"
+     ],
+     "status": "Operational",
+     "completion": {
+      "value": 100,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "components": {
+      "civil": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "roofing": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "elevators": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "platformDoors": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "trackwork": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "lrt1-pitx",
+     "name": "PITX",
+     "city": "Parañaque",
+     "segmentId": "lrt1-p1",
+     "structure": "Elevated",
+     "packageId": "Package 1",
+     "contractor": "Bouygues (civil works) / Alstom (signalling)",
+     "interchanges": [
+      "PITX bus terminal"
+     ],
+     "amenities": [],
+     "lat": 14.50848,
+     "lng": 120.99128,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w7",
+      "lrt1-4"
+     ],
+     "status": "Operational",
+     "completion": {
+      "value": 100,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "components": {
+      "civil": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "roofing": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "elevators": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "platformDoors": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "trackwork": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "lrt1-ninoy-aquino",
+     "name": "Ninoy Aquino Avenue",
+     "city": "Parañaque",
+     "segmentId": "lrt1-p1",
+     "structure": "Elevated",
+     "packageId": "Package 1",
+     "contractor": "Bouygues (civil works) / Alstom (signalling)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.49864,
+     "lng": 120.99436,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w7",
+      "lrt1-4"
+     ],
+     "status": "Operational",
+     "completion": {
+      "value": 100,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "components": {
+      "civil": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "roofing": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "elevators": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "platformDoors": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "trackwork": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "lrt1-dr-santos",
+     "name": "Dr. Santos",
+     "city": "Parañaque",
+     "segmentId": "lrt1-p1",
+     "structure": "Elevated",
+     "packageId": "Package 1",
+     "contractor": "Bouygues (civil works) / Alstom (signalling)",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.4853,
+     "lng": 120.98956,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w7",
+      "lrt1-4"
+     ],
+     "status": "Operational",
+     "completion": {
+      "value": 100,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "components": {
+      "civil": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "roofing": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "elevators": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "platformDoors": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      },
+      "trackwork": {
+       "status": "Completed",
+       "note": "Phase 1 reported 100% complete and in service",
+       "sourceIds": [
+        "lrt1-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "lrt1-las-pinas",
+     "name": "Las Piñas",
+     "city": "Las Piñas",
+     "segmentId": "lrt1-p2",
+     "structure": null,
+     "packageId": "Package 2",
+     "contractor": "None appointed",
+     "interchanges": [],
+     "amenities": [],
+     "lat": null,
+     "lng": null,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-2"
+     ],
+     "status": "Pre-construction",
+     "completion": {
+      "value": 0,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     },
+     "note": "Land donation agreement for the station site signed Sep 2026."
+    },
+    {
+     "id": "lrt1-zapote",
+     "name": "Zapote",
+     "city": "Bacoor, Cavite",
+     "segmentId": "lrt1-p2",
+     "structure": "At-Grade",
+     "packageId": "Package 2",
+     "contractor": "None appointed",
+     "interchanges": [],
+     "amenities": [],
+     "lat": 14.472026,
+     "lng": 120.96748,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w9"
+     ],
+     "status": "Pre-construction",
+     "completion": {
+      "value": 0,
+      "basis": "phase",
+      "asOf": "2026-08-31",
+      "sourceIds": [
+       "lrt1-1"
+      ]
+     }
+    },
+    {
+     "id": "lrt1-talaba",
+     "name": "Talaba",
+     "city": "Bacoor, Cavite",
+     "segmentId": "lrt1-p3",
+     "structure": null,
+     "packageId": null,
+     "contractor": null,
+     "interchanges": [],
+     "amenities": [],
+     "lat": null,
+     "lng": null,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5"
+     ],
+     "status": "Planned",
+     "note": "A ninth station announced Jun 16, 2025."
+    },
+    {
+     "id": "lrt1-niog",
+     "name": "Niog",
+     "city": "Bacoor, Cavite",
+     "segmentId": "lrt1-p3",
+     "structure": "Elevated",
+     "packageId": "Package 3",
+     "contractor": "None appointed",
+     "interchanges": [
+      "LRT-6 (proposed)"
+     ],
+     "amenities": [],
+     "lat": null,
+     "lng": null,
+     "coordApprox": true,
+     "sourceIds": [
+      "lrt1-w5",
+      "lrt1-w10",
+      "lrt1-8"
+     ],
+     "status": "Pre-construction",
+     "note": "Right-of-way reported 100% acquired (Feb 2026)."
+    }
+   ]
+  }
+ ],
+ "references": {
+  "nscr-1": {
+   "claim": "NSCR station list, contract packages, contractors, line structure",
+   "source": "Wikipedia: North-South Commuter Railway",
+   "date": "2026-12-09",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/North%E2%80%93South_Commuter_Railway"
+  },
+  "nscr-2": {
+   "claim": "NSCR station map positions and structure types (individual station articles)",
+   "source": "Wikipedia: NSCR station articles (example: Balagtas)",
+   "date": "2026-12-09",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/Balagtas_station"
+  },
+  "nscr-3": {
+   "claim": "Balagtas 98%; Guiguinto and Malolos about 93%; other Valenzuela to Malolos stations 65 to 70%; seven-station average above 80%; March or April 2028 target; track installation underway",
+   "source": "Daily Tribune",
+   "date": "2026-12-07",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/12/07/seven-bulacan-rail-stations-target-2028-operations"
+  },
+  "nscr-4": {
+   "claim": "Balagtas 98%; six other Valenzuela to Malolos stations 70 to 90%",
+   "source": "The Philippine Star",
+   "date": "2026-12-08",
+   "type": "News Article",
+   "url": "https://www.philstar.com/nation/2026/12/08/2575277/nscr-valenzuela-malolos-rail-stations-98-complete"
+  },
+  "nscr-5": {
+   "claim": "Valenzuela to Malolos to be completed Q1 2028",
+   "source": "Daily Tribune",
+   "date": "2026-11-16",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/11/16/dotr-eyes-completion-of-nscr"
+  },
+  "nscr-6": {
+   "claim": "Malanday depot and seven Valenzuela to Malolos stations \"nearly 90 percent\"",
+   "source": "Context.ph",
+   "date": "2026-11-29",
+   "type": "News Article",
+   "url": "https://context.ph/2026/11/29/fast-tracked-nscr-nears-completion-promising-25-minute-valenzuela-to-malolos-trips-by-2028/"
+  },
+  "nscr-7": {
+   "claim": "CP06 bidding opened: 8.063 km elevated section with Solis and Tutuban stations; bids due Feb 24, 2027",
+   "source": "Context.ph",
+   "date": "2026-11-26",
+   "type": "News Article",
+   "url": "https://context.ph/2026/11/26/dotr-opens-bidding-for-major-metro-manila-segment-of-nscr/"
+  },
+  "nscr-8": {
+   "claim": "Palace timeline: Dec 2027 Valenzuela to Malolos; Q4 2028 Malolos to Clark; Q4 2031 Clark to Solis and Alabang to Calamba; Q3 2033 full line",
+   "source": "Daily Tribune",
+   "date": "2026-09-17",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/09/17/palace-nscr-full-operations-delayed-by-one-year"
+  },
+  "nscr-9": {
+   "claim": "Third trainset turned over at Malanday depot; fourth has arrived; 13 sets in first order; seven expected by Sep 2027",
+   "source": "JICA Philippines",
+   "date": "2026-09-25",
+   "type": "Official Report",
+   "url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_NSCR_ThirdTrainsetTurnover.html"
+  },
+  "nscr-10": {
+   "claim": "Package N-04 87.34% as of Aug 2026; Clark airport underground station 73.29%",
+   "source": "Context.ph",
+   "date": "2026-09-30",
+   "type": "News Article",
+   "url": "https://context.ph/2026/09/30/nscr-on-track-to-partial-2027-opening/"
+  },
+  "nscr-11": {
+   "claim": "Clark underground station 73.29% (DOTr); 51 commuter and 7 airport express trainsets planned",
+   "source": "BusinessMirror",
+   "date": "2026-09-30",
+   "type": "News Article",
+   "url": "https://businessmirror.com.ph/2026/09/30/clark-underground-station-of-nscr-is-73-29-done-dotr/"
+  },
+  "nscr-14": {
+   "claim": "Malolos to Clark construction 70.06%; contractors by section; October 2028 partial opening",
+   "source": "The Manila Times",
+   "date": "2026-05-27",
+   "type": "News Article",
+   "url": "https://www.manilatimes.net/2026/05/27/regions/adb-eyes-north-south-rail-as-ph-banner-project/2351759"
+  },
+  "nscr-17": {
+   "claim": "4 of 19 South Commuter station sites cleared as of Dec 2025 (EDSA, Cabuyao, Santa Rosa, Banlic depot); package S-03B details",
+   "source": "Daily Tribune",
+   "date": "2026-03-07",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway"
+  },
+  "nscr-18": {
+   "claim": "First girder installed under package N-04; first rail welding at Mabalacat depot",
+   "source": "Daily Tribune",
+   "date": "2026-02-02",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/02/02/nscr-extension-advances-as-girders-rise-rail-welding-begins"
+  },
+  "nscr-23": {
+   "claim": "South Commuter: 54.6 km Blumentritt to Calamba, 18 stations",
+   "source": "Asian Development Bank",
+   "date": "",
+   "type": "Official Report",
+   "url": "https://www.adb.org/where-we-work/philippines/south-commuter-railway-project"
+  },
+  "mmsp-1": {
+   "claim": "About 60% overall project progress, 32% construction progress; Valenzuela to Quirino Highway and North Avenue to Tandang Sora tunnels complete; demo run by 2028",
+   "source": "The Manila Times",
+   "date": "2026-07-27",
+   "type": "News Article",
+   "url": "https://www.manilatimes.net/2026/07/27/news/national/metro-subway-demo-run-set-for-2028-dotr/2391680"
+  },
+  "mmsp-2": {
+   "claim": "\"Around 60 percent complete\" (DOTr); Tandang Sora station under construction",
+   "source": "The Philippine Star",
+   "date": "2026-07-27",
+   "type": "News Article",
+   "url": "https://www.philstar.com/nation/2026/07/27/2544983/metro-manila-subway-construction-60-percent-complete-dotr"
+  },
+  "mmsp-3": {
+   "claim": "NAIA Terminal 3 station groundbreaking; completion targeted Q3 2031; 30 eight-car trains",
+   "source": "The Philippine Star",
+   "date": "2026-09-17",
+   "type": "News Article",
+   "url": "https://philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station"
+  },
+  "mmsp-4": {
+   "claim": "Tunnel boring machine reached Quezon Avenue from North Avenue (package CP102)",
+   "source": "JICA Philippines",
+   "date": "2026-09-23",
+   "type": "Official Report",
+   "url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_MMSP_TunnelBreakthroughCP102.html"
+  },
+  "mmsp-6": {
+   "claim": "Package CP101 62% overall: tunnelling 71%, station construction 62%, depot buildings 27%; final tunnel boring machine launched",
+   "source": "The Tunnelling Journal",
+   "date": "2026-11-16",
+   "type": "Contractor/Drone Update",
+   "url": "https://tunnellingjournal.com/final-tbm-launched-for-metro-manila-cp101/"
+  },
+  "mmsp-8": {
+   "claim": "NAIA spur contract (CP109) awarded to Taisei-DMCI; CP108 the only package not yet awarded",
+   "source": "The Philippine Star",
+   "date": "2026-04-06",
+   "type": "News Article",
+   "url": "https://www.philstar.com/business/2026/04/06/2518877/dmci-bags-p16-billion-contract-build-naia-subway-line"
+  },
+  "mmsp-9": {
+   "claim": "Kalayaan and BGC groundbreaking; Shaw Boulevard excavation 40.77%; Ortigas demolition 88.15%",
+   "source": "The Philippine Star",
+   "date": "2026-02-14",
+   "type": "News Article",
+   "url": "https://www.philstar.com/headlines/2026/02/14/2507894/metro-manila-subway-project-moving-quickly-president-marcos"
+  },
+  "mmsp-10": {
+   "claim": "Demo run targeted Q1 2028, East Valenzuela to Quirino Highway; full operations 2032 or Q4 2031",
+   "source": "GMA Integrated News",
+   "date": "2026-01-24",
+   "type": "News Article",
+   "url": "https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/"
+  },
+  "mmsp-12": {
+   "claim": "Demo run Q1 2028; full operations 2031; 30 train sets",
+   "source": "Philippine News Agency via SunStar",
+   "date": "2026-03-27",
+   "type": "Official Report",
+   "url": "https://www.sunstar.com.ph/manila/metro-manila-subway-construction-on-track"
+  },
+  "mmsp-14": {
+   "claim": "Package CP105 (Kalayaan Avenue and BGC stations) awarded to Nishimatsu-DMCI",
+   "source": "The Philippine Star",
+   "date": "2025-11-21",
+   "type": "News Article",
+   "url": "https://www.philstar.com/nation/2025/11/21/2488884/taguig-subway-deal-awarded-dmci-partner"
+  },
+  "mmsp-15": {
+   "claim": "Diaphragm wall works started for the underground FTI station",
+   "source": "The Philippine Star",
+   "date": "2025-10-24",
+   "type": "News Article",
+   "url": "https://www.philstar.com/business/2025/10/24/2482005/first-balfour-leighton-asia-start-crucial-part-philippines-largest-railway-project"
+  },
+  "mmsp-18": {
+   "claim": "Subway station list, cities, transfers, map positions, contract packages and contractors",
+   "source": "Wikipedia: Metro Manila Subway",
+   "date": "2026-12-09",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/Metro_Manila_Subway"
+  },
+  "mrt7-1": {
+   "claim": "MRT-7 86.5% complete as of March 2026; 12 stations in Q2 2027; last two by 2028",
+   "source": "Gulf News",
+   "date": "2026-08-04",
+   "type": "News Article",
+   "url": "https://gulfnews.com/business/energy/manila-mrt-7-nears-finish-line-as-government-approves-changes-35-minute-commute-in-sight-instead-of-3-hrs-1.500630676"
+  },
+  "mrt7-5": {
+   "claim": "About 87% for the first 12 stations and around 95% for seven of them, counting from Tandang Sora (DOTr chief); all 14 stations kept; Tala and San Jose del Monte in 2028",
+   "source": "Daily Tribune",
+   "date": "2026-05-31",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/05/31/dotr-debunks-sjdm-station-removal-from-mrt-7-says-full-route-to-be-finished-in-2028"
+  },
+  "mrt7-6": {
+   "claim": "DOTr commits to 12 stations operating by Q2 2027; Tala and San Jose del Monte in 2028",
+   "source": "GMA News",
+   "date": "2026-09-03",
+   "type": "News Article",
+   "url": "https://www.gmanetwork.com/news/topstories/metro/1000982/dotr-commits-to-have-12-mrt-7-stations-operational-by-q2-2027/story/"
+  },
+  "mrt7-8": {
+   "claim": "12 of 14 stations by Q2 2027; Tala and San Jose del Monte delayed to 2028 by right-of-way issues",
+   "source": "DZRH",
+   "date": "2026-07-23",
+   "type": "News Article",
+   "url": "https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr"
+  },
+  "mrt7-12": {
+   "claim": "Train test run on Commonwealth Avenue on Apr 27, 2026",
+   "source": "Daily Tribune",
+   "date": "2026-04-28",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/amp/story/2026/04/28/mrt7-train-2"
+  },
+  "mrt7-13": {
+   "claim": "Fleet of 36 train sets (108 cars); 22 km; 14 stations",
+   "source": "SMC Infrastructure",
+   "date": "",
+   "type": "Official Report",
+   "url": "https://smcinfrastructure.com.ph/our-businesses/railways/mass-rail-transit-7-mrt7"
+  },
+  "mrt7-14": {
+   "claim": "DOTr: MRT-7 is 89% complete",
+   "source": "BusinessWorld",
+   "date": "2026-07-28",
+   "type": "News Article",
+   "url": "https://bworldonline.com/economy/2026/07/28/766521/nscr-mrt-7-on-track-to-start-some-operations-by-2027-dotr/"
+  },
+  "mrt7-15": {
+   "claim": "San Miguel: MRT-7 overall completion 84.42%, civil works and site development ongoing (Q2 2026 earnings call, Aug 17, 2026)",
+   "source": "San Miguel Corporation earnings call transcript (StockAnalysis)",
+   "date": "2026-08-17",
+   "type": "Official Report",
+   "url": "https://stockanalysis.com/quote/pse/SMC/transcripts/686853-q2-2026/"
+  },
+  "mrt7-16": {
+   "claim": "Batasan station almost complete at a DOTr inspection; gates, ticket counters and platforms ready",
+   "source": "Top Gear Philippines",
+   "date": "2025-06-13",
+   "type": "News Article",
+   "url": "https://www.topgear.com.ph/news/motoring-news/mrt-7-to-open-by-2027-a6888-20250613"
+  },
+  "mrt7-17": {
+   "claim": "Common Station 67.98% complete as of February 2026; MRT-7 85.44% as of February 2026",
+   "source": "Philippine Daily Inquirer",
+   "date": "2026-04-11",
+   "type": "News Article",
+   "url": "https://business.inquirer.net/584590/lrmc-set-to-take-over-common-station-project"
+  },
+  "mrt7-18": {
+   "claim": "Common station partial operations targeted for Q1 2028; full completion 2030",
+   "source": "Manila Bulletin",
+   "date": "2026-07-30",
+   "type": "News Article",
+   "url": "https://mb.com.ph/2026/07/30/after-years-of-delays-common-station-gets-new-partial-2028-opening-target"
+  },
+  "mrt7-19": {
+   "claim": "Sacred Heart station still under construction on Jul 28, 2026 (photo report)",
+   "source": "Daily Tribune",
+   "date": "2026-07-28",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2026/07/28/mrt-7-sacred-heart-station"
+  },
+  "mrt7-20": {
+   "claim": "DOTr: civil works for Tala and San Jose del Monte stations to start in 2026 and finish by Q4 2028",
+   "source": "Daily Tribune",
+   "date": "2025-08-26",
+   "type": "News Article",
+   "url": "https://tribune.net.ph/2025/08/25/final-mrt-7-stops-set"
+  },
+  "mrt7-21": {
+   "claim": "San Miguel has completed 82.1% of MRT-7; rolling stock 89.91%, civil works 80.84%",
+   "source": "The Philippine Star",
+   "date": "2026-03-06",
+   "type": "News Article",
+   "url": "https://www.philstar.com/business/2026/03/06/2512268/mrt-7-pins-location-bus-terminal-link"
+  },
+  "mrt7-w1": {
+   "claim": "MRT-7 station list, structure types, cities; 35 train sets delivered as of Mar 4, 2025",
+   "source": "Wikipedia: MRT Line 7 (Metro Manila)",
+   "date": "2026-12-11",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/MRT_Line_7_(Metro_Manila)"
+  },
+  "mrt7-w4": {
+   "claim": "MRT-7 station map positions (individual station articles)",
+   "source": "Wikipedia: station articles",
+   "date": "2026-12-15",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/List_of_Manila_LRT_and_MRT_stations"
+  },
+  "lrt1-1": {
+   "claim": "LRT-1 Cavite Extension overall 74.74%; Phase 1 100%; Phase 2 0.00%; rolling stock 100%; depot 100%; right-of-way 96.68%; no contractor yet for Packages 2 and 3",
+   "source": "LRTA: Status Report of Key Projects as of Aug 31, 2026",
+   "date": "2026-08-31",
+   "type": "Official Report",
+   "url": "https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf"
+  },
+  "lrt1-2": {
+   "claim": "Land donation agreement signed for the Las Piñas station site",
+   "source": "LRTA",
+   "date": "2026-09-14",
+   "type": "Official Report",
+   "url": "https://www.lrta.gov.ph/lrta-villar-group-sign-moa-for-right-of-way-donation-for-lrt-1-las-pinas-station/"
+  },
+  "lrt1-4": {
+   "claim": "LRTA commits to finish the whole extension before 2028; five Phase 1 stations operating; Las Piñas, Zapote and Niog pending",
+   "source": "GMA News",
+   "date": "2026-09-10",
+   "type": "News Article",
+   "url": "https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/"
+  },
+  "lrt1-7": {
+   "claim": "DOTr to Congress: Phase 2 construction to start before the end of 2026",
+   "source": "Manila Bulletin",
+   "date": "2026-09-03",
+   "type": "News Article",
+   "url": "https://mb.com.ph/2026/09/03/cavite-leg-of-lrt-1-extension-to-break-ground-before-years-end-lopez-assures-solons"
+  },
+  "lrt1-8": {
+   "claim": "Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%",
+   "source": "The Manila Times via Newswav",
+   "date": "2026-02-26",
+   "type": "News Article",
+   "url": "https://newswav.com/article/lrt-line-1-cavite-extension-right-of-way-almost-complete-A2602_rvWszr"
+  },
+  "lrt1-w5": {
+   "claim": "Extension station order; Talaba station announced Jun 16, 2025; contractors; 2031 listed for Phases 2 and 3",
+   "source": "Wikipedia: LRT Line 1 (Metro Manila)",
+   "date": "2026-12-12",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/LRT_Line_1_(Metro_Manila)"
+  },
+  "lrt1-w7": {
+   "claim": "Phase 1 stations: elevated, opened Nov 16, 2024, map positions",
+   "source": "Wikipedia: station articles",
+   "date": "2026-11-10",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/Dr._Santos_station"
+  },
+  "lrt1-w9": {
+   "claim": "Zapote station: at-grade, in Bacoor, at the satellite depot; map position",
+   "source": "Wikipedia: Zapote station",
+   "date": "2026-08-23",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/Zapote_station"
+  },
+  "lrt1-w10": {
+   "claim": "Niog station: elevated, Aguinaldo Highway at Niog Road; LRT-6 transfer proposed",
+   "source": "Wikipedia: Niog station",
+   "date": "2026-08-23",
+   "type": "Reference",
+   "url": "https://en.wikipedia.org/wiki/Niog_station"
+  }
+ }
+};
+
+/* =====================================================================
+   UI code. It reads only from RAILWAY_DATA above. Nothing below holds
+   railway facts, so a weekly update is a paste of the data block alone.
+   ===================================================================== */
+(function(){
+'use strict';
+var D = RAILWAY_DATA;
+// Street-map background. Loads only where the host allows remote images (a normal website).
+// For heavy public traffic, swap this for a tile provider with a usage plan.
+var TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+var TILE_ATTR = '&copy; OpenStreetMap contributors';
+
+var COMPONENTS = [
+  ['civil','Civil & structural works'],
+  ['roofing','Roofing / canopy'],
+  ['elevators','Elevators & escalators'],
+  ['platformDoors','Platform railings / screen doors'],
+  ['trackwork','Trackwork & signalling']
+];
+var BANDS = [['pre','0%, pre-construction'],['early','1 to 49%, early works'],['mid','50 to 89%, structure and fit-out'],['done','90 to 100%, complete'],['shared mid','Ring: figure shared by a group of stations'],['na','No public figure']];
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtDate(d){
+  if(!d) return '';
+  var m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d);
+  if(!m) return d;
+  if(!m[2]) return m[1];
+  var mon=MONTHS[+m[2]-1];
+  return m[3] ? mon+' '+(+m[3])+', '+m[1] : mon+' '+m[1];
+}
+function hasSrc(o){return !!(o && o.sourceIds && o.sourceIds.length);}
+// A figure counts only if it carries a number AND a source. Otherwise it is Unreported.
+// For a range, the lower bound sets the colour band; the text shows the range as published.
+function pct(o){ if(!o||!hasSrc(o)) return null; if(typeof o.value==='number') return o.value; if(o.range) return o.range[0]; return null; }
+function ptxt(o){
+  if(!o||!hasSrc(o)) return 'Unreported';
+  if(typeof o.value==='number') return (o.approx?'~':'')+(Math.round(o.value*100)/100)+'%';
+  if(o.range) return o.range[0]+' to '+o.range[1]+'%';
+  return 'Unreported';
+}
+function asOfTxt(o){ return (o&&o.asOf) ? (o.asOfBasis==='reported'?'reported ':'as of ')+fmtDate(o.asOf) : ''; }
+var BASIS={station:'Station completion',package:'Figure is for the whole contract package, not this station alone',group:'Figure is for a group of stations, not this station alone',phase:'Figure is for the whole phase, not this station alone'};
+function pctText(v){return v==null ? 'Unreported' : (Math.round(v*100)/100)+'%';}
+function band(v){ if(v==null) return 'na'; if(v>=90) return 'done'; if(v>=50) return 'mid'; if(v>0) return 'early'; return 'pre'; }
+function shared(s){ var c=s&&s.completion; return pct(c)!=null&&(c.basis==='group'||c.basis==='package'); }
+function text(o){return (o && o.text && hasSrc(o)) ? o.text : null;}
+function statusClass(s){
+  s=(s||'').toLowerCase();
+  if(/partial/.test(s)) return 's-partial';
+  if(/operational|open|completed/.test(s)) return 's-op';
+  if(/delay|stalled|suspend|hold/.test(s)) return 's-delay';
+  if(/pre|procure|planned|proposed|pending|not yet|not started/.test(s)) return 's-pre';
+  if(/early/.test(s)) return 's-delay';
+  return 's-uc';
+}
+function srcLinks(o){
+  if(!hasSrc(o)) return '';
+  var known=o.sourceIds.filter(function(id){return D.references[id];});
+  // Several sources collapse into one link that opens them in the sources drawer.
+  if(known.length>1) return '<button type="button" class="srcbtn" data-src="'+esc(known.join(','))+'">'+known.length+' sources</button>';
+  return '<span class="src">Source: '+o.sourceIds.map(function(id){
+    var r=D.references[id]; if(!r) return '';
+    return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.source)+(r.date?' ('+esc(fmtDate(r.date))+')':'')+'</a>';
+  }).filter(Boolean).join(', ')+'</span>';
+}
+function barHTML(v,cls){
+  if(v==null) return '<div class="bar na '+(cls||'')+'" role="img" aria-label="Completion unreported"></div>';
+  return '<div class="bar '+(cls||'')+'" role="img" aria-label="'+pctText(v)+' complete"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:var(--b-'+band(v)+')"></i></div>';
+}
+function lineById(id){for(var i=0;i<D.lines.length;i++) if(D.lines[i].id===id) return D.lines[i]; return null;}
+function segName(line,id){var s=(line.segments||[]).filter(function(x){return x.id===id;})[0]; return s?s.name:'';}
+function counts(line){
+  var c={pre:0,early:0,mid:0,done:0,na:0};
+  line.stations.forEach(function(s){c[band(pct(s.completion))]++;});
+  return c;
+}
+function collectIds(o,out){
+  if(!o||typeof o!=='object') return out;
+  if(Array.isArray(o)){o.forEach(function(x){collectIds(x,out);});return out;}
+  Object.keys(o).forEach(function(k){
+    if(k==='sourceIds'&&Array.isArray(o[k])) o[k].forEach(function(id){out[id]=1;});
+    else collectIds(o[k],out);
+  });
+  return out;
+}
+
+/* ---------- Dashboard ---------- */
+// One dot per station, grouped by segment. Selecting a dot opens that station in the line view.
+var pendingStation=null;
+// The card's headline figure. With no whole-line figure, lead with the newest segment figure and say so.
+function bigHTML(L){
+  var v=pct(L.completion);
+  if(v!=null) return '<div class="big"><div class="v num">'+ptxt(L.completion)+'</div>'+
+    '<div class="s">overall completion<br>'+esc(asOfTxt(L.completion))+'</div>'+
+    (L.completion.note?'<div class="s">'+esc(L.completion.note)+'</div>':'')+'<div>'+srcLinks(L.completion)+'</div></div>';
+  var best=null;
+  (L.segments||[]).forEach(function(S){ if(pct(S.completion)!=null&&(!best||String(S.completion.asOf||'')>String(best.completion.asOf||''))) best=S; });
+  if(!best) return '<div class="big"><div class="v num na">Unreported</div><div class="s">overall completion</div></div>';
+  return '<div class="big"><div class="v num part">'+ptxt(best.completion)+'</div>'+
+    '<div class="s">'+esc(best.name)+' only'+(best.completion.asOf?'<br>'+esc(asOfTxt(best.completion)):'')+'</div>'+
+    '<div class="s">Whole line: Unreported</div><div>'+srcLinks(best.completion)+'</div></div>';
+}
+function stripHTML(L){
+  var first=L.stations[0], lastS=L.stations[L.stations.length-1];
+  var def=esc(first.name)+' to '+esc(lastS.name)+', '+L.stations.length+' stations. Select a dot to open a station.';
+  var h='<div class="rt-wrap"><div class="rt-track" style="min-width:'+(L.stations.length*26)+'px">';
+  (L.segments||[]).forEach(function(S){
+    var sts=L.stations.filter(function(s){return s.segmentId===S.id;}); if(!sts.length) return;
+    h+='<div class="rt-seg" style="flex:'+sts.length+' 1 0"><div class="rt-dots">'+sts.map(function(s){
+      var cap=esc(s.name)+', '+ptxt(s.completion);
+      return '<button type="button" class="rt-st '+band(pct(s.completion))+(shared(s)?' shared':'')+'" data-line="'+esc(L.id)+'" data-st="'+esc(s.id)+'" data-cap="'+cap+'" aria-label="'+cap+'"><i></i></button>';
+    }).join('')+'</div><div class="rt-lab"><b>'+esc(S.name)+'</b>'+ptxt(S.completion)+', '+sts.length+' station'+(sts.length>1?'s':'')+'</div></div>';
+  });
+  return h+'</div></div><p class="rt-cap" aria-live="polite" data-default="'+def+'">'+def+'</p>';
+}
+function wireStrips(){
+  $('app').querySelectorAll('.rt-st').forEach(function(b){
+    var cap=b.closest('.card').querySelector('.rt-cap');
+    function show(){ cap.innerHTML='<b>'+esc(b.getAttribute('data-cap'))+'</b>'; }
+    function hide(){ cap.textContent=cap.getAttribute('data-default'); }
+    b.addEventListener('mouseenter',show); b.addEventListener('focus',show);
+    b.addEventListener('mouseleave',hide); b.addEventListener('blur',hide);
+    b.addEventListener('click',function(){ pendingStation=b.getAttribute('data-st'); location.hash=b.getAttribute('data-line'); });
+  });
+}
+function renderDashboard(){
+  var h='<section class="hero"><div class="wrap"><h1>How far along are our new railways?</h1>'+
+    '<p>Construction progress for four railway lines, station by station. Every figure links to the public report or news article it came from.</p></div></section>'+
+    '<main><div class="wrap"><div class="cards">';
+  D.lines.forEach(function(L){
+    var v=pct(L.completion), c=counts(L);
+    h+='<article class="card"><div class="card-head"><div class="card-title">'+
+      '<h2>'+esc(L.name)+' <span class="abbr">'+esc(L.shortName)+'</span></h2>'+
+      '<div><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span></div>'+
+      (L.summary?'<p>'+esc(L.summary)+'</p>':'')+'</div>'+
+      bigHTML(L)+'</div>'+
+      barHTML(v,'lead')+stripHTML(L);
+    h+='<div class="segs">';
+    (L.segments||[]).forEach(function(S){
+      var sv=pct(S.completion), t=text(S.targetOpening);
+      h+='<div class="seg"><div class="n">'+esc(S.name)+(S.note?'<small>'+esc(S.note)+'</small>':'')+'</div>'+
+        '<span class="pill '+statusClass(S.status)+'">'+esc(S.status||'Unreported')+'</span>'+
+        '<div class="p"><span class="num '+(sv==null?'unrep':'')+'">'+ptxt(S.completion)+(sv!=null&&S.completion.asOf?' <span class="src">'+esc(asOfTxt(S.completion))+'</span>':'')+'</span>'+barHTML(sv)+'</div>'+
+        '<div class="t"><b>'+esc(S.targetLabel||'Target opening')+'</b>'+(t?esc(t):'<span class="unrep">Unreported</span>')+'</div></div>';
+    });
+    h+='</div><div class="card-foot">'+
+      '<div class="kv"><b>Partial opening</b>'+(text(L.targetPartial)?'<strong>'+esc(text(L.targetPartial))+'</strong>':'<span class="unrep">Unreported</span>')+'</div>'+
+      '<div class="kv"><b>Full opening</b>'+(text(L.targetFull)?'<strong>'+esc(text(L.targetFull))+'</strong>':'<span class="unrep">Unreported</span>')+'</div>'+
+      '<div class="kv"><b>'+L.stations.length+' stations</b><span class="counts">'+
+        ['done','mid','early','pre','na'].filter(function(b){return c[b];}).map(function(b){return '<span><i class="dot '+b+'"></i>'+c[b]+'</span>';}).join('')+'</span></div>'+
+      '<a class="btn primary" href="#'+esc(L.id)+'">View line and stations</a></div></article>';
+  });
+  h+='</div><div class="legend" style="border:0;padding:36px 0 0">'+BANDS.map(function(b){return '<span><i class="dot '+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'</div></div></main>';
+  $('app').innerHTML=h;
+  wireStrips();
+}
+
+/* ---------- Line view ---------- */
+var map=null, markers={}, currentLine=null, currentStation=null;
+function renderLine(L){
+  currentLine=L;
+  var v=pct(L.completion);
+  var h='<main><div class="wrap"><nav class="tabs" aria-label="Railway lines"><a class="tab" href="#">Back to dashboard</a>'+
+    D.lines.map(function(x){return '<a class="tab" href="#'+esc(x.id)+'"'+(x.id===L.id?' aria-current="page"':'')+'>'+esc(x.shortName)+'</a>';}).join('')+'</nav>'+
+    '<div class="lv-head"><h2>'+esc(L.name)+'</h2><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span></div>'+
+    '<div class="summary">'+
+      '<div><div class="k">Overall completion</div><div class="v num">'+ptxt(L.completion)+'</div>'+(v!=null?'<div class="src">'+esc(asOfTxt(L.completion))+(L.completion.note?'. '+esc(L.completion.note):'')+'</div>'+srcLinks(L.completion):'')+'</div>'+
+      '<div><div class="k">Partial opening target</div><div class="v sm">'+(text(L.targetPartial)?esc(text(L.targetPartial)):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.targetPartial)+'</div>'+
+      '<div><div class="k">Full opening target</div><div class="v sm">'+(text(L.targetFull)?esc(text(L.targetFull)):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.targetFull)+'</div>'+
+      '<div><div class="k">Trains</div><div class="v sm">'+(L.rollingStock&&hasSrc(L.rollingStock)?esc(L.rollingStock.status):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.rollingStock)+'</div>'+
+      '<div><div class="k">Tracker last updated</div><div class="v sm">'+esc(fmtDate(D.meta.lastUpdated))+'</div></div>'+
+    '</div>'+
+    (L.note?'<p class="callout" style="margin-bottom:32px">'+esc(L.note)+'</p>':'')+
+    '<div class="grid"><section class="panel"><h3>Route map <span class="src">Select a station for details</span></h3>'+
+      '<div id="mapnote" class="mapnote" hidden>Showing the route only. The street-map background loads once the tracker runs on its own website.</div>'+
+      (function(){var n=L.stations.filter(function(s){return typeof s.lat!=='number';}).length;
+        return n?'<div class="mapnote plain">'+n+' station'+(n>1?'s have':' has')+' no published map position and appear'+(n>1?'':'s')+' in the list only.</div>':'';})()+
+      '<div id="map" role="application" aria-label="Route map of '+esc(L.name)+'"></div>'+
+      '<div class="legend">'+BANDS.map(function(b){return '<span><i class="dot '+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span>Route lines are drawn straight between stations.</span></div></section>'+
+    '<section class="panel"><h3>Stations <span class="src">'+L.stations.length+' in route order</span></h3><div class="slist">';
+  var last=null;
+  L.stations.forEach(function(s){
+    if(s.segmentId!==last){ last=s.segmentId; var n=segName(L,s.segmentId); if(n) h+='<div class="sgroup">'+esc(n)+'</div>'; }
+    var sv=pct(s.completion);
+    h+='<button type="button" class="srow" data-st="'+esc(s.id)+'"><i class="dot '+band(sv)+(shared(s)?' shared':'')+'"></i><span class="nm">'+esc(s.name)+'<small>'+esc(s.city||'')+'</small></span><span class="badge num '+band(sv)+(shared(s)?' shared':'')+'">'+ptxt(s.completion)+'</span></button>';
+  });
+  h+='</div></section></div></div></main>';
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('.srow').forEach(function(b){b.addEventListener('click',function(){openStation(b.getAttribute('data-st'),b);});});
+  drawMap(L);
+}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function drawMap(L){
+  if(map){map.remove();map=null;} markers={};
+  if(!window.L){ $('map').innerHTML='<p style="padding:16px">The map could not load. Use the station list.</p>'; return; }
+  var LF=window.L;
+  // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
+  map=LF.map('map',{scrollWheelZoom:false,attributionControl:true,dragging:!LF.Browser.mobile});
+  map.attributionControl.setPrefix(false);
+  var byId={}; L.stations.forEach(function(s){byId[s.id]=s;});
+  var located=L.stations.filter(function(s){return typeof s.lat==='number'&&typeof s.lng==='number';});
+  var paths=(L.alignments&&L.alignments.length)?L.alignments:[L.stations.map(function(s){return s.id;})];
+  paths.forEach(function(ids){
+    var pts=ids.map(function(id){return byId[id];}).filter(function(s){return s&&typeof s.lat==='number';}).map(function(s){return [s.lat,s.lng];});
+    if(pts.length>1){
+      LF.polyline(pts,{color:css('--surface'),weight:9,opacity:1}).addTo(map);
+      LF.polyline(pts,{color:css('--ink-2'),weight:4,opacity:.9}).addTo(map);
+    }
+  });
+  located.forEach(function(s){
+    var v=pct(s.completion), b=band(v), col=css('--b-'+b);
+    var m=LF.circleMarker([s.lat,s.lng],shared(s)?{radius:8,weight:5,color:col,fillColor:css('--surface'),fillOpacity:1}:{radius:9,weight:b==='na'?2.5:2,color:b==='na'?col:css('--surface'),fillColor:b==='na'?css('--surface'):col,fillOpacity:1});
+    m.bindTooltip(esc(s.name)+': '+ptxt(s.completion),{direction:'top',offset:[0,-8]});
+    m.on('click',function(){openStation(s.id);});
+    m.addTo(map); markers[s.id]=m;
+  });
+  if(located.length) map.fitBounds(LF.latLngBounds(located.map(function(s){return [s.lat,s.lng];})).pad(0.12));
+  else map.setView([14.6,121.0],10);
+  // Probe one tile: if the host blocks remote images, keep the plain route drawing.
+  var probe=new Image();
+  probe.onload=function(){ if(map&&currentLine===L){ LF.tileLayer(TILE_URL,{maxZoom:19,attribution:TILE_ATTR}).addTo(map).bringToBack(); } };
+  probe.onerror=function(){ var n=$('mapnote'); if(n) n.hidden=false; if(map&&currentLine===L) addLabels(L,LF); };
+  probe.src=TILE_URL.replace('{z}','10').replace('{x}','855').replace('{y}','472');
+}
+function addLabels(L,LF){
+  // Without a street map, label a spread of stations so the route still reads.
+  var located=L.stations.filter(function(s){return typeof s.lat==='number';});
+  var step=Math.max(1,Math.ceil(located.length/9));
+  located.forEach(function(s,i){
+    if(i%step===0||i===located.length-1){
+      LF.tooltip({permanent:true,direction:'right',offset:[10,0],className:'lbl'}).setLatLng([s.lat,s.lng]).setContent(esc(s.name)).addTo(map);
+    }
+  });
+}
+
+/* ---------- Station inspector ---------- */
+function compValue(c){
+  if(c&&hasSrc(c)){
+    if(typeof c.value==='number') return {t:(Math.round(c.value*100)/100)+'%',u:false};
+    if(c.status) return {t:c.status,u:false};
+    if(c.ongoing) return {t:'Exact % Unreported',u:true};
+  }
+  return {t:'Unreported',u:true};
+}
+var lastFocus=null;
+function openStation(id,from){
+  var L=currentLine; if(!L) return;
+  var s=L.stations.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  currentStation=id; lastFocus=from||document.activeElement;
+  document.querySelectorAll('.srow').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-st')===id);});
+  var v=pct(s.completion), comps=s.components||{};
+  var ids=collectIds(s,{}); collectIds(L.rollingStock,ids);
+  var basis=s.completion&&s.completion.basis;
+  var h='<div class="d-head"><div><h3 id="insName">'+esc(s.name)+'</h3><p>'+esc(s.city||'City unreported')+', '+esc(L.shortName)+(segName(L,s.segmentId)?', '+esc(segName(L,s.segmentId)):'')+'</p></div>'+
+    '<button class="x" type="button" aria-label="Close station details" data-close>×</button></div><div class="d-body">'+
+    '<div><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="badge num '+band(v)+(shared(s)?' shared':'')+'" style="font-size:20px;padding:4px 12px">'+ptxt(s.completion)+'</span>'+
+      '<span class="kv">'+(v!=null?(BASIS[basis]||BASIS.station)+(s.completion.asOf?', '+esc(asOfTxt(s.completion)):''):'No public completion figure for this station')+'</span></div>'+
+      (v!=null&&s.completion.note?'<p class="kv" style="margin-top:14px">'+esc(s.completion.note)+'</p>':'')+
+      (s.status?'<p style="margin-top:14px"><span class="pill '+statusClass(s.status)+'">'+esc(s.status)+'</span></p>':'')+
+      (s.note?'<p class="kv" style="margin-top:14px">'+esc(s.note)+'</p>':'')+'</div>'+
+    '<div class="facts">'+
+      '<div class="kv"><b>Contract package</b>'+(s.packageId?'<strong>'+esc(s.packageId)+'</strong>':'<span class="unrep">Unreported</span>')+'</div>'+
+      '<div class="kv"><b>Contractor</b>'+(s.contractor?'<strong>'+esc(s.contractor)+'</strong>':'<span class="unrep">Unreported</span>')+'</div></div>'+
+    '<div><h4>Planned station features</h4><div class="tags">'+
+      '<span class="tag">'+esc(s.structure||'Structure type unreported')+'</span>'+
+      (s.interchanges||[]).map(function(x){return '<span class="tag x-int">Transfer: '+esc(x)+'</span>';}).join('')+
+      (s.amenities||[]).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join('')+
+      '</div>'+(!(s.amenities||[]).length?'<p class="src" style="margin-top:12px">Commuter amenities are unreported.</p>':'')+'</div>'+
+    '<div><h4>Component progress</h4><ul class="check">'+
+      COMPONENTS.map(function(c){var cv=compValue(comps[c[0]]);
+        return '<li><span class="c-n">'+c[1]+(comps[c[0]]&&comps[c[0]].note?'<small>'+esc(comps[c[0]].note)+'</small>':'')+'</span><span class="c-v '+(cv.u?'u':'')+'">'+esc(cv.t)+'</span></li>';}).join('')+
+      (function(){var r=L.rollingStock, ok=r&&hasSrc(r);
+        return '<li><span class="c-n">Rolling stock / trainset delivery<small>For the whole line'+(ok&&r.detail?'. '+esc(r.detail):'')+'</small></span><span class="c-v '+(ok?'':'u')+'">'+(ok?esc(r.status):'Unreported')+'</span></li>';})()+
+      '</ul></div>'+
+    '<div><h4>Sources for this station</h4>'+refListHTML(Object.keys(ids))+'</div>'+
+    (s.coordApprox!==false?'<p class="src">Map position is approximate.</p>':'')+
+    '</div>';
+  openDrawer('inspector',h);
+  if(map&&markers[id]) map.panTo(markers[id].getLatLng());
+  // Bring the station's row into view inside the list.
+  var row=document.querySelector('.srow.on'), sl=row&&row.closest('.slist');
+  if(sl&&sl.scrollHeight>sl.clientHeight) sl.scrollTop+=row.getBoundingClientRect().top-sl.getBoundingClientRect().top-sl.clientHeight/2;
+}
+function refListHTML(ids){
+  ids=ids.filter(function(id){return D.references[id];});
+  if(!ids.length) return '<p class="unrep">No public source found yet for this station.</p>';
+  return '<ul class="reflist">'+ids.map(function(id){var r=D.references[id];
+    return '<li><div class="rc">'+esc(r.claim)+'</div><div class="rm"><span>'+esc(r.source)+'</span><span>'+esc(fmtDate(r.date)||'Date unreported')+'</span><span class="vt">'+esc(r.type)+'</span></div><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a></li>';}).join('')+'</ul>';
+}
+
+/* ---------- References drawer ---------- */
+var refFilter='all';
+function openRefs(){
+  lastFocus=document.activeElement;
+  var usage={}; D.lines.forEach(function(L){usage[L.id]=collectIds(L,{});});
+  var all=Object.keys(D.references);
+  var ids=refFilter==='all'?all:all.filter(function(id){return usage[refFilter]&&usage[refFilter][id];});
+  ids.sort(function(a,b){return String(D.references[b].date||'').localeCompare(String(D.references[a].date||''));});
+  var h='<div class="d-head"><div><h3 id="refsTitle">Sources</h3><p>'+all.length+' citations. Newest first.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div>'+
+    '<div class="d-body"><div class="filters"><label for="refLine" class="kv"><b>Show</b></label><select id="refLine"><option value="all">All lines</option>'+
+    D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(refFilter===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
+    '<span class="src">'+ids.length+' shown</span></div>'+refListHTML(ids)+'</div>';
+  openDrawer('refs',h);
+  $('refLine').addEventListener('change',function(e){refFilter=e.target.value;openRefs();});
+}
+
+/* ---------- Drawer plumbing ---------- */
+function openDrawer(id,html){
+  ['inspector','refs'].forEach(function(d){ if(d!==id) $(d).classList.remove('on'); });
+  var el=$(id); el.innerHTML=html; el.classList.add('on'); $('scrim').classList.add('on');
+  el.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeDrawers);});
+  document.body.classList.add('locked');
+  el.focus();
+}
+function closeDrawers(){
+  ['inspector','refs'].forEach(function(d){$(d).classList.remove('on');});
+  $('scrim').classList.remove('on'); document.body.classList.remove('locked'); currentStation=null;
+  document.querySelectorAll('.srow.on').forEach(function(b){b.classList.remove('on');});
+  if(lastFocus&&lastFocus.focus&&document.contains(lastFocus)) lastFocus.focus();
+}
+$('scrim').addEventListener('click',closeDrawers);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') return closeDrawers();
+  if(e.key!=='Tab') return;
+  // Keep Tab inside the open drawer.
+  var d=document.querySelector('.drawer.on'); if(!d) return;
+  var f=[].slice.call(d.querySelectorAll('a[href],button,select,[tabindex="0"]')); if(!f.length) return;
+  var a=document.activeElement, first=f[0], last=f[f.length-1];
+  if(!d.contains(a)||a===d){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+  else if(e.shiftKey&&a===first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey&&a===last){ e.preventDefault(); first.focus(); }
+});
+$('openRefs').addEventListener('click',openRefs);
+// "N sources" links open just those sources.
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-src]'); if(!b) return;
+  lastFocus=b;
+  var ids=b.getAttribute('data-src').split(',');
+  openDrawer('refs','<div class="d-head"><div><h3 id="refsTitle">Sources for this figure</h3><p>'+ids.length+' sources.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div><div class="d-body">'+refListHTML(ids)+'</div>');
+});
+
+/* ---------- Routing: #nscr, #mmsp ... ; no hash = dashboard ---------- */
+function route(){
+  closeDrawers();
+  var L=lineById((location.hash||'').replace('#',''));
+  if(map){map.remove();map=null;}
+  if(L){ renderLine(L); if(pendingStation){ var ps=pendingStation; pendingStation=null; openStation(ps); } } else { currentLine=null; renderDashboard(); }
+  window.scrollTo(0,0);
+}
+$('updated').textContent='Last updated '+fmtDate(D.meta.lastUpdated);
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>

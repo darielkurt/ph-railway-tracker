@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philippine Railway Progress Tracker</title>
+<meta name="claude:search" content="A public tracker of Philippine railway construction: North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. The landing dashboard shows each line's status, segments and target opening dates; each line has a route map with stations coloured by completion and a station inspector with a component checklist. Every figure links to its source, and anything without a public source reads Unreported.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Layout idea: civic portal. Navy masthead, white work surface, one card per line on the dashboard;
+   line view = map + station list, inspector slides in from the right (bottom sheet on phones). */
+:root{
+  --navy:#08286e; --accent:#0b4fd9; --accent-ink:#ffffff;
+  --bg:#f3f6fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
+  --ink:#0c1b33; --ink-2:#44526b; --ink-3:#5a6780;
+  --b-pre:#8a94a6; --b-early:#c97a00; --b-mid:#0b4fd9; --b-done:#178048; --b-na:#8a94a6;
+  --warn-bg:#fff4dc; --warn-ink:#7a4b00;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px; --shadow:0 1px 2px rgba(12,27,51,.06),0 4px 14px rgba(12,27,51,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --navy:#061a47; --accent:#6f9bff; --accent-ink:#06122e;
+    --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
+    --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
+    --b-pre:#8a94a6; --b-early:#f0a93a; --b-mid:#6f9bff; --b-done:#44c080; --b-na:#8a94a6;
+    --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --navy:#061a47; --accent:#6f9bff; --accent-ink:#06122e;
+  --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
+  --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
+  --b-pre:#8a94a6; --b-early:#f0a93a; --b-mid:#6f9bff; --b-done:#44c080; --b-na:#8a94a6;
+  --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead */
+.strip{background:var(--navy);color:#fff;font-size:13px}
+.strip .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.strip b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
+.brand svg{flex:none}
+.brand strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.brand span{display:block;font-size:12px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.updated{font-size:13px;color:var(--ink-2)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn,.tab,.x{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active,.tab:active,.x:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}.srow:hover{background:var(--surface-2)}}
+@media (prefers-reduced-motion:reduce){.btn,.tab,.x{transition:none}}
+
+/* Hero */
+.hero{background:var(--accent);color:var(--accent-ink)}
+.hero .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.015em}
+.hero p{max-width:65ch;opacity:.92}
+main{padding:48px 0 96px}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:32px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.tab[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Dashboard cards */
+.cards{display:flex;flex-direction:column;gap:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card-head{display:flex;gap:28px;align-items:flex-start;padding:32px 32px 24px;flex-wrap:wrap}
+.card-title{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.card-title h2{font-size:21px;font-weight:800}
+.card-title .abbr{color:var(--ink-3);font-weight:600}
+.card-title p{color:var(--ink-2);font-size:14.5px;max-width:65ch}
+.big{flex:0 0 auto;text-align:right;min-width:130px}
+.big .v{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.big .v.na{font-size:20px;color:var(--ink-3)}
+.big .s{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--b-na)}
+.bar.na{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,transparent 6px 12px);border:1px dashed var(--line)}
+.card .bar.lead{margin:0 32px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.s-op{color:var(--b-done)} .pill.s-uc{color:var(--b-mid)} .pill.s-partial{color:var(--b-done)}
+.pill.s-delay{color:var(--b-early)} .pill.s-pre{color:var(--b-pre)}
+.segs{margin:28px 0 0;border-top:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:minmax(0,1.6fr) auto minmax(110px,.9fr) minmax(0,1.2fr);gap:24px;align-items:center;padding:20px 32px;border-bottom:1px solid var(--line);font-size:14.5px}
+.seg .n{font-weight:600}
+.seg .n small{display:block;margin-top:4px;font-weight:400;color:var(--ink-3);font-size:12.5px}
+.seg .p{display:flex;flex-direction:column;gap:8px}
+.seg .p span{font-weight:700}
+.seg .t{color:var(--ink-2);font-size:13.5px}
+.seg .t b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.card-foot{display:flex;gap:24px 44px;align-items:center;padding:26px 32px 30px;flex-wrap:wrap}
+.kv{font-size:13.5px;color:var(--ink-2)}
+.kv b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.kv strong{color:var(--ink);font-weight:700}
+.counts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--b-na)}
+.dot.pre{background:var(--b-pre)} .dot.early{background:var(--b-early)} .dot.mid{background:var(--b-mid)} .dot.done{background:var(--b-done)}
+.dot.na{background:transparent;border:2px solid var(--b-na)}
+/* A ring means the figure is shared by a group of stations or a contract package. */
+.dot.shared,.rt-st.shared i{background-image:radial-gradient(circle,var(--surface) 0 36%,transparent 40%)}
+.badge.shared.pre,.badge.shared.early,.badge.shared.mid,.badge.shared.done{background:transparent;border:1.5px solid currentColor}
+.badge.shared.pre{color:var(--b-pre)} .badge.shared.early{color:var(--b-early)} .badge.shared.mid{color:var(--b-mid)} .badge.shared.done{color:var(--b-done)}
+.card-foot .btn{margin-left:auto}
+.src{font-size:12px;color:var(--ink-3)}
+.src a{color:var(--ink-3)}
+.unrep{color:var(--ink-3);font-weight:600}
+.srcbtn{border:0;background:none;padding:6px 0;font-size:12.5px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
+.big .v.part{font-size:28px}
+
+/* Route strip on dashboard cards: one dot per station */
+.rt-wrap{overflow-x:auto;margin:30px 0 0;padding:6px 32px 4px}
+.rt-track{display:flex;gap:10px;width:100%}
+.rt-seg{display:flex;flex-direction:column;gap:12px;min-width:128px}
+.rt-dots{display:flex;background:linear-gradient(var(--ink-2),var(--ink-2)) center/100% 4px no-repeat}
+.rt-st{flex:1 1 0;min-width:24px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center}
+.rt-st i{width:16px;height:16px;border-radius:50%;background:var(--b-na);box-shadow:0 0 0 3px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rt-st.pre i{background:var(--b-pre)} .rt-st.early i{background:var(--b-early)} .rt-st.mid i{background:var(--b-mid)} .rt-st.done i{background:var(--b-done)}
+.rt-st.na i{background:var(--surface);border:3px solid var(--b-na)}
+.rt-st:active i{transform:scale(.9)}
+.rt-st:focus-visible{outline-offset:-2px}
+.rt-lab{font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line);padding:10px 3px 0;line-height:1.4}
+.rt-lab b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+.rt-cap{margin:16px 32px 0;font-size:14px;color:var(--ink-2);min-height:22px}
+.rt-cap b{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.rt-st:hover i{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.rt-st i{transition:none}}
+
+/* Line view */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:32px}
+.summary>div{background:var(--surface);padding:22px 24px}
+.summary .k{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.summary .v{font-size:20px;font-weight:800;margin:8px 0 6px}
+.summary .v.sm{font-size:15.5px;font-weight:700}
+.lv-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.lv-head h2{font-size:24px;font-weight:800;margin-right:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.panel h3{font-size:14px;padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#map{height:560px;background:var(--surface-2)}
+.legend{display:flex;gap:10px 22px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.mapnote{padding:12px 22px;font-size:12.5px;background:var(--warn-bg);color:var(--warn-ink)}
+.mapnote.plain{background:var(--surface-2);color:var(--ink-2);border-bottom:1px solid var(--line)}
+.slist{max-height:640px;overflow:auto}
+.sgroup{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:16px 22px 10px;background:var(--surface-2);border-bottom:1px solid var(--line);position:sticky;top:0}
+.srow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 22px;font-size:14.5px}
+.srow.on{background:var(--surface-2)}
+.srow .nm{flex:1;min-width:0}
+.srow .nm small{display:block;color:var(--ink-3);font-size:12.5px}
+.badge{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;color:#fff;background:var(--b-na);white-space:nowrap}
+.badge.pre{background:var(--b-pre)} .badge.early{background:var(--b-early)} .badge.mid{background:var(--b-mid)} .badge.done{background:var(--b-done)}
+.badge.na{background:transparent;color:var(--ink-3);border:1.5px dashed var(--b-na)}
+:root[data-theme="dark"] .badge:not(.na):not(.shared){color:#06122e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge:not(.na):not(.shared){color:#06122e}}
+.leaflet-container{font-family:var(--font);background:var(--surface-2)}
+.leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;color:#0c1b33}
+.leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;font-weight:600;font-size:11.5px;color:var(--ink-2);padding:0}
+.leaflet-tooltip.lbl::before{display:none}
+
+/* Drawers */
+.scrim{position:fixed;inset:0;background:rgba(6,18,46,.45);z-index:1500;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
+body.locked{overflow:hidden}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:1600;transform:translateX(102%);transition:transform .2s cubic-bezier(.32,.72,0,1),visibility 0s linear .2s;display:flex;flex-direction:column;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s}
+.drawer.wide{width:min(760px,100%)}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer.on,.scrim,.scrim.on{transition:none}}
+.d-head{padding:28px 28px 24px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.d-head>div{flex:1;min-width:0}
+.d-head h3{font-size:21px;font-weight:800}
+.d-head p{color:var(--ink-2);font-size:14px;margin-top:6px}
+.x{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:44px;height:44px;font-size:20px;line-height:1;flex:none}
+.d-body{overflow:auto;padding:28px 28px 48px;display:flex;flex-direction:column;gap:36px}
+.d-body h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;background:var(--surface-2)}
+.tag.x-int{border-color:var(--accent);color:var(--accent);background:transparent}
+.check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.check li{display:flex;gap:14px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.check li:last-child{border-bottom:0}
+.check .c-n{flex:1;min-width:0}
+.check .c-n small{display:block;color:var(--ink-3);font-size:12px}
+.check .c-v{font-weight:700;text-align:right;font-size:14px}
+.check .c-v.u{color:var(--ink-3);font-weight:600}
+.reflist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.reflist li{border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px}
+.reflist .rc{font-weight:600}
+.reflist .rm{color:var(--ink-3);font-size:12.5px;margin:8px 0;display:flex;gap:4px 14px;flex-wrap:wrap}
+.reflist a{word-break:break-all;font-size:13px}
+.vt{font-weight:700}
+.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.callout{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:18px 22px;font-size:14px}
+
+footer{border-top:1px solid var(--line);background:var(--navy);color:#dbe4f7;font-size:13.5px}
+footer .wrap{padding-top:48px;padding-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+footer h5{margin:0 0 12px;font-size:13px;color:#fff;letter-spacing:.05em;text-transform:uppercase}
+footer p{max-width:60ch}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  #map{height:420px}
+  .slist{max-height:none}
+  .seg{grid-template-columns:1fr auto;row-gap:14px}
+  .wrap{padding:0 20px}
+  .card-head{padding:24px 22px 20px}.rt-wrap{padding:6px 22px 4px}.rt-cap{margin:16px 22px 0}.card .bar.lead{margin:0 22px}.seg{padding:18px 22px}.card-foot{padding:22px 22px 26px}
+  .hero .wrap{padding-top:40px;padding-bottom:40px}
+  .seg .p,.seg .t{grid-column:1/-1}
+  .big{text-align:left}
+  .card-foot .btn{margin-left:0;width:100%;justify-content:center}
+  .updated{order:3;width:100%}
+}
+@media (max-width:600px){
+  .drawer{top:auto;bottom:0;height:88%;height:88dvh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(102%)}
+  .facts{grid-template-columns:1fr}
+  .d-body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><b>BETA</b><span>Independent, volunteer-built tracker. Not an official government website.</span></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="home">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#0b4fd9"/><path d="M12 8h14a3 3 0 0 1 3 3v12a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V11a3 3 0 0 1 3-3z" fill="#fff"/><rect x="12" y="11" width="14" height="7" rx="1.5" fill="#0b4fd9"/><circle cx="14.5" cy="22.5" r="1.6" fill="#0b4fd9"/><circle cx="23.5" cy="22.5" r="1.6" fill="#0b4fd9"/><path d="M13 27l-3 4M25 27l3 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><strong>Philippine Railway Progress Tracker</strong><span>Every figure sourced</span></div>
+  </a>
+  <span class="updated" id="updated"></span>
+  <button class="btn primary" id="openRefs" type="button">View all sources</button>
+</div></header>
+
+<div id="app"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="inspector" role="dialog" aria-modal="true" aria-labelledby="insName" tabindex="-1"></aside>
+<aside class="drawer wide" id="refs" role="dialog" aria-modal="true" aria-labelledby="refsTitle" tabindex="-1"></aside>
+
+<footer><div class="wrap">
+  <div><h5>How to read this</h5><p>The tracker copies each percentage from the public source linked beside it, with the date that source gave. Where no public source gives a figure, the tracker says Unreported. It estimates nothing.</p></div>
+  <div><h5>Station colours</h5><p>Gray is 0%, before construction. Amber is 1 to 49%. Blue is 50 to 89%. Green is 90 to 100%. A ring means the figure is shared by a group of stations. A hollow gray circle means no public figure.</p></div>
+  <div><h5>About</h5><p>This is an independent project with no tie to the DOTr or any government agency. Station map positions are approximate unless marked otherwise.</p></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/*__RAILWAY_DATA__*/
+
+/* =====================================================================
+   UI code. It reads only from RAILWAY_DATA above. Nothing below holds
+   railway facts, so a weekly update is a paste of the data block alone.
+   ===================================================================== */
+(function(){
+'use strict';
+var D = RAILWAY_DATA;
+// Street-map background. Loads only where the host allows remote images (a normal website).
+// For heavy public traffic, swap this for a tile provider with a usage plan.
+var TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+var TILE_ATTR = '&copy; OpenStreetMap contributors';
+
+var COMPONENTS = [
+  ['civil','Civil & structural works'],
+  ['roofing','Roofing / canopy'],
+  ['elevators','Elevators & escalators'],
+  ['platformDoors','Platform railings / screen doors'],
+  ['trackwork','Trackwork & signalling']
+];
+var BANDS = [['pre','0%, pre-construction'],['early','1 to 49%, early works'],['mid','50 to 89%, structure and fit-out'],['done','90 to 100%, complete'],['shared mid','Ring: figure shared by a group of stations'],['na','No public figure']];
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtDate(d){
+  if(!d) return '';
+  var m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d);
+  if(!m) return d;
+  if(!m[2]) return m[1];
+  var mon=MONTHS[+m[2]-1];
+  return m[3] ? mon+' '+(+m[3])+', '+m[1] : mon+' '+m[1];
+}
+function hasSrc(o){return !!(o && o.sourceIds && o.sourceIds.length);}
+// A figure counts only if it carries a number AND a source. Otherwise it is Unreported.
+// For a range, the lower bound sets the colour band; the text shows the range as published.
+function pct(o){ if(!o||!hasSrc(o)) return null; if(typeof o.value==='number') return o.value; if(o.range) return o.range[0]; return null; }
+function ptxt(o){
+  if(!o||!hasSrc(o)) return 'Unreported';
+  if(typeof o.value==='number') return (o.approx?'~':'')+(Math.round(o.value*100)/100)+'%';
+  if(o.range) return o.range[0]+' to '+o.range[1]+'%';
+  return 'Unreported';
+}
+function asOfTxt(o){ return (o&&o.asOf) ? (o.asOfBasis==='reported'?'reported ':'as of ')+fmtDate(o.asOf) : ''; }
+var BASIS={station:'Station completion',package:'Figure is for the whole contract package, not this station alone',group:'Figure is for a group of stations, not this station alone',phase:'Figure is for the whole phase, not this station alone'};
+function pctText(v){return v==null ? 'Unreported' : (Math.round(v*100)/100)+'%';}
+function band(v){ if(v==null) return 'na'; if(v>=90) return 'done'; if(v>=50) return 'mid'; if(v>0) return 'early'; return 'pre'; }
+function shared(s){ var c=s&&s.completion; return pct(c)!=null&&(c.basis==='group'||c.basis==='package'); }
+function text(o){return (o && o.text && hasSrc(o)) ? o.text : null;}
+function statusClass(s){
+  s=(s||'').toLowerCase();
+  if(/partial/.test(s)) return 's-partial';
+  if(/operational|open|completed/.test(s)) return 's-op';
+  if(/delay|stalled|suspend|hold/.test(s)) return 's-delay';
+  if(/pre|procure|planned|proposed|pending|not yet|not started/.test(s)) return 's-pre';
+  if(/early/.test(s)) return 's-delay';
+  return 's-uc';
+}
+function srcLinks(o){
+  if(!hasSrc(o)) return '';
+  var known=o.sourceIds.filter(function(id){return D.references[id];});
+  // Several sources collapse into one link that opens them in the sources drawer.
+  if(known.length>1) return '<button type="button" class="srcbtn" data-src="'+esc(known.join(','))+'">'+known.length+' sources</button>';
+  return '<span class="src">Source: '+o.sourceIds.map(function(id){
+    var r=D.references[id]; if(!r) return '';
+    return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.source)+(r.date?' ('+esc(fmtDate(r.date))+')':'')+'</a>';
+  }).filter(Boolean).join(', ')+'</span>';
+}
+function barHTML(v,cls){
+  if(v==null) return '<div class="bar na '+(cls||'')+'" role="img" aria-label="Completion unreported"></div>';
+  return '<div class="bar '+(cls||'')+'" role="img" aria-label="'+pctText(v)+' complete"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:var(--b-'+band(v)+')"></i></div>';
+}
+function lineById(id){for(var i=0;i<D.lines.length;i++) if(D.lines[i].id===id) return D.lines[i]; return null;}
+function segName(line,id){var s=(line.segments||[]).filter(function(x){return x.id===id;})[0]; return s?s.name:'';}
+function counts(line){
+  var c={pre:0,early:0,mid:0,done:0,na:0};
+  line.stations.forEach(function(s){c[band(pct(s.completion))]++;});
+  return c;
+}
+function collectIds(o,out){
+  if(!o||typeof o!=='object') return out;
+  if(Array.isArray(o)){o.forEach(function(x){collectIds(x,out);});return out;}
+  Object.keys(o).forEach(function(k){
+    if(k==='sourceIds'&&Array.isArray(o[k])) o[k].forEach(function(id){out[id]=1;});
+    else collectIds(o[k],out);
+  });
+  return out;
+}
+
+/* ---------- Dashboard ---------- */
+// One dot per station, grouped by segment. Selecting a dot opens that station in the line view.
+var pendingStation=null;
+// The card's headline figure. With no whole-line figure, lead with the newest segment figure and say so.
+function bigHTML(L){
+  var v=pct(L.completion);
+  if(v!=null) return '<div class="big"><div class="v num">'+ptxt(L.completion)+'</div>'+
+    '<div class="s">overall completion<br>'+esc(asOfTxt(L.completion))+'</div>'+
+    (L.completion.note?'<div class="s">'+esc(L.completion.note)+'</div>':'')+'<div>'+srcLinks(L.completion)+'</div></div>';
+  var best=null;
+  (L.segments||[]).forEach(function(S){ if(pct(S.completion)!=null&&(!best||String(S.completion.asOf||'')>String(best.completion.asOf||''))) best=S; });
+  if(!best) return '<div class="big"><div class="v num na">Unreported</div><div class="s">overall completion</div></div>';
+  return '<div class="big"><div class="v num part">'+ptxt(best.completion)+'</div>'+
+    '<div class="s">'+esc(best.name)+' only'+(best.completion.asOf?'<br>'+esc(asOfTxt(best.completion)):'')+'</div>'+
+    '<div class="s">Whole line: Unreported</div><div>'+srcLinks(best.completion)+'</div></div>';
+}
+function stripHTML(L){
+  var first=L.stations[0], lastS=L.stations[L.stations.length-1];
+  var def=esc(first.name)+' to '+esc(lastS.name)+', '+L.stations.length+' stations. Select a dot to open a station.';
+  var h='<div class="rt-wrap"><div class="rt-track" style="min-width:'+(L.stations.length*26)+'px">';
+  (L.segments||[]).forEach(function(S){
+    var sts=L.stations.filter(function(s){return s.segmentId===S.id;}); if(!sts.length) return;
+    h+='<div class="rt-seg" style="flex:'+sts.length+' 1 0"><div class="rt-dots">'+sts.map(function(s){
+      var cap=esc(s.name)+', '+ptxt(s.completion);
+      return '<button type="button" class="rt-st '+band(pct(s.completion))+(shared(s)?' shared':'')+'" data-line="'+esc(L.id)+'" data-st="'+esc(s.id)+'" data-cap="'+cap+'" aria-label="'+cap+'"><i></i></button>';
+    }).join('')+'</div><div class="rt-lab"><b>'+esc(S.name)+'</b>'+ptxt(S.completion)+', '+sts.length+' station'+(sts.length>1?'s':'')+'</div></div>';
+  });
+  return h+'</div></div><p class="rt-cap" aria-live="polite" data-default="'+def+'">'+def+'</p>';
+}
+function wireStrips(){
+  $('app').querySelectorAll('.rt-st').forEach(function(b){
+    var cap=b.closest('.card').querySelector('.rt-cap');
+    function show(){ cap.innerHTML='<b>'+esc(b.getAttribute('data-cap'))+'</b>'; }
+    function hide(){ cap.textContent=cap.getAttribute('data-default'); }
+    b.addEventListener('mouseenter',show); b.addEventListener('focus',show);
+    b.addEventListener('mouseleave',hide); b.addEventListener('blur',hide);
+    b.addEventListener('click',function(){ pendingStation=b.getAttribute('data-st'); location.hash=b.getAttribute('data-line'); });
+  });
+}
+function renderDashboard(){
+  var h='<section class="hero"><div class="wrap"><h1>How far along are our new railways?</h1>'+
+    '<p>Construction progress for four railway lines, station by station. Every figure links to the public report or news article it came from.</p></div></section>'+
+    '<main><div class="wrap"><div class="cards">';
+  D.lines.forEach(function(L){
+    var v=pct(L.completion), c=counts(L);
+    h+='<article class="card"><div class="card-head"><div class="card-title">'+
+      '<h2>'+esc(L.name)+' <span class="abbr">'+esc(L.shortName)+'</span></h2>'+
+      '<div><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span></div>'+
+      (L.summary?'<p>'+esc(L.summary)+'</p>':'')+'</div>'+
+      bigHTML(L)+'</div>'+
+      barHTML(v,'lead')+stripHTML(L);
+    h+='<div class="segs">';
+    (L.segments||[]).forEach(function(S){
+      var sv=pct(S.completion), t=text(S.targetOpening);
+      h+='<div class="seg"><div class="n">'+esc(S.name)+(S.note?'<small>'+esc(S.note)+'</small>':'')+'</div>'+
+        '<span class="pill '+statusClass(S.status)+'">'+esc(S.status||'Unreported')+'</span>'+
+        '<div class="p"><span class="num '+(sv==null?'unrep':'')+'">'+ptxt(S.completion)+(sv!=null&&S.completion.asOf?' <span class="src">'+esc(asOfTxt(S.completion))+'</span>':'')+'</span>'+barHTML(sv)+'</div>'+
+        '<div class="t"><b>'+esc(S.targetLabel||'Target opening')+'</b>'+(t?esc(t):'<span class="unrep">Unreported</span>')+'</div></div>';
+    });
+    h+='</div><div class="card-foot">'+
+      '<div class="kv"><b>Partial opening</b>'+(text(L.targetPartial)?'<strong>'+esc(text(L.targetPartial))+'</strong>':'<span class="unrep">Unreported</span>')+'</div>'+
+      '<div class="kv"><b>Full opening</b>'+(text(L.targetFull)?'<strong>'+esc(text(L.targetFull))+'</strong>':'<span class="unrep">Unreported</span>')+'</div>'+
+      '<div class="kv"><b>'+L.stations.length+' stations</b><span class="counts">'+
+        ['done','mid','early','pre','na'].filter(function(b){return c[b];}).map(function(b){return '<span><i class="dot '+b+'"></i>'+c[b]+'</span>';}).join('')+'</span></div>'+
+      '<a class="btn primary" href="#'+esc(L.id)+'">View line and stations</a></div></article>';
+  });
+  h+='</div><div class="legend" style="border:0;padding:36px 0 0">'+BANDS.map(function(b){return '<span><i class="dot '+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'</div></div></main>';
+  $('app').innerHTML=h;
+  wireStrips();
+}
+
+/* ---------- Line view ---------- */
+var map=null, markers={}, currentLine=null, currentStation=null;
+function renderLine(L){
+  currentLine=L;
+  var v=pct(L.completion);
+  var h='<main><div class="wrap"><nav class="tabs" aria-label="Railway lines"><a class="tab" href="#">Back to dashboard</a>'+
+    D.lines.map(function(x){return '<a class="tab" href="#'+esc(x.id)+'"'+(x.id===L.id?' aria-current="page"':'')+'>'+esc(x.shortName)+'</a>';}).join('')+'</nav>'+
+    '<div class="lv-head"><h2>'+esc(L.name)+'</h2><span class="pill '+statusClass(L.status)+'">'+esc(L.status||'Unreported')+'</span></div>'+
+    '<div class="summary">'+
+      '<div><div class="k">Overall completion</div><div class="v num">'+ptxt(L.completion)+'</div>'+(v!=null?'<div class="src">'+esc(asOfTxt(L.completion))+(L.completion.note?'. '+esc(L.completion.note):'')+'</div>'+srcLinks(L.completion):'')+'</div>'+
+      '<div><div class="k">Partial opening target</div><div class="v sm">'+(text(L.targetPartial)?esc(text(L.targetPartial)):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.targetPartial)+'</div>'+
+      '<div><div class="k">Full opening target</div><div class="v sm">'+(text(L.targetFull)?esc(text(L.targetFull)):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.targetFull)+'</div>'+
+      '<div><div class="k">Trains</div><div class="v sm">'+(L.rollingStock&&hasSrc(L.rollingStock)?esc(L.rollingStock.status):'<span class="unrep">Unreported</span>')+'</div>'+srcLinks(L.rollingStock)+'</div>'+
+      '<div><div class="k">Tracker last updated</div><div class="v sm">'+esc(fmtDate(D.meta.lastUpdated))+'</div></div>'+
+    '</div>'+
+    (L.note?'<p class="callout" style="margin-bottom:32px">'+esc(L.note)+'</p>':'')+
+    '<div class="grid"><section class="panel"><h3>Route map <span class="src">Select a station for details</span></h3>'+
+      '<div id="mapnote" class="mapnote" hidden>Showing the route only. The street-map background loads once the tracker runs on its own website.</div>'+
+      (function(){var n=L.stations.filter(function(s){return typeof s.lat!=='number';}).length;
+        return n?'<div class="mapnote plain">'+n+' station'+(n>1?'s have':' has')+' no published map position and appear'+(n>1?'':'s')+' in the list only.</div>':'';})()+
+      '<div id="map" role="application" aria-label="Route map of '+esc(L.name)+'"></div>'+
+      '<div class="legend">'+BANDS.map(function(b){return '<span><i class="dot '+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span>Route lines are drawn straight between stations.</span></div></section>'+
+    '<section class="panel"><h3>Stations <span class="src">'+L.stations.length+' in route order</span></h3><div class="slist">';
+  var last=null;
+  L.stations.forEach(function(s){
+    if(s.segmentId!==last){ last=s.segmentId; var n=segName(L,s.segmentId); if(n) h+='<div class="sgroup">'+esc(n)+'</div>'; }
+    var sv=pct(s.completion);
+    h+='<button type="button" class="srow" data-st="'+esc(s.id)+'"><i class="dot '+band(sv)+(shared(s)?' shared':'')+'"></i><span class="nm">'+esc(s.name)+'<small>'+esc(s.city||'')+'</small></span><span class="badge num '+band(sv)+(shared(s)?' shared':'')+'">'+ptxt(s.completion)+'</span></button>';
+  });
+  h+='</div></section></div></div></main>';
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('.srow').forEach(function(b){b.addEventListener('click',function(){openStation(b.getAttribute('data-st'),b);});});
+  drawMap(L);
+}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function drawMap(L){
+  if(map){map.remove();map=null;} markers={};
+  if(!window.L){ $('map').innerHTML='<p style="padding:16px">The map could not load. Use the station list.</p>'; return; }
+  var LF=window.L;
+  // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
+  map=LF.map('map',{scrollWheelZoom:false,attributionControl:true,dragging:!LF.Browser.mobile});
+  map.attributionControl.setPrefix(false);
+  var byId={}; L.stations.forEach(function(s){byId[s.id]=s;});
+  var located=L.stations.filter(function(s){return typeof s.lat==='number'&&typeof s.lng==='number';});
+  var paths=(L.alignments&&L.alignments.length)?L.alignments:[L.stations.map(function(s){return s.id;})];
+  paths.forEach(function(ids){
+    var pts=ids.map(function(id){return byId[id];}).filter(function(s){return s&&typeof s.lat==='number';}).map(function(s){return [s.lat,s.lng];});
+    if(pts.length>1){
+      LF.polyline(pts,{color:css('--surface'),weight:9,opacity:1}).addTo(map);
+      LF.polyline(pts,{color:css('--ink-2'),weight:4,opacity:.9}).addTo(map);
+    }
+  });
+  located.forEach(function(s){
+    var v=pct(s.completion), b=band(v), col=css('--b-'+b);
+    var m=LF.circleMarker([s.lat,s.lng],shared(s)?{radius:8,weight:5,color:col,fillColor:css('--surface'),fillOpacity:1}:{radius:9,weight:b==='na'?2.5:2,color:b==='na'?col:css('--surface'),fillColor:b==='na'?css('--surface'):col,fillOpacity:1});
+    m.bindTooltip(esc(s.name)+': '+ptxt(s.completion),{direction:'top',offset:[0,-8]});
+    m.on('click',function(){openStation(s.id);});
+    m.addTo(map); markers[s.id]=m;
+  });
+  if(located.length) map.fitBounds(LF.latLngBounds(located.map(function(s){return [s.lat,s.lng];})).pad(0.12));
+  else map.setView([14.6,121.0],10);
+  // Probe one tile: if the host blocks remote images, keep the plain route drawing.
+  var probe=new Image();
+  probe.onload=function(){ if(map&&currentLine===L){ LF.tileLayer(TILE_URL,{maxZoom:19,attribution:TILE_ATTR}).addTo(map).bringToBack(); } };
+  probe.onerror=function(){ var n=$('mapnote'); if(n) n.hidden=false; if(map&&currentLine===L) addLabels(L,LF); };
+  probe.src=TILE_URL.replace('{z}','10').replace('{x}','855').replace('{y}','472');
+}
+function addLabels(L,LF){
+  // Without a street map, label a spread of stations so the route still reads.
+  var located=L.stations.filter(function(s){return typeof s.lat==='number';});
+  var step=Math.max(1,Math.ceil(located.length/9));
+  located.forEach(function(s,i){
+    if(i%step===0||i===located.length-1){
+      LF.tooltip({permanent:true,direction:'right',offset:[10,0],className:'lbl'}).setLatLng([s.lat,s.lng]).setContent(esc(s.name)).addTo(map);
+    }
+  });
+}
+
+/* ---------- Station inspector ---------- */
+function compValue(c){
+  if(c&&hasSrc(c)){
+    if(typeof c.value==='number') return {t:(Math.round(c.value*100)/100)+'%',u:false};
+    if(c.status) return {t:c.status,u:false};
+    if(c.ongoing) return {t:'Exact % Unreported',u:true};
+  }
+  return {t:'Unreported',u:true};
+}
+var lastFocus=null;
+function openStation(id,from){
+  var L=currentLine; if(!L) return;
+  var s=L.stations.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  currentStation=id; lastFocus=from||document.activeElement;
+  document.querySelectorAll('.srow').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-st')===id);});
+  var v=pct(s.completion), comps=s.components||{};
+  var ids=collectIds(s,{}); collectIds(L.rollingStock,ids);
+  var basis=s.completion&&s.completion.basis;
+  var h='<div class="d-head"><div><h3 id="insName">'+esc(s.name)+'</h3><p>'+esc(s.city||'City unreported')+', '+esc(L.shortName)+(segName(L,s.segmentId)?', '+esc(segName(L,s.segmentId)):'')+'</p></div>'+
+    '<button class="x" type="button" aria-label="Close station details" data-close>×</button></div><div class="d-body">'+
+    '<div><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="badge num '+band(v)+(shared(s)?' shared':'')+'" style="font-size:20px;padding:4px 12px">'+ptxt(s.completion)+'</span>'+
+      '<span class="kv">'+(v!=null?(BASIS[basis]||BASIS.station)+(s.completion.asOf?', '+esc(asOfTxt(s.completion)):''):'No public completion figure for this station')+'</span></div>'+
+      (v!=null&&s.completion.note?'<p class="kv" style="margin-top:14px">'+esc(s.completion.note)+'</p>':'')+
+      (s.status?'<p style="margin-top:14px"><span class="pill '+statusClass(s.status)+'">'+esc(s.status)+'</span></p>':'')+
+      (s.note?'<p class="kv" style="margin-top:14px">'+esc(s.note)+'</p>':'')+'</div>'+
+    '<div class="facts">'+
+      '<div class="kv"><b>Contract package</b>'+(s.packageId?'<strong>'+esc(s.packageId)+'</strong>':'<span class="unrep">Unreported</span>')+'</div>'+
+      '<div class="kv"><b>Contractor</b>'+(s.contractor?'<strong>'+esc(s.contractor)+'</strong>':'<span class="unrep">Unreported</span>')+'</div></div>'+
+    '<div><h4>Planned station features</h4><div class="tags">'+
+      '<span class="tag">'+esc(s.structure||'Structure type unreported')+'</span>'+
+      (s.interchanges||[]).map(function(x){return '<span class="tag x-int">Transfer: '+esc(x)+'</span>';}).join('')+
+      (s.amenities||[]).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join('')+
+      '</div>'+(!(s.amenities||[]).length?'<p class="src" style="margin-top:12px">Commuter amenities are unreported.</p>':'')+'</div>'+
+    '<div><h4>Component progress</h4><ul class="check">'+
+      COMPONENTS.map(function(c){var cv=compValue(comps[c[0]]);
+        return '<li><span class="c-n">'+c[1]+(comps[c[0]]&&comps[c[0]].note?'<small>'+esc(comps[c[0]].note)+'</small>':'')+'</span><span class="c-v '+(cv.u?'u':'')+'">'+esc(cv.t)+'</span></li>';}).join('')+
+      (function(){var r=L.rollingStock, ok=r&&hasSrc(r);
+        return '<li><span class="c-n">Rolling stock / trainset delivery<small>For the whole line'+(ok&&r.detail?'. '+esc(r.detail):'')+'</small></span><span class="c-v '+(ok?'':'u')+'">'+(ok?esc(r.status):'Unreported')+'</span></li>';})()+
+      '</ul></div>'+
+    '<div><h4>Sources for this station</h4>'+refListHTML(Object.keys(ids))+'</div>'+
+    (s.coordApprox!==false?'<p class="src">Map position is approximate.</p>':'')+
+    '</div>';
+  openDrawer('inspector',h);
+  if(map&&markers[id]) map.panTo(markers[id].getLatLng());
+  // Bring the station's row into view inside the list.
+  var row=document.querySelector('.srow.on'), sl=row&&row.closest('.slist');
+  if(sl&&sl.scrollHeight>sl.clientHeight) sl.scrollTop+=row.getBoundingClientRect().top-sl.getBoundingClientRect().top-sl.clientHeight/2;
+}
+function refListHTML(ids){
+  ids=ids.filter(function(id){return D.references[id];});
+  if(!ids.length) return '<p class="unrep">No public source found yet for this station.</p>';
+  return '<ul class="reflist">'+ids.map(function(id){var r=D.references[id];
+    return '<li><div class="rc">'+esc(r.claim)+'</div><div class="rm"><span>'+esc(r.source)+'</span><span>'+esc(fmtDate(r.date)||'Date unreported')+'</span><span class="vt">'+esc(r.type)+'</span></div><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a></li>';}).join('')+'</ul>';
+}
+
+/* ---------- References drawer ---------- */
+var refFilter='all';
+function openRefs(){
+  lastFocus=document.activeElement;
+  var usage={}; D.lines.forEach(function(L){usage[L.id]=collectIds(L,{});});
+  var all=Object.keys(D.references);
+  var ids=refFilter==='all'?all:all.filter(function(id){return usage[refFilter]&&usage[refFilter][id];});
+  ids.sort(function(a,b){return String(D.references[b].date||'').localeCompare(String(D.references[a].date||''));});
+  var h='<div class="d-head"><div><h3 id="refsTitle">Sources</h3><p>'+all.length+' citations. Newest first.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div>'+
+    '<div class="d-body"><div class="filters"><label for="refLine" class="kv"><b>Show</b></label><select id="refLine"><option value="all">All lines</option>'+
+    D.lines.map(function(L){return '<option value="'+esc(L.id)+'"'+(refFilter===L.id?' selected':'')+'>'+esc(L.shortName)+'</option>';}).join('')+'</select>'+
+    '<span class="src">'+ids.length+' shown</span></div>'+refListHTML(ids)+'</div>';
+  openDrawer('refs',h);
+  $('refLine').addEventListener('change',function(e){refFilter=e.target.value;openRefs();});
+}
+
+/* ---------- Drawer plumbing ---------- */
+function openDrawer(id,html){
+  ['inspector','refs'].forEach(function(d){ if(d!==id) $(d).classList.remove('on'); });
+  var el=$(id); el.innerHTML=html; el.classList.add('on'); $('scrim').classList.add('on');
+  el.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeDrawers);});
+  document.body.classList.add('locked');
+  el.focus();
+}
+function closeDrawers(){
+  ['inspector','refs'].forEach(function(d){$(d).classList.remove('on');});
+  $('scrim').classList.remove('on'); document.body.classList.remove('locked'); currentStation=null;
+  document.querySelectorAll('.srow.on').forEach(function(b){b.classList.remove('on');});
+  if(lastFocus&&lastFocus.focus&&document.contains(lastFocus)) lastFocus.focus();
+}
+$('scrim').addEventListener('click',closeDrawers);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') return closeDrawers();
+  if(e.key!=='Tab') return;
+  // Keep Tab inside the open drawer.
+  var d=document.querySelector('.drawer.on'); if(!d) return;
+  var f=[].slice.call(d.querySelectorAll('a[href],button,select,[tabindex="0"]')); if(!f.length) return;
+  var a=document.activeElement, first=f[0], last=f[f.length-1];
+  if(!d.contains(a)||a===d){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+  else if(e.shiftKey&&a===first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey&&a===last){ e.preventDefault(); first.focus(); }
+});
+$('openRefs').addEventListener('click',openRefs);
+// "N sources" links open just those sources.
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-src]'); if(!b) return;
+  lastFocus=b;
+  var ids=b.getAttribute('data-src').split(',');
+  openDrawer('refs','<div class="d-head"><div><h3 id="refsTitle">Sources for this figure</h3><p>'+ids.length+' sources.</p></div><button class="x" type="button" aria-label="Close sources" data-close>×</button></div><div class="d-body">'+refListHTML(ids)+'</div>');
+});
+
+/* ---------- Routing: #nscr, #mmsp ... ; no hash = dashboard ---------- */
+function route(){
+  closeDrawers();
+  var L=lineById((location.hash||'').replace('#',''));
+  if(map){map.remove();map=null;}
+  if(L){ renderLine(L); if(pendingStation){ var ps=pendingStation; pendingStation=null; openStation(ps); } } else { currentLine=null; renderDashboard(); }
+  window.scrollTo(0,0);
+}
+$('updated').textContent='Last updated '+fmtDate(D.meta.lastUpdated);
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>

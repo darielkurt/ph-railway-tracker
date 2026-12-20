@@ -1,0 +1,53 @@
+# Philippine Railway Progress Tracker: handoff
+
+Moved here on 2026-12-20 from a scratch folder in another repo. Nothing is committed yet.
+
+## What it is
+
+A public tracker of Philippine railway construction, modelled on bettergov.ph. The goal is a site any Filipino can use. It is one static page: vanilla JS, Leaflet 1.9.4 from cdnjs, OpenStreetMap tiles, Figtree font.
+
+- Landing dashboard: one card per line with status, completion, a strip of station dots, segments and opening targets.
+- Line view (`#nscr`, `#mmsp`, `#mrt7`, `#lrt1-cavite`): map, station list, station panel, sources drawer.
+- 4 lines, 76 stations, 52 sources.
+
+## Files
+
+- `src/app.html`: the page template and all UI code. The data is injected at `/*__RAILWAY_DATA__*/`.
+- `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js`: one file per line, each exporting `{ refs, line }`.
+- `build.js`: run `node build.js`. It merges the data into `index.html` and fails if a figure cites a source id that does not exist.
+- `index.html`: the built page. Do not edit by hand.
+- `.claude/launch.json`: local preview on port 5197.
+
+## Rules the data must follow
+
+- Never guess or estimate a number. A figure shows only if it has a value and a source that exists in `references`. Everything else reads "Unreported" (or "Exact % Unreported" for a component known to be under way).
+- When sources disagree, keep both: use `range: [low, high]` and say who said what in `note`.
+- `basis` says what a figure covers: `station`, `group`, `package` or `phase`. Group and package figures draw as rings, not solid dots.
+- `asOfBasis: 'reported'` means the date is when it was reported, not an as-of date.
+- Read the exact sentence on the source page before adding a figure. Research agents summarise, and their quotes have been wrong or partial before.
+- Copy style: plain words, sentence case, no em or en dashes, no dot separators.
+
+## Published copies
+
+- Tracker (private Claude artifact): https://claude.ai/artifact/UrqgMvQCLUdrcFBGCWKQdu , slug `e19c3015-2bd6-450d-98b2-7df4af92ecd8`, last version `1797349342-e403`. Street-map tiles do not load inside an artifact; the route still draws.
+- Five-look picker from the design round (private, can be deleted): https://claude.ai/artifact/U8ir8JKNJGhGFmpuCnpeB8
+
+## Known gaps
+
+- Never tested on a phone. The one-finger map scroll, bottom sheet and hover fixes are untested there.
+- The subway view and the dark theme were not re-checked after the last styling changes.
+- No MRT-7 station has its own figure. The first 12 share one group figure (about 87%).
+- Station positions come from Wikipedia and are approximate. Six stations have none.
+- Route lines are straight between stations.
+- dotr.gov.ph and ppp.gov.ph block automated reading, so official figures come through news reports.
+- Segment rows on the dashboard look tappable but are not.
+
+## To publish (plan agreed, nothing done yet)
+
+Host on Cloudflare Pages from its own GitHub repo, with a custom domain.
+
+1. Swap the OpenStreetMap tile URL (`TILE_URL` in `src/app.html`) for a provider with a free tier such as MapTiler, Stadia or Carto. OSM's own server is not for heavy public traffic.
+2. Add link-preview tags (title, description, image) for Facebook and Messenger.
+3. Add a "Report a wrong figure" link.
+4. Check the page on a phone.
+5. Owner creates the GitHub repo, the Cloudflare Pages project (no build command, output folder `/`) and the domain.

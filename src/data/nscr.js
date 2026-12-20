@@ -1,0 +1,106 @@
+// NSCR data fragment. Researched 2026-12-15. Every figure carries sourceIds.
+const WIKI = ['nscr-1', 'nscr-2'];
+const P1 = 'nscr-p1', P2 = 'nscr-p2', SC = 'nscr-south';
+const TM = 'Taisei / DMCI', SMC = 'Sumitomo Mitsui Construction', HD = 'Hyundai E&C / Dong-ah Geological';
+const LFB = 'Leighton Contractors (Asia) / First Balfour';
+
+function st(id, name, city, segmentId, structure, packageId, contractor, interchanges, lat, lng, extra) {
+  return Object.assign({
+    id: 'nscr-' + id, name, city, segmentId, structure, packageId, contractor, interchanges,
+    amenities: [], lat, lng, coordApprox: true, sourceIds: WIKI,
+  }, extra || {});
+}
+// Valenzuela to Malolos stations: track installation is confirmed underway, no % given.
+const track = { trackwork: { ongoing: true, note: 'Track installation underway on Valenzuela to Malolos', sourceIds: ['nscr-3'] } };
+const grp = { range: [65, 70], basis: 'group', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
+  note: 'Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%.' };
+const near93 = { value: 93, approx: true, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
+  note: 'About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range.' };
+
+module.exports = {
+  refs: {
+    'nscr-1': { claim: 'NSCR station list, contract packages, contractors, line structure', source: 'Wikipedia: North-South Commuter Railway', date: '2026-12-09', type: 'Reference', url: 'https://en.wikipedia.org/wiki/North%E2%80%93South_Commuter_Railway' },
+    'nscr-2': { claim: 'NSCR station map positions and structure types (individual station articles)', source: 'Wikipedia: NSCR station articles (example: Balagtas)', date: '2026-12-09', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Balagtas_station' },
+    'nscr-3': { claim: 'Balagtas 98%; Guiguinto and Malolos about 93%; other Valenzuela to Malolos stations 65 to 70%; seven-station average above 80%; March or April 2028 target; track installation underway', source: 'Daily Tribune', date: '2026-12-07', type: 'News Article', url: 'https://tribune.net.ph/2026/12/07/seven-bulacan-rail-stations-target-2028-operations' },
+    'nscr-4': { claim: 'Balagtas 98%; six other Valenzuela to Malolos stations 70 to 90%', source: 'The Philippine Star', date: '2026-12-08', type: 'News Article', url: 'https://www.philstar.com/nation/2026/12/08/2575277/nscr-valenzuela-malolos-rail-stations-98-complete' },
+    'nscr-5': { claim: 'Valenzuela to Malolos to be completed Q1 2028', source: 'Daily Tribune', date: '2026-11-16', type: 'News Article', url: 'https://tribune.net.ph/2026/11/16/dotr-eyes-completion-of-nscr' },
+    'nscr-6': { claim: 'Malanday depot and seven Valenzuela to Malolos stations "nearly 90 percent"', source: 'Context.ph', date: '2026-11-29', type: 'News Article', url: 'https://context.ph/2026/11/29/fast-tracked-nscr-nears-completion-promising-25-minute-valenzuela-to-malolos-trips-by-2028/' },
+    'nscr-7': { claim: 'CP06 bidding opened: 8.063 km elevated section with Solis and Tutuban stations; bids due Feb 24, 2027', source: 'Context.ph', date: '2026-11-26', type: 'News Article', url: 'https://context.ph/2026/11/26/dotr-opens-bidding-for-major-metro-manila-segment-of-nscr/' },
+    'nscr-8': { claim: 'Palace timeline: Dec 2027 Valenzuela to Malolos; Q4 2028 Malolos to Clark; Q4 2031 Clark to Solis and Alabang to Calamba; Q3 2033 full line', source: 'Daily Tribune', date: '2026-09-17', type: 'News Article', url: 'https://tribune.net.ph/2026/09/17/palace-nscr-full-operations-delayed-by-one-year' },
+    'nscr-9': { claim: 'Third trainset turned over at Malanday depot; fourth has arrived; 13 sets in first order; seven expected by Sep 2027', source: 'JICA Philippines', date: '2026-09-25', type: 'Official Report', url: 'https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_NSCR_ThirdTrainsetTurnover.html' },
+    'nscr-10': { claim: 'Package N-04 87.34% as of Aug 2026; Clark airport underground station 73.29%', source: 'Context.ph', date: '2026-09-30', type: 'News Article', url: 'https://context.ph/2026/09/30/nscr-on-track-to-partial-2027-opening/' },
+    'nscr-11': { claim: 'Clark underground station 73.29% (DOTr); 51 commuter and 7 airport express trainsets planned', source: 'BusinessMirror', date: '2026-09-30', type: 'News Article', url: 'https://businessmirror.com.ph/2026/09/30/clark-underground-station-of-nscr-is-73-29-done-dotr/' },
+    'nscr-14': { claim: 'Malolos to Clark construction 70.06%; contractors by section; October 2028 partial opening', source: 'The Manila Times', date: '2026-05-27', type: 'News Article', url: 'https://www.manilatimes.net/2026/05/27/regions/adb-eyes-north-south-rail-as-ph-banner-project/2351759' },
+    'nscr-17': { claim: '4 of 19 South Commuter station sites cleared as of Dec 2025 (EDSA, Cabuyao, Santa Rosa, Banlic depot); package S-03B details', source: 'Daily Tribune', date: '2026-03-07', type: 'News Article', url: 'https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway' },
+    'nscr-18': { claim: 'First girder installed under package N-04; first rail welding at Mabalacat depot', source: 'Daily Tribune', date: '2026-02-02', type: 'News Article', url: 'https://tribune.net.ph/2026/02/02/nscr-extension-advances-as-girders-rise-rail-welding-begins' },
+    'nscr-23': { claim: 'South Commuter: 54.6 km Blumentritt to Calamba, 18 stations', source: 'Asian Development Bank', date: '', type: 'Official Report', url: 'https://www.adb.org/where-we-work/philippines/south-commuter-railway-project' },
+  },
+  line: {
+    id: 'nscr', name: 'North-South Commuter Railway', shortName: 'NSCR',
+    status: 'Under construction',
+    summary: '147 km from Clark, Pampanga to Calamba, Laguna. No section carries passengers yet.',
+    note: 'No public source gives a whole-line completion figure for 2026. The DOTr chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Opening dates for Valenzuela to Malolos differ between sources: December 2027 (Palace, JICA), Q1 2028 and March or April 2028 (DOTr officials in later reports).',
+    completion: { value: null, sourceIds: [] },
+    targetPartial: { text: 'Dec 2027 to Apr 2028, Valenzuela to Malolos (sources differ)', sourceIds: ['nscr-8', 'nscr-9', 'nscr-5', 'nscr-3'] },
+    targetFull: { text: 'Q3 2033', sourceIds: ['nscr-8', 'nscr-9'] },
+    rollingStock: { status: '3 of 13 trainsets delivered', detail: 'First order; a 4th has arrived in the country. 51 commuter sets planned.', asOf: '2026-09-25', sourceIds: ['nscr-9', 'nscr-11'] },
+    segments: [
+      { id: P2, name: 'Malolos to Clark', note: 'PNR Clark Phase 2. 53 km', status: 'Under construction',
+        completion: { value: 70.06, asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] },
+        targetOpening: { text: 'Q4 2028', sourceIds: ['nscr-8', 'nscr-14'] } },
+      { id: P1, name: 'Tutuban to Malolos', note: 'PNR Clark Phase 1. 38 km. Depot and seven Valenzuela to Malolos stations "nearly 90 percent" (Nov 2026)', status: 'Under construction',
+        completion: { value: null, sourceIds: [] },
+        targetOpening: { text: 'Valenzuela to Malolos: Dec 2027 to Apr 2028. Rest: Q4 2031', sourceIds: ['nscr-8', 'nscr-3', 'nscr-6'] } },
+      { id: SC, name: 'Manila to Calamba', note: 'South Commuter. About 55 km. 4 of 19 station sites cleared as of Dec 2025', status: 'Early works',
+        completion: { value: null, sourceIds: [] },
+        targetOpening: { text: 'Alabang to Calamba: Q4 2031', sourceIds: ['nscr-8', 'nscr-17'] } },
+    ],
+    stations: [
+      st('new-clark-city', 'New Clark City', 'Capas, Tarlac', P2, null, null, null, [], null, null, { status: 'Proposed', sourceIds: ['nscr-1'] }),
+      st('clark-airport', 'Clark International Airport', 'Mabalacat, Pampanga', P2, 'Underground', 'N-04', 'EEI / Acciona', ['Clark International Airport'], 15.19881, 120.55656, {
+        completion: { value: 73.29, basis: 'station', asOf: '2026-09', sourceIds: ['nscr-10', 'nscr-11'] },
+        components: { civil: { ongoing: true, note: 'First main support girder installed (reported Feb 2026)', sourceIds: ['nscr-18'] } },
+        note: 'The whole N-04 package was 87.34% as of Aug 2026.' }),
+      st('clark', 'Clark', 'Mabalacat, Pampanga', P2, 'Elevated', 'N-03 or N-04 (package boundary)', 'Italian-Thai Development (N-03) / EEI-Acciona (N-04)', [], 15.1758, 120.5816),
+      st('angeles', 'Angeles', 'Angeles City, Pampanga', P2, 'Elevated', 'N-03', 'Italian-Thai Development', [], 15.14489, 120.59097),
+      st('san-fernando', 'San Fernando', 'San Fernando, Pampanga', P2, 'Elevated', 'N-02', 'Acciona / DL E&C', [], 15.02683, 120.68671),
+      st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935),
+      st('calumpit', 'Calumpit', 'Calumpit, Bulacan', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.91628, 120.76593),
+      st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.8553, 120.8133, { completion: near93, components: track }),
+      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.82997, 120.88395, { completion: near93, components: track }),
+      st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.82521, 120.90603, {
+        completion: { value: 98, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'] }, components: track }),
+      st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + SMC + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track }),
+      st('marilao', 'Marilao', 'Marilao, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.76373, 120.94968, { completion: grp, components: track }),
+      st('meycauayan', 'Meycauayan', 'Meycauayan, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.73861, 120.96056, { completion: grp, components: track }),
+      st('valenzuela', 'Valenzuela (Malanday)', 'Valenzuela', P1, 'Elevated', 'CP01', TM, [], 14.70859, 120.96028, { completion: grp, components: track, note: 'The Malanday main depot is beside this station.' }),
+      st('caloocan', 'Caloocan', 'Caloocan', P1, 'Elevated', 'CP06', 'Not yet awarded (bidding)', [], 14.65694, 120.97361, { status: 'Construction pending', sourceIds: ['nscr-1', 'nscr-2', 'nscr-7'] }),
+      st('solis', 'Solis', 'Manila', P1, 'Elevated', 'CP06', 'Not yet awarded (bidding)', ['LRT-1 Abad Santos'], 14.62715, 120.97558, { status: 'Construction pending', sourceIds: ['nscr-1', 'nscr-2', 'nscr-7'] }),
+      st('tutuban', 'Tutuban', 'Manila', P1, null, 'CP05 or CP06 (sources differ)', 'Not yet awarded (bidding)', ['LRT-2 Tutuban (planned)'], 14.6114, 120.9732, { status: 'Construction pending', sourceIds: ['nscr-1', 'nscr-2', 'nscr-7'] }),
+      st('blumentritt', 'Blumentritt', 'Manila', SC, 'Elevated', 'S-01', 'PT Adhi Karya / PT PP', ['LRT-1 Blumentritt'], 14.62259, 120.98478),
+      st('espana', 'España', 'Manila', SC, null, 'S-02', 'Acciona / DMCI', [], 14.61221, 120.99689),
+      st('santa-mesa', 'Santa Mesa', 'Manila', SC, null, 'S-02', 'Acciona / DMCI', ['LRT-2 Pureza', 'Pasig River Ferry'], 14.60076, 121.01035),
+      st('paco', 'Paco', 'Manila', SC, null, 'S-02 or S-03a (package boundary)', 'Acciona-DMCI / Leighton-First Balfour', [], 14.57917, 120.99917),
+      st('buendia', 'Buendia', 'Makati', SC, 'Elevated', 'S-03a or S-03b (sources differ)', LFB, [], 14.55735, 121.0081),
+      st('edsa', 'EDSA', 'Makati', SC, null, 'S-03a or S-03b (sources differ)', LFB, ['MRT-3 Magallanes'], 14.54176, 121.0165, { status: 'Station site cleared (Dec 2025)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
+      st('senate-deped', 'Senate-DepEd', 'Taguig', SC, 'Elevated', 'S-03b', LFB, ['Metro Manila Subway'], 14.5239, 121.02614, { note: 'Formerly Nichols.' }),
+      st('fti', 'FTI', 'Taguig', SC, null, 'S-03b or S-03c (package boundary)', 'Leighton-First Balfour / Adhi Karya-PP', ['Metro Manila Subway'], 14.5068, 121.03536),
+      st('bicutan', 'Bicutan', 'Parañaque', SC, null, 'S-03c', 'PT Adhi Karya / PT PP', ['Metro Manila Subway'], 14.48748, 121.04571),
+      st('sucat', 'Sucat', 'Muntinlupa', SC, 'Elevated', 'S-03c or S-04 (package boundary)', 'Adhi Karya-PP / Hyundai E&C-Dong-ah', [], 14.45214, 121.05093),
+      st('alabang', 'Alabang', 'Muntinlupa', SC, null, 'S-04', HD, [], 14.41957, 121.04768),
+      st('muntinlupa', 'Muntinlupa', 'Muntinlupa', SC, null, 'S-04', HD, [], 14.38951, 121.0475),
+      st('san-pedro', 'San Pedro', 'San Pedro, Laguna', SC, null, 'S-04 or S-05 (package boundary)', HD, [], 14.36167, 121.05528),
+      st('pacita', 'Pacita', 'San Pedro, Laguna', SC, null, 'S-05', HD, [], 14.34694, 121.06361),
+      st('binan', 'Biñan', 'Biñan, Laguna', SC, null, 'S-05', HD, [], 14.3314, 121.08118),
+      st('santa-rosa', 'Santa Rosa', 'Santa Rosa, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3061, 121.1098, { status: 'Station site cleared (Dec 2025)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'], note: 'Map point is the old PNR station; the new station is planned elsewhere in the city.' }),
+      st('cabuyao', 'Cabuyao', 'Cabuyao, Laguna', SC, null, 'S-05 or S-06 (package boundary)', HD, [], 14.28, 121.1262, { status: 'Station site cleared (Dec 2025)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
+      st('banlic', 'Banlic', 'Calamba, Laguna', SC, 'Elevated', 'S-06', HD, [], 14.22389, 121.14889, { note: 'The Banlic depot (package S-07) is nearby; its site was cleared as of Dec 2025.', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
+      st('calamba', 'Calamba', 'Calamba, Laguna', SC, null, 'S-06', HD, [], 14.20695, 121.15808),
+    ],
+    // Route lines by station id. Tutuban is a short branch from Solis.
+    alignments: [
+      ['clark-airport', 'clark', 'angeles', 'san-fernando', 'apalit', 'calumpit', 'malolos', 'guiguinto', 'balagtas', 'bocaue', 'marilao', 'meycauayan', 'valenzuela', 'caloocan', 'solis', 'tutuban'].map(x => 'nscr-' + x),
+      ['solis', 'blumentritt', 'espana', 'santa-mesa', 'paco', 'buendia', 'edsa', 'senate-deped', 'fti', 'bicutan', 'sucat', 'alabang', 'muntinlupa', 'san-pedro', 'pacita', 'binan', 'santa-rosa', 'cabuyao', 'banlic', 'calamba'].map(x => 'nscr-' + x),
+    ],
+  },
+};
