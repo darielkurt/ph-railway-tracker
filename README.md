@@ -57,12 +57,13 @@ Then open `http://127.0.0.1:5197`.
 
 ## How it is published
 
-The site is hosted on Cloudflare Pages. Every push to `master` rebuilds and publishes it.
+The site is hosted on Cloudflare (Workers, static files only). Every push to `master` rebuilds and publishes it.
 
 | Setting | Value |
 | --- | --- |
 | Build command | `node build.js dist` |
-| Output folder | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Output folder | `dist`, set in `wrangler.jsonc` |
 
 `node build.js dist` builds the page as usual and also writes a `dist` folder holding only the page and the station photos. Notes, tools and source files are not published.
 

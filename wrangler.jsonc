@@ -1,0 +1,7 @@
+// Cloudflare settings: publish the dist folder as a static site.
+// Cloudflare runs `node build.js dist` first, then `npx wrangler deploy`.
+{
+  "name": "ph-railway-tracker",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
