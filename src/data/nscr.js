@@ -74,7 +74,7 @@ module.exports = {
       st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935, { started: malolosClarkStarted }),
       st('calumpit', 'Calumpit', 'Calumpit, Bulacan', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.91628, 120.76593, { started: malolosClarkStarted }),
       st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.8553, 120.8133, { completion: near93, components: track }),
-      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82997, 120.88395, { completion: near93, components: track }),
+      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', 'Sumitomo', [], 14.82997, 120.88395, { completion: near93, components: track, sourceIds: [...WIKI, 'nscr-17'] }),
       st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82521, 120.90603, {
         completion: { value: 98, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'] }, components: track }),
       st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + CP02 + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track }),

@@ -4,9 +4,9 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 643 | An approved source states every fact |
+| Confirmed | 646 | An approved source states every fact |
 | Our reading | 43 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 462 | The check could not be done. Not a sign the claim is wrong |
+| Unconfirmed | 459 | The check could not be done. Not a sign the claim is wrong |
 
 ## Our reading (43)
 
@@ -54,14 +54,14 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **LRT-1 Cavite Extension > station Dr. Santos > components > platformDoors** (`line:lrt1-cavite/station/lrt1-dr-santos/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station Dr. Santos > components > trackwork** (`line:lrt1-cavite/station/lrt1-dr-santos/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 
-## Unconfirmed (462)
+## Unconfirmed (459)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (344)
+### From a source that is not on the approved list, such as Wikipedia (341)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
@@ -114,11 +114,8 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **North-South Commuter Railway > station Malolos > structure** (`line:nscr/station/nscr-malolos/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Malolos > packageId** (`line:nscr/station/nscr-malolos/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Malolos > contractor** (`line:nscr/station/nscr-malolos/contractor`): Rests only on Wikipedia, which is not on the approved list. The text now matches Wikipedia: its CP 02 row (Bocaue to Malolos) names Arsocia Construction.
-- **North-South Commuter Railway > station Guiguinto > name** (`line:nscr/station/nscr-guiguinto/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Guiguinto > city** (`line:nscr/station/nscr-guiguinto/city`): Rests only on Wikipedia, which is not on the approved list.
 - **North-South Commuter Railway > station Guiguinto > structure** (`line:nscr/station/nscr-guiguinto/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Guiguinto > packageId** (`line:nscr/station/nscr-guiguinto/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Guiguinto > contractor** (`line:nscr/station/nscr-guiguinto/contractor`): Rests only on Wikipedia, which is not on the approved list. The text now matches Wikipedia: its CP 02 row names Arsocia Construction. Daily Tribune (Mar 7, 2026), not cited for this station, says Guiguinto station work is done by Sumitomo.
 - **North-South Commuter Railway > station Balagtas > name** (`line:nscr/station/nscr-balagtas/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Balagtas > city** (`line:nscr/station/nscr-balagtas/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Balagtas > structure** (`line:nscr/station/nscr-balagtas/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
