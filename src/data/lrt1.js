@@ -34,8 +34,8 @@ module.exports = {
     summary: '11.7 km from Parañaque to Bacoor, Cavite. Package 1 began operation on Nov 16, 2024, and five Phase 1 stations are in commercial operation. The other three stations have yet to be built.',
     note: 'As of Aug 31, 2026 the Light Rail Transit Authority (LRTA) reported Phase 2 at 0%, with the concessionaire (LRMC) still to acquire a construction contractor for Packages 2 and 3. The LRTA report gives a project timeline of 4th quarter 2017 to 4th quarter 2027; the LRTA has also committed to finish the whole extension before the Marcos administration\'s term ends in 2028.',
     completion: { value: 74.74, asOf: '2026-08-31', sourceIds: LRTA },
-    targetPartial: { text: 'Package 1 opened Nov 16, 2024', sourceIds: ['lrt1-1', 'lrt1-4'] },
-    targetFull: { text: 'LRTA project timeline ends Oct to Dec 2027; LRTA committed to finish before the Marcos term ends in 2028', sourceIds: ['lrt1-1', 'lrt1-4'] },
+    targetPartial: { text: 'Package 1 opened Nov 16, 2024', label: 'First part opened', date: 'Nov 16, 2024', note: 'Package 1', sourceIds: ['lrt1-1', 'lrt1-4'] },
+    targetFull: { text: 'LRTA project timeline ends Oct to Dec 2027; LRTA committed to finish before the Marcos term ends in 2028', label: 'Project timeline ends', date: 'Oct to Dec 2027', note: 'LRTA committed to finish before the Marcos term ends in 2028', sourceIds: ['lrt1-1', 'lrt1-4'] },
     rollingStock: { status: 'Delivered', detail: '30 four-car trainsets (120 cars); the LRTA reported rolling stock at 100%', sourceIds: LRTA },
     segments: [
       { id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational', sourceIds: ['lrt1-4'],

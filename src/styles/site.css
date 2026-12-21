@@ -98,17 +98,21 @@ main{padding:28px 0 96px}
 /* Dashboard: one strip map per line. No boxes. */
 .dgs{display:flex;flex-direction:column;gap:56px}
 .dg{border-top:3px solid var(--ink);padding-top:24px}
-.dg-head{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
-.dg-head>div:first-child,.dg-head>.dg-ph+div{flex:1 1 320px;min-width:0}
+.dg-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.dg-head>.dg-id:only-child{grid-column:1/-1}
 .dg-head h2{font-size:26px;font-weight:700;letter-spacing:-.015em}
 .dg-head h2 a{color:inherit;text-decoration:none}
 .dg-head .abbr{color:var(--ink-3);font-weight:500}
-.dg-sum{margin-top:10px;font-size:14px;color:var(--ink-2);max-width:65ch}
+.dg-sum{margin-top:8px;font-size:14px;color:var(--ink-2);max-width:65ch}
 .dg-sum .pill{margin-right:12px}
-.dg-num{text-align:right}
-.dg-num .v{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em}
-.dg-num .v.na{font-size:22px;color:var(--ink-3);letter-spacing:0}
-.dg-num .s{font-size:12px;color:var(--ink-3);margin-top:6px}
+/* The header's facts: one row each, the label on the left. */
+.dg-facts{margin:18px 0 0;border-top:1px solid var(--line)}
+.dg-facts>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.dg-facts dt{font-size:13px;font-weight:500;color:var(--ink-3)}
+.dg-facts dd{margin:0;font-size:13px;color:var(--ink-2)}
+.dg-facts dd b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.dg-facts dd.s{grid-column:2}
+.dg-facts .srcbtn{padding:2px 0}
 /* The strip: one stop per station, grouped by segment, names at an angle above. */
 .dg-scroll{overflow-x:auto;margin-top:8px}
 .dg-map{display:flex;gap:14px;padding:150px 84px 0 4px}
@@ -199,11 +203,20 @@ body.locked{overflow:hidden}
 .tag.x-int{background:transparent}
 .srow .th{flex:0 0 54px;height:40px;border-radius:5px;background:var(--surface-2);overflow:hidden}
 .srow .th img{display:block;width:100%;height:100%;object-fit:cover}
-.dg-ph{flex:0 0 240px;margin:0}
-.dg-ph button{display:block;width:100%;padding:0;border:0;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2;cursor:pointer}
-.dg-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.dg-ph figcaption{margin-top:8px;font-size:12px;color:var(--ink-3)}
+/* Header photos: one large photo, with small ones under it that swap it. The caption follows the large one. */
+.dg-view{display:flex;flex-direction:column}
+.dg-ph{display:contents}
+.dg-ph[hidden]{display:none}
+.dg-ph>a{order:1;display:block;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden}
+.dg-ph img,.dg-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.dg-thumbs{order:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.dg-thumbs button{padding:0;border:0;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.dg-thumbs button:active{transform:scale(.97)}
+.dg-thumbs button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.dg-ph figcaption{order:3;margin-top:8px;min-height:38px;font-size:12px;color:var(--ink-3)}
 .dg-ph figcaption b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.dg-ph figcaption a{color:inherit}
+@media (prefers-reduced-motion:reduce){.dg-thumbs button{transition:none}}
 .photo{margin:0}
 .photo .ph-img{position:relative;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
@@ -258,8 +271,9 @@ footer p{max-width:60ch}
   .slist{height:auto}
   .wrap{padding:0 20px}
   .updated{order:3;width:100%}
-  .dg-num{text-align:left}
-  .dg-num .v{font-size:36px}
+  .dg-head{grid-template-columns:minmax(0,1fr);gap:18px}
+  .dg-facts>div{grid-template-columns:minmax(0,1fr)}
+  .dg-facts dd.s{grid-column:1}
   .dg-foot .go{margin-left:0}
   /* Phones: each segment gets its own row of dots, so nothing scrolls sideways. Names show in the caption. */
   .dg-map{flex-wrap:wrap;gap:18px 10px;padding:8px 0 0;min-width:0!important}

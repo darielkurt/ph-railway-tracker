@@ -1,0 +1,14 @@
+# 05: Labels on the news page
+
+**What to build:** On the news page, the "Not checked" text on a link becomes the same dashed Unconfirmed ? icon used elsewhere, with its reason in the pop-up. The long note above the list that explains "Not checked" is removed, because the pop-up now explains it.
+
+The "Checked links only" filter stays and keeps working. Its label may need new wording so it still makes sense without the phrase "Not checked".
+
+**Blocked by:** 01: Show the ? label on the station panel
+
+**Status:** ready-for-agent
+
+- [ ] Every unchecked link shows the Unconfirmed icon, and checked links show nothing
+- [ ] The pop-up gives the news reason ("We have not checked this link against the article yet…")
+- [ ] The explanatory note above the list is gone
+- [ ] The filter for checked links only still hides every unchecked link

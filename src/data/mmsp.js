@@ -36,8 +36,8 @@ module.exports = {
     note: 'The Department of Transportation (DOTr) gave two figures in July 2026: about 60% overall project progress and 32% construction progress. The DOTr said it can have full operations by 2032 or the last quarter of 2031. Completion is also reported as scheduled for the third quarter of 2031.',
     completion: { value: 60, approx: true, asOf: '2026-07-27', asOfBasis: 'reported', sourceIds: ['mmsp-1', 'mmsp-2'],
       note: 'Overall project progress. Construction progress alone was 32%.' },
-    targetPartial: { text: 'Demo run by Jan to Mar 2028, East Valenzuela to Quirino station', sourceIds: ['mmsp-10', 'mmsp-12'] },
-    targetFull: { text: 'Jul to Sep 2031, or 2032', sourceIds: ['mmsp-3', 'mmsp-10', 'mmsp-12'] },
+    targetPartial: { text: 'Demo run by Jan to Mar 2028, East Valenzuela to Quirino station', label: 'Demo run by', date: 'Jan to Mar 2028', note: 'East Valenzuela to Quirino station', sourceIds: ['mmsp-10', 'mmsp-12'] },
+    targetFull: { text: 'Jul to Sep 2031, or 2032', date: 'Jul to Sep 2031, or 2032', sourceIds: ['mmsp-3', 'mmsp-10', 'mmsp-12'] },
     rollingStock: { status: 'Ordered', detail: '30 eight-car trainsets.', sourceIds: ['mmsp-3', 'mmsp-18'] },
     segments: [
       { id: A, name: 'Valenzuela to North Avenue', note: 'Package CP101, with the Ugong depot', status: 'Under construction', sourceIds: ['mmsp-19'],

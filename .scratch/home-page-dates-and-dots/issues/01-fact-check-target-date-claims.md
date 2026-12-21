@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Each of the eight claims (first part and whole line, for NSCR, Metro Manila Subway, MRT-7 and LRT-1 Cavite Extension) has a verdict
-- [ ] The date, note and label of each claim say nothing its cited sources do not say. In particular, "Demo run by" for the Metro Manila Subway and "First part opened" for LRT-1 match the sources
-- [ ] The fact-check status shows no claims "new or changed, no verdict"
-- [ ] A commit that includes the data files passes the commit hook
+- [x] Each of the eight claims (first part and whole line, for NSCR, Metro Manila Subway, MRT-7 and LRT-1 Cavite Extension) has a verdict
+- [x] The date, note and label of each claim say nothing its cited sources do not say. In particular, "Demo run by" for the Metro Manila Subway and "First part opened" for LRT-1 match the sources
+- [x] The fact-check status shows no claims "new or changed, no verdict"
+- [x] A commit that includes the data files passes the commit hook

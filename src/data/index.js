@@ -18,7 +18,9 @@
 //                      asOfBasis: "reported" when the source gives only its
 //                      publication date, basis: "station" | "package" |
 //                      "group" | "phase", note, sourceIds[] }
-// targetPartial/Full { text, sourceIds[] }
+// targetPartial/Full { text, sourceIds[], and for the dashboard, each taken word for word
+//                      from text: date (the date alone), note (optional, shown under it),
+//                      label (optional, replaces "First part opens" or "Whole line opens") }
 // rollingStock       { status, detail, sourceIds[] }   (line-level)
 // segments[]         { id, name, note, status, completion, targetLabel,
 //                      targetOpening { text, sourceIds[] } }

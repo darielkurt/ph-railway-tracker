@@ -43,8 +43,8 @@ module.exports = {
     summary: '147 km from Clark, Pampanga to Calamba, Laguna.',
     note: 'The Department of Transportation (DOTr) chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Valenzuela to Malolos dates: first partial operation in December 2027 (Palace, reported Sep 17, 2026), completion in the first quarter of 2028 (DOTr, reported Nov 16, 2026), and a target to begin operations by March or April 2028 (Daily Tribune, Dec 7, 2026).',
     completion: { value: null, sourceIds: [] },
-    targetPartial: { text: 'Dec 2027 to Apr 2028, Valenzuela to Malolos (sources differ)', sourceIds: ['nscr-8', 'nscr-9', 'nscr-5', 'nscr-3'] },
-    targetFull: { text: 'Jul to Sep 2033', sourceIds: ['nscr-8', 'nscr-9'] },
+    targetPartial: { text: 'Dec 2027 to Apr 2028, Valenzuela to Malolos (sources differ)', date: 'Dec 2027 to Apr 2028', note: 'Valenzuela to Malolos (sources differ)', sourceIds: ['nscr-8', 'nscr-9', 'nscr-5', 'nscr-3'] },
+    targetFull: { text: 'Jul to Sep 2033', date: 'Jul to Sep 2033', sourceIds: ['nscr-8', 'nscr-9'] },
     rollingStock: { status: '3 of 13 trainsets delivered', detail: 'A 4th has arrived in the country.', asOf: '2026-09-25', sourceIds: ['nscr-9'] },
     segments: [
       { id: P2, name: 'Malolos to Clark', note: 'PNR Clark Phase 2. 53 km', status: 'Under construction',

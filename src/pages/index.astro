@@ -11,8 +11,14 @@ import { SHORT_BANDS, asOfTxt, band, fmtDate, headline, lineHref, panelHref, pct
 const lines = D.lines.map(L => {
   const lead = L.stations.find(x => x.id === L.leadStation), p = lead && shownPhoto(lead);
   const first = L.stations[0], last = L.stations[L.stations.length - 1];
+  const H = headline(L), tp = L.targetPartial, tf = L.targetFull;
+  // The three facts in the header. A target shows its date alone, with the note under it.
+  const fact = (o, lab) => ({ lab: (o && o.label) || lab, main: text(o) ? (o.date || o.text) : null, note: (text(o) && o.note) || '', o });
   return {
-    L, H: headline(L), lead: p ? { s: lead, p, img: photoFile(p) } : null,
+    L, facts: [fact(tp, 'First part opens'), fact(tf, 'Whole line opens'),
+      { lab: 'Built so far', main: H.na ? null : H.txt, note: H.na ? '' : H.sub.charAt(0).toUpperCase() + H.sub.slice(1), o: H.o }],
+    // Up to four photos: the lead station first, then the next stations that have one.
+    shots: [lead, ...L.stations.filter(x => x !== lead)].filter(Boolean).map(x => ({ s: x, p: shownPhoto(x) })).filter(x => x.p).slice(0, 4).map(x => ({ ...x, img: photoFile(x.p) })),
     def: first.name + ' to ' + last.name + ', ' + L.stations.length + ' stations. Select a station to open it.',
     segs: (L.segments || []).map(S => ({ S, sts: L.stations.filter(s => s.segmentId === S.id) })).filter(x => x.sts.length),
   };
@@ -28,20 +34,23 @@ const lines = D.lines.map(L => {
       else if (h.indexOf('news/') === 0) location.replace(ids.indexOf(h.slice(5)) >= 0 ? '/news/?line=' + h.slice(5) : '/news/');
     })();
   </script>
-  <section class="intro"><div class="wrap"><h1>How far along are our new railways?</h1>
-    <p>Four lines, station by station. Every figure links to the public report or news article it came from.</p></div></section>
+  <section class="intro"><div class="wrap"><h1>When can we ride our new trains?</h1>
+    <p>These are target dates, and they can still change. We update this page when a new date is reported. Every date and percentage has a link to its source.</p></div></section>
   <main><div class="wrap">
     <div class="legend top">{SHORT_BANDS.map(b => <span><i class={'dot ' + b[0]}></i>{b[1]}</span>)}</div>
     <div class="dgs">
-      {lines.map(({ L, H, lead, def, segs }) => (
+      {lines.map(({ L, facts, shots, def, segs }) => (
         <article class="dg">
           <header class="dg-head">
-            {lead && <figure class="dg-ph"><a href={panelHref(L, lead.s)} aria-label={'Open ' + lead.s.name + ' station'}><Image src={lead.img} alt={lead.p.caption} width={480} loading="lazy" /></a>
-              <figcaption><b>{lead.s.name} station, {fmtDate(lead.p.takenOn)}</b>Photo: {lead.p.author}, {lead.p.licenceUrl ? <a href={lead.p.licenceUrl} target="_blank" rel="noopener">{lead.p.licence}</a> : lead.p.licence}, <a href={lead.p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>}
-            <div><h2><a href={lineHref(L)}>{L.name}</a> <span class="abbr">{L.shortName}</span></h2>
-              <p class="dg-sum"><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span>{L.summary || ''}</p></div>
-            <div class="dg-num"><div class:list={['v', 'num', H.na && 'na']}>{H.txt}</div><div class="s">{H.sub}</div>
-              {H.part && <div class="s">Whole line: Unreported</div>}{H.note && <div class="s">{H.note}</div>}<div><SrcLinks o={H.o} /></div></div>
+            {shots.length > 0 && <div class="dg-view">
+              {shots.map((x, i) => <figure class="dg-ph" hidden={i !== 0} data-shot={i}><a href={panelHref(L, x.s)} aria-label={'Open ' + x.s.name + ' station'}><Image src={x.img} alt={x.p.caption} width={720} loading={i ? 'lazy' : 'eager'} /></a>
+                <figcaption><b>{x.s.name} station, {fmtDate(x.p.takenOn)}</b>Photo: {x.p.author}, {x.p.licenceUrl ? <a href={x.p.licenceUrl} target="_blank" rel="noopener">{x.p.licence}</a> : x.p.licence}, <a href={x.p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>)}
+              {shots.length > 1 && <div class="dg-thumbs">{shots.map((x, i) => <button type="button" data-thumb={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={'Show the ' + x.s.name + ' station photo'}><Image src={x.img} alt="" width={200} loading="lazy" /></button>)}</div>}
+            </div>}
+            <div class="dg-id"><h2><a href={lineHref(L)}>{L.name}</a> <span class="abbr">{L.shortName}</span></h2>
+              <p class="dg-sum"><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span>{L.summary || ''}</p>
+              <dl class="dg-facts">{facts.map(f => <div><dt>{f.lab}</dt>
+                <dd><b class="num">{f.main || <span class="unrep">Unreported</span>}</b>{f.note && <span>{f.note}</span>}</dd><dd class="s"><SrcLinks o={f.o} /></dd></div>)}</dl></div>
           </header>
           <div class="dg-scroll"><div class="dg-map" style={'min-width:' + (L.stations.length * 21 + 110) + 'px'}>
             {segs.map(({ S, sts }) => (
@@ -63,8 +72,6 @@ const lines = D.lines.map(L => {
             ); })}
           </div>
           <div class="dg-foot">
-            <div class="kv"><b>Partial opening</b>{text(L.targetPartial) ? <strong>{text(L.targetPartial)}</strong> : <span class="unrep">Unreported</span>}</div>
-            <div class="kv"><b>Full opening</b>{text(L.targetFull) ? <strong>{text(L.targetFull)}</strong> : <span class="unrep">Unreported</span>}</div>
             <a class="go" href={lineHref(L)}>Map and station details</a></div>
         </article>
       ))}
@@ -79,6 +86,12 @@ const lines = D.lines.map(L => {
     const d = c.getAttribute('data-default').replace('Select a station to open it.', 'Tap a station to see its name.');
     c.setAttribute('data-default', d); c.textContent = d;
   });
+  // A small photo swaps the large one and its caption.
+  document.querySelectorAll('[data-thumb]').forEach(t => t.addEventListener('click', () => {
+    const view = t.closest('.dg-view'), n = t.getAttribute('data-thumb');
+    view.querySelectorAll('[data-shot]').forEach(f => { f.hidden = f.getAttribute('data-shot') !== n; });
+    view.querySelectorAll('[data-thumb]').forEach(b => b.setAttribute('aria-pressed', b === t ? 'true' : 'false'));
+  }));
   document.querySelectorAll('.rt-st').forEach(b => {
     const cap = b.closest('.dg').querySelector('.rt-cap');
     const show = () => { const n = document.createElement('b'); n.textContent = b.getAttribute('data-cap'); cap.replaceChildren(n, touch ? '. Tap again to open.' : ''); };

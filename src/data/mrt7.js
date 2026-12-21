@@ -37,8 +37,8 @@ module.exports = {
     summary: '22 km from North Avenue, Quezon City to San Jose del Monte, Bulacan. 14 stations. Not yet operating.',
     note: 'The Department of Transportation (DOTr) said the line was 89% complete in July 2026. In a radio interview reported on May 31, 2026, the DOTr chief said the first 12 stations were around 87% overall, and that seven of them, from Tandang Sora onward, were around 95%.',
     completion: { value: 89, asOf: '2026-07-28', asOfBasis: 'reported', sourceIds: ['mrt7-14'], note: 'DOTr: 89% (Jul 28, 2026).' },
-    targetPartial: { text: 'Apr to Jun 2027, North Avenue to Sacred Heart (12 stations)', sourceIds: ['mrt7-6', 'mrt7-8'] },
-    targetFull: { text: '2028', sourceIds: ['mrt7-6', 'mrt7-8', 'mrt7-5'] },
+    targetPartial: { text: 'Apr to Jun 2027, North Avenue to Sacred Heart (12 stations)', date: 'Apr to Jun 2027', note: 'North Avenue to Sacred Heart (12 stations)', sourceIds: ['mrt7-6', 'mrt7-8'] },
+    targetFull: { text: '2028', date: '2028', sourceIds: ['mrt7-6', 'mrt7-8', 'mrt7-5'] },
     rollingStock: { status: '35 of 36 trainsets delivered', detail: 'As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. The Philippine Star reported rolling stock progress at 89.91% in March 2026.', sourceIds: ['mrt7-w1', 'mrt7-13', 'mrt7-12', 'mrt7-21'] },
     segments: [
       { id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction', sourceIds: ['mrt7-5'],

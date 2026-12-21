@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- MOCKUP, not part of the site. Icon options for the fact-check labels. Delete once one is chosen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: fact-check icon options</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#08286e;--bg:#f3f6fb;--surface:#fff;--surface-2:#eef2f9;--line:#d5dceb;
+    --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--b-done:#178048;--b-early:#c97a00;--b-pre:#8a94a6;
+    --warn-bg:#fff4dc;--warn-ink:#7a4b00;--our:#c97a00;--unc:#5a6780;
+    --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;--navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+    --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--b-done:#44c080;--warn-bg:#3a2c0c;--warn-ink:#ffd78a;--our:#f0a93a;--unc:#8593ad;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+  header.top{background:var(--navy);color:#fff;padding:28px 0 26px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:-.015em}
+  header p{margin:0;color:#c9d5ef;max-width:70ch}
+  .bar{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .bar button{font:inherit;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .key{font-size:13px;color:#c9d5ef}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;padding:28px 0 80px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .card h2{margin:0;font-size:17px;padding:16px 20px 2px}
+  .card .d{margin:0;padding:0 20px 14px;font-size:13px;color:var(--ink-3);border-bottom:1px solid var(--line)}
+  .demo{padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px}
+  .k{font-size:13px;font-weight:500;color:var(--ink-3)}
+  .big{font-size:20px;font-weight:700}
+  .kv strong{font-weight:700}
+  .comp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+  .comp .n{flex:1;min-width:0} .comp small{display:block;color:var(--ink-3);font-size:12px}
+  .comp b{font-weight:700}
+  .news{font-size:13px;color:var(--ink-3);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .news .pill{color:var(--ink-2);font-weight:600}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* Shared: every mark is a button with a large invisible tap area. */
+  .m{position:relative;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;vertical-align:middle;flex:none}
+  .m::after{content:"";position:absolute;inset:-10px}
+  .m:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+  /* 1. Question circle (current) */
+  .o1 .m{width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:800;margin-left:6px}
+  .o1 .our{background:var(--warn-bg);color:var(--warn-ink);border:1px solid color-mix(in srgb,var(--warn-ink) 40%,transparent)}
+  .o1 .unc{color:var(--ink-2);border:1px dashed var(--ink-3)}
+  /* 2. Info circle */
+  .o2 .m{width:16px;height:16px;border-radius:50%;font:700 italic 11px/1 Georgia,serif;margin-left:6px}
+  .o2 .our{background:var(--our);color:var(--surface)}
+  .o2 .unc{border:1.5px solid var(--unc);color:var(--unc)}
+  /* 3. Superscript ? */
+  .o3 .m{font-size:11px;font-weight:800;vertical-align:super;line-height:1;margin-left:2px}
+  .o3 .our{color:var(--our)} .o3 .unc{color:var(--unc)}
+  /* 4. Dot */
+  .o4 .m{width:8px;height:8px;border-radius:50%;margin-left:8px}
+  .o4 .our{background:var(--our)} .o4 .unc{border:1.5px solid var(--unc)}
+  /* 5. Confidence ring */
+  .o5 .m{width:14px;height:14px;border-radius:50%;margin-left:8px}
+  .o5 .our{border:2px solid var(--our);background:linear-gradient(90deg,var(--our) 50%,transparent 50%)}
+  .o5 .unc{border:2px dashed var(--unc)}
+  /* 6. Underline the value */
+  .o6 .u{text-decoration-line:underline;text-underline-offset:4px;text-decoration-thickness:2px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+  .o6 .u.our{text-decoration-style:dotted;text-decoration-color:var(--our)}
+  .o6 .u.unc{text-decoration-style:dashed;text-decoration-color:var(--unc)}
+  /* 7. Corner fold */
+  .o7 .f{position:relative;padding-right:9px;cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:left}
+  .o7 .f::before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 7px 7px 0;border-color:transparent var(--c) transparent transparent}
+  .o7 .f.our{--c:var(--our)} .o7 .f.unc{--c:var(--unc)}
+  /* 8. Asterisk */
+  .o8 .m{font-size:15px;font-weight:800;vertical-align:super;line-height:.5;margin-left:1px}
+  .o8 .our{color:var(--our)} .o8 .unc{color:var(--unc)}
+  /* 9. Rounded square ? */
+  .o9 .m{width:17px;height:17px;border-radius:4px;font-size:11px;font-weight:800;margin-left:6px}
+  .o9 .our{background:var(--our);color:var(--surface)}
+  .o9 .unc{background:var(--surface-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+
+  /* Pop-up */
+  /* Pop-up: attached to its icon, grows out of it. Exits a little faster than it enters. */
+  #pop{position:fixed;inset:auto;margin:0;width:min(300px,calc(100vw - 24px));padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(12,27,51,.18),0 2px 6px rgba(12,27,51,.08);font-family:var(--font);
+    transform-origin:var(--ox,50%) var(--oy,0px);transition:opacity 150ms cubic-bezier(.23,1,.32,1),transform 150ms cubic-bezier(.23,1,.32,1),display 150ms allow-discrete,overlay 150ms allow-discrete}
+  #pop:not(:popover-open){opacity:0;transform:scale(.96);transition-duration:100ms}
+  @starting-style{#pop:popover-open{opacity:0;transform:scale(.96)}}
+  #pop[data-instant]{transition:none}
+  @media (prefers-reduced-motion:reduce){#pop:not(:popover-open){transform:none}@starting-style{#pop:popover-open{transform:none}}}
+  #pop b{display:inline-block;font-size:12px;padding:4px 8px;border-radius:4px}
+  #pop b.our{background:var(--warn-bg);color:var(--warn-ink)} #pop b.unc{border:1px dashed var(--ink-3);color:var(--ink-2)}
+  #pop p{margin:10px 0 8px;font-size:14px;line-height:1.5}
+  #pop a{font-size:13px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Fact-check icon options</h1>
+  <p>Each card shows the same four real spots: a headline figure, a station fact, a component row and a news link. Point at a mark to see why (or tap it on a phone). Amber means Our reading; grey means Unconfirmed.</p>
+  <div class="bar"><button id="theme">Switch to dark</button></div>
+</div></header>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+
+<div id="pop" popover="manual"><b></b><p></p><a href="#">How we check</a></div>
+
+<script>
+  const OPTS = [
+    ['o1', '1. Question circle', 'What you have now. Clear that it can be tapped.'],
+    ['o2', '2. Info circle', 'A filled or outlined "i". Reads as "more about this" rather than "doubt".'],
+    ['o3', '3. Small raised ?', 'No shape, just a coloured ? like a footnote. The lightest touch.'],
+    ['o4', '4. Dot', 'A small coloured dot after the value, like the site\'s status dots. Very quiet, but less obviously tappable.'],
+    ['o5', '5. Confidence ring', 'Half-filled ring for Our reading, dashed empty ring for Unconfirmed. The shape itself says "how sure".'],
+    ['o6', '6. Underline the value', 'No icon. The value itself gets a dotted or dashed underline and opens the pop-up.'],
+    ['o7', '7. Corner fold', 'A small coloured corner on the value, like a note in a spreadsheet.'],
+    ['o8', '8. Asterisk', 'A coloured * after the value. Familiar from print, but often read as "terms apply".'],
+    ['o9', '9. Square ?', 'Like option 1, in a small filled square. Firmer and more like a badge.'],
+  ];
+  const WHY = {
+    trains: ['our', 'Our reading', 'Based on the LRTA\'s report that the trains are 100% complete. The report gives the percentage; "Delivered" is how we put it into words.'],
+    pkg: ['unc', 'Unconfirmed', 'This comes from Wikipedia. We show it, but we only confirm facts against the news outlets and official reports on our approved list.'],
+    comp: ['our', 'Our reading', 'Based on the LRTA\'s report that Phase 1 is 100% complete. The report gives one figure for the whole phase, not one for each station.'],
+    news: ['unc', 'Unconfirmed', 'We have not checked this link against the article yet. The title shown is our own short description, not the headline.'],
+  };
+  // How each option marks a value: icon after it, or the value itself.
+  function mark(o, key, value) {
+    const [cls, label] = WHY[key];
+    const attrs = `data-why="${key}" aria-label="${label}. Why?" title="${label}"`;
+    if (o === 'o6') return `<button class="u ${cls}" ${attrs}>${value}</button>`;
+    if (o === 'o7') return `<button class="f ${cls}" ${attrs}>${value}</button>`;
+    const glyph = { o1: '?', o2: 'i', o3: '?', o8: '*', o9: '?' }[o] || '';
+    return `${value}<button class="m ${cls}" ${attrs}>${glyph}</button>`;
+  }
+  document.getElementById('grid').innerHTML = OPTS.map(([o, t, d]) => `
+    <article class="card ${o}"><h2>${t}</h2><p class="d">${d}</p><div class="demo">
+      <div><div class="k">Trains</div><div class="big">${mark(o, 'trains', 'Delivered')}</div></div>
+      <div class="two"><div class="kv"><div class="k">Contract package</div><strong>${mark(o, 'pkg', 'Package 1')}</strong></div>
+        <div class="kv"><div class="k">Completion</div><strong>100%</strong></div></div>
+      <div class="comp"><span class="n">Civil &amp; structural works<small>The LRTA reported Phase 1 100% complete</small></span><b>${mark(o, 'comp', 'Completed')}</b></div>
+      <div class="news"><span class="pill">Funding</span><span>Sep 8, 2026</span><span>${mark(o, 'news', 'BusinessMirror')}</span></div>
+    </div></article>`).join('');
+
+  const pop = document.getElementById('pop');
+  const hoverable = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const isOpen = () => pop.matches(':popover-open');
+  let cur = null, pinned = false, openT = 0, closeT = 0, lastClose = 0;
+
+  function place(b) {
+    const r = b.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 8;
+    let top = r.bottom + gap, below = true;
+    if (top + ph > innerHeight - 8 && r.top - gap - ph > 8) { top = r.top - gap - ph; below = false; }
+    const left = Math.max(12, Math.min(r.left + r.width / 2 - pw / 2, innerWidth - pw - 12));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+    pop.style.setProperty('--ox', (r.left + r.width / 2 - left) + 'px');
+    pop.style.setProperty('--oy', below ? '0px' : ph + 'px');
+  }
+  function open(b, instant) {
+    if (cur && cur !== b) cur.removeAttribute('aria-expanded');
+    const [cls, label, why] = WHY[b.dataset.why];
+    pop.querySelector('b').className = cls; pop.querySelector('b').textContent = label;
+    pop.querySelector('p').textContent = why;
+    cur = b; b.setAttribute('aria-expanded', 'true');
+    pop.toggleAttribute('data-instant', !!instant);
+    if (!isOpen()) pop.showPopover();
+    place(b);
+  }
+  function close() {
+    clearTimeout(openT); clearTimeout(closeT);
+    if (isOpen()) { pop.removeAttribute('data-instant'); pop.hidePopover(); lastClose = Date.now(); }
+    if (cur) cur.removeAttribute('aria-expanded');
+    cur = null; pinned = false;
+  }
+
+  // Pointer: open after a short pause; once one has been open, the next opens at once.
+  if (hoverable) {
+    document.addEventListener('pointerover', e => {
+      const b = e.target.closest('[data-why]');
+      if (e.target.closest('#pop')) { clearTimeout(closeT); return; }
+      if (!b || pinned) return;
+      clearTimeout(closeT); clearTimeout(openT);
+      if (isOpen() || Date.now() - lastClose < 400) open(b, true);
+      else openT = setTimeout(() => open(b, false), 300);
+    });
+    document.addEventListener('pointerout', e => {
+      if (!e.target.closest('[data-why], #pop') || pinned) return;
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#pop')) return;
+      clearTimeout(openT); closeT = setTimeout(close, 150);
+    });
+  }
+  // Tap or click: opens and stays open until tapped again, clicked away or Escape.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-why]');
+    if (b) { e.preventDefault(); if (cur === b && isOpen() && pinned) { close(); return; } open(b, isOpen()); pinned = true; return; }
+    if (!e.target.closest('#pop')) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { const b = cur; close(); b && b.focus(); } });
+  addEventListener('scroll', () => { if (isOpen() && cur) place(cur); }, { passive: true });
+  addEventListener('resize', () => { if (isOpen() && cur) place(cur); });
+  pop.querySelector('a').addEventListener('click', e => { e.preventDefault(); close(); });
+  const t = document.getElementById('theme');
+  t.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = dark ? '' : 'dark';
+    t.textContent = dark ? 'Switch to dark' : 'Switch to light';
+  });
+</script>
+</body>
+</html>
