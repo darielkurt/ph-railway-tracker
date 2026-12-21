@@ -76,7 +76,7 @@ main{padding:28px 0 96px}
 
 /* Shared small parts */
 .bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--b-na)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--g)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 /* "Under construction" stays grey: a status is not a percent. */
@@ -85,13 +85,11 @@ main{padding:28px 0 96px}
 .kv{font-size:13px;color:var(--ink-2)}
 .kv b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:500;font-size:13px}
 .kv strong{color:var(--ink);font-weight:700}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--b-na)}
-.dot.pre{background:var(--b-pre)} .dot.early{background:var(--b-early)} .dot.mid{background:var(--b-mid)} .dot.done{background:var(--b-done)}
-.dot.na{background:transparent;border:2px solid var(--b-na)}
-/* A ring means the figure is shared by a group of stations or a contract package. */
-.dot.shared{background-image:radial-gradient(circle,var(--surface) 0 36%,transparent 40%)}
-.badge.shared.pre,.badge.shared.early,.badge.shared.mid,.badge.shared.done{background:transparent;border:1.5px solid currentColor}
-.badge.shared.pre{color:var(--b-pre)} .badge.shared.early{color:var(--b-early)} .badge.shared.mid{color:var(--b-mid)} .badge.shared.done{color:var(--b-done)}
+.dot{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;background:var(--surface);border:2px dashed var(--g-na)}
+/* Same green scale as the home page dots (.pg below): green outline + fill by percent, grey dashed = no number. */
+.dot.pg{background:var(--fill);border:2.5px solid var(--g)}
+/* An outer ring means the figure is shared by a group of stations or a contract package. */
+.dot.shared{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--g);margin-left:4px;margin-right:9px}
 .src{font-size:12px;color:var(--ink-3)}
 .src a{color:var(--ink-3)}
 .unrep{color:var(--ink-3);font-weight:600}
@@ -122,13 +120,16 @@ main{padding:28px 0 96px}
 .dg-seg{min-width:0;display:flex;flex-direction:column;gap:8px}
 .dg-stops{display:flex;background:linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat}
 .rt-st{position:relative;flex:1 1 0;min-width:0;height:40px;border:0;background:none;padding:0;display:grid;place-items:center}
-.rt-st i{width:16px;height:16px;border-radius:50%;background:var(--b-na);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rt-st i{width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 /* Green dot scale (dotScale in format.js). Green outline = a source gives a percent; the fill mixes green
    into the page colour by that percent, opaque so the track never shows through. The floor of 12% keeps
    1% visibly different from an empty 0% dot. Grey dashed outline, empty = no source gives a number.
    A second outer ring = the figure is shared by a group of stations or a contract package. */
 .pg{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,0) * .88%),var(--surface))}
 .pg.p0{--fill:var(--surface)} .pg.p100{--fill:var(--g)}
+/* Badges carry text, so they take a lighter tint of the same scale (8% + p*0.3%) to keep the ink readable. */
+.pg{--tint:color-mix(in srgb,var(--g) calc(8% + var(--p,0) * .3%),var(--surface))}
+.pg.p0{--tint:var(--surface)}
 .rt-st.pg i{background:var(--fill);border:2.5px solid var(--g)}
 .rt-st.na i{background:var(--surface);border:2px dashed var(--g-na)}
 .rt-st.shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
@@ -173,6 +174,8 @@ main{padding:28px 0 96px}
 .panel h3{font-size:14px;padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #map{height:560px;background:var(--surface-2)}
 .legend{display:flex;gap:10px 22px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.legend>span{display:inline-flex;align-items:center}
+.legend .dot:not(.shared){margin-right:6px}
 .mapnote{padding:12px 22px;font-size:12px;background:var(--warn-bg);color:var(--warn-ink)}
 .mapnote.plain{background:var(--surface-2);color:var(--ink-2);border-bottom:1px solid var(--line)}
 .slist{flex:1 1 auto;height:0;overflow:auto}
@@ -181,11 +184,10 @@ main{padding:28px 0 96px}
 .srow.on{background:var(--surface-2)}
 .srow .nm{flex:1;min-width:0}
 .srow .nm small{display:block;color:var(--ink-3);font-size:12px}
-.badge{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;color:#fff;background:var(--b-na);white-space:nowrap}
-.badge.pre{background:var(--b-pre)} .badge.early{background:var(--b-early)} .badge.mid{background:var(--b-mid)} .badge.done{background:var(--b-done)}
-.badge.na{background:transparent;color:var(--ink-3);border:1.5px dashed var(--b-na)}
-:root[data-theme="dark"] .badge:not(.na):not(.shared){color:#06122e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge:not(.na):not(.shared){color:#06122e}}
+.badge{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;color:var(--ink);background:var(--surface);white-space:nowrap}
+.badge.pg{background:var(--tint);border:1.5px solid var(--g)}
+.badge.na{background:transparent;color:var(--ink-3);border:1.5px dashed var(--g-na)}
+.badge.shared{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--g)}
 .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 .leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;color:#0c1b33}
 .leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;font-weight:600;font-size:12px;color:var(--ink-2);padding:0}

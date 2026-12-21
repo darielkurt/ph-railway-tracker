@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Station markers on the map, dots and badges in the station list, and the progress bars use the green scale, in light and dark mode
-- [ ] 0% and unreported are told apart the same way as on the home page
-- [ ] The legend on the line page describes the green scale, grey for no number, and the mark for a shared figure, and no longer lists four colour bands
-- [ ] No page on the site still uses the old grey, orange and blue bands for progress
-- [ ] Status colours that are not about percent (such as the "Partially operational" label) are left as they are
+- [x] Station markers on the map, dots and badges in the station list, and the progress bars use the green scale, in light and dark mode
+- [x] 0% and unreported are told apart the same way as on the home page
+- [x] The legend on the line page describes the green scale, grey for no number, and the mark for a shared figure, and no longer lists four colour bands
+- [x] No page on the site still uses the old grey, orange and blue bands for progress
+- [x] Status colours that are not about percent (such as the "Partially operational" label) are left as they are
