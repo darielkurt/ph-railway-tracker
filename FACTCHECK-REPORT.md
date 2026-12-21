@@ -1,14 +1,14 @@
 # Fact-check report, 2026-12-21
 
-All 812 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1129 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 557 | An approved source states every fact |
-| Our reading | 43 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 212 | The check could not be done. Not a sign the claim is wrong |
+| Confirmed | 623 | An approved source states every fact |
+| Our reading | 44 | The tracker's own conclusion; no source says it in those words |
+| Unconfirmed | 462 | The check could not be done. Not a sign the claim is wrong |
 
-## Our reading (43)
+## Our reading (44)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
 - **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing. The quoted figure seems to come from Context.ph, which is not on the publishers list. Approved later reports give lower figures: Daily Tribune Dec 7 says more than 80% on average, and Philippine Star Dec 8 says 70 to 90%.
@@ -38,6 +38,7 @@ All 812 claims. Every verdict was recorded by `node factcheck-tools.js record`, 
 - **LRT-1 Cavite Extension > station MIA Road > components > elevators** (`line:lrt1-cavite/station/lrt1-mia-road/components/elevators`): The LRTA gives only a Phase 1 figure (100%). No source says this station's elevator work is complete, or that the station has elevators at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
 - **LRT-1 Cavite Extension > station MIA Road > components > platformDoors** (`line:lrt1-cavite/station/lrt1-mia-road/components/platformDoors`): The LRTA gives only a Phase 1 figure (100%). No source says this station's platform door work is complete, or that the station has platform doors at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
 - **LRT-1 Cavite Extension > station MIA Road > components > trackwork** (`line:lrt1-cavite/station/lrt1-mia-road/components/trackwork`): The LRTA gives only a Phase 1 figure (100%). No source says this station's track work is complete, or that the station has trackwork at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station PITX > interchanges** (`line:lrt1-cavite/station/lrt1-pitx/interchanges`): No page cited for this station mentions a transfer to the PITX bus terminal: GMA News names only PITX Station, and the Wikipedia pages as read do not state it. The transfer is our own reading of the station name.
 - **LRT-1 Cavite Extension > station PITX > components > civil** (`line:lrt1-cavite/station/lrt1-pitx/components/civil`): Status 'Completed' for this station's civil is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no civil work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station PITX > components > roofing** (`line:lrt1-cavite/station/lrt1-pitx/components/roofing`): Status 'Completed' for this station's roofing is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no roofing work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station PITX > components > elevators** (`line:lrt1-cavite/station/lrt1-pitx/components/elevators`): Status 'Completed' for this station's elevators is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no elevators work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
@@ -54,14 +55,14 @@ All 812 claims. Every verdict was recorded by `node factcheck-tools.js record`, 
 - **LRT-1 Cavite Extension > station Dr. Santos > components > platformDoors** (`line:lrt1-cavite/station/lrt1-dr-santos/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station Dr. Santos > components > trackwork** (`line:lrt1-cavite/station/lrt1-dr-santos/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 
-## Unconfirmed (212)
+## Unconfirmed (462)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (94)
+### From a source that is not on the approved list, such as Wikipedia (344)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
@@ -79,84 +80,334 @@ All 812 claims. Every verdict was recorded by `node factcheck-tools.js record`, 
 - **ref:lrt1-w7** (`ref:lrt1-w7`): Rests only on Wikipedia, which is not on the publishers list. The Dr. Santos page does say it is elevated and opened on November 16, 2024.
 - **ref:lrt1-w9** (`ref:lrt1-w9`): Rests only on Wikipedia, which is not on the publishers list. The page does say Zapote is in Bacoor, at the Zapote Satellite Depot, and built at grade.
 - **ref:lrt1-w10** (`ref:lrt1-w10`): Rests only on Wikipedia, which is not on the publishers list. The page does say Niog is elevated, at Aguinaldo Highway and Niog Road, with the proposed LRT-6.
-- **North-South Commuter Railway > station New Clark City** (`line:nscr/station/nscr-new-clark-city`): The only source is Wikipedia. Its text matches: New Clark City is in Capas, Tarlac, it is in the PNR Clark 2 list, and it is marked with a dagger in the proposed stations table.
-- **North-South Commuter Railway > station Clark International Airport** (`line:nscr/station/nscr-clark-airport`): The city (Mabalacat, Pampanga) and the contractor (EEI / Acciona) come only from Wikipedia. The Wikipedia page does match the claim: its station table puts Clark International Airport station in Mabalacat, Pampanga, and it lists CP N-04 (Clark (Mabalacat) to Clark International Airport section) as built by EEI Corporation and Acciona. The approved Manila Times article supports the rest: an underground station at Clark International Airport, in package N-04, with N-04 at 87.34% as of August 2026. Manila Times does not name the contractor or the city.
-- **North-South Commuter Railway > station Clark** (`line:nscr/station/nscr-clark`): Rests only on Wikipedia. Its text matches: N-03 ends and N-04 starts at Clark (Mabalacat), with Italian-Thai Development and EEI-Acciona as contractors. The elevated structure is not stated for this station.
-- **North-South Commuter Railway > station Angeles** (`line:nscr/station/nscr-angeles`): Rests only on Wikipedia. Angeles is listed, and N-03 (Mexico to Clark, Italian-Thai Development) covers that stretch, though Wikipedia does not name the station's package outright.
-- **North-South Commuter Railway > station San Fernando** (`line:nscr/station/nscr-san-fernando`): Rests only on Wikipedia, which matches: N-02 covers Santo Tomas to San Fernando, contractors Acciona and DL E&C.
-- **North-South Commuter Railway > station Apalit** (`line:nscr/station/nscr-apalit`): Rests only on Wikipedia, which matches: N-01 covers Malolos to San Simon, contractors Megawide, Hyundai E&C and Dong-ah Geological.
-- **North-South Commuter Railway > station Calumpit** (`line:nscr/station/nscr-calumpit`): Rests only on Wikipedia, which matches: Calumpit is in Bulacan, and N-01 covers Malolos to San Simon, contractors Megawide, Hyundai E&C and Dong-ah Geological.
-- **North-South Commuter Railway > station Malolos** (`line:nscr/station/nscr-malolos`): Rests only on Wikipedia, and its text does not match the contractor: the CP 02 (Bocaue to Malolos) row names 'Arsocia Construction', not Sumitomo Mitsui Construction.
-- **North-South Commuter Railway > station Guiguinto** (`line:nscr/station/nscr-guiguinto`): Rests only on Wikipedia, and its text does not match the contractor: the CP 02 (Bocaue to Malolos) row names 'Arsocia Construction', not Sumitomo Mitsui Construction. Daily Tribune Mar 7, which this claim does not cite, says Guiguinto's station work is done by 'Sumitomo'.
-- **North-South Commuter Railway > station Balagtas** (`line:nscr/station/nscr-balagtas`): Rests only on Wikipedia. The Balagtas article matches the elevated structure and the Balagtas, Bulacan location. The contractor does not match: the main article's CP 02 row names 'Arsocia Construction', not Sumitomo Mitsui Construction. Daily Tribune Dec 7, which this claim does not cite, says the station was built by 'Japan's Sumitomo Corporation'.
-- **North-South Commuter Railway > station Bocaue** (`line:nscr/station/nscr-bocaue`): Rests only on Wikipedia. The package boundary matches (CP 01 covers Solis to Bocaue with Taisei and DMCI; CP 02 covers Bocaue to Malolos). The CP 02 contractor does not match: Wikipedia names 'Arsocia Construction', not Sumitomo Mitsui Construction.
-- **North-South Commuter Railway > station Marilao** (`line:nscr/station/nscr-marilao`): Every field (city, segment, Elevated structure, package CP01, contractor Taisei / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia page lists Marilao station and gives CP 01 to Taisei and DMCI, so its text broadly matches.
-- **North-South Commuter Railway > station Meycauayan** (`line:nscr/station/nscr-meycauayan`): Every field (city, segment, Elevated structure, package CP01, contractor Taisei / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia page lists Meycauayan station and gives CP 01 to Taisei and DMCI, so its text broadly matches.
-- **North-South Commuter Railway > station Valenzuela (Malanday)** (`line:nscr/station/nscr-valenzuela`): Every field (name Valenzuela (Malanday), segment, Elevated structure, package CP01, contractor Taisei / DMCI, and the note that the Malanday main depot is beside the station) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text matches: it says the Malanday depot is 'located beside the Valenzuela station' and will be the main depot.
-- **North-South Commuter Railway > station Caloocan** (`line:nscr/station/nscr-caloocan`): All fields rest on Wikipedia and context.ph, neither on the publishers list. Wikipedia matches CP06 (Caloocan–Solis section, bidding ongoing) and 'Construction pending'. context.ph names only 'two stations in Solis and Tutuban' for CP06 (spanning parts of Manila and Caloocan) and does not name a Caloocan station. No approved source confirms package, contractor status or structure.
-- **North-South Commuter Railway > station Solis** (`line:nscr/station/nscr-solis`): All fields rest on Wikipedia and context.ph, neither on the publishers list. Both pages put Solis in package CP06 with bidding open, and Wikipedia lists the Abad Santos LRT-1 link, so the text matches, but no approved source confirms it.
-- **North-South Commuter Railway > station Tutuban** (`line:nscr/station/nscr-tutuban`): All fields rest on Wikipedia and context.ph, neither on the publishers list. Wikipedia gives Tutuban–Solis as CP05 and context.ph puts Tutuban in CP06, which matches 'sources differ'; the LRT-2 interchange and 'Construction pending' are from Wikipedia only.
-- **North-South Commuter Railway > station Blumentritt** (`line:nscr/station/nscr-blumentritt`): Every field (segment, Elevated, package S-01, contractor PT Adhi Karya / PT PP, LRT-1 Blumentritt interchange) rests only on Wikipedia, not on the publishers list. Wikipedia's contractor table matches (CP S-01, Solis–Blumentritt, PT Adhi Karya PT PP).
-- **North-South Commuter Railway > station España** (`line:nscr/station/nscr-espana`): Every field (city, segment, package S-02, contractor Acciona / DMCI) rests only on Wikipedia, not on the publishers list. Wikipedia matches: CP S-02 Blumentritt–Paco, Acciona DMCI.
-- **North-South Commuter Railway > station Santa Mesa** (`line:nscr/station/nscr-santa-mesa`): Every field (package S-02, contractor Acciona / DMCI, LRT-2 Pureza and Pasig River Ferry interchanges) rests only on Wikipedia, not on the publishers list. Wikipedia's text matches.
-- **North-South Commuter Railway > station Paco** (`line:nscr/station/nscr-paco`): Package boundary S-02 / S-03a and the two contractor pairs rest only on Wikipedia, not on the publishers list. Wikipedia matches: S-02 ends at Paco and S-03a starts there.
-- **North-South Commuter Railway > station Buendia** (`line:nscr/station/nscr-buendia`): Every field rests only on Wikipedia, not on the publishers list. Wikipedia puts Paco–Senate in S-03a. Note: Daily Tribune (nscr-17, not cited for this station) says S-03B includes 'the elevated Buendia station', so 'S-03a or S-03b (sources differ)' could be tightened if nscr-17 is added as a source.
-- **North-South Commuter Railway > station EDSA** (`line:nscr/station/nscr-edsa`): After the changes, package S-03b, contractor Leighton-First Balfour and the cleared site are backed by Daily Tribune (7 March 2026), but city Makati and the MRT-3 Magallanes interchange rest only on Wikipedia, which is not on the publishers list (its text lists both). The site-cleared date 'Dec 2025' is not in the Tribune article; it says sites were cleared 'so far' in a 7 March 2026 article, so it changes to Mar 2026.
-- **North-South Commuter Railway > station Senate-DepEd** (`line:nscr/station/nscr-senate-deped`): Every field (city Taguig, package S-03b, contractor, Elevated, Metro Manila Subway interchange, 'Formerly Nichols') rests only on Wikipedia, not on the publishers list. Wikipedia lists Senate–DepEd and S-03b (Senate–FTI, tunneling to Subway Senate station).
-- **North-South Commuter Railway > station FTI** (`line:nscr/station/nscr-fti`): Package boundary S-03b / S-03c, contractors and Subway interchange rest only on Wikipedia, not on the publishers list. Wikipedia's table puts FTI at the end of S-03b, which matches.
-- **North-South Commuter Railway > station Bicutan** (`line:nscr/station/nscr-bicutan`): City, package S-03c, contractor PT Adhi Karya / PT PP and Subway interchange rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Sucat** (`line:nscr/station/nscr-sucat`): City, Elevated, package boundary S-03c / S-04 and contractors rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Alabang** (`line:nscr/station/nscr-alabang`): City, package S-04 and contractor Hyundai E&C / Dong-ah rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Muntinlupa** (`line:nscr/station/nscr-muntinlupa`): City, package S-04 and contractor Hyundai E&C / Dong-ah rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station San Pedro** (`line:nscr/station/nscr-san-pedro`): City, package boundary S-04 / S-05 and contractor rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Pacita** (`line:nscr/station/nscr-pacita`): City, package S-05 and contractor rest only on Wikipedia, not on the publishers list. Wikipedia names the station 'Pacita Main Gate'.
-- **North-South Commuter Railway > station Biñan** (`line:nscr/station/nscr-binan`): City, package S-05 and contractor rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Santa Rosa** (`line:nscr/station/nscr-santa-rosa`): The cleared site is backed by Daily Tribune (date changed from 'Dec 2025', which the article does not give, to Mar 2026, its publication date). Package S-05, contractor, Elevated and the note on the old PNR station vs the new site rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Cabuyao** (`line:nscr/station/nscr-cabuyao`): The cleared site is backed by Daily Tribune (date changed from 'Dec 2025', which the article does not give, to Mar 2026). Package boundary S-05 / S-06 and contractor rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Banlic** (`line:nscr/station/nscr-banlic`): Daily Tribune backs the cleared Banlic depot site (date changed from 'Dec 2025', which the article does not give, to March 2026). City, Elevated, package S-06, contractor and the depot's package S-07 rest only on Wikipedia, not on the publishers list.
-- **North-South Commuter Railway > station Calamba** (`line:nscr/station/nscr-calamba`): City, package S-06 and contractor Hyundai E&C / Dong-ah rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station New Clark City > name** (`line:nscr/station/nscr-new-clark-city/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station New Clark City > city** (`line:nscr/station/nscr-new-clark-city/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station New Clark City > status** (`line:nscr/station/nscr-new-clark-city/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Clark International Airport > city** (`line:nscr/station/nscr-clark-airport/city`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The Manila Times places the station at Clark International Airport but does not name the city.
+- **North-South Commuter Railway > station Clark International Airport > contractor** (`line:nscr/station/nscr-clark-airport/contractor`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Clark > name** (`line:nscr/station/nscr-clark/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Clark > city** (`line:nscr/station/nscr-clark/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Clark > structure** (`line:nscr/station/nscr-clark/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Clark > packageId** (`line:nscr/station/nscr-clark/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Clark > contractor** (`line:nscr/station/nscr-clark/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Angeles > name** (`line:nscr/station/nscr-angeles/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Angeles > city** (`line:nscr/station/nscr-angeles/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Angeles > structure** (`line:nscr/station/nscr-angeles/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Angeles > packageId** (`line:nscr/station/nscr-angeles/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Angeles > contractor** (`line:nscr/station/nscr-angeles/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station San Fernando > name** (`line:nscr/station/nscr-san-fernando/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station San Fernando > city** (`line:nscr/station/nscr-san-fernando/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station San Fernando > structure** (`line:nscr/station/nscr-san-fernando/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station San Fernando > packageId** (`line:nscr/station/nscr-san-fernando/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station San Fernando > contractor** (`line:nscr/station/nscr-san-fernando/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Apalit > name** (`line:nscr/station/nscr-apalit/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Apalit > city** (`line:nscr/station/nscr-apalit/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Apalit > structure** (`line:nscr/station/nscr-apalit/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Apalit > packageId** (`line:nscr/station/nscr-apalit/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Apalit > contractor** (`line:nscr/station/nscr-apalit/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Calumpit > name** (`line:nscr/station/nscr-calumpit/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Calumpit > city** (`line:nscr/station/nscr-calumpit/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Calumpit > structure** (`line:nscr/station/nscr-calumpit/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Calumpit > packageId** (`line:nscr/station/nscr-calumpit/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Calumpit > contractor** (`line:nscr/station/nscr-calumpit/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Malolos > name** (`line:nscr/station/nscr-malolos/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Malolos > city** (`line:nscr/station/nscr-malolos/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Malolos > structure** (`line:nscr/station/nscr-malolos/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Malolos > packageId** (`line:nscr/station/nscr-malolos/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Malolos > contractor** (`line:nscr/station/nscr-malolos/contractor`): Rests only on Wikipedia, which is not on the approved list. Wikipedia's CP 02 row names 'Arsocia Construction', not Sumitomo Mitsui Construction.
+- **North-South Commuter Railway > station Guiguinto > name** (`line:nscr/station/nscr-guiguinto/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Guiguinto > city** (`line:nscr/station/nscr-guiguinto/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Guiguinto > structure** (`line:nscr/station/nscr-guiguinto/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Guiguinto > packageId** (`line:nscr/station/nscr-guiguinto/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Guiguinto > contractor** (`line:nscr/station/nscr-guiguinto/contractor`): Rests only on Wikipedia, which is not on the approved list. Wikipedia's CP 02 row names 'Arsocia Construction', not Sumitomo Mitsui Construction. Daily Tribune (Mar 7, 2026), not cited for this station, says Guiguinto's station work is done by 'Sumitomo'.
+- **North-South Commuter Railway > station Balagtas > name** (`line:nscr/station/nscr-balagtas/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Balagtas > city** (`line:nscr/station/nscr-balagtas/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Balagtas > structure** (`line:nscr/station/nscr-balagtas/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Balagtas > packageId** (`line:nscr/station/nscr-balagtas/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Balagtas > contractor** (`line:nscr/station/nscr-balagtas/contractor`): Rests only on Wikipedia, which is not on the approved list. Wikipedia's CP 02 row names 'Arsocia Construction', not Sumitomo Mitsui Construction.
+- **North-South Commuter Railway > station Bocaue > name** (`line:nscr/station/nscr-bocaue/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bocaue > city** (`line:nscr/station/nscr-bocaue/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Bocaue > structure** (`line:nscr/station/nscr-bocaue/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bocaue > packageId** (`line:nscr/station/nscr-bocaue/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Bocaue > contractor** (`line:nscr/station/nscr-bocaue/contractor`): Rests only on Wikipedia, which is not on the approved list. For CP 02, Wikipedia names 'Arsocia Construction', not Sumitomo Mitsui Construction.
+- **North-South Commuter Railway > station Marilao > name** (`line:nscr/station/nscr-marilao/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Marilao > city** (`line:nscr/station/nscr-marilao/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Marilao > structure** (`line:nscr/station/nscr-marilao/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Marilao > packageId** (`line:nscr/station/nscr-marilao/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Marilao > contractor** (`line:nscr/station/nscr-marilao/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Meycauayan > name** (`line:nscr/station/nscr-meycauayan/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Meycauayan > city** (`line:nscr/station/nscr-meycauayan/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Meycauayan > structure** (`line:nscr/station/nscr-meycauayan/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Meycauayan > packageId** (`line:nscr/station/nscr-meycauayan/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Meycauayan > contractor** (`line:nscr/station/nscr-meycauayan/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > name** (`line:nscr/station/nscr-valenzuela/name`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > city** (`line:nscr/station/nscr-valenzuela/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > structure** (`line:nscr/station/nscr-valenzuela/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > packageId** (`line:nscr/station/nscr-valenzuela/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > contractor** (`line:nscr/station/nscr-valenzuela/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > note** (`line:nscr/station/nscr-valenzuela/note`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Caloocan > name** (`line:nscr/station/nscr-caloocan/name`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Caloocan > city** (`line:nscr/station/nscr-caloocan/city`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Caloocan > structure** (`line:nscr/station/nscr-caloocan/structure`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Caloocan > packageId** (`line:nscr/station/nscr-caloocan/packageId`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Caloocan > contractor** (`line:nscr/station/nscr-caloocan/contractor`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
+- **North-South Commuter Railway > station Caloocan > status** (`line:nscr/station/nscr-caloocan/status`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Solis > name** (`line:nscr/station/nscr-solis/name`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Solis > city** (`line:nscr/station/nscr-solis/city`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Solis > structure** (`line:nscr/station/nscr-solis/structure`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Solis > packageId** (`line:nscr/station/nscr-solis/packageId`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Solis > contractor** (`line:nscr/station/nscr-solis/contractor`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
+- **North-South Commuter Railway > station Solis > interchanges** (`line:nscr/station/nscr-solis/interchanges`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
+- **North-South Commuter Railway > station Solis > status** (`line:nscr/station/nscr-solis/status`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Tutuban > name** (`line:nscr/station/nscr-tutuban/name`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Tutuban > city** (`line:nscr/station/nscr-tutuban/city`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Tutuban > packageId** (`line:nscr/station/nscr-tutuban/packageId`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
+- **North-South Commuter Railway > station Tutuban > contractor** (`line:nscr/station/nscr-tutuban/contractor`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
+- **North-South Commuter Railway > station Tutuban > interchanges** (`line:nscr/station/nscr-tutuban/interchanges`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
+- **North-South Commuter Railway > station Tutuban > status** (`line:nscr/station/nscr-tutuban/status`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Blumentritt > name** (`line:nscr/station/nscr-blumentritt/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Blumentritt > city** (`line:nscr/station/nscr-blumentritt/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Blumentritt > structure** (`line:nscr/station/nscr-blumentritt/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Blumentritt > packageId** (`line:nscr/station/nscr-blumentritt/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Blumentritt > contractor** (`line:nscr/station/nscr-blumentritt/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Blumentritt > interchanges** (`line:nscr/station/nscr-blumentritt/interchanges`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station España > name** (`line:nscr/station/nscr-espana/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station España > city** (`line:nscr/station/nscr-espana/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station España > packageId** (`line:nscr/station/nscr-espana/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station España > contractor** (`line:nscr/station/nscr-espana/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Santa Mesa > name** (`line:nscr/station/nscr-santa-mesa/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Santa Mesa > city** (`line:nscr/station/nscr-santa-mesa/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Santa Mesa > packageId** (`line:nscr/station/nscr-santa-mesa/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Santa Mesa > contractor** (`line:nscr/station/nscr-santa-mesa/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Santa Mesa > interchanges** (`line:nscr/station/nscr-santa-mesa/interchanges`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Paco > name** (`line:nscr/station/nscr-paco/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Paco > city** (`line:nscr/station/nscr-paco/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Paco > packageId** (`line:nscr/station/nscr-paco/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Paco > contractor** (`line:nscr/station/nscr-paco/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Buendia > name** (`line:nscr/station/nscr-buendia/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Buendia > city** (`line:nscr/station/nscr-buendia/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Buendia > structure** (`line:nscr/station/nscr-buendia/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Buendia > packageId** (`line:nscr/station/nscr-buendia/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Buendia > contractor** (`line:nscr/station/nscr-buendia/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station EDSA > city** (`line:nscr/station/nscr-edsa/city`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station EDSA > interchanges** (`line:nscr/station/nscr-edsa/interchanges`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Senate-DepEd > name** (`line:nscr/station/nscr-senate-deped/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Senate-DepEd > city** (`line:nscr/station/nscr-senate-deped/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Senate-DepEd > structure** (`line:nscr/station/nscr-senate-deped/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Senate-DepEd > packageId** (`line:nscr/station/nscr-senate-deped/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Senate-DepEd > contractor** (`line:nscr/station/nscr-senate-deped/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Senate-DepEd > interchanges** (`line:nscr/station/nscr-senate-deped/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Senate-DepEd > note** (`line:nscr/station/nscr-senate-deped/note`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station FTI > name** (`line:nscr/station/nscr-fti/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station FTI > city** (`line:nscr/station/nscr-fti/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station FTI > packageId** (`line:nscr/station/nscr-fti/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station FTI > contractor** (`line:nscr/station/nscr-fti/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station FTI > interchanges** (`line:nscr/station/nscr-fti/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bicutan > name** (`line:nscr/station/nscr-bicutan/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bicutan > city** (`line:nscr/station/nscr-bicutan/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bicutan > packageId** (`line:nscr/station/nscr-bicutan/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bicutan > contractor** (`line:nscr/station/nscr-bicutan/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Bicutan > interchanges** (`line:nscr/station/nscr-bicutan/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Sucat > name** (`line:nscr/station/nscr-sucat/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Sucat > city** (`line:nscr/station/nscr-sucat/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Sucat > structure** (`line:nscr/station/nscr-sucat/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Sucat > packageId** (`line:nscr/station/nscr-sucat/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Sucat > contractor** (`line:nscr/station/nscr-sucat/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Alabang > name** (`line:nscr/station/nscr-alabang/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Alabang > city** (`line:nscr/station/nscr-alabang/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Alabang > packageId** (`line:nscr/station/nscr-alabang/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Alabang > contractor** (`line:nscr/station/nscr-alabang/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Muntinlupa > name** (`line:nscr/station/nscr-muntinlupa/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Muntinlupa > city** (`line:nscr/station/nscr-muntinlupa/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Muntinlupa > packageId** (`line:nscr/station/nscr-muntinlupa/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Muntinlupa > contractor** (`line:nscr/station/nscr-muntinlupa/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station San Pedro > name** (`line:nscr/station/nscr-san-pedro/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station San Pedro > city** (`line:nscr/station/nscr-san-pedro/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station San Pedro > packageId** (`line:nscr/station/nscr-san-pedro/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station San Pedro > contractor** (`line:nscr/station/nscr-san-pedro/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Pacita > name** (`line:nscr/station/nscr-pacita/name`): Rests only on Wikipedia, which is not on the approved list. Wikipedia names the station 'Pacita Main Gate'.
+- **North-South Commuter Railway > station Pacita > city** (`line:nscr/station/nscr-pacita/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Pacita > packageId** (`line:nscr/station/nscr-pacita/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Pacita > contractor** (`line:nscr/station/nscr-pacita/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Biñan > name** (`line:nscr/station/nscr-binan/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Biñan > city** (`line:nscr/station/nscr-binan/city`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Biñan > packageId** (`line:nscr/station/nscr-binan/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Biñan > contractor** (`line:nscr/station/nscr-binan/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Santa Rosa > structure** (`line:nscr/station/nscr-santa-rosa/structure`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. Daily Tribune calls the whole line fully elevated, which does not settle one station.
+- **North-South Commuter Railway > station Santa Rosa > packageId** (`line:nscr/station/nscr-santa-rosa/packageId`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Santa Rosa > contractor** (`line:nscr/station/nscr-santa-rosa/contractor`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Santa Rosa > note** (`line:nscr/station/nscr-santa-rosa/note`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Cabuyao > packageId** (`line:nscr/station/nscr-cabuyao/packageId`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Cabuyao > contractor** (`line:nscr/station/nscr-cabuyao/contractor`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Banlic > name** (`line:nscr/station/nscr-banlic/name`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. Daily Tribune names the Banlic depot, not a Banlic station.
+- **North-South Commuter Railway > station Banlic > city** (`line:nscr/station/nscr-banlic/city`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Banlic > structure** (`line:nscr/station/nscr-banlic/structure`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Banlic > packageId** (`line:nscr/station/nscr-banlic/packageId`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Banlic > contractor** (`line:nscr/station/nscr-banlic/contractor`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **North-South Commuter Railway > station Banlic > note** (`line:nscr/station/nscr-banlic/note`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. Daily Tribune backs the cleared Banlic depot site as of March 2026. The package S-07 rests only on Wikipedia.
+- **North-South Commuter Railway > station Calamba > name** (`line:nscr/station/nscr-calamba/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Calamba > city** (`line:nscr/station/nscr-calamba/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Calamba > packageId** (`line:nscr/station/nscr-calamba/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Calamba > contractor** (`line:nscr/station/nscr-calamba/contractor`): Rests only on Wikipedia, which is not on the approved list.
 - **Metro Manila Subway > rollingStock** (`line:mmsp/rollingStock`): The approved sources give 30 eight-car train sets (Philstar: "designed to operate 30 eight-car train sets"). But the status "Ordered" rests only on Wikipedia, whose text matches: it lists rolling stock package CP107 as awarded to Sumitomo Corporation / J-TREC in December 2020 and says an order for thirty 8-car trainsets was finalized. No approved source attached here says the trains were ordered. "No delivery reported" is the tracker's own statement about its sources (a change cuts it).
-- **Metro Manila Subway > station East Valenzuela** (`line:mmsp/station/mmsp-east-valenzuela`): The city, structure, package CP101, the Shimizu / Fujita / Takenaka / EEI contractor and "inside the Valenzuela depot" rest only on Wikipedia, whose text matches (CP101 lists those four contractors; "The East Valenzuela station will be located in the subway's depot"). The Manila Times (mmsp-1) backs the excavated tunnels but names the end point "Quirino Avenue", not Quirino Highway.
-- **Metro Manila Subway > station Quirino Highway** (`line:mmsp/station/mmsp-quirino-highway`): The city, structure, package CP101 and contractor rest only on Wikipedia, whose table lists CP101 as Shimizu / Fujita / Takenaka / EEI. The Manila Times (mmsp-1) does not state any of these station details.
-- **Metro Manila Subway > station Tandang Sora** (`line:mmsp/station/mmsp-tandang-sora`): The city, structure, package CP101 and contractor rest only on Wikipedia, which matches them. The note is backed by approved sources: the Manila Times says the North Avenue to Tandang Sora tunnel works reached 100 percent completion.
-- **Metro Manila Subway > station North Avenue** (`line:mmsp/station/mmsp-north-avenue`): The city, structure, package CP101, contractor and the LRT-1 / MRT-3 / MRT-7 interchanges rest only on Wikipedia, which shows out-of-station interchanges at North Triangle. The Manila Times (mmsp-1) does not state these station details.
-- **Metro Manila Subway > station Quezon Avenue** (`line:mmsp/station/mmsp-quezon-avenue`): The JICA page backs package CP102 and the Nishimatsu-DMCI contractor, but the city (Quezon City) and the MRT-3 Quezon Avenue interchange rest only on Wikipedia, which matches. The old note said "southbound" tunnel and "Sep 2026"; JICA states neither which bore nor when the TBM arrived (only the Sep 23 visit to the breakthrough site), so a change rewords the note to JICA's sentence, dated by the release.
-- **Metro Manila Subway > station East Avenue** (`line:mmsp/station/mmsp-east-avenue`): Rests only on Wikipedia. Its table lists CP102 (Quezon Avenue and East Avenue stations) with Nishimatsu Construction / DMCI, which matches the claim.
-- **Metro Manila Subway > station Anonas** (`line:mmsp/station/mmsp-anonas`): Rests only on Wikipedia, and Wikipedia contradicts the contractor: its CP103 row (Anonas and Katipunan stations) now names "Arsocia Construction", not Sumitomo Mitsui Construction, though its own references cite a Philstar headline "Sumitomo Mitsui bags contract to build 2 Metro Manila subway stations". That may be an edit error on Wikipedia, so the owner should check it against an approved source. Wikipedia does show the LRT-2 Anonas interchange.
-- **Metro Manila Subway > station Camp Aguinaldo** (`line:mmsp/station/mmsp-camp-aguinaldo`): Rests only on Wikipedia, and Wikipedia contradicts the contractor: its CP103 row now names "Arsocia Construction", not Sumitomo Mitsui Construction, and calls the station Katipunan in that row. No approved source is attached.
-- **Metro Manila Subway > station Ortigas** (`line:mmsp/station/mmsp-ortigas`): The only attached source is Wikipedia. It matches CP104 with Megawide / Tokyu / Tobishima and shows a planned MRT-4 out-of-station interchange. Philstar (mmsp-9) states CP104, the Tokyu-Tobishima-Megawide JV and an underground station in Pasig, but it is not attached to this claim, and no approved source mentions MRT-4.
-- **Metro Manila Subway > station Shaw Boulevard** (`line:mmsp/station/mmsp-shaw`): The only attached source is Wikipedia, which matches CP104 and the Megawide / Tokyu / Tobishima contractor. Philstar (mmsp-9) states the same details and that the station is underground in Pasig City, but it is not attached to this claim.
-- **Metro Manila Subway > station Kalayaan Avenue** (`line:mmsp/station/mmsp-kalayaan`): Every fact (Taguig, underground, CP105, Nishimatsu / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it lists Kalayaan Avenue under Taguig and gives CP105 to Nishimatsu Construction and DMCI.
-- **Metro Manila Subway > station Bonifacio Global City** (`line:mmsp/station/mmsp-bgc`): Every fact (Taguig, underground, CP105, Nishimatsu / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it lists Bonifacio Global City under Taguig and gives CP105 to Nishimatsu Construction and DMCI.
-- **Metro Manila Subway > station Lawton** (`line:mmsp/station/mmsp-lawton`): The city (Taguig), CP108 and 'not yet awarded' rest on Wikipedia, which is not on the publishers list. The only approved source (Philstar, Apr 6, 2026) did not open (HTTP 0). Wikipedia does list CP108 (Lawton and Senate–DepEd stations) as 'TBD' and 'Ongoing bidding'. Its station table does not clearly place Lawton in Taguig.
-- **Metro Manila Subway > station Senate-DepEd** (`line:mmsp/station/mmsp-senate-deped`): The city (Taguig), CP108, 'not yet awarded' and the NSCR interchange rest on Wikipedia, which is not on the publishers list. The only approved source (Philstar, Apr 6, 2026) did not open (HTTP 0). Wikipedia does list CP108 (Lawton and Senate–DepEd stations) as 'TBD' and 'Ongoing bidding'.
-- **Metro Manila Subway > station FTI** (`line:mmsp/station/mmsp-fti`): Every fact (Taguig, underground, package S-03b, Leighton / First Balfour, NSCR interchange) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it gives CP S-03b (Senate–FTI section) to Leighton Contractors (Asia) and First Balfour, and says that package includes the FTI station.
-- **Metro Manila Subway > station Bicutan** (`line:mmsp/station/mmsp-bicutan`): Every fact (Parañaque, package S-03b, Leighton / First Balfour, NSCR interchange) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it lists Bicutan under Parañaque and says package S-03b (Leighton Contractors (Asia) and First Balfour) includes the Bicutan station.
-- **Metro Manila Subway > station NAIA Terminal 3** (`line:mmsp/station/mmsp-naia-t3`): Pasay, underground, CP109, Taisei / DMCI and the NAIA Terminal 3 interchange rest on Wikipedia, which is not on the publishers list. The only approved source (Philstar, Apr 6, 2026) did not open (HTTP 0). Wikipedia does give CP109 (NAIA spur line) to Taisei Corporation and DMCI and lists the station under Pasay.
+- **Metro Manila Subway > station East Valenzuela > name** (`line:mmsp/station/mmsp-east-valenzuela/name`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The Manila Times names Valenzuela as a tunnel end point, not an East Valenzuela station.
+- **Metro Manila Subway > station East Valenzuela > city** (`line:mmsp/station/mmsp-east-valenzuela/city`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Valenzuela > structure** (`line:mmsp/station/mmsp-east-valenzuela/structure`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Valenzuela > packageId** (`line:mmsp/station/mmsp-east-valenzuela/packageId`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Valenzuela > contractor** (`line:mmsp/station/mmsp-east-valenzuela/contractor`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Valenzuela > note** (`line:mmsp/station/mmsp-east-valenzuela/note`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The Manila Times backs the fully excavated tunnels but names the end point 'Quirino Avenue', not Quirino Highway. That the station is inside the depot is only on Wikipedia.
+- **Metro Manila Subway > station Quirino Highway > name** (`line:mmsp/station/mmsp-quirino-highway/name`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The Manila Times names the end point 'Quirino Avenue', not Quirino Highway.
+- **Metro Manila Subway > station Quirino Highway > city** (`line:mmsp/station/mmsp-quirino-highway/city`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Quirino Highway > structure** (`line:mmsp/station/mmsp-quirino-highway/structure`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Quirino Highway > packageId** (`line:mmsp/station/mmsp-quirino-highway/packageId`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Quirino Highway > contractor** (`line:mmsp/station/mmsp-quirino-highway/contractor`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Tandang Sora > structure** (`line:mmsp/station/mmsp-tandang-sora/structure`): The Manila Times and The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Tandang Sora > packageId** (`line:mmsp/station/mmsp-tandang-sora/packageId`): The Manila Times and The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Tandang Sora > contractor** (`line:mmsp/station/mmsp-tandang-sora/contractor`): The Manila Times and The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station North Avenue > name** (`line:mmsp/station/mmsp-north-avenue/name`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station North Avenue > structure** (`line:mmsp/station/mmsp-north-avenue/structure`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station North Avenue > packageId** (`line:mmsp/station/mmsp-north-avenue/packageId`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station North Avenue > contractor** (`line:mmsp/station/mmsp-north-avenue/contractor`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station North Avenue > interchanges** (`line:mmsp/station/mmsp-north-avenue/interchanges`): The Manila Times does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **Metro Manila Subway > station Quezon Avenue > city** (`line:mmsp/station/mmsp-quezon-avenue/city`): JICA Philippines does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Quezon Avenue > interchanges** (`line:mmsp/station/mmsp-quezon-avenue/interchanges`): JICA Philippines does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **Metro Manila Subway > station East Avenue > name** (`line:mmsp/station/mmsp-east-avenue/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Avenue > city** (`line:mmsp/station/mmsp-east-avenue/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Avenue > packageId** (`line:mmsp/station/mmsp-east-avenue/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station East Avenue > contractor** (`line:mmsp/station/mmsp-east-avenue/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Anonas > name** (`line:mmsp/station/mmsp-anonas/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Anonas > city** (`line:mmsp/station/mmsp-anonas/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Anonas > packageId** (`line:mmsp/station/mmsp-anonas/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Anonas > contractor** (`line:mmsp/station/mmsp-anonas/contractor`): Rests only on Wikipedia, which is not on the approved list. Wikipedia's CP103 row names 'Arsocia Construction', not Sumitomo Mitsui Construction, though its own references cite a Philstar headline saying Sumitomo Mitsui won the contract.
+- **Metro Manila Subway > station Anonas > interchanges** (`line:mmsp/station/mmsp-anonas/interchanges`): Rests only on Wikipedia, which is not on the approved list.
+- **Metro Manila Subway > station Camp Aguinaldo > name** (`line:mmsp/station/mmsp-camp-aguinaldo/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Camp Aguinaldo > city** (`line:mmsp/station/mmsp-camp-aguinaldo/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Camp Aguinaldo > packageId** (`line:mmsp/station/mmsp-camp-aguinaldo/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Camp Aguinaldo > contractor** (`line:mmsp/station/mmsp-camp-aguinaldo/contractor`): Rests only on Wikipedia, which is not on the approved list. Wikipedia's CP103 row names 'Arsocia Construction', not Sumitomo Mitsui Construction.
+- **Metro Manila Subway > station Ortigas > name** (`line:mmsp/station/mmsp-ortigas/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Ortigas > city** (`line:mmsp/station/mmsp-ortigas/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Ortigas > structure** (`line:mmsp/station/mmsp-ortigas/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Ortigas > packageId** (`line:mmsp/station/mmsp-ortigas/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Ortigas > contractor** (`line:mmsp/station/mmsp-ortigas/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Ortigas > interchanges** (`line:mmsp/station/mmsp-ortigas/interchanges`): Rests only on Wikipedia, which is not on the approved list.
+- **Metro Manila Subway > station Shaw Boulevard > name** (`line:mmsp/station/mmsp-shaw/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Shaw Boulevard > city** (`line:mmsp/station/mmsp-shaw/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Shaw Boulevard > structure** (`line:mmsp/station/mmsp-shaw/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Shaw Boulevard > packageId** (`line:mmsp/station/mmsp-shaw/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Shaw Boulevard > contractor** (`line:mmsp/station/mmsp-shaw/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Kalayaan Avenue > name** (`line:mmsp/station/mmsp-kalayaan/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Kalayaan Avenue > city** (`line:mmsp/station/mmsp-kalayaan/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Kalayaan Avenue > structure** (`line:mmsp/station/mmsp-kalayaan/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Kalayaan Avenue > packageId** (`line:mmsp/station/mmsp-kalayaan/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Kalayaan Avenue > contractor** (`line:mmsp/station/mmsp-kalayaan/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bonifacio Global City > name** (`line:mmsp/station/mmsp-bgc/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bonifacio Global City > city** (`line:mmsp/station/mmsp-bgc/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bonifacio Global City > structure** (`line:mmsp/station/mmsp-bgc/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bonifacio Global City > packageId** (`line:mmsp/station/mmsp-bgc/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bonifacio Global City > contractor** (`line:mmsp/station/mmsp-bgc/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Senate-DepEd > interchanges** (`line:mmsp/station/mmsp-senate-deped/interchanges`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station FTI > name** (`line:mmsp/station/mmsp-fti/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station FTI > city** (`line:mmsp/station/mmsp-fti/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station FTI > structure** (`line:mmsp/station/mmsp-fti/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station FTI > packageId** (`line:mmsp/station/mmsp-fti/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **Metro Manila Subway > station FTI > contractor** (`line:mmsp/station/mmsp-fti/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station FTI > interchanges** (`line:mmsp/station/mmsp-fti/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bicutan > name** (`line:mmsp/station/mmsp-bicutan/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bicutan > city** (`line:mmsp/station/mmsp-bicutan/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bicutan > packageId** (`line:mmsp/station/mmsp-bicutan/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **Metro Manila Subway > station Bicutan > contractor** (`line:mmsp/station/mmsp-bicutan/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station Bicutan > interchanges** (`line:mmsp/station/mmsp-bicutan/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **Metro Manila Subway > station NAIA Terminal 3 > city** (`line:mmsp/station/mmsp-naia-t3/city`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. Philstar does not name the city of the NAIA station.
+- **Metro Manila Subway > station NAIA Terminal 3 > structure** (`line:mmsp/station/mmsp-naia-t3/structure`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. Philstar says CP 109 covers tunnels and a station in NAIA, but does not say the station is underground.
 - **MRT Line 7 > rollingStock** (`line:mrt7/rollingStock`): '35 of 36 trainsets delivered' as of Mar 4, 2025 rests only on Wikipedia, which is not on the publishers list. Its page says '35 trainsets (105 cars) delivered as of March 2025' (month only, no day 4). The other facts are backed: 36 trainsets (SMC Infrastructure), the Apr 27, 2026 test run on Commonwealth Avenue (Daily Tribune), and 89.91% rolling stock progress (Philippine Star, Mar 6, 2026).
-- **MRT Line 7 > station North Avenue** (`line:mrt7/station/mrt7-north-avenue`): City, 'Elevated' structure and interchanges rest only on Wikipedia, which is not on the publishers list. The Common Station's 67.98% (Feb 2026) rests only on inquirer.net, which answered HTTP 403. Manila Bulletin does support the partial-operations target for early 2028.
-- **MRT Line 7 > station Quezon Memorial Circle** (`line:mrt7/station/mrt7-qmc`): Name, city, segment, structure 'Below ground level (depressed)' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Depressed, matching the claim.
-- **MRT Line 7 > station University Avenue** (`line:mrt7/station/mrt7-university-avenue`): Name, city, segment, structure 'Below ground level (depressed)' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Depressed, matching the claim.
-- **MRT Line 7 > station Tandang Sora** (`line:mrt7/station/mrt7-tandang-sora`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
-- **MRT Line 7 > station Don Antonio** (`line:mrt7/station/mrt7-don-antonio`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
-- **MRT Line 7 > station Batasan** (`line:mrt7/station/mrt7-batasan`): Structure 'Elevated' and the segment rest only on Wikipedia, which is not on the publishers list; its station table lists Batasan as Elevated, matching the claim. Top Gear Philippines (Jun 13, 2025) backs the name, Quezon City, 'almost complete' at the DOTr inspection that week, and the gates, ticket counters and platforms being ready.
-- **MRT Line 7 > station Manggahan** (`line:mrt7/station/mrt7-manggahan`): Name, city, segment, structure 'At grade' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as At-grade, matching the claim.
-- **MRT Line 7 > station Doña Carmen** (`line:mrt7/station/mrt7-dona-carmen`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
-- **MRT Line 7 > station Regalado Avenue** (`line:mrt7/station/mrt7-regalado`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
-- **MRT Line 7 > station Mindanao Avenue** (`line:mrt7/station/mrt7-mindanao-avenue`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
-- **MRT Line 7 > station Quirino** (`line:mrt7/station/mrt7-quirino`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
-- **MRT Line 7 > station Sacred Heart** (`line:mrt7/station/mrt7-sacred-heart`): The structure 'Elevated' and the sentence 'Temporary end of the line until Tala and San Jose del Monte open' rest only on Wikipedia, which is not on the publishers list. Wikipedia's text matches both: its station table lists Sacred Heart as Elevated, and its infobox gives June 2027 for North EDSA to Sacred Heart and March 2028 for Tala and San Jose del Monte. The approved source cited for this station, the Daily Tribune photo report of Jul 28, 2026, backs the city (North Caloocan) and the status and note part 'Still under construction on Jul 28, 2026'.
-- **MRT Line 7 > station Tala** (`line:mrt7/station/mrt7-tala`): Three facts rest only on Wikipedia, which is not on the publishers list: the city (Caloocan), the 'Tala bus terminal' interchange (Wikipedia names it 'Tala Intermodal Transportation Terminal'), and the 'Elevated' structure. Wikipedia's station table matches the structure and, in its city column, Caloocan. The only approved source that places Tala, Daily Tribune Aug 2025, says 'Tala and San Jose del Monte stations in Bulacan', which is ambiguous and does not confirm Caloocan. Approved sources back the status (DZRH: construction of Tala and San Jose is ongoing) and the note (Daily Tribune: civil works to start in 2026 and be completed by the fourth quarter of 2028, which is October to December 2028).
-- **MRT Line 7 > station San Jose del Monte** (`line:mrt7/station/mrt7-sjdm`): The structure 'Elevated' for San Jose del Monte station rests only on Wikipedia, which is not on the publishers list; Wikipedia's station table matches. Daily Tribune calls the whole line elevated, which does not settle one station (the tracker lists Manggahan as at grade). The status 'Under preparation' contradicted DZRH (Jul 2026), which says construction of Tala and San Jose is ongoing, so it is changed to 'Under construction'. Approved sources back the city, the last-two group, the new status and the note (fourth quarter of 2028 = October to December 2028).
-- **LRT-1 Cavite Extension > station Redemptorist-Aseana** (`line:lrt1-cavite/station/lrt1-redemptorist`): These facts rest only on Wikipedia, which is not on the publishers list: Elevated structure, city Parañaque, Package 1, and contractor Bouygues (civil works) / Alstom (signalling). Wikipedia's text does state the Bouygues/Alstom roles and that the station is in Parañaque. GMA supports the name, Phase 1, and Operational status.
-- **LRT-1 Cavite Extension > station MIA Road** (`line:lrt1-cavite/station/lrt1-mia-road`): These facts rest only on Wikipedia, which is not on the publishers list: Elevated structure, city Parañaque, Package 1, and contractor Bouygues (civil works) / Alstom (signalling). GMA supports the name, Phase 1, and Operational status.
-- **LRT-1 Cavite Extension > station PITX** (`line:lrt1-cavite/station/lrt1-pitx`): These facts rest only on Wikipedia, which is not on the publishers list: Elevated structure, city Parañaque, Package 1, and contractor Bouygues (civil works) / Alstom (signalling). The "PITX bus terminal" interchange is stated by none of the pages read. GMA supports the name, Phase 1, and Operational status.
-- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue** (`line:lrt1-cavite/station/lrt1-ninoy-aquino`): The contractor, Package 1 and the elevated structure rest only on Wikipedia, which is not on the publishers list. Wikipedia's line page does say LRMC partnered with Bouygues for civil works and Alstom for signalling; no page read says 'Package 1'. The Dr. Santos page (the cited station page) lists Ninoy Aquino Avenue as one of the five LRT-1 stations in Parañaque but does not say it is elevated. GMA News (approved) supports only that Ninoy Aquino Avenue is one of the five operating Phase 1 stations.
-- **LRT-1 Cavite Extension > station Dr. Santos** (`line:lrt1-cavite/station/lrt1-dr-santos`): The contractor, Package 1 and the elevated structure rest only on Wikipedia, which is not on the publishers list. Wikipedia's Dr. Santos page says it is an elevated station in Parañaque, and the line page says LRMC partnered with Bouygues for civil works and Alstom for signalling; no page read says 'Package 1'. GMA News (approved) supports Dr. Santos being in Parañaque and operating.
-- **LRT-1 Cavite Extension > station Las Piñas** (`line:lrt1-cavite/station/lrt1-las-pinas`): Package 2, Phase 2, 'None appointed' and 'Pre-construction' rest only on Wikipedia, which is not on the publishers list; the Wikipedia line page read does not say 'Package 2' or name the Phase 2 contractor status in those words. The LRTA page (approved) supports only the September 2026 land donation agreement for the station site.
-- **LRT-1 Cavite Extension > station Zapote** (`line:lrt1-cavite/station/lrt1-zapote`): Every fact rests only on Wikipedia, which is not on the publishers list. The Wikipedia Zapote page does say it is a proposed station in Bacoor, Cavite, to be built at grade, opening 2031; no page read says 'Package 2' or 'None appointed'.
-- **LRT-1 Cavite Extension > station Talaba** (`line:lrt1-cavite/station/lrt1-talaba`): The Talaba station and its Jun 16, 2025 announcement rest only on Wikipedia, which is not on the publishers list. The Wikipedia line page text does match: it says that on June 16, 2025 the Transportation Secretary announced a ninth station, Talaba, between Zapote and Niog, at the request of Bacoor's local government.
-- **LRT-1 Cavite Extension > station Niog** (`line:lrt1-cavite/station/lrt1-niog`): The elevated structure, Bacoor location, Package 3, the planned LRT-6 interchange and 'None appointed' rest on Wikipedia; the right-of-way note rests on a Newswav copy of a Manila Times story. Neither newswav.com nor Wikipedia is on the publishers list (manilatimes.net is, but the original was not read). The Newswav text does match the note and Package 3 ('In package 3, we [have acquired] 100-percent RoW'; package 3 ends at Niog Station in Bacoor), and the Wikipedia Niog page says elevated, Bacoor and proposed LRT-6. No page read says 'None appointed'.
+- **MRT Line 7 > station North Avenue > city** (`line:mrt7/station/mrt7-north-avenue/city`): Philippine Daily Inquirer and Manila Bulletin does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station North Avenue > structure** (`line:mrt7/station/mrt7-north-avenue/structure`): Philippine Daily Inquirer and Manila Bulletin does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station North Avenue > status** (`line:mrt7/station/mrt7-north-avenue/status`): Philippine Daily Inquirer and Manila Bulletin does not state this. It rests only on Wikipedia, which is not on the approved list. Manila Bulletin speaks of the station being operational in future, but does not say it is under construction.
+- **MRT Line 7 > station North Avenue > note** (`line:mrt7/station/mrt7-north-avenue/note`): Philippine Daily Inquirer and Manila Bulletin does not state this. It rests only on Wikipedia, which is not on the approved list. The 67.98% figure for February 2026 is only in the Inquirer article (mrt7-17), which blocks automatic reading. Manila Bulletin backs the target of partial operations in the first quarter of 2028.
+- **MRT Line 7 > station Quezon Memorial Circle > name** (`line:mrt7/station/mrt7-qmc/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Quezon Memorial Circle > city** (`line:mrt7/station/mrt7-qmc/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Quezon Memorial Circle > structure** (`line:mrt7/station/mrt7-qmc/structure`): Rests only on Wikipedia, which is not on the approved list.
+- **MRT Line 7 > station Quezon Memorial Circle > status** (`line:mrt7/station/mrt7-qmc/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station University Avenue > name** (`line:mrt7/station/mrt7-university-avenue/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station University Avenue > city** (`line:mrt7/station/mrt7-university-avenue/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station University Avenue > structure** (`line:mrt7/station/mrt7-university-avenue/structure`): Rests only on Wikipedia, which is not on the approved list.
+- **MRT Line 7 > station University Avenue > status** (`line:mrt7/station/mrt7-university-avenue/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Tandang Sora > name** (`line:mrt7/station/mrt7-tandang-sora/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Tandang Sora > city** (`line:mrt7/station/mrt7-tandang-sora/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Tandang Sora > structure** (`line:mrt7/station/mrt7-tandang-sora/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Tandang Sora > status** (`line:mrt7/station/mrt7-tandang-sora/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Don Antonio > name** (`line:mrt7/station/mrt7-don-antonio/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Don Antonio > city** (`line:mrt7/station/mrt7-don-antonio/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Don Antonio > structure** (`line:mrt7/station/mrt7-don-antonio/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Don Antonio > status** (`line:mrt7/station/mrt7-don-antonio/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Batasan > structure** (`line:mrt7/station/mrt7-batasan/structure`): Top Gear Philippines does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Manggahan > name** (`line:mrt7/station/mrt7-manggahan/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Manggahan > city** (`line:mrt7/station/mrt7-manggahan/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Manggahan > structure** (`line:mrt7/station/mrt7-manggahan/structure`): Rests only on Wikipedia, which is not on the approved list.
+- **MRT Line 7 > station Manggahan > status** (`line:mrt7/station/mrt7-manggahan/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Doña Carmen > name** (`line:mrt7/station/mrt7-dona-carmen/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Doña Carmen > city** (`line:mrt7/station/mrt7-dona-carmen/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Doña Carmen > structure** (`line:mrt7/station/mrt7-dona-carmen/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Doña Carmen > status** (`line:mrt7/station/mrt7-dona-carmen/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Regalado Avenue > name** (`line:mrt7/station/mrt7-regalado/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Regalado Avenue > city** (`line:mrt7/station/mrt7-regalado/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Regalado Avenue > structure** (`line:mrt7/station/mrt7-regalado/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Regalado Avenue > status** (`line:mrt7/station/mrt7-regalado/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Mindanao Avenue > name** (`line:mrt7/station/mrt7-mindanao-avenue/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Mindanao Avenue > city** (`line:mrt7/station/mrt7-mindanao-avenue/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Mindanao Avenue > structure** (`line:mrt7/station/mrt7-mindanao-avenue/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Mindanao Avenue > status** (`line:mrt7/station/mrt7-mindanao-avenue/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Quirino > name** (`line:mrt7/station/mrt7-quirino/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Quirino > city** (`line:mrt7/station/mrt7-quirino/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Quirino > structure** (`line:mrt7/station/mrt7-quirino/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Quirino > status** (`line:mrt7/station/mrt7-quirino/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Sacred Heart > structure** (`line:mrt7/station/mrt7-sacred-heart/structure`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Sacred Heart > note** (`line:mrt7/station/mrt7-sacred-heart/note`): Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. Daily Tribune backs 'still under construction on Jul 28, 2026'. That it is the temporary end of the line rests only on Wikipedia.
+- **MRT Line 7 > station Tala > city** (`line:mrt7/station/mrt7-tala/city`): DZRH and Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. Daily Tribune (Aug 2025) says 'Tala and San Jose del Monte stations in Bulacan', which does not confirm Caloocan.
+- **MRT Line 7 > station Tala > structure** (`line:mrt7/station/mrt7-tala/structure`): DZRH and Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **MRT Line 7 > station Tala > interchanges** (`line:mrt7/station/mrt7-tala/interchanges`): DZRH and Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. Wikipedia names the terminal 'Tala Intermodal Transportation Terminal'.
+- **MRT Line 7 > station San Jose del Monte > structure** (`line:mrt7/station/mrt7-sjdm/structure`): DZRH and Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > city** (`line:lrt1-cavite/station/lrt1-redemptorist/city`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > structure** (`line:lrt1-cavite/station/lrt1-redemptorist/structure`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > packageId** (`line:lrt1-cavite/station/lrt1-redemptorist/packageId`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. GMA News puts the station in Phase 1 but does not say 'Package 1'. The package comes from Wikipedia's account of the Phase 1 works; the page text as read does not use the words 'Package 1'.
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > contractor** (`line:lrt1-cavite/station/lrt1-redemptorist/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station MIA Road > city** (`line:lrt1-cavite/station/lrt1-mia-road/city`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station MIA Road > structure** (`line:lrt1-cavite/station/lrt1-mia-road/structure`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station MIA Road > packageId** (`line:lrt1-cavite/station/lrt1-mia-road/packageId`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. GMA News puts the station in Phase 1 but does not say 'Package 1'. The package comes from Wikipedia's account of the Phase 1 works; the page text as read does not use the words 'Package 1'.
+- **LRT-1 Cavite Extension > station MIA Road > contractor** (`line:lrt1-cavite/station/lrt1-mia-road/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station PITX > city** (`line:lrt1-cavite/station/lrt1-pitx/city`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station PITX > structure** (`line:lrt1-cavite/station/lrt1-pitx/structure`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station PITX > packageId** (`line:lrt1-cavite/station/lrt1-pitx/packageId`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. GMA News puts the station in Phase 1 but does not say 'Package 1'. The package comes from Wikipedia's account of the Phase 1 works; the page text as read does not use the words 'Package 1'.
+- **LRT-1 Cavite Extension > station PITX > contractor** (`line:lrt1-cavite/station/lrt1-pitx/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > city** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/city`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > structure** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/structure`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > packageId** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/packageId`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. GMA News puts the station in Phase 1 but does not say 'Package 1'. The package comes from Wikipedia's account of the Phase 1 works; the page text as read does not use the words 'Package 1'.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > contractor** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Dr. Santos > structure** (`line:lrt1-cavite/station/lrt1-dr-santos/structure`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Dr. Santos > packageId** (`line:lrt1-cavite/station/lrt1-dr-santos/packageId`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. GMA News puts the station in Phase 1 but does not say 'Package 1'. The package comes from Wikipedia's account of the Phase 1 works; the page text as read does not use the words 'Package 1'.
+- **LRT-1 Cavite Extension > station Dr. Santos > contractor** (`line:lrt1-cavite/station/lrt1-dr-santos/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Las Piñas > city** (`line:lrt1-cavite/station/lrt1-las-pinas/city`): LRTA does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Las Piñas > packageId** (`line:lrt1-cavite/station/lrt1-las-pinas/packageId`): LRTA does not state this. It rests only on Wikipedia, which is not on the approved list. The LRTA page covers only the land donation. No page read uses the words 'Package 2'.
+- **LRT-1 Cavite Extension > station Las Piñas > contractor** (`line:lrt1-cavite/station/lrt1-las-pinas/contractor`): LRTA does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **LRT-1 Cavite Extension > station Las Piñas > status** (`line:lrt1-cavite/station/lrt1-las-pinas/status`): LRTA does not state this. It rests only on Wikipedia, which is not on the approved list.
+- **LRT-1 Cavite Extension > station Zapote > name** (`line:lrt1-cavite/station/lrt1-zapote/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Zapote > city** (`line:lrt1-cavite/station/lrt1-zapote/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Zapote > structure** (`line:lrt1-cavite/station/lrt1-zapote/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Zapote > packageId** (`line:lrt1-cavite/station/lrt1-zapote/packageId`): Rests only on Wikipedia, which is not on the approved list.
+- **LRT-1 Cavite Extension > station Zapote > contractor** (`line:lrt1-cavite/station/lrt1-zapote/contractor`): Rests only on Wikipedia, which is not on the approved list.
+- **LRT-1 Cavite Extension > station Zapote > status** (`line:lrt1-cavite/station/lrt1-zapote/status`): Rests only on Wikipedia, which is not on the approved list.
+- **LRT-1 Cavite Extension > station Talaba > name** (`line:lrt1-cavite/station/lrt1-talaba/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Talaba > city** (`line:lrt1-cavite/station/lrt1-talaba/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Talaba > status** (`line:lrt1-cavite/station/lrt1-talaba/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Talaba > note** (`line:lrt1-cavite/station/lrt1-talaba/note`): Rests only on Wikipedia, which is not on the approved list.
+- **LRT-1 Cavite Extension > station Niog > name** (`line:lrt1-cavite/station/lrt1-niog/name`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Niog > city** (`line:lrt1-cavite/station/lrt1-niog/city`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Niog > structure** (`line:lrt1-cavite/station/lrt1-niog/structure`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Niog > packageId** (`line:lrt1-cavite/station/lrt1-niog/packageId`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > station Niog > contractor** (`line:lrt1-cavite/station/lrt1-niog/contractor`): Rests only on Wikipedia and Newswav, which are not on the approved list.
+- **LRT-1 Cavite Extension > station Niog > interchanges** (`line:lrt1-cavite/station/lrt1-niog/interchanges`): Rests only on Wikipedia and Newswav, which are not on the approved list.
+- **LRT-1 Cavite Extension > station Niog > status** (`line:lrt1-cavite/station/lrt1-niog/status`): Rests only on Wikipedia and Newswav, which are not on the approved list.
+- **LRT-1 Cavite Extension > station Niog > note** (`line:lrt1-cavite/station/lrt1-niog/note`): Rests only on Wikipedia and Newswav, which are not on the approved list.
 
 ### News links marked "Not checked" in the data (116)
 
@@ -225,57 +476,57 @@ All 812 claims. Every verdict was recorded by `node factcheck-tools.js record`, 
 - NEDA approves the LRT-1 extension (PPP Center, 2012)
 - Official Gazette: Roxas on the Northrail contract (Official Gazette, 2011-09-05)
 - JICA report: Metro Manila Urban Transportation Integration Study (MMUTIS) master plan (PDF) (JICA, 1999)
-- MRT-7 construction status (Philippine Daily Inquirer, undefined)
-- MRT-7 construction seen to start in 2014 (Philippine Daily Inquirer, undefined)
-- MRT-7 construction delayed by a House probe (Philippine Daily Inquirer, undefined)
-- DOTC says the MRT-7 project is good to go (Philippine Daily Inquirer, undefined)
-- San Miguel seals financing for MRT-7 (Philippine Daily Inquirer, undefined)
-- MRT-7 groundbreaking (Philippine Daily Inquirer, undefined)
-- MRT-7 seen completed and ready by 2019 (Philippine Daily Inquirer, undefined)
-- Right-of-way problems threaten to delay MRT-7 (Philippine Daily Inquirer, undefined)
-- MRT-7 reported almost 50% complete (Philippine Daily Inquirer, undefined)
-- Courts clear the way for the MRT-7 depot (Philippine Daily Inquirer, undefined)
-- MRT-7 reported over 50% complete (Philippine Daily Inquirer, undefined)
-- Quezon City lifts its stoppage order on an MRT-7 station (Philippine Daily Inquirer, undefined)
-- MRT-7 reported 54% finished, with a December 2022 target (Philippine Daily Inquirer, undefined)
-- DOTr targets full MRT-7 operations by 2024 to 2025 (Philippine Daily Inquirer, undefined)
-- San Miguel seals a loan deal for MRT-7 (Philippine Daily Inquirer, undefined)
-- DOTr eyes opening 12 of 14 MRT-7 stations by 2027 (Philippine Daily Inquirer, undefined)
-- MRT-7 partial operations targeted for Q4 2022 (Philippine News Agency, undefined)
-- San Miguel acquires MRT-7 in full (PPP Center, undefined)
-- Government gives the MRT-7 proponent six months to secure financing (PPP Center, undefined)
-- NEDA Board approves seven infrastructure and health projects (NEDA, undefined)
-- Bidding for the LRT-1 Cavite project set for April 2013 (PPP Center, undefined)
-- Full LRT line to Cavite still years from operating (Philippine Daily Inquirer, undefined)
-- President Marcos opens Phase 1 of the extension (Philippine Daily Inquirer, undefined)
-- DOTr says an LRT-1 fare increase is needed for the Cavite extension (Philippine Daily Inquirer, undefined)
-- DOTr plans a new LRT-1 station in Bacoor (Philippine Daily Inquirer, undefined)
-- Palace release on the inauguration of Phase 1 (Presidential Communications Office, undefined)
-- Extension reported 50% complete (Philippine News Agency, undefined)
-- New LRT-1 trains arrive (Philippine News Agency, undefined)
-- More new LRT-1 trains arrive (Philippine News Agency, undefined)
-- Extension reported 58% complete (Philippine News Agency, undefined)
-- Viaduct work on the extension (Philippine News Agency, undefined)
-- Extension reported 94% complete (Philippine News Agency, undefined)
-- Full extension targeted for 2031 (Philippine News Agency, undefined)
-- Opening of Phase 1 of the extension (Philippine News Agency, undefined)
-- Opening of Phase 1 of the extension, second report (Philippine News Agency, undefined)
-- Villar Group right-of-way agreement (Philippine News Agency, undefined)
-- PNR train service stops from March 28, 2024 for NSCR construction (Philippine Daily Inquirer, undefined)
-- Malolos-Clark opening moved to 2026 (Philippine Daily Inquirer, undefined)
-- Northrail corporation abolished (Philippine Daily Inquirer, undefined)
-- 304 more train cars for the NSCR (Philippine Daily Inquirer, undefined)
-- ADB loan for the Malolos-Clark Railway (Philippine Daily Inquirer, undefined)
-- Contract for PNR Clark Phase 1 (Philippine Daily Inquirer, undefined)
-- New railway to link Manila and Clark (Philippine Daily Inquirer, undefined)
-- Transport master plan through 2030 (Philippine Daily Inquirer, undefined)
-- Bidding for the South Line PPP (Philippine Daily Inquirer, undefined)
-- Clark segment targeted by 2029 (Philippine Daily Inquirer, undefined)
-- North-South Railway PPP draws 30 investors (PPP Center, undefined)
-- JICA report: Preparatory Survey for the Metro Manila Subway Project (PDF) (JICA, undefined)
-- JICA feasibility study for the North South Railway Project (PDF) (JICA, undefined)
-- JICA feasibility study for the Malolos-Clark Railway Project (PDF) (JICA, undefined)
-- ADB report and recommendation on the South Commuter Railway loan (PDF) (Asian Development Bank, undefined)
+- MRT-7 construction status (Philippine Daily Inquirer)
+- MRT-7 construction seen to start in 2014 (Philippine Daily Inquirer)
+- MRT-7 construction delayed by a House probe (Philippine Daily Inquirer)
+- DOTC says the MRT-7 project is good to go (Philippine Daily Inquirer)
+- San Miguel seals financing for MRT-7 (Philippine Daily Inquirer)
+- MRT-7 groundbreaking (Philippine Daily Inquirer)
+- MRT-7 seen completed and ready by 2019 (Philippine Daily Inquirer)
+- Right-of-way problems threaten to delay MRT-7 (Philippine Daily Inquirer)
+- MRT-7 reported almost 50% complete (Philippine Daily Inquirer)
+- Courts clear the way for the MRT-7 depot (Philippine Daily Inquirer)
+- MRT-7 reported over 50% complete (Philippine Daily Inquirer)
+- Quezon City lifts its stoppage order on an MRT-7 station (Philippine Daily Inquirer)
+- MRT-7 reported 54% finished, with a December 2022 target (Philippine Daily Inquirer)
+- DOTr targets full MRT-7 operations by 2024 to 2025 (Philippine Daily Inquirer)
+- San Miguel seals a loan deal for MRT-7 (Philippine Daily Inquirer)
+- DOTr eyes opening 12 of 14 MRT-7 stations by 2027 (Philippine Daily Inquirer)
+- MRT-7 partial operations targeted for Q4 2022 (Philippine News Agency)
+- San Miguel acquires MRT-7 in full (PPP Center)
+- Government gives the MRT-7 proponent six months to secure financing (PPP Center)
+- NEDA Board approves seven infrastructure and health projects (NEDA)
+- Bidding for the LRT-1 Cavite project set for April 2013 (PPP Center)
+- Full LRT line to Cavite still years from operating (Philippine Daily Inquirer)
+- President Marcos opens Phase 1 of the extension (Philippine Daily Inquirer)
+- DOTr says an LRT-1 fare increase is needed for the Cavite extension (Philippine Daily Inquirer)
+- DOTr plans a new LRT-1 station in Bacoor (Philippine Daily Inquirer)
+- Palace release on the inauguration of Phase 1 (Presidential Communications Office)
+- Extension reported 50% complete (Philippine News Agency)
+- New LRT-1 trains arrive (Philippine News Agency)
+- More new LRT-1 trains arrive (Philippine News Agency)
+- Extension reported 58% complete (Philippine News Agency)
+- Viaduct work on the extension (Philippine News Agency)
+- Extension reported 94% complete (Philippine News Agency)
+- Full extension targeted for 2031 (Philippine News Agency)
+- Opening of Phase 1 of the extension (Philippine News Agency)
+- Opening of Phase 1 of the extension, second report (Philippine News Agency)
+- Villar Group right-of-way agreement (Philippine News Agency)
+- PNR train service stops from March 28, 2024 for NSCR construction (Philippine Daily Inquirer)
+- Malolos-Clark opening moved to 2026 (Philippine Daily Inquirer)
+- Northrail corporation abolished (Philippine Daily Inquirer)
+- 304 more train cars for the NSCR (Philippine Daily Inquirer)
+- ADB loan for the Malolos-Clark Railway (Philippine Daily Inquirer)
+- Contract for PNR Clark Phase 1 (Philippine Daily Inquirer)
+- New railway to link Manila and Clark (Philippine Daily Inquirer)
+- Transport master plan through 2030 (Philippine Daily Inquirer)
+- Bidding for the South Line PPP (Philippine Daily Inquirer)
+- Clark segment targeted by 2029 (Philippine Daily Inquirer)
+- North-South Railway PPP draws 30 investors (PPP Center)
+- JICA report: Preparatory Survey for the Metro Manila Subway Project (PDF) (JICA)
+- JICA feasibility study for the North South Railway Project (PDF) (JICA)
+- JICA feasibility study for the Malolos-Clark Railway Project (PDF) (JICA)
+- ADB report and recommendation on the South Commuter Railway loan (PDF) (Asian Development Bank)
 
 ## Text changed to match the sources
 

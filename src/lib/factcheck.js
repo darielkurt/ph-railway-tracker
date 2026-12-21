@@ -19,7 +19,9 @@ const UNC = {
 // Claim ids, as factcheck-tools.js builds them.
 export const claimId = {
   line: L => 'line:' + L.id,
-  station: (L, s) => 'line:' + L.id + '/station/' + s.id,
+  // One claim per station detail: name, city, status, structure, packageId, contractor,
+  // interchanges, note.
+  detail: (L, s, key) => 'line:' + L.id + '/station/' + s.id + '/' + key,
   completion: (L, s) => 'line:' + L.id + '/station/' + s.id + '/completion',
   component: (L, s, key) => 'line:' + L.id + '/station/' + s.id + '/components/' + key,
   rollingStock: L => 'line:' + L.id + '/rollingStock',

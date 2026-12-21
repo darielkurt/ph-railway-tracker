@@ -8,7 +8,7 @@ This changes the claim ids, so every station's details need a fresh fact-check r
 
 **Status:** ready-for-agent
 
-- [ ] Each station detail is its own claim in the fact check
-- [ ] Every new claim has a verdict, and the gate passes
-- [ ] On PITX, "Operational" shows no icon, while package, contractor and structure still show the Unconfirmed icon
-- [ ] The fact-check report is regenerated with the new counts
+- [x] Each station detail is its own claim in the fact check
+- [x] Every new claim has a verdict, and the gate passes
+- [x] On PITX, "Operational" shows no icon, while package, contractor and structure still show the Unconfirmed icon
+- [x] The fact-check report is regenerated with the new counts
