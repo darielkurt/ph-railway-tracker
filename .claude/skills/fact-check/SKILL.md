@@ -34,7 +34,7 @@ You are the checker, and the source page is the only witness. What you remember 
 
 7. **Build and stage.** If step 4 changed a data file, run `npm run build`. Stage `src/data/factcheck.json` with the content it covers.
 
-8. **Report.** Counts per verdict from `status`, then, if any:
+8. **Report.** Run `node factcheck-tools.js report` to rewrite `FACTCHECK-REPORT.md` from the ledger (it keeps the "Text changed" section; add this run's changes there by hand). Then give counts per verdict from `status`, then, if any:
    - **Changed**: every edit from step 4, old to new, with the quote.
    - **Our reading** (`speculation`): each claim and the part no source states.
    - **Unconfirmed** (`unverified-source`): grouped by reason.
@@ -56,7 +56,7 @@ The ledger keys stay as below. Readers and reports use the labels in `LABELS` in
 ## What each claim type needs
 
 - `ref`: the `claim` text is in the page, and `source` and `date` match the publisher and publication date the page gives.
-- `line`: the statement about a line, segment or station. `about` says which one. A figure for a group or package verifies a station's claim only when the claim's `basis` says group or package. Map positions are outside the check.
+- `line`: the statement about a line, segment or station. `about` says which one. Each station detail (name, city, status, structure, package, contractor, transfers, note) is a claim of its own, with an id ending in that field. A figure for a group or package verifies a station's claim only when the claim's `basis` says group or package. Map positions are outside the check.
 - `news`: `summary` says only what the article says, with every number in it found in the article, and `category` fits the rules in `src/data/news.js`. Links marked `unchecked` are already tagged by the data and never appear in the list.
 - `photo`: `author`, `licence` and `takenOn` match the Commons page, and `caption` describes only what that page says the photo shows.
 

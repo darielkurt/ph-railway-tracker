@@ -6,6 +6,7 @@
 //   node factcheck-tools.js read <url>        the text of a source page, as the check will see it
 //   node factcheck-tools.js record <file.json>  check the verdicts in the file and write them to the ledger
 //   node factcheck-tools.js gate              exit 1 if a new or changed claim has no verdict (commit hook)
+//   node factcheck-tools.js report            rewrite FACTCHECK-REPORT.md from the ledger
 //
 // A CLAIM is one piece of content the site shows: a reference, a sourced statement in a line
 // file, a news link, or a photo credit. The ledger (src/data/factcheck.json) keeps one verdict
@@ -74,10 +75,18 @@ function claims() {
       });
       return t;
     };
-    const visit = (o, id, about) => {
+    const visit = (o, id, about, split) => {
       const t = own(o), ids = o.sourceIds || [];
       // A node with no text shows as "Unreported" and claims nothing.
-      if (Object.keys(t).length) {
+      if (split) {
+        // A station's details (name, city, status, structure, package, contractor, transfers,
+        // note) are one claim each, so each gets its own verdict. segmentId only says which
+        // segment the station is listed under, like the line's station list.
+        Object.keys(t).forEach(k => {
+          if (k === 'segmentId') return;
+          out.push({ id: id + '/' + k, type: 'line', about: about + ' > ' + k, text: { [k]: t[k] }, sourceIds: ids, sources: ids.map(src) });
+        });
+      } else if (Object.keys(t).length) {
         // The line's own summary and note cite no ids; any of the line's sources may back them.
         const use = o === L ? lineRefs : ids;
         out.push({ id, type: 'line', about, text: t, sourceIds: ids, sources: use.map(src) });
@@ -91,7 +100,7 @@ function claims() {
     };
     visit(L, 'line:' + L.id, L.name);
     (L.segments || []).forEach(S => visit(S, 'line:' + L.id + '/segment/' + S.id, L.name + ' > segment ' + S.name));
-    (L.stations || []).forEach(S => visit(S, 'line:' + L.id + '/station/' + S.id, L.name + ' > station ' + S.name));
+    (L.stations || []).forEach(S => visit(S, 'line:' + L.id + '/station/' + S.id, L.name + ' > station ' + S.name, true));
   });
 
   newsCfg.items.forEach(it => {
@@ -259,8 +268,33 @@ if (require.main === module) (async () => {
     writeLedger(led);
     console.log('Recorded ' + ok + ' of ' + incoming.length + '.');
     if (errs.length) { console.error(errs.join('\n') + '\n' + errs.length + ' problem(s). Those verdicts were NOT recorded.'); process.exit(1); }
+  } else if (cmd === 'report') {
+    // Rewrite FACTCHECK-REPORT.md from the ledger. The hand-written "Text changed" section
+    // at the end of the old report is kept as it is.
+    const file = path.join(dir, 'FACTCHECK-REPORT.md'), CHANGED = '## Text changed to match the sources';
+    const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    const tail = old.includes(CHANGED) ? old.slice(old.indexOf(CHANGED)) : '';
+    const item = c => '- **' + (c.about || c.id) + '** (`' + c.id + '`): ' + led[c.id].reason;
+    const unc = by['unverified-source'], checked = unc.filter(c => !c.unchecked), news = unc.filter(c => c.unchecked);
+    const out = ['# Fact-check report, ' + today, '',
+      'All ' + all.length + ' claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.', '',
+      '| Label | Claims | Meaning |', '|---|---|---|',
+      '| ' + LABELS.verified + ' | ' + by.verified.length + ' | An approved source states every fact |',
+      '| ' + LABELS.speculation + ' | ' + by.speculation.length + " | The tracker's own conclusion; no source says it in those words |",
+      '| ' + LABELS['unverified-source'] + ' | ' + unc.length + ' | The check could not be done. Not a sign the claim is wrong |', ''];
+    if (by.pending.length || by.todo.length) out.push('Not checked yet: ' + by.pending.length + '. New or changed, no verdict: ' + by.todo.length + '.', '');
+    out.push('## ' + LABELS.speculation + ' (' + by.speculation.length + ')', '', ...by.speculation.map(item), '');
+    out.push('## ' + LABELS['unverified-source'] + ' (' + unc.length + ')', '');
+    STATES.forEach(s => {
+      const list = checked.filter(c => led[c.id].sourceState === s);
+      if (list.length) out.push('### ' + REASONS[s] + ' (' + list.length + ')', '', ...list.map(item), '');
+    });
+    if (news.length) out.push('### News links marked "Not checked" in the data (' + news.length + ')', '',
+      ...news.map(c => '- ' + c.text.title + ' (' + [c.text.source, c.text.date].filter(Boolean).join(', ') + ')'), '');
+    fs.writeFileSync(file, out.join('\n') + (tail ? '\n' + tail : ''));
+    console.log('Wrote FACTCHECK-REPORT.md: ' + all.length + ' claims.');
   } else {
-    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo] [--limit n] | read <url> | record <file.json> | gate');
+    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo] [--limit n] | read <url> | record <file.json> | gate | report');
     process.exit(1);
   }
 })();

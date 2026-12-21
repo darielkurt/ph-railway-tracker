@@ -16,8 +16,9 @@ const basis = s.completion && s.completion.basis;
 const p = shownPhoto(s), img = photoFile(p);
 const tag = p && (p.kind === 'render' ? "Artist's impression" : p.shows === 'old-station' ? 'Old station on this site' : '');
 const r = L.rollingStock, trains = r && hasSrc(r);
-// The station's own details (status, structure, package, contractor) are one claim.
-const sid = claimId.station(L, s);
+// Each of the station's own details is a claim of its own.
+const did = key => claimId.detail(L, s, key);
+const inter = s.interchanges || [];
 ---
 <div class="d-body">
   {p
@@ -29,16 +30,16 @@ const sid = claimId.station(L, s);
       <span class="kv">{v != null ? (BASIS[basis] || BASIS.station) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') : 'No public completion figure for this station'}</span></div>
     {started(s) && <p class="kv" style="margin-top:14px">{s.started.text}{s.started.asOf ? ' ' + asOfTxt(s.started).replace(/^./, c => c.toUpperCase()) + '.' : ''} <FactMark id={claimId.started(L, s)} /> <SrcLinks o={s.started} /></p>}
     {v != null && s.completion.note && <p class="kv" style="margin-top:14px">{s.completion.note}</p>}
-    {s.status && <p style="margin-top:14px"><span class:list={['pill', statusClass(s.status)]}>{s.status}</span><FactMark id={sid} /></p>}
-    {s.note && <p class="kv" style="margin-top:14px">{s.note}</p>}
+    {s.status && <p style="margin-top:14px"><span class:list={['pill', statusClass(s.status)]}>{s.status}</span><FactMark id={did('status')} /></p>}
+    {s.note && <p class="kv" style="margin-top:14px">{s.note}<FactMark id={did('note')} /></p>}
   </div>
   <div class="facts">
-    <div class="kv"><b>Contract package</b>{s.packageId ? <strong>{s.packageId}<FactMark id={sid} /></strong> : <span class="unrep">Unreported</span>}</div>
-    <div class="kv"><b>Contractor</b>{s.contractor ? <strong>{s.contractor}<FactMark id={sid} /></strong> : <span class="unrep">Unreported</span>}</div>
+    <div class="kv"><b>Contract package</b>{s.packageId ? <strong>{s.packageId}<FactMark id={did('packageId')} /></strong> : <span class="unrep">Unreported</span>}</div>
+    <div class="kv"><b>Contractor</b>{s.contractor ? <strong>{s.contractor}<FactMark id={did('contractor')} /></strong> : <span class="unrep">Unreported</span>}</div>
   </div>
   <div><h4>Planned station features</h4><div class="tags">
-    <span class="tag">{s.structure || 'Structure type unreported'}{s.structure && <FactMark id={sid} />}</span>
-    {(s.interchanges || []).map(x => <span class="tag x-int">Transfer: {x}</span>)}
+    <span class="tag">{s.structure || 'Structure type unreported'}{s.structure && <FactMark id={did('structure')} />}</span>
+    {inter.map((x, i) => <span class="tag x-int">Transfer: {x}{i === inter.length - 1 && <FactMark id={did('interchanges')} />}</span>)}
     {(s.amenities || []).map(x => <span class="tag">{x}</span>)}
   </div>{!(s.amenities || []).length && <p class="src" style="margin-top:12px">Commuter amenities are unreported.</p>}</div>
   <div><h4>Component progress</h4><ul class="check">
