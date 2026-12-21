@@ -23,6 +23,11 @@
 //                      reason. "blocked" is refused if the page opens. A site can stand
 //                      behind a fact only if it is on the publishers list in src/data/news.js.
 //   pending            in the ledger from before the first full run. Never accepted by record.
+//
+// speculation and unverified-source also need readerReason: one or two plain sentences the
+// site shows in the label's pop-up, saying what the fact is based on and why it isn't
+// confirmed. `reason` is for the checker; readerReason is for readers. To add or change only
+// the readerReason of a current flagged verdict, record { id, readerReason } with no verdict.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -43,6 +48,20 @@ const REASONS = {
 // Not facts from a source: ids and page addresses, map positions (marked approximate on the
 // site), and the parts that are claims of their own.
 const SKIP = new Set(['id', 'slug', 'lat', 'lng', 'coordApprox', 'photos', 'segments', 'stations', 'alignments', 'leadStation']);
+
+// A reason for readers: one or two sentences, short enough for a pop-up.
+const READER_MAX = 320;
+function readerProblems(r) {
+  if (typeof r !== 'string' || !r.trim()) return ['needs readerReason: one or two plain sentences for readers on what the fact is based on and why it is not confirmed'];
+  const t = r.trim(), probs = [];
+  if (t.length > READER_MAX) probs.push('readerReason is ' + t.length + ' characters; keep it under ' + READER_MAX);
+  // A sentence ends with . ! or ? (maybe a closing quote) followed by a capital or the end.
+  const n = (t.match(/[.!?]["'\u201d\u2019)]?(?=\s+["'\u201c\u2018(]?[A-Z]|$)/g) || []).length;
+  if (n > 2) probs.push('readerReason has ' + n + ' sentences; use one or two');
+  if (!/[.!?]["'\u201d\u2019)]?$/.test(t)) probs.push('readerReason must end with a full stop');
+  return probs;
+}
+const flagged = v => v === 'speculation' || v === 'unverified-source';
 
 const hash = o => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
 const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
@@ -186,10 +205,17 @@ async function page(url, tries) {
 }
 
 // Returns a list of problems with one verdict. An empty list means it can be recorded.
-async function checkVerdict(v, c) {
+async function checkVerdict(v, c, led) {
   const probs = [];
   if (!c) return ['no such claim (run todo for the current ids)'];
   if (c.unchecked) return ['this news link is marked unchecked, which already tags it; no verdict is needed'];
+  if (v.verdict === undefined && 'readerReason' in v) {
+    // Only the reason for readers, for a verdict already in the ledger.
+    const e = led[c.id];
+    if (!e || e.hash !== c.hash) return ['no current verdict to add a readerReason to (record the full verdict)'];
+    if (!flagged(e.verdict)) return ['readerReason is only for ' + LABELS.speculation + ' and ' + LABELS['unverified-source'] + ' verdicts'];
+    return readerProblems(v.readerReason);
+  }
   if (!VERDICTS.includes(v.verdict)) return ['verdict must be one of: ' + VERDICTS.join(', ')];
   const allowed = new Set(c.sources.map(s => s.url));
   // A source can stand behind a fact only if its site is on the publishers list in
@@ -208,6 +234,7 @@ async function checkVerdict(v, c) {
     }
   } else {
     if (!v.reason || !v.reason.trim()) probs.push(v.verdict + ' needs a reason');
+    probs.push(...readerProblems(v.readerReason));
     if (v.verdict === 'unverified-source') {
       if (!STATES.includes(v.sourceState)) probs.push('sourceState must be one of: ' + STATES.join(', '));
       else if (v.sourceState === 'blocked') {
@@ -228,14 +255,18 @@ if (require.main === module) (async () => {
   const all = claims(), led = readLedger(), by = sort(all, led);
   if (cmd === 'status' || cmd === 'gate') {
     const line = k => String(by[k].length).padStart(5) + '  ';
+    // Flagged facts (not the unchecked news links, which share one reason) need a reason for readers.
+    const noReader = by.speculation.concat(by['unverified-source']).filter(c => !c.unchecked && !led[c.id].readerReason);
     console.log(line('verified') + LABELS.verified + ' (verified)\n' + line('speculation') + LABELS.speculation + ' (speculation)\n' + line('unverified-source') + LABELS['unverified-source'] + ' (unverified-source)\n'
-      + line('pending') + 'not checked yet (from before the first full run)\n' + line('todo') + 'new or changed, no verdict');
-    if (by.todo.length) {
-      by.todo.slice(0, 20).forEach(c => console.log('  ' + c.id));
-      if (by.todo.length > 20) console.log('  and ' + (by.todo.length - 20) + ' more');
-    }
-    if (cmd === 'gate' && by.todo.length) {
-      console.error('\nCommit stopped: ' + by.todo.length + ' new or changed claim(s) have no fact-check verdict.\nRun the fact-check skill (/fact-check), then stage src/data/factcheck.json and commit again.');
+      + line('pending') + 'not checked yet (from before the first full run)\n' + line('todo') + 'new or changed, no verdict\n'
+      + String(noReader.length).padStart(5) + '  ' + LABELS.speculation + ' or ' + LABELS['unverified-source'] + ', no reason for readers');
+    const list = (title, l) => { if (!l.length) return; console.log(title); l.slice(0, 20).forEach(c => console.log('  ' + c.id)); if (l.length > 20) console.log('  and ' + (l.length - 20) + ' more'); };
+    list('New or changed, no verdict:', by.todo);
+    list('No reason for readers:', noReader);
+    if (cmd === 'gate' && (by.todo.length || noReader.length)) {
+      if (by.todo.length) console.error('\nCommit stopped: ' + by.todo.length + ' new or changed claim(s) have no fact-check verdict.');
+      if (noReader.length) console.error('\nCommit stopped: ' + noReader.length + ' ' + LABELS.speculation + ' or ' + LABELS['unverified-source'] + ' claim(s) have no reason for readers (readerReason).');
+      console.error('Run the fact-check skill (/fact-check), then stage src/data/factcheck.json and commit again.');
       process.exit(1);
     }
   } else if (cmd === 'todo') {
@@ -254,12 +285,13 @@ if (require.main === module) (async () => {
     const errs = [];
     let ok = 0;
     for (const v of incoming) {
-      const c = byId[v.id], probs = await checkVerdict(v, c);
+      const c = byId[v.id], probs = await checkVerdict(v, c, led);
       process.stderr.write(probs.length ? 'x' : '.');
       if (probs.length) { probs.forEach(p => errs.push(v.id + ': ' + p)); continue; }
+      if (v.verdict === undefined) { led[v.id].readerReason = v.readerReason.trim(); ok++; continue; }
       const e = { hash: c.hash, verdict: v.verdict, checked: today };
       if (v.verdict === 'verified') e.evidence = v.evidence.map(x => ({ url: x.url, quote: x.quote }));
-      else { e.reason = v.reason.trim(); if (v.sourceState) e.sourceState = v.sourceState; }
+      else { e.reason = v.reason.trim(); if (v.sourceState) e.sourceState = v.sourceState; e.readerReason = v.readerReason.trim(); }
       led[v.id] = e; ok++;
     }
     process.stderr.write('\n');
