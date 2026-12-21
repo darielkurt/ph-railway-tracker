@@ -6,9 +6,14 @@ This changes the claim ids, so every station's details need a fresh fact-check r
 
 **Blocked by:** 01: Show the ? label on the station panel
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Each station detail is its own claim in the fact check
 - [x] Every new claim has a verdict, and the gate passes
 - [x] On PITX, "Operational" shows no icon, while package, contractor and structure still show the Unconfirmed icon
 - [x] The fact-check report is regenerated with the new counts
+
+## Comments
+
+Resolved in 9b76459, merged in 4159c86.
+Station ids are now line:L/station/S/<key>; 393 new claims recorded (66 Confirmed, 1 Our reading, 326 Unconfirmed). Merge was clean; ledger needed no re-recording.
