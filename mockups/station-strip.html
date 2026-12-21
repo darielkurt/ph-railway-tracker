@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: scrollable station strip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens and dot styles are copied from src/styles/site.css so this looks like the live site.
+   Station names, segments and percents are the real NSCR values from src/data/nscr.js. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;--g-na:#8a94a6;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080;--g-na:#8a94a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;transition:max-width 200ms}
+body.phone .wrap{max-width:390px;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.head p{font-size:14px;color:var(--ink-2);flex-basis:100%;max-width:70ch}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;max-width:75ch}
+
+/* The strip: flat names under the dots, so it is short */
+.sc{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.sc::-webkit-scrollbar{display:none}
+.seg{display:flex;flex:none;background:linear-gradient(var(--ink),var(--ink)) 0 17.5px/100% 5px no-repeat}
+.gap{flex:0 0 28px}
+.segw{flex:none;display:flex;flex-direction:column;gap:6px}
+.slab{position:sticky;left:0;align-self:flex-start;font-size:12px;color:var(--ink-3);white-space:nowrap;padding:0 8px 0 2px;background:var(--surface)}
+.slab b{color:var(--ink);font-weight:600}
+.stop{flex:0 0 104px;border:0;background:none;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.stop i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.pg{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,0) * .88%),var(--surface))}
+.stop.pg i{background:var(--fill);border:2.5px solid var(--g)}
+.stop.na i{border:2px dashed var(--g-na)}
+.stop.shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
+.stop b{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop.pg b{color:var(--ink);font-weight:600}
+.stop small{font-size:12px;font-weight:700;color:var(--g);min-height:18px;font-variant-numeric:tabular-nums}
+.stop:hover i{transform:scale(1.3)}
+.stop.sel i{transform:scale(1.45);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.sc.fit .seg{flex:1 0 auto}
+.sc.fit .stop{flex:1 0 86px}
+.sc.focus{padding-inline:calc(50% - 52px);scroll-behavior:smooth}
+
+/* Arrows */
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px;align-items:start}
+.row.mid{align-items:end}
+.arw{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.arw:active{transform:scale(.94)}
+.arw:disabled{opacity:.35;cursor:default}
+.cap{font-size:13px;color:var(--ink-2);margin-top:12px;min-height:22px}
+.cap b{color:var(--ink)}
+
+/* The overview: every station as a tick, with a frame showing what is on screen */
+.mini{position:relative;display:flex;padding-bottom:6px;cursor:grab;touch-action:none;user-select:none}
+.mini.drag{cursor:grabbing}
+.mg{min-width:0}
+.mgap{min-width:0}
+.ml{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:7px}
+.ml b{color:var(--ink);font-weight:600}
+.mt{display:flex;gap:2px}
+.mt i{flex:1;height:10px;background:var(--line)}
+.mt i.pg{background:var(--fill)}
+.mt i.cur{outline:2px solid var(--ink);outline-offset:2px}
+.mw{position:absolute;bottom:0;height:22px;border:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);pointer-events:none}
+.mini.pick{cursor:pointer}
+.mini.pick .mt i{height:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* Option 3: segment blocks */
+.blocks{display:flex;gap:10px;margin-bottom:16px}
+.blk{min-width:0;text-align:left;border:1px solid var(--line);background:var(--surface);padding:10px 12px 12px}
+.blk[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.blk strong{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk span{display:block;font-size:12px;color:var(--ink-3);margin-bottom:8px}
+
+/* Option 4: the picked station */
+.pick-card{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:20px;border:1px solid var(--line);margin-top:16px;padding:16px;align-items:center}
+.ph{height:120px;background:var(--surface-2);display:grid;place-items:center;font-size:12px;color:var(--ink-3)}
+.pick-card h3{font-size:20px;font-weight:700}
+.pick-card p{font-size:14px;color:var(--ink-2)}
+.pick-card .pct{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
+body.phone .pick-card{grid-template-columns:1fr}
+body.phone .blocks{flex-direction:column}
+body.phone .blk{flex:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+footer{height:80px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> Scrollable station strip. Not the live site.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>North-South Commuter Railway</h1>
+    <button class="btn" id="phone" aria-pressed="false">Phone width</button>
+    <p>Five takes on a strip you scroll. The first is arrows only; the rest add a small overview of the whole line. Names sit flat under the dots, so the strip is about a third as tall as today's. Everything here scrolls, drags and clicks.</p>
+  </div>
+
+  <section class="opt" id="o5">
+    <h2>5. Just arrows</h2>
+    <p>The simplest one. A strip and two arrows, nothing else. Each segment's name and figure sit under its own stretch of track and stay in view while you scroll through it.</p>
+  </section>
+
+  <section class="opt" id="o1">
+    <h2>1. Overview on top, arrows beside the strip</h2>
+    <p>The straight mix of D and A. The overview shows all 36 stations and each segment's figure. Drag the frame, click anywhere on it, or use the arrows. Opens on the stations that have progress.</p>
+  </section>
+
+  <section class="opt" id="o2">
+    <h2>2. The overview is the scrollbar</h2>
+    <p>Same parts, flipped. The strip comes first and the overview sits under it with the arrows at its ends, so it reads as a scrollbar that also tells you something.</p>
+  </section>
+
+  <section class="opt" id="o3">
+    <h2>3. Arrows step a whole segment</h2>
+    <p>The overview becomes three blocks. Arrows and blocks switch segment, and the strip shows that segment only. Two of the three fit without scrolling on desktop.</p>
+  </section>
+
+  <section class="opt" id="o4">
+    <h2>4. One station in focus</h2>
+    <p>Arrows step one station at a time and the picked station stays in the middle. Its photo and a zoomed map sit right below, which covers your "click a station" to-do in the same piece.</p>
+  </section>
+  <footer></footer>
+</div>
+
+<script>
+const SEGS = [
+  { id: 'p2', name: 'Malolos to Clark', pct: '70.06%' },
+  { id: 'p1', name: 'Tutuban to Malolos', pct: 'Unreported' },
+  { id: 'south', name: 'Manila to Calamba', pct: 'Unreported' },
+];
+// name, city, segment, percent, shared group figure
+const ST = [
+  ['New Clark City', 'Capas, Tarlac', 'p2'], ['Clark International Airport', 'Mabalacat, Pampanga', 'p2', 73.29],
+  ['Clark', 'Mabalacat, Pampanga', 'p2'], ['Angeles', 'Angeles City, Pampanga', 'p2'], ['San Fernando', 'San Fernando, Pampanga', 'p2'],
+  ['Apalit', 'Apalit, Pampanga', 'p2'], ['Calumpit', 'Calumpit, Bulacan', 'p2'],
+  ['Malolos', 'Malolos, Bulacan', 'p1', 93], ['Guiguinto', 'Guiguinto, Bulacan', 'p1', 93], ['Balagtas', 'Balagtas, Bulacan', 'p1', 98],
+  ['Bocaue', 'Bocaue, Bulacan', 'p1', 80, 1], ['Marilao', 'Marilao, Bulacan', 'p1', 80, 1], ['Meycauayan', 'Meycauayan, Bulacan', 'p1', 80, 1],
+  ['Valenzuela (Malanday)', 'Valenzuela', 'p1', 80, 1], ['Caloocan', 'Caloocan', 'p1'], ['Solis', 'Manila', 'p1'], ['Tutuban', 'Manila', 'p1'],
+  ['Blumentritt', 'Manila', 'south'], ['España', 'Manila', 'south'], ['Santa Mesa', 'Manila', 'south'], ['Paco', 'Manila', 'south'],
+  ['Buendia', 'Makati', 'south'], ['EDSA', 'Makati', 'south'], ['Senate-DepEd', 'Taguig', 'south'], ['FTI', 'Taguig', 'south'],
+  ['Bicutan', 'Parañaque', 'south'], ['Sucat', 'Muntinlupa', 'south'], ['Alabang', 'Muntinlupa', 'south'], ['Muntinlupa', 'Muntinlupa', 'south'],
+  ['San Pedro', 'San Pedro, Laguna', 'south'], ['Pacita', 'San Pedro, Laguna', 'south'], ['Biñan', 'Biñan, Laguna', 'south'],
+  ['Santa Rosa', 'Santa Rosa, Laguna', 'south'], ['Cabuyao', 'Cabuyao, Laguna', 'south'], ['Banlic', 'Calamba, Laguna', 'south'], ['Calamba', 'Calamba, Laguna', 'south'],
+].map(([name, city, seg, p, shared], i) => ({ i, name, city, seg, p, shared }));
+
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const pctText = s => s.p == null ? '' : s.shared ? 'Over 80%, group' : s.p + '%';
+const cls = s => s.p == null ? 'na' : 'pg' + (s.shared ? ' shared' : '');
+
+function strip(segs = SEGS, extra = '', labels = false) {
+  const sc = h('div', 'sc ' + extra);
+  sc.tabIndex = 0;
+  segs.forEach((g, k) => {
+    if (k) sc.append(h('div', 'gap'));
+    const row = h('div', 'seg');
+    ST.filter(s => s.seg === g.id).forEach(s => {
+      const b = h('button', 'stop ' + cls(s));
+      b.dataset.i = s.i;
+      if (s.p != null) b.style.setProperty('--p', s.p);
+      b.append(h('i'), h('b', '', s.name), h('small', '', pctText(s)));
+      row.append(b);
+    });
+    if (labels) {
+      const w = h('div', 'segw'), lab = h('div', 'slab');
+      lab.append(h('b', '', g.name), ' ' + g.pct);
+      w.append(row, lab);
+      sc.append(w);
+    } else sc.append(row);
+  });
+  return sc;
+}
+
+function ticks(g) {
+  const t = h('div', 'mt');
+  ST.filter(s => s.seg === g.id).forEach(s => {
+    const i = h('i', s.p == null ? '' : 'pg');
+    i.dataset.i = s.i;
+    i.title = s.name;
+    if (s.p != null) i.style.setProperty('--p', s.p);
+    t.append(i);
+  });
+  return t;
+}
+
+// Same proportions as the strip (104 per stop, 28 per gap), so the frame maps one to one.
+function mini(win = true) {
+  const m = h('div', 'mini' + (win ? '' : ' pick'));
+  SEGS.forEach((g, k) => {
+    if (k) { const sp = h('div', 'mgap'); sp.style.flex = '28'; m.append(sp); }
+    const box = h('div', 'mg');
+    box.style.flex = ST.filter(s => s.seg === g.id).length * 104;
+    const lab = h('div', 'ml');
+    lab.append(h('b', '', g.name), ' ' + g.pct);
+    box.append(lab, ticks(g));
+    m.append(box);
+  });
+  if (win) m.append(h('div', 'mw'));
+  return m;
+}
+
+function link(sc, mi) {
+  const w = mi.querySelector('.mw');
+  const up = () => {
+    const W = sc.scrollWidth;
+    w.style.left = sc.scrollLeft / W * 100 + '%';
+    w.style.width = Math.min(1, sc.clientWidth / W) * 100 + '%';
+  };
+  const go = e => { const r = mi.getBoundingClientRect(); sc.scrollLeft = (e.clientX - r.left) / r.width * sc.scrollWidth - sc.clientWidth / 2; };
+  mi.addEventListener('pointerdown', e => { mi.setPointerCapture(e.pointerId); mi.classList.add('drag'); go(e); });
+  mi.addEventListener('pointermove', e => { if (mi.classList.contains('drag')) go(e); });
+  ['pointerup', 'pointercancel'].forEach(t => mi.addEventListener(t, () => mi.classList.remove('drag')));
+  sc.addEventListener('scroll', up);
+  addEventListener('resize', up);
+  up();
+}
+
+function arrows(sc, cap) {
+  const L = h('button', 'arw', '‹'), R = h('button', 'arw', '›');
+  L.setAttribute('aria-label', 'Earlier stations');
+  R.setAttribute('aria-label', 'Later stations');
+  const step = d => sc.scrollBy({ left: d * sc.clientWidth * .8, behavior: 'smooth' });
+  L.onclick = () => step(-1);
+  R.onclick = () => step(1);
+  const up = () => {
+    L.disabled = sc.scrollLeft < 2;
+    R.disabled = sc.scrollLeft > sc.scrollWidth - sc.clientWidth - 2;
+    if (!cap) return;
+    const seen = [...sc.querySelectorAll('.stop')].filter(b => { const c = b.offsetLeft + b.offsetWidth / 2; return c > sc.scrollLeft && c < sc.scrollLeft + sc.clientWidth; });
+    if (!seen.length) return;
+    const a = ST[seen[0].dataset.i], z = ST[seen.at(-1).dataset.i];
+    cap.replaceChildren('Showing ', h('b', '', a.name), ' to ', h('b', '', z.name), `. ${seen.length} of ${ST.length} stations.`);
+  };
+  sc.addEventListener('scroll', up);
+  addEventListener('resize', up);
+  requestAnimationFrame(up);
+  return [L, R];
+}
+
+const startAtProgress = sc => requestAnimationFrame(() => { sc.scrollLeft = sc.querySelector('[data-i="7"]').offsetLeft - 24; });
+
+// 5. Just arrows
+{
+  const sc = strip(SEGS, '', true), row = h('div', 'row');
+  const [L, R] = arrows(sc);
+  row.append(L, sc, R);
+  document.getElementById('o5').append(row);
+  startAtProgress(sc);
+}
+
+// 1. Overview on top, arrows beside the strip
+{
+  const sc = strip(), mi = mini(), cap = h('p', 'cap'), row = h('div', 'row');
+  const [L, R] = arrows(sc, cap);
+  row.append(L, sc, R);
+  const pad = h('div', 'row'); pad.append(h('span'), mi, h('span'));
+  const st = h('div', 'stack'); st.append(pad, row);
+  document.getElementById('o1').append(st, cap);
+  link(sc, mi); startAtProgress(sc);
+}
+
+// 2. The overview is the scrollbar
+{
+  const sc = strip(), mi = mini(), row = h('div', 'row mid');
+  const [L, R] = arrows(sc);
+  row.append(L, mi, R);
+  const st = h('div', 'stack'); st.append(sc, row);
+  document.getElementById('o2').append(st);
+  link(sc, mi); startAtProgress(sc);
+}
+
+// 3. Arrows step a whole segment
+{
+  const host = document.getElementById('o3'), blocks = h('div', 'blocks'), row = h('div', 'row');
+  const L = h('button', 'arw', '‹'), R = h('button', 'arw', '›'), slot = h('div');
+  L.setAttribute('aria-label', 'Previous segment'); R.setAttribute('aria-label', 'Next segment');
+  slot.style.minWidth = 0;
+  let cur = 1;
+  const show = k => {
+    cur = k;
+    slot.replaceChildren(strip([SEGS[k]], 'fit'));
+    [...blocks.children].forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+    L.disabled = k === 0; R.disabled = k === SEGS.length - 1;
+  };
+  SEGS.forEach((g, k) => {
+    const n = ST.filter(s => s.seg === g.id).length, b = h('button', 'blk');
+    b.style.flex = n;
+    b.append(h('strong', '', g.name), h('span', '', `${g.pct} · ${n} stations`), ticks(g));
+    b.onclick = () => show(k);
+    blocks.append(b);
+  });
+  L.onclick = () => show(cur - 1); R.onclick = () => show(cur + 1);
+  row.append(L, slot, R);
+  host.append(blocks, row);
+  show(1);
+}
+
+// 4. One station in focus
+{
+  const host = document.getElementById('o4'), sc = strip(SEGS, 'focus'), mi = mini(false), row = h('div', 'row');
+  const L = h('button', 'arw', '‹'), R = h('button', 'arw', '›'), card = h('div', 'pick-card');
+  L.setAttribute('aria-label', 'Previous station'); R.setAttribute('aria-label', 'Next station');
+  let cur = 9;
+  const pick = (k, move = true) => {
+    cur = Math.max(0, Math.min(ST.length - 1, k));
+    const s = ST[cur], b = sc.querySelector(`[data-i="${cur}"]`);
+    sc.querySelectorAll('.sel').forEach(e => e.classList.remove('sel'));
+    mi.querySelectorAll('.cur').forEach(e => e.classList.remove('cur'));
+    b.classList.add('sel');
+    mi.querySelector(`[data-i="${cur}"]`).classList.add('cur');
+    if (move) sc.scrollLeft = b.offsetLeft + b.offsetWidth / 2 - sc.clientWidth / 2;
+    const text = h('div');
+    text.append(h('h3', '', s.name), h('p', '', `${s.city} · ${SEGS.find(g => g.id === s.seg).name}`),
+      h('p', 'pct', s.p == null ? '' : s.shared ? 'Over 80% on average, shared by a group of stations' : s.p + '% complete'));
+    if (s.p == null) text.lastChild.replaceWith(h('p', '', 'No source gives a figure yet.'));
+    card.replaceChildren(h('div', 'ph', 'Station photo'), text, h('div', 'ph', 'Map zoomed to this station'));
+    L.disabled = cur === 0; R.disabled = cur === ST.length - 1;
+  };
+  sc.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b) pick(+b.dataset.i); });
+  mi.addEventListener('click', e => { if (e.target.dataset.i) pick(+e.target.dataset.i); });
+  sc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pick(cur - 1); if (e.key === 'ArrowRight') pick(cur + 1); });
+  L.onclick = () => pick(cur - 1); R.onclick = () => pick(cur + 1);
+  row.append(L, sc, R);
+  const pad = h('div', 'row'); pad.append(h('span'), mi, h('span'));
+  const st = h('div', 'stack'); st.append(pad, row);
+  host.append(st, card);
+  requestAnimationFrame(() => { sc.style.scrollBehavior = 'auto'; pick(9); sc.style.scrollBehavior = ''; });
+  addEventListener('resize', () => pick(cur));
+}
+
+const phone = document.getElementById('phone');
+phone.onclick = () => {
+  const on = document.body.classList.toggle('phone');
+  phone.setAttribute('aria-pressed', on);
+  setTimeout(() => dispatchEvent(new Event('resize')), 220);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: header-pair and track arrows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens and dot styles are copied from src/styles/site.css. Data is the real NSCR line. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;--g-na:#8a94a6;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080;--g-na:#8a94a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;transition:max-width 200ms}
+body.phone .wrap{max-width:390px;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.head p{font-size:14px;color:var(--ink-2);flex-basis:100%;max-width:72ch}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;max-width:75ch}
+.opt>p.phone-note{display:none;font-size:13px;color:var(--ink-3);margin:14px 0 0}
+body.phone .opt>p.phone-note{display:block}
+
+/* The strip. Every stop is a snap point, so an arrow never leaves a station cut at the left edge. */
+.sc{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+.sc::-webkit-scrollbar{display:none}
+.segw{flex:none;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;flex:none;background:linear-gradient(var(--ink),var(--ink)) 0 17.5px/100% 5px no-repeat}
+.gap{flex:0 0 28px}
+.segw .seg{flex:1 0 auto}
+.slab{position:sticky;left:0;align-self:flex-start;font-size:12px;color:var(--ink-3);white-space:nowrap;padding:0 8px 0 2px;background:var(--surface)}
+.slab b{color:var(--ink);font-weight:600}
+.stop{flex:0 0 104px;scroll-snap-align:start;border:0;background:none;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.stop i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms var(--ease)}
+.pg{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,0) * .88%),var(--surface))}
+.stop.pg i{background:var(--fill);border:2.5px solid var(--g)}
+.stop.na i{border:2px dashed var(--g-na)}
+.stop.shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
+.stop b{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop.pg b{color:var(--ink);font-weight:600}
+.stop small{font-size:12px;font-weight:700;color:var(--g);min-height:18px;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){.stop:hover i{transform:scale(1.3)}}
+
+/* Shared arrow behaviour */
+.arw{flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0;transition:transform 160ms var(--ease),opacity 150ms,background-color 150ms}
+.arw:active{transform:scale(.97)}
+.arw:disabled{cursor:default}
+.arw svg{display:block}
+@media (hover:hover) and (pointer:fine){.arw:not(:disabled):hover{background:var(--surface-2)}}
+
+/* C family: arrows in the header */
+.c-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;min-height:38px;flex-wrap:wrap}
+.c-head strong{font-size:15px;font-weight:700}
+.c-head .sub{font-size:13px;color:var(--ink-3)}
+.c-head .push{margin-left:auto}
+.c-head .num{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pair{display:flex}
+.pair .arw{width:40px;height:36px}
+.pair .arw+.arw{margin-left:-1px}
+.pair .arw:disabled,.pager .arw:disabled{color:color-mix(in srgb,var(--ink) 30%,var(--surface))}
+.pager{display:flex;align-items:center;border:1px solid var(--line)}
+.pager .arw{width:38px;height:36px;border:0}
+.pager .num{min-width:104px;text-align:center;color:var(--ink);font-weight:600}
+.pos{position:relative;width:96px;height:3px;background:var(--line)}
+.pos i{position:absolute;top:0;bottom:0;background:var(--ink);transition:left 200ms var(--ease)}
+.nolab .slab{display:none}
+
+/* D family: arrows drawn as the end of the track. The track runs at 20px from the top of the strip. */
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
+.trk .arw{border:0;background:none;height:40px;padding:0}
+.trk .arw svg{overflow:visible}
+.trk .arw.l svg{transform:scaleX(-1)}
+.trk .arw .on{transition:transform 160ms var(--ease)}
+.trk .arw .off,.trk .arw:disabled .on{display:none}
+.trk .arw:disabled .off{display:inline}
+@media (hover:hover) and (pointer:fine){.trk .arw:not(:disabled):hover{background:none}.trk .arw:not(:disabled):hover .on{transform:translateX(3px)}}
+body.phone .trk .arw{display:none}
+.sq{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:start}
+.sq .arw{width:34px;height:34px;margin-top:3px;border:0;background:var(--ink);color:var(--surface)}
+.sq .arw:disabled{background:none}
+.sq .arw.r:disabled{justify-items:start}
+.sq .arw.l:disabled{justify-items:end}
+.sq .arw:disabled svg{display:none}
+.sq .arw:disabled::before{content:"";width:5px;height:24px;background:var(--ink)}
+@media (hover:hover) and (pointer:fine){.sq .arw:not(:disabled):hover{background:var(--ink-2)}}
+body.phone .sq{grid-template-columns:minmax(0,1fr)}
+body.phone .sq .arw{display:none}
+
+/* The mix: the track ends only show whether there is more; the arrows live in the header. */
+.caps{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:start}
+.cap{height:40px;color:var(--ink)}
+.cap svg{display:block}
+.cap.l svg{transform:scaleX(-1)}
+.cap .on{display:none}
+.caps:has(.sc.more-l) .cap.l .on,.caps:has(.sc.more-r) .cap.r .on{display:inline}
+.caps:has(.sc.more-l) .cap.l .off,.caps:has(.sc.more-r) .cap.r .off{display:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{height:80px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> More of C (header pair) and D (part of the track). Not the live site.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>Arrows: more of C and D</h1>
+    <button class="btn" id="phone" aria-pressed="false">Phone width</button>
+    <p>Three takes on the header pair, three on the track arrow, and one that mixes them. Click every arrow, and go all the way to each end of the line to see what happens there.</p>
+  </div>
+
+  <section class="opt" id="C1">
+    <h2>C1. Pager</h2>
+    <p>The count sits between the arrows, so the control reads as one thing: where you are and how to move.</p>
+  </section>
+  <section class="opt" id="C2">
+    <h2>C2. The header names the segment</h2>
+    <p>The header shows which segment you are looking at and its figure, and changes as you scroll. The labels under the track are gone, so the strip is shorter still.</p>
+  </section>
+  <section class="opt" id="C3">
+    <h2>C3. Pair with a position line</h2>
+    <p>A short line next to the arrows shows how far along the route you are. A much smaller cousin of the overview bar.</p>
+  </section>
+
+  <section class="opt" id="D1">
+    <h2>D1. Arrowhead</h2>
+    <p>The track itself ends in a point, so it can't be mistaken for a station. At the real end of the line it becomes a buffer stop.</p>
+  </section>
+  <section class="opt" id="D2">
+    <h2>D2. Square end cap</h2>
+    <p>Stations are round, so the arrow is square. Same buffer stop at the end.</p>
+  </section>
+  <section class="opt" id="D3">
+    <h2>D3. The line continues</h2>
+    <p>The track breaks into dashes, the way maps show a line carrying on, with a small arrow after it.</p>
+  </section>
+
+  <section class="opt" id="CD">
+    <h2>C + D. Arrows in the header, track ends as signs</h2>
+    <p>The arrows are the C2 header. The ends of the track are not buttons; they only show dashes when there is more and a buffer stop when there isn't. So the railway touch also works on a phone.</p>
+  </section>
+  <footer></footer>
+</div>
+
+<script>
+const SEGS = [
+  { id: 'p2', name: 'Malolos to Clark', pct: '70.06%' },
+  { id: 'p1', name: 'Tutuban to Malolos', pct: 'Unreported' },
+  { id: 'south', name: 'Manila to Calamba', pct: 'Unreported' },
+];
+const ST = [
+  ['New Clark City', 'p2'], ['Clark International Airport', 'p2', 73.29], ['Clark', 'p2'], ['Angeles', 'p2'], ['San Fernando', 'p2'], ['Apalit', 'p2'], ['Calumpit', 'p2'],
+  ['Malolos', 'p1', 93], ['Guiguinto', 'p1', 93], ['Balagtas', 'p1', 98], ['Bocaue', 'p1', 80, 1], ['Marilao', 'p1', 80, 1], ['Meycauayan', 'p1', 80, 1],
+  ['Valenzuela (Malanday)', 'p1', 80, 1], ['Caloocan', 'p1'], ['Solis', 'p1'], ['Tutuban', 'p1'],
+  ['Blumentritt', 'south'], ['España', 'south'], ['Santa Mesa', 'south'], ['Paco', 'south'], ['Buendia', 'south'], ['EDSA', 'south'], ['Senate-DepEd', 'south'],
+  ['FTI', 'south'], ['Bicutan', 'south'], ['Sucat', 'south'], ['Alabang', 'south'], ['Muntinlupa', 'south'], ['San Pedro', 'south'], ['Pacita', 'south'],
+  ['Biñan', 'south'], ['Santa Rosa', 'south'], ['Cabuyao', 'south'], ['Banlic', 'south'], ['Calamba', 'south'],
+].map(([name, seg, p, shared], i) => ({ i, name, seg, p, shared }));
+
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const CHEV = { l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7' };
+
+function strip() {
+  const sc = h('div', 'sc');
+  sc.tabIndex = 0;
+  SEGS.forEach((g, k) => {
+    if (k) sc.append(h('div', 'gap'));
+    const w = h('div', 'segw'), row = h('div', 'seg'), lab = h('div', 'slab');
+    ST.filter(s => s.seg === g.id).forEach(s => {
+      const b = h('button', 'stop ' + (s.p == null ? 'na' : 'pg' + (s.shared ? ' shared' : '')));
+      b.dataset.i = s.i;
+      if (s.p != null) b.style.setProperty('--p', s.p);
+      b.append(h('i'), h('b', '', s.name), h('small', '', s.p == null ? '' : s.shared ? 'Over 80%, group' : s.p + '%'));
+      row.append(b);
+    });
+    lab.append(h('b', '', g.name), ' ' + g.pct);
+    w.append(row, lab);
+    sc.append(w);
+  });
+  return sc;
+}
+
+function arrow(dir, size = 18) {
+  const b = h('button', 'arw ' + dir);
+  b.setAttribute('aria-label', dir === 'l' ? 'Earlier stations' : 'Later stations');
+  b.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${CHEV[dir]}"/></svg>`;
+  return b;
+}
+
+// Wires two arrows to a strip. onChange gets the stations that are fully on screen.
+function wire(sc, L, R, onChange) {
+  const step = d => sc.scrollBy({ left: d * Math.max(104, sc.clientWidth - 156), behavior: still.matches ? 'auto' : 'smooth' });
+  L.onclick = () => step(-1);
+  R.onclick = () => step(1);
+  const up = () => {
+    const atL = sc.scrollLeft < 2, atR = sc.scrollLeft > sc.scrollWidth - sc.clientWidth - 2;
+    L.disabled = atL; R.disabled = atR;
+    sc.classList.toggle('more-l', !atL);
+    sc.classList.toggle('more-r', !atR);
+    if (!onChange) return;
+    const seen = [...sc.querySelectorAll('.stop')].filter(b => b.offsetLeft >= sc.scrollLeft - 2 && b.offsetLeft + b.offsetWidth <= sc.scrollLeft + sc.clientWidth + 2).map(b => ST[b.dataset.i]);
+    if (seen.length) onChange(seen);
+  };
+  sc.addEventListener('scroll', up);
+  addEventListener('resize', up);
+  const start = () => { sc.scrollLeft = sc.querySelector('[data-i="7"]').offsetLeft; up(); };
+  start();
+  addEventListener('load', () => setTimeout(start, 50));
+}
+
+const put = (id, ...nodes) => document.getElementById(id).append(...nodes);
+const segOf = s => SEGS.find(g => g.id === s.seg);
+const range = seen => `${seen[0].i + 1} to ${seen.at(-1).i + 1} of ${ST.length}`;
+const note = text => h('p', 'phone-note', text);
+const svg = (w, on, off) => `<svg width="${w}" height="40" viewBox="0 0 ${w} 40" fill="none" stroke="currentColor" aria-hidden="true"><g class="on">${on}</g><g class="off">${off}</g></svg>`;
+function trackArrow(dir, w, on, off) {
+  const b = h('button', 'arw ' + dir);
+  b.setAttribute('aria-label', dir === 'l' ? 'Earlier stations' : 'Later stations');
+  b.innerHTML = svg(w, on, off);
+  return b;
+}
+const BUFFER = '<path d="M0 20h12" stroke-width="5"/><path d="M14.5 8v24" stroke-width="5"/>';
+
+// C1. Pager
+{
+  const sc = strip(), L = arrow('l', 16), R = arrow('r', 16), head = h('div', 'c-head'), pg = h('div', 'pager push'), count = h('span', 'num');
+  pg.append(L, count, R);
+  head.append(h('strong', '', 'Stations'), pg);
+  put('C1', head, sc);
+  wire(sc, L, R, seen => { count.textContent = range(seen); });
+}
+
+// C2. The header names the segment
+function segHead(sc) {
+  const L = arrow('l', 16), R = arrow('r', 16), head = h('div', 'c-head'), pair = h('div', 'pair');
+  const name = h('strong'), pct = h('span', 'sub'), count = h('span', 'num push');
+  sc.classList.add('nolab');
+  pair.append(L, R);
+  head.append(name, pct, count, pair);
+  wire(sc, L, R, seen => { const g = segOf(seen[0]); name.textContent = g.name; pct.textContent = g.pct; count.textContent = range(seen); });
+  return head;
+}
+{
+  const sc = strip();
+  put('C2', segHead(sc), sc);
+}
+
+// C3. Pair with a position line
+{
+  const sc = strip(), L = arrow('l', 16), R = arrow('r', 16), head = h('div', 'c-head'), pair = h('div', 'pair'), count = h('span', 'num push'), pos = h('div', 'pos'), bar = h('i');
+  pos.append(bar); pair.append(L, R);
+  head.append(h('strong', '', 'Stations'), count, pos, pair);
+  put('C3', head, sc);
+  wire(sc, L, R, seen => {
+    count.textContent = range(seen);
+    bar.style.left = seen[0].i / ST.length * 100 + '%';
+    bar.style.width = seen.length / ST.length * 100 + '%';
+  });
+}
+
+// D1. Arrowhead
+{
+  const on = '<path d="M0 20h20" stroke-width="5"/><path d="M18 9l15 11-15 11z" fill="currentColor" stroke="none"/>';
+  const sc = strip(), L = trackArrow('l', 40, on, BUFFER), R = trackArrow('r', 40, on, BUFFER), row = h('div', 'trk');
+  row.append(L, sc, R);
+  put('D1', row, note('On a phone the arrows are hidden and you swipe.'));
+  wire(sc, L, R);
+}
+
+// D2. Square end cap
+{
+  const sc = strip(), L = arrow('l', 16), R = arrow('r', 16), row = h('div', 'sq');
+  row.append(L, sc, R);
+  put('D2', row, note('On a phone the arrows are hidden and you swipe.'));
+  wire(sc, L, R);
+}
+
+// D3. The line continues
+{
+  const on = '<path d="M0 20h8M14 20h8M28 20h6" stroke-width="5"/><path d="M42 12l8 8-8 8" stroke-width="3" stroke-linecap="square"/>';
+  const sc = strip(), L = trackArrow('l', 56, on, BUFFER), R = trackArrow('r', 56, on, BUFFER), row = h('div', 'trk');
+  row.append(L, sc, R);
+  put('D3', row, note('On a phone the arrows are hidden and you swipe.'));
+  wire(sc, L, R);
+}
+
+// C + D. Arrows in the header, track ends as signs
+{
+  const dashes = '<path d="M0 20h6M11 20h6M22 20h6" stroke-width="5"/>';
+  const sc = strip(), row = h('div', 'caps'), l = h('div', 'cap l'), r = h('div', 'cap r');
+  l.innerHTML = r.innerHTML = svg(28, dashes, BUFFER);
+  row.append(l, sc, r);
+  put('CD', segHead(sc), row);
+}
+
+const phone = document.getElementById('phone');
+phone.onclick = () => {
+  const on = document.body.classList.toggle('phone');
+  phone.setAttribute('aria-pressed', on);
+  setTimeout(() => dispatchEvent(new Event('resize')), 220);
+};
+</script>
+</body>
+</html>

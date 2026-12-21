@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: arrow designs for the station strip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens and dot styles are copied from src/styles/site.css. Data is the real NSCR line. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;--g-na:#8a94a6;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080;--g-na:#8a94a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;transition:max-width 200ms}
+body.phone .wrap{max-width:390px;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.head p{font-size:14px;color:var(--ink-2);flex-basis:100%;max-width:72ch}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;max-width:75ch}
+.opt>p.phone-note{display:none;font-size:13px;color:var(--ink-3);margin:14px 0 0}
+body.phone .opt>p.phone-note{display:block}
+
+/* The strip. Every stop is a snap point, so an arrow never leaves a station cut at the left edge. */
+.sc{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+.sc::-webkit-scrollbar{display:none}
+.segw{flex:none;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;flex:none;background:linear-gradient(var(--ink),var(--ink)) 0 17.5px/100% 5px no-repeat}
+.gap{flex:0 0 28px}
+.segw .seg{flex:1 0 auto}
+.slab{position:sticky;left:0;align-self:flex-start;font-size:12px;color:var(--ink-3);white-space:nowrap;padding:0 8px 0 2px;background:var(--surface)}
+.slab b{color:var(--ink);font-weight:600}
+.stop{flex:0 0 104px;scroll-snap-align:start;border:0;background:none;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.stop i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms var(--ease)}
+.pg{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,0) * .88%),var(--surface))}
+.stop.pg i{background:var(--fill);border:2.5px solid var(--g)}
+.stop.na i{border:2px dashed var(--g-na)}
+.stop.shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
+.stop b{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop.pg b{color:var(--ink);font-weight:600}
+.stop small{font-size:12px;font-weight:700;color:var(--g);min-height:18px;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){.stop:hover i{transform:scale(1.3)}}
+
+/* Shared arrow behaviour */
+.arw{flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0;transition:transform 160ms var(--ease),opacity 150ms,background-color 150ms}
+.arw:active{transform:scale(.97)}
+.arw:disabled{cursor:default}
+.arw svg{display:block}
+@media (hover:hover) and (pointer:fine){.arw:not(:disabled):hover{background:var(--surface-2)}}
+
+/* A. Boxes at the sides */
+.a-row{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px;align-items:start}
+.a-row .arw{width:40px;height:40px}
+.a-row .arw:disabled{opacity:.35}
+body.phone .a-row{grid-template-columns:minmax(0,1fr)}
+body.phone .a-row .arw{display:none}
+
+/* B. Floating on the edges */
+.b-box{position:relative}
+.b-box .sc{--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.b-box .sc.more-l{--l:72px}
+.b-box .sc.more-r{--r:72px}
+.b-box .arw{position:absolute;top:1px;width:38px;height:38px;border-radius:50%;border-color:var(--ink)}
+.b-box .arw.l{left:0}
+.b-box .arw.r{right:0}
+.b-box .arw:disabled{opacity:0;pointer-events:none}
+body.phone .b-box .arw{display:none}
+
+/* C. A pair in the header */
+.c-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.c-head strong{font-size:15px;font-weight:700}
+.c-head span{font-size:13px;color:var(--ink-3);margin-right:auto}
+.c-pair{display:flex}
+.c-pair .arw{width:40px;height:36px}
+.c-pair .arw+.arw{margin-left:-1px}
+.c-pair .arw:disabled{color:color-mix(in srgb,var(--ink) 30%,var(--surface))}
+
+/* D. Part of the track */
+.d-row{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:start}
+.d-row .arw{width:34px;height:34px;margin-top:3px;border-radius:50%;border:0;background:var(--ink);color:var(--surface)}
+.d-row .arw:disabled{background:none;opacity:1}
+.d-row .arw:disabled svg{display:none}
+.d-row .arw:disabled::before{content:"";width:5px;height:24px;background:var(--ink)}
+@media (hover:hover) and (pointer:fine){.d-row .arw:not(:disabled):hover{background:var(--navy)}}
+body.phone .d-row{grid-template-columns:minmax(0,1fr)}
+body.phone .d-row .arw{display:none}
+
+/* E. Named directions */
+.e-dirs{display:flex;justify-content:space-between;gap:12px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.e-dirs .arw{border:0;background:none;display:inline-flex;gap:8px;align-items:center;padding:6px 2px;font-size:14px;font-weight:600;text-align:left}
+.e-dirs .arw small{display:block;font-size:12px;font-weight:400;color:var(--ink-3);line-height:1.3}
+.e-dirs .arw.r{text-align:right}
+.e-dirs .arw:disabled{opacity:.35}
+@media (hover:hover) and (pointer:fine){.e-dirs .arw:not(:disabled):hover{background:none;text-decoration:underline;text-underline-offset:4px}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{height:80px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> Arrow designs for the station strip. Not the live site.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>Arrows for the station strip</h1>
+    <button class="btn" id="phone" aria-pressed="false">Phone width</button>
+    <p>The same strip five times; only the arrows change. In all of them an arrow stops on a station edge, the strip opens on the stations with progress, and you can still swipe or scroll sideways.</p>
+  </div>
+
+  <section class="opt" id="A">
+    <h2>A. Boxes at the sides</h2>
+    <p>The one you saw. Square buttons that match the site's other buttons. Always visible; the one you can't use greys out.</p>
+  </section>
+
+  <section class="opt" id="B">
+    <h2>B. Floating on the edges</h2>
+    <p>The strip takes the full width and fades out where there is more. A round arrow sits on the fade and disappears when you reach that end.</p>
+  </section>
+
+  <section class="opt" id="C">
+    <h2>C. A pair in the header</h2>
+    <p>Both arrows together at the top right, with a count of where you are. The strip itself stays clean and full width. Works the same on a phone.</p>
+  </section>
+
+  <section class="opt" id="D">
+    <h2>D. Part of the track</h2>
+    <p>The arrow is the end of the railway line. When you reach the real end of the line, it turns into a buffer stop.</p>
+  </section>
+
+  <section class="opt" id="E">
+    <h2>E. Named directions</h2>
+    <p>The arrows say where they take you, like signs on a platform. The small line under each names the next stretch you will land on.</p>
+  </section>
+  <footer></footer>
+</div>
+
+<script>
+const SEGS = [
+  { id: 'p2', name: 'Malolos to Clark', pct: '70.06%' },
+  { id: 'p1', name: 'Tutuban to Malolos', pct: 'Unreported' },
+  { id: 'south', name: 'Manila to Calamba', pct: 'Unreported' },
+];
+const ST = [
+  ['New Clark City', 'p2'], ['Clark International Airport', 'p2', 73.29], ['Clark', 'p2'], ['Angeles', 'p2'], ['San Fernando', 'p2'], ['Apalit', 'p2'], ['Calumpit', 'p2'],
+  ['Malolos', 'p1', 93], ['Guiguinto', 'p1', 93], ['Balagtas', 'p1', 98], ['Bocaue', 'p1', 80, 1], ['Marilao', 'p1', 80, 1], ['Meycauayan', 'p1', 80, 1],
+  ['Valenzuela (Malanday)', 'p1', 80, 1], ['Caloocan', 'p1'], ['Solis', 'p1'], ['Tutuban', 'p1'],
+  ['Blumentritt', 'south'], ['España', 'south'], ['Santa Mesa', 'south'], ['Paco', 'south'], ['Buendia', 'south'], ['EDSA', 'south'], ['Senate-DepEd', 'south'],
+  ['FTI', 'south'], ['Bicutan', 'south'], ['Sucat', 'south'], ['Alabang', 'south'], ['Muntinlupa', 'south'], ['San Pedro', 'south'], ['Pacita', 'south'],
+  ['Biñan', 'south'], ['Santa Rosa', 'south'], ['Cabuyao', 'south'], ['Banlic', 'south'], ['Calamba', 'south'],
+].map(([name, seg, p, shared], i) => ({ i, name, seg, p, shared }));
+
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const CHEV = { l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7' };
+
+function strip() {
+  const sc = h('div', 'sc');
+  sc.tabIndex = 0;
+  SEGS.forEach((g, k) => {
+    if (k) sc.append(h('div', 'gap'));
+    const w = h('div', 'segw'), row = h('div', 'seg'), lab = h('div', 'slab');
+    ST.filter(s => s.seg === g.id).forEach(s => {
+      const b = h('button', 'stop ' + (s.p == null ? 'na' : 'pg' + (s.shared ? ' shared' : '')));
+      b.dataset.i = s.i;
+      if (s.p != null) b.style.setProperty('--p', s.p);
+      b.append(h('i'), h('b', '', s.name), h('small', '', s.p == null ? '' : s.shared ? 'Over 80%, group' : s.p + '%'));
+      row.append(b);
+    });
+    lab.append(h('b', '', g.name), ' ' + g.pct);
+    w.append(row, lab);
+    sc.append(w);
+  });
+  return sc;
+}
+
+function arrow(dir, size = 18) {
+  const b = h('button', 'arw ' + dir);
+  b.setAttribute('aria-label', dir === 'l' ? 'Earlier stations' : 'Later stations');
+  b.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${CHEV[dir]}"/></svg>`;
+  return b;
+}
+
+// Wires two arrows to a strip. onChange gets the stations that are fully on screen.
+function wire(sc, L, R, onChange) {
+  const step = d => sc.scrollBy({ left: d * Math.max(104, sc.clientWidth - 156), behavior: still.matches ? 'auto' : 'smooth' });
+  L.onclick = () => step(-1);
+  R.onclick = () => step(1);
+  const up = () => {
+    const atL = sc.scrollLeft < 2, atR = sc.scrollLeft > sc.scrollWidth - sc.clientWidth - 2;
+    L.disabled = atL; R.disabled = atR;
+    sc.classList.toggle('more-l', !atL);
+    sc.classList.toggle('more-r', !atR);
+    if (!onChange) return;
+    const seen = [...sc.querySelectorAll('.stop')].filter(b => b.offsetLeft >= sc.scrollLeft - 2 && b.offsetLeft + b.offsetWidth <= sc.scrollLeft + sc.clientWidth + 2).map(b => ST[b.dataset.i]);
+    if (seen.length) onChange(seen);
+  };
+  sc.addEventListener('scroll', up);
+  addEventListener('resize', up);
+  const start = () => { sc.scrollLeft = sc.querySelector('[data-i="7"]').offsetLeft; up(); };
+  start();
+  addEventListener('load', () => setTimeout(start, 50));
+}
+
+const note = text => h('p', 'phone-note', text);
+
+// A. Boxes at the sides
+{
+  const sc = strip(), L = arrow('l'), R = arrow('r'), row = h('div', 'a-row');
+  row.append(L, sc, R);
+  document.getElementById('A').append(row, note('On a phone the boxes are hidden and you swipe.'));
+  wire(sc, L, R);
+}
+
+// B. Floating on the edges
+{
+  const sc = strip(), L = arrow('l'), R = arrow('r'), box = h('div', 'b-box');
+  box.append(sc, L, R);
+  document.getElementById('B').append(box, note('On a phone the arrows are hidden. The fade still shows there is more.'));
+  wire(sc, L, R);
+}
+
+// C. A pair in the header
+{
+  const sc = strip(), L = arrow('l', 16), R = arrow('r', 16), head = h('div', 'c-head'), pair = h('div', 'c-pair'), count = h('span');
+  pair.append(L, R);
+  head.append(h('strong', '', 'Stations'), count, pair);
+  document.getElementById('C').append(head, sc);
+  wire(sc, L, R, seen => { count.textContent = `${seen[0].i + 1} to ${seen.at(-1).i + 1} of ${ST.length}`; });
+}
+
+// D. Part of the track
+{
+  const sc = strip(), L = arrow('l', 16), R = arrow('r', 16), row = h('div', 'd-row');
+  row.append(L, sc, R);
+  document.getElementById('D').append(row, note('On a phone the arrows are hidden and you swipe.'));
+  wire(sc, L, R);
+}
+
+// E. Named directions
+{
+  const sc = strip(), L = arrow('l', 16), R = arrow('r', 16), dirs = h('div', 'e-dirs');
+  const lt = h('span'), rt = h('span'), ls = h('small'), rs = h('small');
+  lt.append('Toward New Clark City', ls);
+  rt.append('Toward Calamba', rs);
+  L.append(lt); R.prepend(rt);
+  dirs.append(L, R);
+  document.getElementById('E').append(sc, dirs);
+  wire(sc, L, R, seen => {
+    const a = ST[seen[0].i - 1], z = ST[seen.at(-1).i + 1];
+    ls.textContent = a ? 'Next: ' + a.name : 'Start of the line';
+    rs.textContent = z ? 'Next: ' + z.name : 'End of the line';
+  });
+}
+
+const phone = document.getElementById('phone');
+phone.onclick = () => {
+  const on = document.body.classList.toggle('phone');
+  phone.setAttribute('aria-pressed', on);
+  setTimeout(() => dispatchEvent(new Event('resize')), 220);
+};
+</script>
+</body>
+</html>

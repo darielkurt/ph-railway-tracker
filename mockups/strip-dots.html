@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: the look of the circles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens are copied from src/styles/site.css. Data is the real NSCR line as the site shows it today. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;--g-na:#8a94a6;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080;--g-na:#8a94a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;padding-bottom:80px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+body.phone .wrap{max-width:390px;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.head p{font-size:14px;color:var(--ink-2);flex-basis:100%;max-width:72ch}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 18px;max-width:78ch}
+.cap{font-size:12px;color:var(--ink-3);margin:0 0 2px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+/* Strip. --d = dot size, --tk = track thickness, --tc = track colour. The dot centre always sits 20px from the top. */
+.sc{display:flex;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:10px;margin-bottom:26px}
+.seg{display:flex;flex:none;background:linear-gradient(var(--tc,var(--ink)),var(--tc,var(--ink))) 0 calc(20px - var(--tk,5px) / 2)/100% var(--tk,5px) no-repeat}
+.gap{flex:0 0 28px}
+.stop{position:relative;flex:0 0 104px;scroll-snap-align:start;padding:calc(20px - var(--d,16px) / 2) 4px 6px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.stop i{position:relative;z-index:1;flex:none;width:var(--d,16px);height:var(--d,16px);border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);margin-bottom:calc(5px + (16px - var(--d,16px)) / 2 + 7px)}
+.stop b{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop.pg b,.stop.st b{color:var(--ink);font-weight:600}
+.stop small{font-size:12px;font-weight:700;color:var(--g);min-height:18px;font-variant-numeric:tabular-nums}
+.stop.st small{font-weight:500}
+
+/* Whole line at a glance: same dots, no names. */
+.mini{display:flex;margin-bottom:22px}
+.mini .seg{flex:1 1 0;min-width:0}
+.mini .seg:nth-child(1){flex-grow:7}.mini .seg:nth-child(3){flex-grow:10}.mini .seg:nth-child(5){flex-grow:19}
+.mini .gap{flex:0 0 12px}
+.mini .stop{flex:1 1 0;min-width:0;padding-left:0;padding-right:0;padding-bottom:0}
+.mini .stop b,.mini .stop small{display:none}
+.mini .stop i{margin-bottom:calc(14px - var(--d,16px) / 2 + 8px)}
+body.phone .mini,body.phone .cap{display:none}
+
+/* NOW: what the site draws today. */
+.vNow .pg,.vNow .st{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,10) * .88%),var(--surface))}
+.vNow .pg i,.vNow .st i{background:var(--fill);border:2.5px solid var(--g)}
+.vNow .na i{border:2px dashed var(--g-na)}
+.vNow .shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
+
+/* Shared figure drawn as one band behind the stations that share it (A, B, C, E). */
+.band .shared::before{content:"";position:absolute;left:0;right:0;top:6px;height:28px;background:color-mix(in srgb,var(--g) 16%,transparent)}
+.band .shared.sf::before{left:calc(50% - 18px)}
+.band .shared.sl::before{right:calc(50% - 18px)}
+.band .shared i{box-shadow:none}
+
+/* A: three plain states. */
+.vA{--tk:3px}
+.vA .pg i{background:var(--g)}
+.vA .st i{border:2.5px solid var(--g)}
+.vA .na i{border:3px solid var(--g-na);transform:scale(.62)}
+
+/* B: the circle fills up like a glass. */
+.vB{--tk:3px;--d:18px}
+.vB .pg i{border:2px solid var(--g);background:linear-gradient(to top,var(--g) calc(var(--p) * 1%),var(--surface) 0)}
+.vB .st i{border:2px solid var(--g);background:radial-gradient(var(--g) 0 2.5px,var(--surface) 3px)}
+.vB .na i{border:3px solid var(--g-na);transform:scale(.55)}
+
+/* C: a ring that closes as work finishes. */
+.vC{--tk:3px;--d:22px}
+.vC .pg i,.vC .st i{background:radial-gradient(var(--surface) 0 6px,transparent 6.5px),conic-gradient(var(--g) calc(var(--p,0) * 1%),color-mix(in srgb,var(--g) 24%,var(--surface)) 0)}
+.vC .na i{border:4px solid var(--g-na);transform:scale(.45)}
+
+/* D: the track carries the colour, the stops stay plain. */
+.vD{--d:12px}
+.vD .seg{background:none}
+.vD .stop::after{content:"";position:absolute;left:0;right:0;top:calc(20px - var(--h) / 2);height:var(--h);background:var(--c)}
+.vD .pg{--h:8px;--c:var(--g)}
+.vD .st{--h:8px;--c:color-mix(in srgb,var(--g) 34%,var(--surface))}
+.vD .na{--h:3px;--c:var(--g-na)}
+.vD .stop i{border:2.5px solid var(--ink);box-shadow:none}
+.vD .na i{border-color:var(--g-na)}
+
+/* E: a small gauge instead of a circle. */
+.vE{--tk:3px}
+.vE .stop{padding-top:7px}
+.vE .stop i{width:10px;height:26px;border-radius:0;margin-bottom:7px}
+.vE .pg i{border:2px solid var(--g);background:linear-gradient(to top,var(--g) calc(var(--p) * 1%),var(--surface) 0)}
+.vE .st i{border:2px solid var(--g);background:linear-gradient(var(--g),var(--g)) center/4px 4px no-repeat,var(--surface)}
+.vE .na i{box-shadow:none;background:linear-gradient(var(--g-na),var(--g-na)) center/3px 12px no-repeat}
+.vE.mini .stop i{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> The look of the circles. Real NSCR figures, 36 stations. Nothing here is live.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>How should a station look on the line?</h1>
+    <button class="btn" id="ph" aria-pressed="false">Phone width</button>
+    <p>Each option shows the whole line first, then the scrolling strip with names. The words under the names are placeholders. We brainstorm the text next.</p>
+  </div>
+  <div id="opts"></div>
+</div>
+<script>
+// [name, kind, percent or null, text, shared]. kind: pg = has a percent, st = started with no percent, na = unreported.
+const SEGS = [
+  [["New Clark City","na"],["Clark International Airport","pg",73.29,"73.29%"],["Clark","st"],["Angeles","st"],["San Fernando","st"],["Apalit","st"],["Calumpit","st"]],
+  [["Malolos","pg",93,"~93%"],["Guiguinto","pg",93,"~93%"],["Balagtas","pg",98,"98%"],["Bocaue","pg",65,"65–70%",1],["Marilao","pg",65,"65–70%",1],["Meycauayan","pg",65,"65–70%",1],["Valenzuela (Malanday)","pg",65,"65–70%",1],["Caloocan","na"],["Solis","na"],["Tutuban","na"]],
+  [["Blumentritt","na"],["España","na"],["Santa Mesa","na"],["Paco","na"],["Buendia","st"],["EDSA","st"],["Senate-DepEd","st"],["FTI","st"],["Bicutan","na"],["Sucat","na"],["Alabang","na"],["Muntinlupa","na"],["San Pedro","na"],["Pacita","na"],["Biñan","na"],["Santa Rosa","na"],["Cabuyao","na"],["Banlic","na"],["Calamba","na"]]
+];
+const OPTS = [
+  ["vNow","Now","What the site draws today, for comparison. Four looks: dashed grey, pale green, darker greens that are hard to tell apart, and a double ring that reads like an interchange."],
+  ["vA band","A. Three plain states","Small grey dot = nothing reported. Green outline = started. Solid green = has a percent. The number is in the text, not in the shade. Stations that share one figure sit on one pale band."],
+  ["vB band","B. Fills up like a glass","The circle fills from the bottom by its percent, so 65% and 98% look different. Started = outline with a centre dot."],
+  ["vC band","C. A ring that closes","A ring that goes around as work finishes. Started = pale ring. Bigger dot, so it stays readable."],
+  ["vD","D. The track carries the colour","Every stop is the same plain circle. The line under it is thick green where there is a percent, pale green where work started, thin grey where nothing is reported."],
+  ["vE band","E. A gauge, not a circle","A small upright bar on the line that fills by percent. Started = empty bar with a mark. Nothing reported = a grey tick."]
+];
+function strip(cls, mini){
+  let i = 0, h = `<div class="${mini ? 'mini' : 'sc'} ${cls}">`;
+  SEGS.forEach((seg, k) => {
+    if (k) h += '<div class="gap"></div>';
+    h += '<div class="seg">';
+    seg.forEach(([n, kind, p, t, sh], j) => {
+      const sf = sh && !(seg[j-1]||[])[4], sl = sh && !(seg[j+1]||[])[4];
+      const txt = kind === 'pg' ? t : kind === 'st' ? 'Started' : '';
+      h += `<div class="stop ${kind}${sh ? ' shared' : ''}${sf ? ' sf' : ''}${sl ? ' sl' : ''}" data-i="${i++}"${p != null ? ` style="--p:${p}"` : ''}><i></i><b>${n}</b><small>${txt}</small></div>`;
+    });
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+document.getElementById('opts').innerHTML = OPTS.map(([c, t, d]) =>
+  `<section class="opt"><h2>${t}</h2><p>${d}</p><p class="cap">Whole line</p>${strip(c, true)}<p class="cap">Strip with names</p>${strip(c, false)}</section>`).join('');
+const start = () => document.querySelectorAll('.sc').forEach(sc => { sc.scrollLeft = sc.querySelector('[data-i="5"]').offsetLeft; });
+start(); addEventListener('load', () => setTimeout(start, 50));
+const ph = document.getElementById('ph');
+ph.onclick = () => { const on = document.body.classList.toggle('phone'); ph.setAttribute('aria-pressed', on); start(); };
+</script>
+</body>
+</html>

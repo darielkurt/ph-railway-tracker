@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: square end caps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens and dot styles are copied from src/styles/site.css. Data is the real NSCR line. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;--g-na:#8a94a6;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080;--g-na:#8a94a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;transition:max-width 200ms}
+body.phone .wrap{max-width:390px;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.head p{font-size:14px;color:var(--ink-2);flex-basis:100%;max-width:72ch}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;max-width:75ch}
+.opt>p.phone-note{display:none;font-size:13px;color:var(--ink-3);margin:14px 0 0}
+body.phone .opt>p.phone-note{display:block}
+
+/* The strip. Every stop is a snap point, so an arrow never leaves a station cut at the left edge. */
+.sc{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+.sc::-webkit-scrollbar{display:none}
+.segw{flex:none;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;flex:none;background:linear-gradient(var(--ink),var(--ink)) 0 17.5px/100% 5px no-repeat}
+.gap{flex:0 0 28px}
+.segw .seg{flex:1 0 auto}
+.slab{position:sticky;left:0;align-self:flex-start;font-size:12px;color:var(--ink-3);white-space:nowrap;padding:0 8px 0 2px;background:var(--surface)}
+.slab b{color:var(--ink);font-weight:600}
+.stop{flex:0 0 104px;scroll-snap-align:start;border:0;background:none;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.stop i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms var(--ease)}
+.pg{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,0) * .88%),var(--surface))}
+.stop.pg i{background:var(--fill);border:2.5px solid var(--g)}
+.stop.na i{border:2px dashed var(--g-na)}
+.stop.shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
+.stop b{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop.pg b{color:var(--ink);font-weight:600}
+.stop small{font-size:12px;font-weight:700;color:var(--g);min-height:18px;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){.stop:hover i{transform:scale(1.3)}}
+
+/* Shared arrow behaviour */
+.arw{flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0;transition:transform 160ms var(--ease),opacity 150ms,background-color 150ms}
+.arw:active{transform:scale(.97)}
+.arw:disabled{cursor:default}
+.arw svg{display:block}
+@media (hover:hover) and (pointer:fine){.arw:not(:disabled):hover{background:var(--surface-2)}}
+
+/* Square end caps. The track runs 20px from the top of the strip; --s is the cap's size. */
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
+.q .side{display:flex;align-items:flex-start}
+.q .arw{--s:34px;position:relative;width:var(--s);height:var(--s);margin-top:calc(20px - var(--s) / 2);border:0;background:var(--ink);color:var(--surface)}
+.q .arw::after{content:"";position:absolute;inset:-8px}
+@media (hover:hover) and (pointer:fine){.q .arw:not(:disabled):hover{background:var(--ink-2)}}
+/* The real end of the line: a buffer stop */
+.q .arw:disabled{background:none;border:0}
+.q .arw:disabled svg{display:none}
+.q .arw:disabled::before{content:"";width:5px;height:24px;background:var(--ink)}
+.q .arw.r:disabled{justify-items:start}
+.q .arw.l:disabled{justify-items:end}
+body.phone .q{grid-template-columns:minmax(0,1fr)}
+body.phone .q .side{display:none}
+
+/* 1. Outlined */
+.q.out .arw{background:var(--surface);border:2.5px solid var(--ink);color:var(--ink)}
+.q.out .arw:disabled{border:2px dashed var(--g-na);color:var(--g-na);background:var(--surface)}
+.q.out .arw:disabled::before{display:none}
+.q.out .arw:disabled svg{display:block;opacity:.6}
+@media (hover:hover) and (pointer:fine){.q.out .arw:not(:disabled):hover{background:var(--ink);color:var(--surface)}}
+
+/* 2. Small */
+.q.sm .arw{--s:22px}
+
+/* 3. Big navy */
+.q.big .arw{--s:40px;background:var(--navy);color:#fff}
+@media (hover:hover) and (pointer:fine){.q.big .arw:not(:disabled):hover{background:var(--ink)}}
+
+/* 4. Diamond */
+.q.dia .side{padding:0 6px}
+.q.dia .arw{--s:28px;transform:rotate(45deg)}
+.q.dia .arw:active{transform:rotate(45deg) scale(.97)}
+.q.dia .arw svg{transform:rotate(-45deg)}
+.q.dia .arw:disabled{transform:none}
+
+/* 5. With the destination under it */
+.q.lab .side{flex-direction:column;align-items:center;width:84px;cursor:pointer}
+.q.lab .arw{--s:28px}
+.q.lab .side{background:linear-gradient(var(--ink),var(--ink)) 100% 17.5px/50% 5px no-repeat}
+.q.lab .side:last-child{background-position:0 17.5px}
+.q.lab .side span{margin-top:5px;font-size:12.5px;font-weight:600;line-height:1.25;text-align:center;color:var(--ink)}
+.q.lab .side small{font-size:12px;color:var(--ink-3);line-height:1.3}
+.q.lab .side.end span{color:var(--ink-3);font-weight:500}
+.q.lab .arw:disabled{justify-items:center}
+
+/* 6. With a jump to the next segment */
+.q.jump .side{gap:2px}
+.q.jump .arw.skip{background:var(--surface);box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.q.jump .arw.skip:disabled{display:none}
+@media (hover:hover) and (pointer:fine){.q.jump .arw.skip:not(:disabled):hover{background:var(--ink);color:var(--surface)}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{height:80px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> More square end caps, after D2. Not the live site.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>Arrows: more like D2</h1>
+    <button class="btn" id="phone" aria-pressed="false">Phone width</button>
+    <p>Six takes on the square cap at the end of the track. Stations stay round, arrows stay square. Click each one to the far end of the line to see how it finishes.</p>
+  </div>
+
+  <section class="opt" id="Q0">
+    <h2>D2. The original</h2>
+    <p>Solid square, for comparison. Buffer stop at the real end of the line.</p>
+  </section>
+  <section class="opt" id="Q1">
+    <h2>D2a. Outlined</h2>
+    <p>Drawn like the station dots: an outline, not a block. At the end of the line it turns grey and dashed, the same way a station with no figure does.</p>
+  </section>
+  <section class="opt" id="Q2">
+    <h2>D2b. Small</h2>
+    <p>About the size of a station dot, so it sits quietly on the track. The area you can click is bigger than it looks.</p>
+  </section>
+  <section class="opt" id="Q3">
+    <h2>D2c. Big and navy</h2>
+    <p>The loud one. Uses the navy from the top bar, so it ties the strip to the page.</p>
+  </section>
+  <section class="opt" id="Q4">
+    <h2>D2d. Diamond</h2>
+    <p>The same square turned on its corner. Maps often mark the end of a line or an interchange this way.</p>
+  </section>
+  <section class="opt" id="Q5">
+    <h2>D2e. With the destination under it</h2>
+    <p>The cap gets a name the same way a station does, so it reads as one more stop: the one you are heading for.</p>
+  </section>
+  <section class="opt" id="Q6">
+    <h2>D2f. With a jump to the next segment</h2>
+    <p>Two squares. The solid one moves a page; the outlined one jumps straight to the start of the next segment.</p>
+  </section>
+  <footer></footer>
+</div>
+
+<script>
+const SEGS = [
+  { id: 'p2', name: 'Malolos to Clark', pct: '70.06%' },
+  { id: 'p1', name: 'Tutuban to Malolos', pct: 'Unreported' },
+  { id: 'south', name: 'Manila to Calamba', pct: 'Unreported' },
+];
+const ST = [
+  ['New Clark City', 'p2'], ['Clark International Airport', 'p2', 73.29], ['Clark', 'p2'], ['Angeles', 'p2'], ['San Fernando', 'p2'], ['Apalit', 'p2'], ['Calumpit', 'p2'],
+  ['Malolos', 'p1', 93], ['Guiguinto', 'p1', 93], ['Balagtas', 'p1', 98], ['Bocaue', 'p1', 80, 1], ['Marilao', 'p1', 80, 1], ['Meycauayan', 'p1', 80, 1],
+  ['Valenzuela (Malanday)', 'p1', 80, 1], ['Caloocan', 'p1'], ['Solis', 'p1'], ['Tutuban', 'p1'],
+  ['Blumentritt', 'south'], ['España', 'south'], ['Santa Mesa', 'south'], ['Paco', 'south'], ['Buendia', 'south'], ['EDSA', 'south'], ['Senate-DepEd', 'south'],
+  ['FTI', 'south'], ['Bicutan', 'south'], ['Sucat', 'south'], ['Alabang', 'south'], ['Muntinlupa', 'south'], ['San Pedro', 'south'], ['Pacita', 'south'],
+  ['Biñan', 'south'], ['Santa Rosa', 'south'], ['Cabuyao', 'south'], ['Banlic', 'south'], ['Calamba', 'south'],
+].map(([name, seg, p, shared], i) => ({ i, name, seg, p, shared }));
+
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const CHEV = { l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7' };
+
+function strip() {
+  const sc = h('div', 'sc');
+  sc.tabIndex = 0;
+  SEGS.forEach((g, k) => {
+    if (k) sc.append(h('div', 'gap'));
+    const w = h('div', 'segw'), row = h('div', 'seg'), lab = h('div', 'slab');
+    ST.filter(s => s.seg === g.id).forEach(s => {
+      const b = h('button', 'stop ' + (s.p == null ? 'na' : 'pg' + (s.shared ? ' shared' : '')));
+      b.dataset.i = s.i;
+      if (s.p != null) b.style.setProperty('--p', s.p);
+      b.append(h('i'), h('b', '', s.name), h('small', '', s.p == null ? '' : s.shared ? 'Over 80%, group' : s.p + '%'));
+      row.append(b);
+    });
+    lab.append(h('b', '', g.name), ' ' + g.pct);
+    w.append(row, lab);
+    sc.append(w);
+  });
+  return sc;
+}
+
+function arrow(dir, size = 18) {
+  const b = h('button', 'arw ' + dir);
+  b.setAttribute('aria-label', dir === 'l' ? 'Earlier stations' : 'Later stations');
+  b.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${CHEV[dir]}"/></svg>`;
+  return b;
+}
+
+// Wires two arrows to a strip. onChange gets the stations that are fully on screen.
+function wire(sc, L, R, onChange) {
+  const step = d => sc.scrollBy({ left: d * Math.max(104, sc.clientWidth - 156), behavior: still.matches ? 'auto' : 'smooth' });
+  L.onclick = () => step(-1);
+  R.onclick = () => step(1);
+  const up = () => {
+    const atL = sc.scrollLeft < 2, atR = sc.scrollLeft > sc.scrollWidth - sc.clientWidth - 2;
+    L.disabled = atL; R.disabled = atR;
+    sc.classList.toggle('more-l', !atL);
+    sc.classList.toggle('more-r', !atR);
+    if (!onChange) return;
+    const seen = [...sc.querySelectorAll('.stop')].filter(b => b.offsetLeft >= sc.scrollLeft - 2 && b.offsetLeft + b.offsetWidth <= sc.scrollLeft + sc.clientWidth + 2).map(b => ST[b.dataset.i]);
+    if (seen.length) onChange(seen);
+  };
+  sc.addEventListener('scroll', up);
+  addEventListener('resize', up);
+  const start = () => { sc.scrollLeft = sc.querySelector('[data-i="7"]').offsetLeft; up(); };
+  start();
+  addEventListener('load', () => setTimeout(start, 50));
+}
+
+const note = () => h('p', 'phone-note', 'On a phone the arrows are hidden and you swipe.');
+function capRow(id, cls, size = 16) {
+  const sc = strip(), L = arrow('l', size), R = arrow('r', size), row = h('div', 'q ' + cls), ls = h('div', 'side'), rs = h('div', 'side');
+  ls.append(L); rs.append(R);
+  row.append(ls, sc, rs);
+  document.getElementById(id).append(row, note());
+  return { sc, L, R, ls, rs };
+}
+
+{ const c = capRow('Q0', ''); wire(c.sc, c.L, c.R); }
+{ const c = capRow('Q1', 'out'); wire(c.sc, c.L, c.R); }
+{ const c = capRow('Q2', 'sm', 11); wire(c.sc, c.L, c.R); }
+{ const c = capRow('Q3', 'big', 18); wire(c.sc, c.L, c.R); }
+{ const c = capRow('Q4', 'dia', 14); wire(c.sc, c.L, c.R); }
+
+// D2e. With the destination under it
+{
+  const c = capRow('Q5', 'lab', 14);
+  const lt = h('span'), rt = h('span');
+  c.ls.append(lt); c.rs.append(rt);
+  c.ls.onclick = e => { if (e.target !== c.L) c.L.click(); };
+  c.rs.onclick = e => { if (e.target !== c.R) c.R.click(); };
+  wire(c.sc, c.L, c.R, seen => {
+    const a = seen[0].i === 0, z = seen.at(-1).i === ST.length - 1;
+    c.ls.classList.toggle('end', a); c.rs.classList.toggle('end', z);
+    lt.replaceChildren(...(a ? [h('small', '', 'End of'), h('br'), 'the line'] : [h('small', '', 'To'), h('br'), 'New Clark City']));
+    rt.replaceChildren(...(z ? [h('small', '', 'End of'), h('br'), 'the line'] : [h('small', '', 'To'), h('br'), 'Calamba']));
+  });
+}
+
+// D2f. With a jump to the next segment
+{
+  const c = capRow('Q6', 'jump');
+  const skip = (dir, d) => {
+    const b = h('button', 'arw skip ' + dir);
+    b.setAttribute('aria-label', dir === 'l' ? 'Previous segment' : 'Next segment');
+    b.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+    return b;
+  };
+  const SL = skip('l', 'M12 5l-7 7 7 7M19 5l-7 7 7 7'), SR = skip('r', 'M5 5l7 7-7 7M12 5l7 7-7 7');
+  c.ls.prepend(SL); c.rs.append(SR);
+  const starts = () => [...c.sc.querySelectorAll('.seg')].map(s => s.firstElementChild.offsetLeft);
+  const go = left => c.sc.scrollTo({ left, behavior: still.matches ? 'auto' : 'smooth' });
+  SR.onclick = () => { const t = starts().find(x => x > c.sc.scrollLeft + 2); go(t ?? c.sc.scrollWidth); };
+  SL.onclick = () => { const t = starts().filter(x => x < c.sc.scrollLeft - 2).at(-1); go(t ?? 0); };
+  wire(c.sc, c.L, c.R, () => { SL.disabled = c.L.disabled; SR.disabled = c.R.disabled; });
+}
+
+const phone = document.getElementById('phone');
+phone.onclick = () => {
+  const on = document.body.classList.toggle('phone');
+  phone.setAttribute('aria-pressed', on);
+  setTimeout(() => dispatchEvent(new Event('resize')), 220);
+};
+</script>
+</body>
+</html>

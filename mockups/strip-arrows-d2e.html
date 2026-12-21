@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: caps with a destination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens and dot styles are copied from src/styles/site.css. Data is the real NSCR line. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;--g-na:#8a94a6;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080;--g-na:#8a94a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;transition:max-width 200ms}
+body.phone .wrap{max-width:390px;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.head p{font-size:14px;color:var(--ink-2);flex-basis:100%;max-width:72ch}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;max-width:75ch}
+.opt>p.phone-note{display:none;font-size:13px;color:var(--ink-3);margin:14px 0 0}
+body.phone .opt>p.phone-note{display:block}
+
+/* The strip. Every stop is a snap point, so an arrow never leaves a station cut at the left edge. */
+.sc{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+.sc::-webkit-scrollbar{display:none}
+.segw{flex:none;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;flex:none;background:linear-gradient(var(--ink),var(--ink)) 0 17.5px/100% 5px no-repeat}
+.gap{flex:0 0 28px}
+.segw .seg{flex:1 0 auto}
+.slab{position:sticky;left:0;align-self:flex-start;font-size:12px;color:var(--ink-3);white-space:nowrap;padding:0 8px 0 2px;background:var(--surface)}
+.slab b{color:var(--ink);font-weight:600}
+.stop{flex:0 0 104px;scroll-snap-align:start;border:0;background:none;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.stop i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms var(--ease)}
+.pg{--fill:color-mix(in srgb,var(--g) calc(12% + var(--p,0) * .88%),var(--surface))}
+.stop.pg i{background:var(--fill);border:2.5px solid var(--g)}
+.stop.na i{border:2px dashed var(--g-na)}
+.stop.shared i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--g)}
+.stop b{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop.pg b{color:var(--ink);font-weight:600}
+.stop small{font-size:12px;font-weight:700;color:var(--g);min-height:18px;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){.stop:hover i{transform:scale(1.3)}}
+
+/* Shared arrow behaviour */
+.arw{flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0;transition:transform 160ms var(--ease),opacity 150ms,background-color 150ms}
+.arw:active{transform:scale(.97)}
+.arw:disabled{cursor:default}
+.arw svg{display:block}
+@media (hover:hover) and (pointer:fine){.arw:not(:disabled):hover{background:var(--surface-2)}}
+
+/* Square caps with a destination. The track runs 20px from the top of the strip; --s is the cap's size. */
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
+.q .side{display:flex;flex-direction:column;align-items:center;width:84px;cursor:pointer;background:linear-gradient(var(--ink),var(--ink)) 100% 17.5px/50% 5px no-repeat}
+.q .side:last-child{background-position:0 17.5px}
+.q .arw{--s:28px;position:relative;width:var(--s);height:var(--s);margin-top:calc(20px - var(--s) / 2);border:0;background:var(--ink);color:var(--surface)}
+.q .arw::after{content:"";position:absolute;inset:-8px}
+@media (hover:hover) and (pointer:fine){.q .side:hover .arw:not(:disabled){background:var(--ink-2)}}
+.q .arw:disabled{background:none}
+.q .arw:disabled svg{display:none}
+.q .arw:disabled::before{content:"";width:5px;height:24px;background:var(--ink)}
+.q .side span{margin-top:5px;font-size:12.5px;font-weight:600;line-height:1.25;text-align:center;color:var(--ink)}
+.q .side small{font-size:12px;font-weight:400;color:var(--ink-3)}
+.q .side.end{cursor:default}
+.q .side.end span{color:var(--ink-3);font-weight:500}
+body.phone .q{grid-template-columns:minmax(0,1fr)}
+body.phone .q .side{display:none}
+
+/* Destination plate: the cap and the name are one sign, sitting on the track */
+.q.plate .side{width:auto;background:none}
+.q.plate .arw{width:auto;height:30px;margin-top:5px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.q.plate .arw.l{min-width:142px}
+.q.plate .arw.r{min-width:98px;justify-content:flex-end}
+.q.plate .arw:disabled b{display:none}
+.q.plate .arw.l:disabled{justify-content:flex-end}
+.q.plate .arw.r:disabled{justify-content:flex-start}
+.q.plate .arw b{font-weight:600}
+
+/* Name above the track, out of the row of station names */
+.q.above .side{position:relative;padding-top:54px;background-position:100% 71.5px}
+.q.above .side:last-child{background-position:0 71.5px}
+.q.above .side span{position:absolute;left:0;right:0;bottom:calc(100% - 50px);margin:0}
+.q.above .sc{margin-top:54px}
+body.phone .q.above .sc{margin-top:0}
+
+/* Name only when you point at the cap */
+.q.tip .side{position:relative;width:auto;background:none}
+.q.tip .arw{--s:34px}
+.q.tip .side span{position:absolute;top:42px;left:0;z-index:2;margin:0;padding:5px 9px;background:var(--ink);color:var(--surface);font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transform:scale(.97);transform-origin:0 0;transition:opacity 125ms var(--ease),transform 125ms var(--ease)}
+.q.tip .side:last-child span{left:auto;right:0;transform-origin:100% 0}
+.q.tip .arw:focus-visible+span{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.q.tip .side:hover span{opacity:1;transform:none}}
+.q.tip .side.end span{display:none}
+
+/* On a phone the two caps become a row under the strip */
+.foot{display:none;justify-content:space-between;gap:12px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.foot button{border:0;background:none;padding:6px 0;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:transform 160ms var(--ease)}
+.foot button:active{transform:scale(.97)}
+.foot button:disabled{color:var(--ink-3);font-weight:500}
+.foot button:disabled svg{display:none}
+body.phone .foot{display:flex}
+body.phone .opt:has(.foot) .phone-note{display:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{height:80px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> More caps with a destination, after D2e. Not the live site.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>Arrows: more like D2e</h1>
+    <button class="btn" id="phone" aria-pressed="false">Phone width</button>
+    <p>Six takes on the cap that says where it goes. Click each one to the far end of the line, and try "Phone width" on the last one.</p>
+  </div>
+
+  <section class="opt" id="E0">
+    <h2>D2e. The original</h2>
+    <p>Cap on the track, the end of the line named under it. For comparison.</p>
+  </section>
+  <section class="opt" id="E1">
+    <h2>E1. Next stop</h2>
+    <p>Names the next station you can't see yet, so the label changes as you go and always tells you what one click reveals.</p>
+  </section>
+  <section class="opt" id="E2">
+    <h2>E2. Destination and how far</h2>
+    <p>Adds how many stations are left in that direction. A small answer to "where am I on the line".</p>
+  </section>
+  <section class="opt" id="E3">
+    <h2>E3. Destination plate</h2>
+    <p>The cap and the name are one sign sitting on the track, like the destination board on the front of a train.</p>
+  </section>
+  <section class="opt" id="E4">
+    <h2>E4. Name above the track</h2>
+    <p>The name moves above the cap, out of the row of station names, so it can't be read as one more station.</p>
+  </section>
+  <section class="opt" id="E5">
+    <h2>E5. Name only when you point at it</h2>
+    <p>Gives the 80px back to the strip. The name shows when you point at the cap or reach it with the keyboard.</p>
+  </section>
+  <section class="opt" id="E6">
+    <h2>E6. Also works on a phone</h2>
+    <p>The original on desktop. At phone width the two caps turn into a row under the strip, so they don't just disappear.</p>
+  </section>
+  <footer></footer>
+</div>
+
+<script>
+const SEGS = [
+  { id: 'p2', name: 'Malolos to Clark', pct: '70.06%' },
+  { id: 'p1', name: 'Tutuban to Malolos', pct: 'Unreported' },
+  { id: 'south', name: 'Manila to Calamba', pct: 'Unreported' },
+];
+const ST = [
+  ['New Clark City', 'p2'], ['Clark International Airport', 'p2', 73.29], ['Clark', 'p2'], ['Angeles', 'p2'], ['San Fernando', 'p2'], ['Apalit', 'p2'], ['Calumpit', 'p2'],
+  ['Malolos', 'p1', 93], ['Guiguinto', 'p1', 93], ['Balagtas', 'p1', 98], ['Bocaue', 'p1', 80, 1], ['Marilao', 'p1', 80, 1], ['Meycauayan', 'p1', 80, 1],
+  ['Valenzuela (Malanday)', 'p1', 80, 1], ['Caloocan', 'p1'], ['Solis', 'p1'], ['Tutuban', 'p1'],
+  ['Blumentritt', 'south'], ['España', 'south'], ['Santa Mesa', 'south'], ['Paco', 'south'], ['Buendia', 'south'], ['EDSA', 'south'], ['Senate-DepEd', 'south'],
+  ['FTI', 'south'], ['Bicutan', 'south'], ['Sucat', 'south'], ['Alabang', 'south'], ['Muntinlupa', 'south'], ['San Pedro', 'south'], ['Pacita', 'south'],
+  ['Biñan', 'south'], ['Santa Rosa', 'south'], ['Cabuyao', 'south'], ['Banlic', 'south'], ['Calamba', 'south'],
+].map(([name, seg, p, shared], i) => ({ i, name, seg, p, shared }));
+
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const CHEV = { l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7' };
+
+function strip() {
+  const sc = h('div', 'sc');
+  sc.tabIndex = 0;
+  SEGS.forEach((g, k) => {
+    if (k) sc.append(h('div', 'gap'));
+    const w = h('div', 'segw'), row = h('div', 'seg'), lab = h('div', 'slab');
+    ST.filter(s => s.seg === g.id).forEach(s => {
+      const b = h('button', 'stop ' + (s.p == null ? 'na' : 'pg' + (s.shared ? ' shared' : '')));
+      b.dataset.i = s.i;
+      if (s.p != null) b.style.setProperty('--p', s.p);
+      b.append(h('i'), h('b', '', s.name), h('small', '', s.p == null ? '' : s.shared ? 'Over 80%, group' : s.p + '%'));
+      row.append(b);
+    });
+    lab.append(h('b', '', g.name), ' ' + g.pct);
+    w.append(row, lab);
+    sc.append(w);
+  });
+  return sc;
+}
+
+function arrow(dir, size = 18) {
+  const b = h('button', 'arw ' + dir);
+  b.setAttribute('aria-label', dir === 'l' ? 'Earlier stations' : 'Later stations');
+  b.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${CHEV[dir]}"/></svg>`;
+  return b;
+}
+
+// Wires two arrows to a strip. onChange gets the stations that are fully on screen.
+function wire(sc, L, R, onChange) {
+  const step = d => sc.scrollBy({ left: d * Math.max(104, sc.clientWidth - 156), behavior: still.matches ? 'auto' : 'smooth' });
+  L.onclick = () => step(-1);
+  R.onclick = () => step(1);
+  const up = () => {
+    const atL = sc.scrollLeft < 2, atR = sc.scrollLeft > sc.scrollWidth - sc.clientWidth - 2;
+    L.disabled = atL; R.disabled = atR;
+    sc.classList.toggle('more-l', !atL);
+    sc.classList.toggle('more-r', !atR);
+    if (!onChange) return;
+    const seen = [...sc.querySelectorAll('.stop')].filter(b => b.offsetLeft >= sc.scrollLeft - 2 && b.offsetLeft + b.offsetWidth <= sc.scrollLeft + sc.clientWidth + 2).map(b => ST[b.dataset.i]);
+    if (seen.length) onChange(seen);
+  };
+  sc.addEventListener('scroll', up);
+  addEventListener('resize', up);
+  const start = () => { sc.scrollLeft = sc.querySelector('[data-i="7"]').offsetLeft; up(); };
+  start();
+  addEventListener('load', () => setTimeout(start, 50));
+}
+
+const note = () => h('p', 'phone-note', 'On a phone the caps are hidden and you swipe.');
+const sm = t => h('small', '', t), br = () => h('br');
+const dest = d => d === 'l' ? 'New Clark City' : 'Calamba';
+const END = () => [sm('End of'), br(), 'the line'];
+const ends = seen => ({ l: seen[0].i === 0, r: seen.at(-1).i === ST.length - 1 });
+
+function capRow(id, cls, L = arrow('l', 14), R = arrow('r', 14)) {
+  const sc = strip(), row = h('div', 'q ' + cls), ls = h('div', 'side'), rs = h('div', 'side');
+  ls.append(L); rs.append(R);
+  row.append(ls, sc, rs);
+  document.getElementById(id).append(row, note());
+  return { sc, L, R, ls, rs };
+}
+
+// A cap with a label. text(side, seen, atEnd) returns what the label says.
+function labelled(id, cls, text, after) {
+  const c = capRow(id, cls), lt = h('span'), rt = h('span');
+  c.ls.append(lt); c.rs.append(rt);
+  c.ls.onclick = e => { if (e.target !== c.L) c.L.click(); };
+  c.rs.onclick = e => { if (e.target !== c.R) c.R.click(); };
+  wire(c.sc, c.L, c.R, seen => {
+    const e = ends(seen);
+    c.ls.classList.toggle('end', e.l); c.rs.classList.toggle('end', e.r);
+    lt.replaceChildren(...text('l', seen, e.l));
+    rt.replaceChildren(...text('r', seen, e.r));
+    if (after) after(c, e);
+  });
+  return c;
+}
+
+const toDest = (d, seen, end) => end ? END() : [sm('To'), br(), dest(d)];
+
+labelled('E0', '', toDest);
+
+labelled('E1', '', (d, seen, end) => end ? END() : [sm('Next'), br(), (d === 'l' ? ST[seen[0].i - 1] : ST[seen.at(-1).i + 1]).name]);
+
+labelled('E2', '', (d, seen, end) => {
+  const n = d === 'l' ? seen[0].i : ST.length - 1 - seen.at(-1).i;
+  return end ? END() : [sm('To'), br(), dest(d), br(), sm(n + ' more')];
+});
+
+// E3. Destination plate
+{
+  const L = arrow('l', 13), R = arrow('r', 13);
+  L.append(h('b', '', dest('l'))); R.prepend(h('b', '', dest('r')));
+  const c = capRow('E3', 'plate', L, R);
+  wire(c.sc, c.L, c.R);
+}
+
+labelled('E4', 'above', toDest);
+
+labelled('E5', 'tip', (d, seen, end) => end ? [] : ['To ' + dest(d)]);
+
+// E6. Also works on a phone
+{
+  const foot = h('div', 'foot'), fl = h('button'), fr = h('button');
+  const icon = d => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${CHEV[d]}"/></svg>`;
+  const c = labelled('E6', '', toDest, (c, e) => {
+    fl.disabled = e.l; fr.disabled = e.r;
+    fl.innerHTML = e.l ? 'Start of the line' : icon('l') + 'To New Clark City';
+    fr.innerHTML = e.r ? 'End of the line' : 'To Calamba' + icon('r');
+  });
+  fl.onclick = () => c.L.click(); fr.onclick = () => c.R.click();
+  foot.append(fl, fr);
+  document.getElementById('E6').append(foot);
+}
+
+const phone = document.getElementById('phone');
+phone.onclick = () => {
+  const on = document.body.classList.toggle('phone');
+  phone.setAttribute('aria-pressed', on);
+  setTimeout(() => dispatchEvent(new Event('resize')), 220);
+};
+</script>
+</body>
+</html>
