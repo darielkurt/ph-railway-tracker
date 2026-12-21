@@ -338,3 +338,22 @@ a.srcbtn{display:inline-block}
 .fqpop b{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px}
 .fqpop p{margin:10px 0 8px;font-size:14px;line-height:1.5}
 .fqpop a{font-size:13px;color:var(--ink-3)}
+/* How we check page. The icons reuse .fq so they match the site; .demo makes them plain marks. */
+.hwc{max-width:760px}
+.hwc h2{font-size:20px;font-weight:700;margin:0 0 6px}
+.hwc>h2{margin-top:48px}
+.hwc p{max-width:65ch;line-height:1.6;color:var(--ink-2)}
+.hwc-out{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.hwc-out li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.hwc-out h2{font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hwc-out p{margin:0}
+.hwc-ic{display:flex;justify-content:center;padding-top:3px}
+.hwc-ic .fq{margin-left:0}
+.hwc-note{font-size:12px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+.fq.demo{cursor:default}
+.fq.demo::after{content:none}
+.hwc-tip{margin-top:16px;font-size:14px}
+.hwc-pubs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
+.hwc-pubs li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hwc-pubs span{color:var(--ink-3);font-size:13px}
+footer a{color:#fff;text-underline-offset:3px}

@@ -1,0 +1,32 @@
+---
+// Explains the fact check to readers. Every fact-check pop-up links here (src/scripts/factpop.js).
+// The publishers come from src/data/news.js, the same list factcheck-tools.js checks sources against.
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+
+const require = createRequire(path.join(process.cwd(), 'package.json'));
+const { publishers } = require('./src/data/news.js');
+const pubs = Object.entries(publishers).map(([site, name]) => ({ site, name }));
+---
+<Base title="How we check" description="How the tracker checks each date, figure and name against the source behind it, and what the Our reading and Unconfirmed icons mean.">
+  <section class="intro"><div class="wrap"><h1>How we check</h1>
+    <p>Every date, figure and name on the tracker has a source linked beside it. To check a fact, we open that source and look for the sentence that says it. Each fact then has one of three outcomes.</p></div></section>
+  <main><div class="wrap"><div class="hwc">
+    <ul class="hwc-out">
+      <li><span class="hwc-ic none" aria-hidden="true"></span><div><h2>Confirmed <span class="hwc-note">No icon</span></h2>
+        <p>We found the sentence that says it, in a source on our approved list.</p></div></li>
+      <li><span class="hwc-ic"><span class="fq our demo" aria-hidden="true">?</span></span><div><h2>Our reading</h2>
+        <p>Based on what our sources report, but not stated in these exact terms. For example, a station marked complete because the LRTA reports its whole phase 100% complete.</p></div></li>
+      <li><span class="hwc-ic"><span class="fq unc demo" aria-hidden="true">?</span></span><div><h2>Unconfirmed</h2>
+        <p>Not yet backed by a source on our approved list. The source may block automated reading, or be one we do not count, such as Wikipedia. It does not mean the fact is wrong.</p></div></li>
+    </ul>
+    <p class="hwc-tip">Hover over or tap the ? beside a fact to see which outcome it has and why.</p>
+
+    <h2 id="approved">Our approved list</h2>
+    <p>A source counts only if it comes from one of these {pubs.length} publishers. Links to other sites can appear, but they cannot confirm a fact. Photos are the one exception: a photo page on Wikimedia Commons can confirm a photo.</p>
+    <ul class="hwc-pubs">
+      {pubs.map(p => <li><b>{p.name}</b><span>{p.site}</span></li>)}
+    </ul>
+  </div></div></main>
+</Base>
