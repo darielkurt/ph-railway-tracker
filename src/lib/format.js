@@ -44,9 +44,12 @@ export const STARTED = 'Started, no percent reported';
 export function started(s) { return !!(s && pct(s.completion) == null && hasSrc(s.started) && s.started.text); }
 // What shows where a station's percent would be.
 export function stationTxt(s) { return started(s) ? STARTED : ptxt(s && s.completion); }
-// The label under a group of stations: its own percent, else "started" when one of its
-// stations is started, else Unreported.
-export function groupTxt(S, sts) { return pct(S.completion) == null && (sts || []).some(started) ? STARTED : ptxt(S.completion); }
+// The label under a group of stations: its own percent, else "started" when every one of its
+// stations without a percent is started, else Unreported.
+export function groupTxt(S, sts) {
+  const noPct = (sts || []).filter(s => pct(s.completion) == null);
+  return pct(S.completion) == null && noPct.length && noPct.every(started) ? STARTED : ptxt(S.completion);
+}
 // An outer ring means the figure is shared by a group of stations or a contract package.
 export function shared(s) { const c = s && s.completion; return pct(c) != null && (c.basis === 'group' || c.basis === 'package'); }
 export function text(o) { return (o && o.text && hasSrc(o)) ? o.text : null; }
