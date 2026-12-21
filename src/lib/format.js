@@ -74,6 +74,17 @@ export function compValue(c) {
 }
 // A station's first photo. A photo with no author, licence, date or source is never shown.
 export function shownPhoto(s) { return (s.photos || []).find(x => x.file && x.author && x.licence && x.takenOn && x.sourceUrl); }
+// The photos in a line's header on the home page, up to four, as { s: station, p: photo }.
+// The line's headerStations in order if it lists any; otherwise its lead station, then the
+// next stations along the route. A station with no photo that can be shown is skipped.
+export function headerPhotos(L) {
+  const at = id => L.stations.find(x => x.id === id);
+  const lead = at(L.leadStation);
+  const picks = L.headerStations && L.headerStations.length
+    ? L.headerStations.map(at)
+    : [lead, ...L.stations.filter(x => x !== lead)];
+  return picks.filter(Boolean).map(s => ({ s, p: shownPhoto(s) })).filter(x => x.p).slice(0, 4);
+}
 
 // Page addresses.
 export function lineHref(L) { return '/' + L.id + '/'; }

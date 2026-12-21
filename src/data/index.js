@@ -36,7 +36,8 @@
 //                      licence, licenceUrl, sourceUrl, kind "photo" | "render",
 //                      shows "old-station" (optional), thumb (optional small copy) }.
 //                      No photos = "No photo yet". A line's leadStation (optional) names
-//                      the station whose photo shows on the dashboard.
+//                      the station whose photo shows on the dashboard, and headerStations
+//                      (optional) lists the station ids for its header photos, in order.
 // components{}       keys: civil, roofing, elevators, platformDoors, trackwork
 //                    each one of: { value: 70, sourceIds }      -> "70%"
 //                                 { status: "Delivered", sourceIds }
@@ -103,6 +104,14 @@ function load() {
     const l = data.lines.find(x => x.id === id), s = l && l.stations.find(x => x.id === photoCfg.lead[id]), p = s && (s.photos || [])[0];
     if (!p || p.shows || p.kind !== 'photo') throw new Error('Lead photo for ' + id + ' must be a station on that line whose first photo shows the new works: ' + photoCfg.lead[id]);
     l.leadStation = s.id;
+  });
+  // The stations whose photos show in a line's header, in order. Each must be on that line.
+  Object.keys(photoCfg.header || {}).forEach(id => {
+    const l = data.lines.find(x => x.id === id), ids = photoCfg.header[id];
+    if (!l || !Array.isArray(ids)) throw new Error('Header photos are for an unknown line or are not a list: ' + id);
+    const bad = ids.filter(sid => !l.stations.some(x => x.id === sid));
+    if (bad.length) throw new Error('Header photos for ' + id + ' name stations not on that line: ' + bad.join(', '));
+    l.headerStations = ids.slice();
   });
 
   // News feed: the links in news.json plus every article the tracker already cites.
