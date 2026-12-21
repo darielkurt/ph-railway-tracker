@@ -8,7 +8,7 @@ The "Checked links only" filter stays and keeps working. Its label may need new 
 
 **Status:** ready-for-agent
 
-- [ ] Every unchecked link shows the Unconfirmed icon, and checked links show nothing
-- [ ] The pop-up gives the news reason ("We have not checked this link against the article yet…")
-- [ ] The explanatory note above the list is gone
-- [ ] The filter for checked links only still hides every unchecked link
+- [x] Every unchecked link shows the Unconfirmed icon, and checked links show nothing
+- [x] The pop-up gives the news reason ("We have not checked this link against the article yet…")
+- [x] The explanatory note above the list is gone
+- [x] The filter for checked links only still hides every unchecked link

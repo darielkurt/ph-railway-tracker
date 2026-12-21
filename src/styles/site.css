@@ -260,11 +260,10 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--li
 .news .nt:hover{text-decoration:underline;text-underline-offset:3px}
 .news p{font-size:14px;color:var(--ink-2);max-width:75ch}
 .news .tag{font-size:12px;padding:1px 8px}
+.news .nm .fq{margin-left:0}
 .pill.n-progress{color:var(--b-done)} .pill.n-schedule{color:var(--b-early)} .pill.n-funding{color:var(--ink-2)} .pill.n-news{color:var(--b-pre)} .pill.n-planning{color:var(--ink-2)}
-.unck{border:1px dashed var(--b-na);border-radius:6px;padding:0 7px;font-weight:600;color:var(--ink-2)}
 .chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--ink)}
-.nnote{font-size:13px;color:var(--ink-3);max-width:80ch;margin:-8px 0 24px}
 .news-empty{padding:40px 28px;color:var(--ink-3);font-weight:600}
 @media (max-width:860px){.news li{padding:20px 22px}}
 .callout{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:18px 22px;font-size:14px}
