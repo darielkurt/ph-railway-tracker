@@ -27,6 +27,13 @@ export const claimId = {
   component: (L, s, key) => 'line:' + L.id + '/station/' + s.id + '/components/' + key,
   rollingStock: L => 'line:' + L.id + '/rollingStock',
   ref: refId => 'ref:' + refId,
+  // A line's own nested fact, such as targetPartial, targetFull or completion.
+  lineField: (L, key) => 'line:' + L.id + '/' + key,
+  // A segment's own text (name, note, status, targetLabel), and its nested facts.
+  segment: (L, S) => 'line:' + L.id + '/segment/' + S.id,
+  segmentField: (L, S, key) => 'line:' + L.id + '/segment/' + S.id + '/' + key,
+  // The figure headline(L) shows: the line's completion, or the segment's it falls back to.
+  headline: (L, H) => H.na ? null : H.seg ? claimId.segmentField(L, H.seg, 'completion') : claimId.lineField(L, 'completion'),
 };
 
 // Reasons for a source we could not confirm, shown next to the source itself.

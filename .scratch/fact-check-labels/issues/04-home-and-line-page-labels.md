@@ -12,6 +12,6 @@ The other open effort, `home-page-dates-and-dots`, is rewriting the home page he
 
 **Status:** ready-for-agent
 
-- [ ] Every flagged phase note, phase date and headline figure on the home page and line pages shows the right icon, and nothing Confirmed does
-- [ ] The pop-ups behave as in ticket 01, including near the right edge of the card and on a phone
-- [ ] The home page header changes from the other effort are kept as they are
+- [x] Every flagged phase note, phase date and headline figure on the home page and line pages shows the right icon, and nothing Confirmed does
+- [x] The pop-ups behave as in ticket 01, including near the right edge of the card and on a phone
+- [x] The home page header changes from the other effort are kept as they are
