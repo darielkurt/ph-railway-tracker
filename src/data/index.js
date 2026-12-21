@@ -135,7 +135,7 @@ function load() {
   // How the tracker uses each cited source decides its category: a source behind a completion
   // figure is "progress", one behind only an opening target is "schedule", the rest "news".
   const RANK = { progress: 3, schedule: 2, news: 1 };
-  const CTX = { completion: 'progress', started: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
+  const CTX = { completion: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
   const use = {};
   data.lines.forEach(L => (function walk(o, ctx) {
     if (!o || typeof o !== 'object') return;
