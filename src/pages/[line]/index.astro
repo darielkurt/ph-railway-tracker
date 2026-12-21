@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import SrcLinks from '../../components/SrcLinks.astro';
 import { D } from '../../lib/data.js';
 import { photoFile } from '../../lib/photos.js';
-import { BANDS, band, hasSrc, headline, lineHref, pct, ptxt, segName, shared, shownPhoto, stationHref, statusClass, text } from '../../lib/format.js';
+import { BANDS, band, hasSrc, headline, lineHref, pct, ptxt, segName, shared, shownPhoto, stationHref, stationTxt, statusClass, text } from '../../lib/format.js';
 
 export function getStaticPaths() {
   return D.lines.map(L => ({ params: { line: L.id }, props: { L } }));
@@ -20,7 +20,7 @@ const paths = (L.alignments && L.alignments.length ? L.alignments : [L.stations.
 // What the map script needs: where each station is and how to colour it.
 const mapData = {
   paths,
-  stations: L.stations.filter(located).map(s => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, band: band(pct(s.completion)), shared: shared(s), txt: ptxt(s.completion) })),
+  stations: L.stations.filter(located).map(s => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, band: band(pct(s.completion)), shared: shared(s), txt: stationTxt(s) })),
 };
 let lastSeg = null;
 const rows = L.stations.map(s => {
@@ -55,7 +55,7 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
         {rows.map(({ s, group, sv, img }) => (
           <Fragment>
             {group && <div class="sgroup">{group}</div>}
-            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', band(sv), shared(s) && 'shared']}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">Unreported</span> : <span class:list={['badge', 'num', band(sv), shared(s) && 'shared']}>{ptxt(s.completion)}</span>}</a>
+            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', band(sv), shared(s) && 'shared']}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">{stationTxt(s)}</span> : <span class:list={['badge', 'num', band(sv), shared(s) && 'shared']}>{ptxt(s.completion)}</span>}</a>
           </Fragment>
         ))}
       </div></section>
