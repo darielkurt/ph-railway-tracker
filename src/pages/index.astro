@@ -6,7 +6,7 @@ import SrcLinks from '../components/SrcLinks.astro';
 import Bar from '../components/Bar.astro';
 import { D } from '../lib/data.js';
 import { photoFile } from '../lib/photos.js';
-import { SHORT_BANDS, asOfTxt, band, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, shownPhoto, statusClass, text } from '../lib/format.js';
+import { asOfTxt, dotScale, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, shownPhoto, statusClass, text } from '../lib/format.js';
 
 const lines = D.lines.map(L => {
   const lead = L.stations.find(x => x.id === L.leadStation), p = lead && shownPhoto(lead);
@@ -37,7 +37,6 @@ const lines = D.lines.map(L => {
   <section class="intro"><div class="wrap"><h1>When can we ride our new trains?</h1>
     <p>These are target dates, and they can still change. We update this page when a new date is reported. Every date and percentage has a link to its source.</p></div></section>
   <main><div class="wrap">
-    <div class="legend top">{SHORT_BANDS.map(b => <span><i class={'dot ' + b[0]}></i>{b[1]}</span>)}</div>
     <div class="dgs">
       {lines.map(({ L, facts, shots, def, segs }) => (
         <article class="dg">
@@ -55,8 +54,8 @@ const lines = D.lines.map(L => {
           <div class="dg-scroll"><div class="dg-map" style={'min-width:' + (L.stations.length * 21 + 110) + 'px'}>
             {segs.map(({ S, sts }) => (
               <div class="dg-seg" style={'flex:' + sts.length + ' 1 0'}><div class="dg-stops">
-                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion); return (
-                  <a class:list={['rt-st', band(pct(s.completion)), shared(s) && 'shared']} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
+                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion), d = dotScale(pct(s.completion)); return (
+                  <a class:list={['rt-st', d.cls, shared(s) && 'shared']} style={d.style} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
                 ); })}
               </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {ptxt(S.completion)}</div></div>
             ))}
