@@ -4,8 +4,13 @@
 
 **Blocked by:** 01: Show the ? label on the station panel
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Every source with an Unconfirmed verdict shows the icon, and confirmed sources show nothing
 - [x] The pop-up reason distinguishes "not on our approved list" from "the site blocked our check"
 - [x] The icon also shows when the sources open in the panel from a "2 sources" link
+
+## Comments
+
+Resolved in 7aaa0db, merged in 6319387.
+Integration-tip merge on the impl branch conflicted in FactMark.astro (labels-05 added a `label` prop); RefList now passes label={factLabel(claimId.ref(id), r)}. 18 sources get the icon; no claim data or ledger changed.
