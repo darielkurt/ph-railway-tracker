@@ -23,8 +23,8 @@ Wording rule: never phrase a reason as if the tracker invented something ("we wo
 
 **Status:** ready-for-agent
 
-- [ ] On the PITX station panel, the five component rows and train delivery show the amber ?, and the package, contractor, structure and status show the dashed ?. The completion figure shows nothing
-- [ ] Every icon opens a pop-up attached to it, on hover (computer) and tap (phone), and closes on Escape, tapping away and tapping again
-- [ ] The panel works the same when it opens inside the line page as on the station's own page
-- [ ] A fact with no ledger entry shows no icon
-- [ ] Build passes, and the fact-check gate passes
+- [x] On the PITX station panel, the five component rows and train delivery show the amber ?, and the package, contractor, structure and status show the dashed ?. The completion figure shows nothing
+- [x] Every icon opens a pop-up attached to it, on hover (computer) and tap (phone), and closes on Escape, tapping away and tapping again
+- [x] The panel works the same when it opens inside the line page as on the station's own page
+- [x] A fact with no ledger entry shows no icon
+- [x] Build passes, and the fact-check gate passes
