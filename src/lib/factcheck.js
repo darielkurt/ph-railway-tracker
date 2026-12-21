@@ -26,12 +26,29 @@ export const claimId = {
   completion: (L, s) => 'line:' + L.id + '/station/' + s.id + '/completion',
   component: (L, s, key) => 'line:' + L.id + '/station/' + s.id + '/components/' + key,
   rollingStock: L => 'line:' + L.id + '/rollingStock',
+  ref: refId => 'ref:' + refId,
 };
 
+// Reasons for a source we could not confirm, shown next to the source itself.
+// `r` is the reference ({ url }). The site is named by its web address, since a source's
+// name can include an approved outlet it was copied from (e.g. "The Manila Times via Newswav").
+const host = r => { try { return new URL(r.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+const REF_UNC = {
+  wikipedia: () => 'This is a Wikipedia page, which is not on our approved list. We show it, but we only confirm facts against the news outlets and official reports on that list.',
+  'not-approved': r => (host(r) || 'This site') + ' is not on our approved list. We show it, but we only confirm facts against the news outlets and official reports on that list.',
+  blocked: r => (host(r) || 'This site') + ' blocked our check: it stops automated reading, so we could not open the page to match the text. This does not mean it is wrong.',
+};
+const isWikipedia = r => /(^|\.)wikipedia\.org$/i.test(host(r));
+
 // { kind: 'our' | 'unc', label, reason } for a claim id, or null when it needs no label.
-export function factLabel(id) {
+// Pass the reference as `ref` for a source's own label, so the reason names the site.
+export function factLabel(id, ref) {
   const e = id && LEDGER[id];
   if (!e) return null;
+  if (ref && e.verdict === 'unverified-source') {
+    const why = isWikipedia(ref) ? REF_UNC.wikipedia : REF_UNC[e.sourceState];
+    if (why) return { kind: 'unc', label: 'Unconfirmed', reason: why(ref) };
+  }
   if (e.verdict === 'speculation') return { kind: 'our', label: 'Our reading', reason: OUR };
   if (e.verdict === 'unverified-source') return { kind: 'unc', label: 'Unconfirmed', reason: UNC[e.sourceState] || UNC.unreadable };
   return null;
