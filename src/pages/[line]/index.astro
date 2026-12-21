@@ -29,7 +29,8 @@ const rows = L.stations.map(s => {
   const group = s.segmentId !== lastSeg ? segName(L, s.segmentId) : '';
   lastSeg = s.segmentId;
   const p = shownPhoto(s);
-  return { s, group, sv: pct(s.completion), img: photoFile(p) };
+  const sv = pct(s.completion);
+  return { s, group, sv, img: photoFile(p), dot: dotScale(sv, started(s)) };
 });
 const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt + ' complete (' + H.sub + ')') + '. ' + L.stations.length + ' stations, each with its sources.';
 ---
@@ -60,10 +61,10 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
         </div>
       </section>
       <section class="panel"><h3>Stations <span class="src">{L.stations.length} in route order</span></h3><div class="slist">
-        {rows.map(({ s, group, sv, img }) => (
+        {rows.map(({ s, group, sv, img, dot }) => (
           <Fragment>
             {group && <div class="sgroup">{group}</div>}
-            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', dotScale(sv, started(s)).cls, shared(s) && 'shared']} style={dotScale(sv, started(s)).style}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">{stationTxt(s)}</span> : <span class:list={['badge', 'num', dotScale(sv).cls, shared(s) && 'shared']} style={dotScale(sv).style}>{ptxt(s.completion)}</span>}</a>
+            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', dot.cls, shared(s) && 'shared']} style={dot.style}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">{stationTxt(s)}</span> : <span class:list={['badge', 'num', dot.cls, shared(s) && 'shared']} style={dot.style}>{ptxt(s.completion)}</span>}</a>
           </Fragment>
         ))}
       </div></section>
