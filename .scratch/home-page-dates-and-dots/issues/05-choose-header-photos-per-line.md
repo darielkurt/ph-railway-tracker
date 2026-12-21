@@ -16,3 +16,5 @@
 
 Resolved in c242ed2, merged in 117e4d4.
 Merged cleanly; no claims changed, so the ledger was untouched.
+
+The MMSP set has two photos, not up to four: only two MMSP stations have a photo that can be shown with its full credit.
