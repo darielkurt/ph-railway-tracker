@@ -6,7 +6,7 @@ Moved here on 2026-12-20 from a scratch folder in another repo.
 
 A public tracker of Philippine railway construction, modelled on bettergov.ph. The goal is a site any Filipino can use. It is a static site built with Astro (moved from a single page on 2026-12-21): every page is made ahead of time, with small browser scripts for the map, the station panel and the filters. Leaflet 1.9.4 from cdnjs, OpenStreetMap tiles, Figtree font.
 
-- Landing dashboard: no cards. Each line is a strip map with every station named, then its segments and opening targets. On phones the names hide and each segment gets its own row of dots. Blue means only the 50 to 89% band. Buttons and links are dark ink.
+- Landing dashboard: no cards. Each line is a strip map with every station named, then its segments and opening targets. On phones the names hide and each segment gets its own row of dots. Every station dot uses one green scale: the fuller the dot, the higher the percent a source gives; the lightest green with no percent means a source says work has started; a grey dashed dot means no source gives a number; an outer ring means the figure is shared by a group or package. Buttons and links are dark ink.
 - Line pages (`/nscr/`, `/mmsp/`, `/mrt7/`, `/lrt1-cavite/`): map, station list, station panel.
 - Station pages (`/nscr/balagtas/` and so on): one per station. The address is the station id without its line prefix. The station panel on a line page loads its content from the station page, so the two never differ. `/nscr/#balagtas` opens the line page with that panel open.
 - `/news/` (`?line=nscr` picks a line) and `/sources/` (`?ids=a,b` shows only those).

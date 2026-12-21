@@ -92,7 +92,7 @@ It is a static site built with [Astro](https://astro.build). Every page is made 
 | `src/pages/` | One file per kind of page: dashboard, line, station, news, sources |
 | `src/layouts/`, `src/components/` | The shared page frame and the parts pages reuse, such as the station details |
 | `src/scripts/`, `src/styles/` | The panel script and the site's styles |
-| `src/lib/` | How figures are worded and coloured, and how photos are found |
+| `src/lib/` | How figures are worded, the green dot scale (fuller dot, higher percent; grey dashed when no source gives a number), the fact-check labels, and how photos are found |
 | `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures and sources |
 | `src/data/news.json` | The links on the news page |
 | `src/data/news.js` | News categories and the list of approved news sites |
