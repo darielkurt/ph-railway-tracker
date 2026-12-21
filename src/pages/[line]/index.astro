@@ -7,7 +7,7 @@ import FactMark from '../../components/FactMark.astro';
 import { claimId } from '../../lib/factcheck.js';
 import { D } from '../../lib/data.js';
 import { photoFile } from '../../lib/photos.js';
-import { BANDS, band, hasSrc, headline, lineHref, pct, ptxt, segName, shared, shownPhoto, stationHref, statusClass, text } from '../../lib/format.js';
+import { dotScale, hasSrc, headline, lineHref, pct, ptxt, segName, shared, shownPhoto, stationHref, statusClass, text } from '../../lib/format.js';
 
 export function getStaticPaths() {
   return D.lines.map(L => ({ params: { line: L.id }, props: { L } }));
@@ -22,7 +22,7 @@ const paths = (L.alignments && L.alignments.length ? L.alignments : [L.stations.
 // What the map script needs: where each station is and how to colour it.
 const mapData = {
   paths,
-  stations: L.stations.filter(located).map(s => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, band: band(pct(s.completion)), shared: shared(s), txt: ptxt(s.completion) })),
+  stations: L.stations.filter(located).map(s => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, pct: pct(s.completion), shared: shared(s), txt: ptxt(s.completion) })),
 };
 let lastSeg = null;
 const rows = L.stations.map(s => {
@@ -51,13 +51,18 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
         <div id="mapnote" class="mapnote" hidden>Showing the route only. The street-map background could not load.</div>
         {noPos > 0 && <div class="mapnote plain">{noPos} station{noPos > 1 ? 's have' : ' has'} no published map position and appear{noPos > 1 ? '' : 's'} in the list only.</div>}
         <div id="map" role="application" aria-label={'Route map of ' + L.name}></div>
-        <div class="legend">{BANDS.map(b => <span><i class={'dot ' + b[0]}></i>{b[1]}</span>)}<span>Route lines are drawn straight between stations.</span></div>
+        <div class="legend">
+          <span><i class="dot pg p0" style="--p:0"></i><i class="dot pg" style="--p:50"></i><i class="dot pg p100" style="--p:100"></i>Green: a source gives a percent. The fuller the dot, the more is built.</span>
+          <span><i class="dot na"></i>Grey dashed: no source gives a number</span>
+          <span><i class="dot pg shared" style="--p:50"></i>Outer ring: the figure is shared by a group of stations or a contract package, not this station alone</span>
+          <span>Route lines are drawn straight between stations.</span>
+        </div>
       </section>
       <section class="panel"><h3>Stations <span class="src">{L.stations.length} in route order</span></h3><div class="slist">
         {rows.map(({ s, group, sv, img }) => (
           <Fragment>
             {group && <div class="sgroup">{group}</div>}
-            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', band(sv), shared(s) && 'shared']}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">Unreported</span> : <span class:list={['badge', 'num', band(sv), shared(s) && 'shared']}>{ptxt(s.completion)}</span>}</a>
+            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', dotScale(sv).cls, shared(s) && 'shared']} style={dotScale(sv).style}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">Unreported</span> : <span class:list={['badge', 'num', dotScale(sv).cls, shared(s) && 'shared']} style={dotScale(sv).style}>{ptxt(s.completion)}</span>}</a>
           </Fragment>
         ))}
       </div></section>
@@ -145,9 +150,23 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
         LF.polyline(pts, { color: css('--ink-2'), weight: 4, opacity: .9 }).addTo(map);
       }
     });
+    // Same green scale as the dots in the list (dotScale and .pg in site.css), worked out here because
+    // the map draws in SVG. Fill = green mixed into the page colour by 12% + p * 0.88%; 0% is empty, 100% solid.
+    const G = css('--g'), GNA = css('--g-na'), SURF = css('--surface');
+    // The build may shorten #ffffff to #fff, so read both forms.
+    const rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const mixG = p => {
+      if (p <= 0) return SURF; if (p >= 100) return G;
+      const f = .12 + p * .0088, a = rgb(G), b = rgb(SURF);
+      return 'rgb(' + a.map((v, i) => Math.round(v * f + b[i] * (1 - f))).join(',') + ')';
+    };
     M.stations.forEach(s => {
-      const b = s.band, col = css('--b-' + b);
-      const m = LF.circleMarker([s.lat, s.lng], s.shared ? { radius: 8, weight: 5, color: col, fillColor: css('--surface'), fillOpacity: 1 } : { radius: 9, weight: b === 'na' ? 2.5 : 2, color: b === 'na' ? col : css('--surface'), fillColor: b === 'na' ? css('--surface') : col, fillOpacity: 1 });
+      const na = s.pct == null;
+      // Shared figure: a second green ring outside the marker, as on the home page.
+      if (s.shared) LF.circleMarker([s.lat, s.lng], { radius: 12, weight: 2, color: G, fill: false, interactive: false }).addTo(map);
+      const m = LF.circleMarker([s.lat, s.lng], na
+        ? { radius: 8, weight: 2.5, color: GNA, dashArray: '3 3', fillColor: SURF, fillOpacity: 1 }
+        : { radius: 8, weight: 3, color: G, fillColor: mixG(Math.max(0, Math.min(100, s.pct))), fillOpacity: 1 });
       m.bindTooltip(document.createTextNode(s.name + ': ' + s.txt), { direction: 'top', offset: [0, -8] });
       m.on('click', () => openStation(s.slug));
       m.addTo(map); markers[s.slug] = m;
