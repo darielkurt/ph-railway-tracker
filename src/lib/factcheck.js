@@ -16,6 +16,9 @@ const UNC = {
   unreadable: 'We could not read the source page to match the text. This does not mean it is wrong.',
 };
 
+// Unchecked news links carry no verdict: the data marks them, and they all share this reason.
+const NEWS = 'We have not checked this link against the article yet. The title shown is our own short description, not the headline.';
+
 // Claim ids, as factcheck-tools.js builds them.
 export const claimId = {
   line: L => 'line:' + L.id,
@@ -32,4 +35,9 @@ export function factLabel(id) {
   if (e.verdict === 'speculation') return { kind: 'our', label: 'Our reading', reason: OUR };
   if (e.verdict === 'unverified-source') return { kind: 'unc', label: 'Unconfirmed', reason: UNC[e.sourceState] || UNC.unreadable };
   return null;
+}
+
+// The label for a link on the news page: Unconfirmed when the data marks it unchecked, else none.
+export function newsLabel(it) {
+  return it && it.unchecked ? { kind: 'unc', label: 'Unconfirmed', reason: NEWS } : null;
 }
