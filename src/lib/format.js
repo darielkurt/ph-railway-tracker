@@ -44,6 +44,8 @@ export const STARTED = 'Started, no percent reported';
 export function started(s) { return !!(s && pct(s.completion) == null && hasSrc(s.started) && s.started.text); }
 // What shows where a station's percent would be.
 export function stationTxt(s) { return started(s) ? STARTED : ptxt(s && s.completion); }
+// The short form under a station's name on the home strip: a range with a dash, "Started", or nothing when unreported.
+export function stationShort(s) { return started(s) ? 'Started' : pct(s && s.completion) == null ? '' : ptxt(s.completion).replace(' to ', '\u2013'); }
 // The label under a group of stations: its own percent, else "started" when every one of its
 // stations without a percent is started, else Unreported.
 export function groupTxt(S, sts) {
