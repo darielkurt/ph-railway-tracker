@@ -8,7 +8,7 @@ import FactMark from '../components/FactMark.astro';
 import { claimId } from '../lib/factcheck.js';
 import { D } from '../lib/data.js';
 import { photoFile } from '../lib/photos.js';
-import { asOfTxt, dotScale, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, headerPhotos, statusClass, text } from '../lib/format.js';
+import { asOfTxt, dotScale, fmtDate, groupTxt, headline, lineHref, panelHref, pct, shared, headerPhotos, started, stationTxt, statusClass, text } from '../lib/format.js';
 
 const lines = D.lines.map(L => {
   const first = L.stations[0], last = L.stations[L.stations.length - 1];
@@ -55,19 +55,19 @@ const lines = D.lines.map(L => {
           <div class="dg-scroll"><div class="dg-map" style={'min-width:' + (L.stations.length * 21 + 110) + 'px'}>
             {segs.map(({ S, sts }) => (
               <div class="dg-seg" style={'flex:' + sts.length + ' 1 0'}><div class="dg-stops">
-                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion), d = dotScale(pct(s.completion)); return (
+                {sts.map(s => { const cap = s.name + ', ' + stationTxt(s), d = dotScale(pct(s.completion), started(s)); return (
                   <a class:list={['rt-st', d.cls, shared(s) && 'shared']} style={d.style} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
                 ); })}
-              </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {ptxt(S.completion)}</div></div>
+              </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {groupTxt(S, sts)}</div></div>
             ))}
           </div></div>
           <p class="rt-cap" aria-live="polite" data-default={def}>{def}</p>
           <!-- A segment's status shows only when it differs from the line's. An unreported segment gets no bar. -->
           <div class="segs">
-            {(L.segments || []).map(S => { const sv = pct(S.completion), t = text(S.targetOpening); return (
+            {(L.segments || []).map(S => { const sv = pct(S.completion), t = text(S.targetOpening), gt = groupTxt(S, L.stations.filter(s => s.segmentId === S.id)); return (
               <div class="seg"><div class="n">{S.name}{S.note ? <small>{S.note}<FactMark id={claimId.segment(L, S)} /></small> : <FactMark id={claimId.segment(L, S)} />}</div>
                 {S.status && S.status !== L.status ? <span class:list={['pill', statusClass(S.status)]}>{S.status}</span> : <span></span>}
-                <div class="p"><span class:list={['num', sv == null && 'unrep']}>{ptxt(S.completion)}{sv != null && <FactMark id={claimId.segmentField(L, S, 'completion')} />}{sv != null && S.completion.asOf && <Fragment>{' '}<span class="src">{asOfTxt(S.completion)}</span></Fragment>}</span>{sv != null && <Bar v={sv} />}</div>
+                <div class="p"><span class:list={['num', gt === 'Unreported' && 'unrep']}>{gt}{sv != null && <FactMark id={claimId.segmentField(L, S, 'completion')} />}{sv != null && S.completion.asOf && <Fragment>{' '}<span class="src">{asOfTxt(S.completion)}</span></Fragment>}</span>{sv != null && <Bar v={sv} />}</div>
                 <div class="t"><b>{S.targetLabel || 'Target opening'}</b>{t ? <Fragment>{t}<FactMark id={claimId.segmentField(L, S, 'targetOpening')} /></Fragment> : <span class="unrep">Unreported</span>}</div></div>
             ); })}
           </div>

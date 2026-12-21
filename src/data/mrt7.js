@@ -2,6 +2,8 @@
 const W = ['mrt7-w1', 'mrt7-w4'];
 const A = 'mrt7-first12', B = 'mrt7-last2';
 // The only figure that covers stations is one the DOTr chief gave for the first 12 as a group.
+// Work on Tala and San Jose del Monte is reported started, with no percent.
+const last2 = { text: 'Construction of the Tala and San Jose stations is ongoing.', basis: 'station', asOf: '2026-07-23', asOfBasis: 'reported', sourceIds: ['mrt7-8'] };
 const grp = { value: 87, approx: true, basis: 'group', asOf: '2026-05-31', asOfBasis: 'reported', sourceIds: ['mrt7-5'],
   note: 'The DOTr chief gave about 87% for the first 12 stations together.' };
 
@@ -61,8 +63,8 @@ module.exports = {
       st('mindanao-avenue', 'Mindanao Avenue', 'Quezon City', A, 'Elevated', [], 14.73278, 121.06111, { completion: grp }),
       st('quirino', 'Quirino', 'Quezon City', A, 'Elevated', [], 14.73546, 121.06692, { completion: grp }),
       st('sacred-heart', 'Sacred Heart', 'Caloocan', A, 'Elevated', [], 14.75388889, 121.08502778, { completion: grp, note: 'Temporary end of the line until Tala and San Jose del Monte open. Still under construction on Jul 28, 2026.', sourceIds: W.concat(['mrt7-19']) }),
-      st('tala', 'Tala', 'Caloocan', B, 'Elevated', ['Tala bus terminal'], null, null, { note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
-      st('sjdm', 'San Jose del Monte', 'San Jose del Monte, Bulacan', B, 'Elevated', [], null, null, { status: 'Under construction', note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
+      st('tala', 'Tala', 'Caloocan', B, 'Elevated', ['Tala bus terminal'], null, null, { started: last2, note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
+      st('sjdm', 'San Jose del Monte', 'San Jose del Monte, Bulacan', B, 'Elevated', [], null, null, { started: last2, status: 'Under construction', note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
     ],
   },
 };
