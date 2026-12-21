@@ -21,12 +21,24 @@
 // lead{}    line id -> the station whose photo stands for the line on the dashboard.
 //           Picked by hand: a recent photo that shows the new works, never an old station.
 //
+// header{}  line id -> the stations whose photos show in the line's header on the home page,
+//           in order (optional). The first is the large photo; up to three more show small.
+//           Pick a set that spreads along the route and lead with the most recent photo.
+//           A listed station with no photo that can be shown with its credit is skipped.
+//           A line with no list shows its lead station, then the next stations with a photo.
+//
 // wiki{}    station id -> its English Wikipedia article. `node photo-tools.js find` starts
 //           from here. Some articles cover an older station on the same site; the finder
 //           gives each photo's date so the two are not mixed up.
 module.exports = {
   photos: require('./photos.json'),
   lead: { 'nscr': 'nscr-malolos', 'mmsp': 'mmsp-quirino-highway', 'mrt7': 'mrt7-tandang-sora', 'lrt1-cavite': 'lrt1-pitx' },
+  header: {
+    'nscr': ['nscr-malolos', 'nscr-clark', 'nscr-apalit', 'nscr-bocaue'],
+    'mmsp': ['mmsp-ortigas', 'mmsp-quirino-highway'],
+    'mrt7': ['mrt7-tandang-sora', 'mrt7-north-avenue', 'mrt7-batasan', 'mrt7-tala'],
+    'lrt1-cavite': ['lrt1-pitx', 'lrt1-redemptorist', 'lrt1-dr-santos', 'lrt1-zapote'],
+  },
   wiki: {
     'nscr-new-clark-city': 'New Clark City station',
     'nscr-clark-airport': 'Clark International Airport station',
