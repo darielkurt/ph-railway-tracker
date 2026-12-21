@@ -7,7 +7,6 @@ export const COMPONENTS = [
   ['platformDoors', 'Platform railings or screen doors'],
   ['trackwork', 'Trackwork and signalling'],
 ];
-export const SHORT_BANDS = [['pre', '0%'], ['early', '1 to 49%'], ['mid', '50 to 89%'], ['done', '90 to 100%'], ['shared mid', 'Ring: figure shared by a group'], ['na', 'Unreported']];
 export const BANDS = [['pre', '0%, pre-construction'], ['early', '1 to 49%, early works'], ['mid', '50 to 89%, structure and fit-out'], ['done', '90 to 100%, complete'], ['shared mid', 'Ring: figure shared by a group of stations'], ['na', 'Unreported']];
 export const BASIS = { station: 'Station completion', package: 'Figure is for the whole contract package, not this station alone', group: 'Figure is for a group of stations, not this station alone', phase: 'Figure is for the whole phase, not this station alone' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -32,6 +31,13 @@ export function ptxt(o) {
 }
 export function asOfTxt(o) { return (o && o.asOf) ? (o.asOfBasis === 'reported' ? 'reported ' : 'as of ') + fmtDate(o.asOf) : ''; }
 export function pctText(v) { return v == null ? 'Unreported' : (Math.round(v * 100) / 100) + '%'; }
+// Green dot scale. Returns the classes and the --p value for a station dot; site.css draws it.
+// 'pg' = a source gives a percent (p0 at 0%, p100 at 100%), 'na' = no source gives a number.
+export function dotScale(v) {
+  if (v == null) return { cls: 'na', style: undefined };
+  const p = Math.max(0, Math.min(100, v));
+  return { cls: 'pg' + (p <= 0 ? ' p0' : p >= 100 ? ' p100' : ''), style: '--p:' + p };
+}
 export function band(v) { if (v == null) return 'na'; if (v >= 90) return 'done'; if (v >= 50) return 'mid'; if (v > 0) return 'early'; return 'pre'; }
 // A ring means the figure is shared by a group of stations or a contract package.
 export function shared(s) { const c = s && s.completion; return pct(c) != null && (c.basis === 'group' || c.basis === 'package'); }
