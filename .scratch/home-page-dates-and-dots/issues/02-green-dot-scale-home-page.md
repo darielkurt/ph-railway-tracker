@@ -15,7 +15,7 @@ Green means "we have a number". Grey means "we don't". The two must never look a
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Every station dot on the home page follows the table above, in light and dark mode
 - [x] The fill is a mix of green and the page background, not see-through, so the track line never shows through a light dot
@@ -25,3 +25,8 @@ Green means "we have a number". Grey means "we don't". The two must never look a
 - [x] A dot whose figure is shared by a group of stations still looks different from one with its own figure
 - [x] The name shown when a station is hovered or tapped still gives the exact percent
 - [x] Comments in the stylesheet that say blue means the 50 to 89% band are updated or removed
+
+## Comments
+
+Resolved in ae26055, merged in 394933f.
+The line page band colours and the progress bars (Bar.astro, still blue) are left for ticket 04.
