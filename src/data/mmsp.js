@@ -15,7 +15,7 @@ const cp101 = { value: 52, approx: true, basis: 'package', asOf: '2026-03-26', a
 // Started, no percent: a source says work at the station has begun, with no station figure.
 const begun = (text, asOf, ids) => ({ text, basis: 'station', asOf, asOfBasis: 'reported', sourceIds: ids });
 // JICA reports construction of the CP102 stations, without naming each one.
-const cp102Started = { text: 'Construction of the stations under package CP102 is under way.', basis: 'section', asOf: '2026-09-23', asOfBasis: 'reported', sourceIds: ['mmsp-4'] };
+const cp102Started = { text: 'Construction of the stations under package CP102 is under way.', basis: 'section', asOf: '2026-09-23', asOfBasis: 'reported', sourceIds: ['mmsp-4', 'mmsp-8'] };
 const going = (note, ids) => ({ civil: { ongoing: true, note, sourceIds: ids } });
 
 module.exports = {
@@ -47,26 +47,26 @@ module.exports = {
     segments: [
       { id: A, name: 'Valenzuela to North Avenue', note: 'Package CP101, with the Ugong depot', status: 'Under construction', sourceIds: ['mmsp-19'],
         completion: cp101, targetLabel: 'Target', targetOpening: { text: 'Demo run to Quirino station by Jan to Mar 2028', sourceIds: ['mmsp-10', 'mmsp-12'] } },
-      { id: B, name: 'Quezon Avenue to Bicutan', note: 'Packages CP102 to CP108. First tunnel reached Quezon Avenue in Sep 2026', status: 'Under construction',
+      { id: B, name: 'Quezon Avenue to Bicutan', note: 'Packages CP102 to CP108. A tunnel boring machine reached Quezon Avenue (reported Sep 2026)', status: 'Under construction',
         completion: { value: null, sourceIds: [] }, targetOpening: { text: 'Jul to Sep 2031, or 2032', sourceIds: ['mmsp-3', 'mmsp-10'] } },
       { id: C, name: 'NAIA Terminal 3 spur', note: 'Package CP109. Groundbreaking Sep 2026', status: 'Early works',
         completion: { value: null, sourceIds: [] }, targetOpening: { text: null, sourceIds: [] } },
     ],
     stations: [
-      st('east-valenzuela', 'East Valenzuela', 'Valenzuela', A, 'Underground', 'CP101', SHIMIZU, [], 14.7012, 121.01609, { completion: cp101, note: 'Inside the Valenzuela depot. Tunnels to Quirino Highway are fully excavated.', sourceIds: ['mmsp-18', 'mmsp-1'] }),
-      st('quirino-highway', 'Quirino Highway', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, [], 14.68951, 121.02834, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1'] }),
-      st('tandang-sora', 'Tandang Sora', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, [], 14.6751, 121.0322, { completion: cp101, note: 'Tunnels to North Avenue are complete.', sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-2'] }),
-      st('north-avenue', 'North Avenue', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, ['LRT-1', 'MRT-3', 'MRT-7'], 14.657, 121.0362, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1'] }),
-      st('quezon-avenue', 'Quezon Avenue', 'Quezon City', B, null, 'CP102', ND, ['MRT-3 Quezon Avenue'], 14.6454, 121.0377, { started: cp102Started, note: 'A tunnel boring machine from North Avenue reached this station (reported Sep 23, 2026).', sourceIds: ['mmsp-18', 'mmsp-4'] }),
-      st('east-avenue', 'East Avenue', 'Quezon City', B, null, 'CP102', ND, [], 14.6365, 121.0514, { started: cp102Started }),
+      st('east-valenzuela', 'East Valenzuela', 'Valenzuela', A, 'Underground', 'CP101', SHIMIZU, [], 14.7012, 121.01609, { completion: cp101, note: 'Inside the Valenzuela depot. Tunnels to Quirino Highway are fully excavated.', sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-19'] }),
+      st('quirino-highway', 'Quirino Highway', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, [], 14.68951, 121.02834, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-19'] }),
+      st('tandang-sora', 'Tandang Sora', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, [], 14.6751, 121.0322, { completion: cp101, note: 'Tunnels to North Avenue are complete.', sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-2', 'mmsp-19'] }),
+      st('north-avenue', 'North Avenue', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, ['LRT-1', 'MRT-3', 'MRT-7'], 14.657, 121.0362, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-19'] }),
+      st('quezon-avenue', 'Quezon Avenue', 'Quezon City', B, null, 'CP102', ND, ['MRT-3 Quezon Avenue'], 14.6454, 121.0377, { started: cp102Started, note: 'A tunnel boring machine from North Avenue reached this station (reported Sep 23, 2026).', sourceIds: ['mmsp-18', 'mmsp-4', 'mmsp-8'] }),
+      st('east-avenue', 'East Avenue', 'Quezon City', B, null, 'CP102', ND, [], 14.6365, 121.0514, { started: cp102Started, sourceIds: ['mmsp-18', 'mmsp-14'] }),
       st('anonas', 'Anonas', 'Quezon City', B, null, 'CP103', CP103, ['LRT-2 Anonas'], 14.6274, 121.0639),
       st('camp-aguinaldo', 'Camp Aguinaldo', 'Quezon City', B, null, 'CP103', CP103, [], 14.612, 121.0698),
       st('ortigas', 'Ortigas', 'Pasig', B, 'Underground', 'CP104', TTM, ['MRT-4 (planned)'], 14.58742, 121.06426, { components: going('Site demolition 88.15% (reported Feb 14, 2026)', ['mmsp-9']) }),
       st('shaw', 'Shaw Boulevard', 'Pasig', B, 'Underground', 'CP104', TTM, [], 14.5765, 121.0621, { started: begun('Construction of the Shaw Boulevard station is ongoing.', '2026-02-14', ['mmsp-9']), components: going('Excavation 40.77% (reported Feb 14, 2026)', ['mmsp-9']) }),
-      st('kalayaan', 'Kalayaan Avenue', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.558436, 121.056018, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']) }),
-      st('bgc', 'Bonifacio Global City', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.549355, 121.05483, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']) }),
-      st('lawton', 'Lawton', 'Taguig', B, null, 'CP108', 'Not yet awarded', [], 14.5354, 121.0393, { status: 'Contract not yet awarded', sourceIds: ['mmsp-18', 'mmsp-8'] }),
-      st('senate-deped', 'Senate-DepEd', 'Taguig', B, null, 'CP108', 'Not yet awarded', ['NSCR'], 14.5235, 121.0263, { status: 'Contract not yet awarded', sourceIds: ['mmsp-18', 'mmsp-8'] }),
+      st('kalayaan', 'Kalayaan Avenue', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.558436, 121.056018, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'] }),
+      st('bgc', 'Bonifacio Global City', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.549355, 121.05483, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'] }),
+      st('lawton', 'Lawton', 'Taguig', B, null, 'CP108', 'Not yet awarded (as of Apr 2026)', [], 14.5354, 121.0393, { status: 'Contract not yet awarded (as of Apr 2026)', sourceIds: ['mmsp-18', 'mmsp-8'] }),
+      st('senate-deped', 'Senate-DepEd', 'Taguig', B, null, 'CP108', 'Not yet awarded (as of Apr 2026)', ['NSCR'], 14.5235, 121.0263, { status: 'Contract not yet awarded (as of Apr 2026)', sourceIds: ['mmsp-18', 'mmsp-8'] }),
       st('fti', 'FTI', 'Taguig', B, 'Underground', 'S-03b (NSCR package)', LFB, ['NSCR'], 14.5064, 121.0355, { started: ftiStarted, components: going('Diaphragm wall works started (reported Oct 24, 2025)', ['mmsp-15']) }),
       st('bicutan', 'Bicutan', 'Parañaque', B, null, 'S-03b (NSCR package)', LFB, ['NSCR'], 14.4879, 121.0454),
       st('naia-t3', 'NAIA Terminal 3', 'Pasay', C, 'Underground', 'CP109', 'Taisei / DMCI', ['NAIA Terminal 3'], 14.5207, 121.0148, { started: begun('Construction began with a groundbreaking ceremony at NAIA Terminal 3.', '2026-09-17', ['mmsp-3']), components: going('Groundbreaking Sep 2026', ['mmsp-3']), sourceIds: ['mmsp-18', 'mmsp-8'] }),

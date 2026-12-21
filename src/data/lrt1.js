@@ -52,10 +52,10 @@ module.exports = {
       open('pitx', 'PITX', ['PITX bus terminal'], 14.50848, 120.99128, ['lrt1-9']),
       open('ninoy-aquino', 'Ninoy Aquino Avenue', [], 14.49864, 120.99436),
       open('dr-santos', 'Dr. Santos', [], 14.4853, 120.98956),
-      st('las-pinas', 'Las Piñas', 'Las Piñas', B, null, 'Package 2', 'None appointed', [], null, null, { status: 'Pre-construction', completion: p2, note: 'Land donation agreement for the station site signed Sep 2026.', sourceIds: ['lrt1-w5', 'lrt1-2'] }),
-      st('zapote', 'Zapote', 'Bacoor, Cavite', B, 'At grade', 'Package 2', 'None appointed', [], 14.472026, 120.96748, { status: 'Pre-construction', completion: p2, sourceIds: ['lrt1-w5', 'lrt1-w9'] }),
+      st('las-pinas', 'Las Piñas', 'Las Piñas', B, null, 'Package 2', 'None appointed (as of Aug 2026)', [], null, null, { status: 'Pre-construction', completion: p2, note: 'Land donation agreement for the station site signed Sep 2026.', sourceIds: ['lrt1-w5', 'lrt1-2', 'lrt1-1', 'lrt1-8'] }),
+      st('zapote', 'Zapote', 'Bacoor, Cavite', B, 'At grade', 'Package 2', 'None appointed (as of Aug 2026)', [], 14.472026, 120.96748, { status: 'Pre-construction', completion: p2, sourceIds: ['lrt1-w5', 'lrt1-w9', 'lrt1-1', 'lrt1-8'] }),
       st('talaba', 'Talaba', 'Bacoor, Cavite', C, null, null, null, [], null, null, { status: 'Planned', note: 'A ninth station announced Jun 16, 2025.' }),
-      st('niog', 'Niog', 'Bacoor, Cavite', C, 'Elevated', 'Package 3', 'None appointed', ['LRT-6 (proposed)'], null, null, { status: 'Pre-construction', note: 'The Manila Times reported the right-of-way 100% acquired (Feb 2026).', sourceIds: ['lrt1-w5', 'lrt1-w10', 'lrt1-8'] }),
+      st('niog', 'Niog', 'Bacoor, Cavite', C, 'Elevated', 'Package 3', 'None appointed (as of Aug 2026)', ['LRT-6 (proposed)'], null, null, { status: 'Pre-construction', note: 'The Manila Times reported the right-of-way 100% acquired (Feb 2026).', sourceIds: ['lrt1-w5', 'lrt1-w10', 'lrt1-8', 'lrt1-1'] }),
     ],
   },
 };
