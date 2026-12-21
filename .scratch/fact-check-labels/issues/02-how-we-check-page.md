@@ -14,7 +14,7 @@ Also list the approved publishers, so "our approved list" has something to point
 
 **Status:** ready-for-agent
 
-- [ ] The page exists, is linked from the site footer or header, and is linked from every pop-up
-- [ ] It shows both icons exactly as they appear on the site
-- [ ] It lists the approved publishers from the same list the fact check uses, so the two cannot drift apart
-- [ ] No sentence on the page suggests the tracker invents facts
+- [x] The page exists, is linked from the site footer or header, and is linked from every pop-up
+- [x] It shows both icons exactly as they appear on the site
+- [x] It lists the approved publishers from the same list the fact check uses, so the two cannot drift apart
+- [x] No sentence on the page suggests the tracker invents facts
