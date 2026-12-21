@@ -1,0 +1,1043 @@
+# Fact-check report, 2026-12-21
+
+All 812 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+
+| Label | Claims | Meaning |
+|---|---|---|
+| Confirmed | 557 | An approved source states every fact |
+| Our reading | 43 | The tracker's own conclusion; no source says it in those words |
+| Unconfirmed | 212 | The check could not be done. Not a sign the claim is wrong |
+
+## Our reading (43)
+
+- **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
+- **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing. The quoted figure seems to come from Context.ph, which is not on the publishers list. Approved later reports give lower figures: Daily Tribune Dec 7 says more than 80% on average, and Philippine Star Dec 8 says 70 to 90%.
+- **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): This segment claim cites no source, so 'About 55 km', '4 of 19 station sites cleared as of Dec 2025' and the status 'Early works' rest on nothing. Daily Tribune (Mar 7, 2026) says only four of 19 station sites were cleared 'so far', without a Dec 2025 date. The same article says S-03B construction began on 15 March 2024, which conflicts with 'Early works'. The ADB page gives 54.6 km for Blumentritt to Calamba.
+- **North-South Commuter Railway > station Clark International Airport > components > civil** (`line:nscr/station/nscr-clark-airport/components/civil`): Daily Tribune (Feb 2) puts the first girder 'on the Clark Segment' under Contract Package N-04, along the alignment 'near Clark International Airport'. It does not say civil work is ongoing at the airport station itself. Tying the N-04 girder to this station needs Wikipedia's package list (not approved), so the station-level 'ongoing' flag is a conclusion drawn from two sources, and the claim has no package basis. The proposed note change is kept because it now matches the source.
+- **North-South Commuter Railway > station Malolos > components > trackwork** (`line:nscr/station/nscr-malolos/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Malolos station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
+- **North-South Commuter Railway > station Guiguinto > components > trackwork** (`line:nscr/station/nscr-guiguinto/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Guiguinto station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
+- **North-South Commuter Railway > station Balagtas > components > trackwork** (`line:nscr/station/nscr-balagtas/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Balagtas station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
+- **North-South Commuter Railway > station Bocaue > components > trackwork** (`line:nscr/station/nscr-bocaue/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Bocaue station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
+- **North-South Commuter Railway > station Marilao > components > trackwork** (`line:nscr/station/nscr-marilao/components/trackwork`): Daily Tribune says only 'He added that track installation is underway', with 'the project' (the NSCR) as subject. It does not say the track installation is on Valenzuela to Malolos, or at this station. Placing it there is our reading of the article's topic.
+- **North-South Commuter Railway > station Meycauayan > components > trackwork** (`line:nscr/station/nscr-meycauayan/components/trackwork`): Daily Tribune says only 'He added that track installation is underway', with 'the project' (the NSCR) as subject. It does not say the track installation is on Valenzuela to Malolos, or at this station. Placing it there is our reading of the article's topic.
+- **North-South Commuter Railway > station Valenzuela (Malanday) > components > trackwork** (`line:nscr/station/nscr-valenzuela/components/trackwork`): Daily Tribune says only 'He added that track installation is underway', with 'the project' (the NSCR) as subject. It does not say the track installation is on Valenzuela to Malolos, or at this station. Placing it there is our reading of the article's topic.
+- **Metro Manila Subway > segment Quezon Avenue to Bicutan** (`line:mmsp/segment/mmsp-main`): No source is attached to this segment. Nothing backs "Packages CP102 to CP108". "First tunnel reached Quezon Avenue in Sep 2026" is also unsourced here, and "first" appears in no source at all: the JICA page (mmsp-4) says only that the TBM reached Quezon Avenue from North Avenue, and gives no arrival date.
+- **Metro Manila Subway > segment Quezon Avenue to Bicutan > targetOpening** (`line:mmsp/segment/mmsp-main/targetOpening`): The sources give these dates for the whole subway (GMA: "the entire stretch from Valenzuela all the way to NAIA"; Philstar: the system's completion in the third quarter of 2031). No source gives an opening date for the Quezon Avenue to Bicutan segment. Using the whole-line date for this segment is the tracker's inference.
+- **Metro Manila Subway > segment NAIA Terminal 3 spur** (`line:mmsp/segment/mmsp-naia`): No source is attached to this segment, so "Package CP109", "Groundbreaking Sep 2026" and the "Early works" status rest on nothing here. The Philstar groundbreaking story (mmsp-3) does name CP109 and the September 2026 groundbreaking, so attaching mmsp-3 would back those two facts. No source uses the words "early works".
+- **LRT-1 Cavite Extension > rollingStock** (`line:lrt1-cavite/rollingStock`): The detail text (30 four-car trains, 120 cars; rolling stock at 100%) is in the LRTA report, but the status 'Delivered' is our reading of a 100% accomplishment figure. The report never says the trains were delivered.
+- **LRT-1 Cavite Extension > segment Phase 1: Redemptorist-Aseana to Dr. Santos > targetOpening** (`line:lrt1-cavite/segment/lrt1-p1/targetOpening`): The claim dates Phase 1's opening to Nov 16, 2024. The LRTA gives that date for 'Package 1 Operation'; GMA says Phase 1 is operating but gives no date. That Package 1 is Phase 1 is our own link; neither cited approved source states it.
+- **LRT-1 Cavite Extension > segment Phase 2: Las Piñas and Zapote** (`line:lrt1-cavite/segment/lrt1-p2`): This segment cites no source. "No contractor appointed" is in the LRTA PDF (unreadable), and "right-of-way under 70% (Feb 2026)" is in a Newswav copy (newswav.com is not on the publishers list). No approved source in the batch says Phase 2 covers exactly Las Piñas and Zapote: GMA and Manila Bulletin group Las Piñas, Zapote and Niog together as Phases 2 and 3.
+- **LRT-1 Cavite Extension > segment Phase 3: to Niog** (`line:lrt1-cavite/segment/lrt1-p3`): This segment cites no source. "Includes Talaba, added in 2025" appears only on Wikipedia (not approved). "Niog right-of-way 100% acquired" appears only in a Newswav copy (not approved). No approved source says Phase 3 is the part to Niog.
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > civil** (`line:lrt1-cavite/station/lrt1-redemptorist/components/civil`): The LRTA gives only a Phase 1 figure (100%). No source says this station's civil work is complete, or that the station has civil works at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > roofing** (`line:lrt1-cavite/station/lrt1-redemptorist/components/roofing`): The LRTA gives only a Phase 1 figure (100%). No source says this station's roofing work is complete, or that the station has a roof at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > elevators** (`line:lrt1-cavite/station/lrt1-redemptorist/components/elevators`): The LRTA gives only a Phase 1 figure (100%). No source says this station's elevator work is complete, or that the station has elevators at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > platformDoors** (`line:lrt1-cavite/station/lrt1-redemptorist/components/platformDoors`): The LRTA gives only a Phase 1 figure (100%). No source says this station's platform door work is complete, or that the station has platform doors at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > trackwork** (`line:lrt1-cavite/station/lrt1-redemptorist/components/trackwork`): The LRTA gives only a Phase 1 figure (100%). No source says this station's track work is complete, or that the station has trackwork at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station MIA Road > components > civil** (`line:lrt1-cavite/station/lrt1-mia-road/components/civil`): The LRTA gives only a Phase 1 figure (100%). No source says this station's civil work is complete, or that the station has civil works at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station MIA Road > components > roofing** (`line:lrt1-cavite/station/lrt1-mia-road/components/roofing`): The LRTA gives only a Phase 1 figure (100%). No source says this station's roofing work is complete, or that the station has a roof at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station MIA Road > components > elevators** (`line:lrt1-cavite/station/lrt1-mia-road/components/elevators`): The LRTA gives only a Phase 1 figure (100%). No source says this station's elevator work is complete, or that the station has elevators at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station MIA Road > components > platformDoors** (`line:lrt1-cavite/station/lrt1-mia-road/components/platformDoors`): The LRTA gives only a Phase 1 figure (100%). No source says this station's platform door work is complete, or that the station has platform doors at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station MIA Road > components > trackwork** (`line:lrt1-cavite/station/lrt1-mia-road/components/trackwork`): The LRTA gives only a Phase 1 figure (100%). No source says this station's track work is complete, or that the station has trackwork at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
+- **LRT-1 Cavite Extension > station PITX > components > civil** (`line:lrt1-cavite/station/lrt1-pitx/components/civil`): Status 'Completed' for this station's civil is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no civil work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station PITX > components > roofing** (`line:lrt1-cavite/station/lrt1-pitx/components/roofing`): Status 'Completed' for this station's roofing is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no roofing work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station PITX > components > elevators** (`line:lrt1-cavite/station/lrt1-pitx/components/elevators`): Status 'Completed' for this station's elevators is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no elevators work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station PITX > components > platformDoors** (`line:lrt1-cavite/station/lrt1-pitx/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station PITX > components > trackwork** (`line:lrt1-cavite/station/lrt1-pitx/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > components > civil** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/components/civil`): Status 'Completed' for this station's civil is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no civil work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > components > roofing** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/components/roofing`): Status 'Completed' for this station's roofing is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no roofing work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > components > elevators** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/components/elevators`): Status 'Completed' for this station's elevators is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no elevators work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > components > platformDoors** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue > components > trackwork** (`line:lrt1-cavite/station/lrt1-ninoy-aquino/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Dr. Santos > components > civil** (`line:lrt1-cavite/station/lrt1-dr-santos/components/civil`): Status 'Completed' for this station's civil is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no civil work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Dr. Santos > components > roofing** (`line:lrt1-cavite/station/lrt1-dr-santos/components/roofing`): Status 'Completed' for this station's roofing is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no roofing work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Dr. Santos > components > elevators** (`line:lrt1-cavite/station/lrt1-dr-santos/components/elevators`): Status 'Completed' for this station's elevators is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no elevators work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Dr. Santos > components > platformDoors** (`line:lrt1-cavite/station/lrt1-dr-santos/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **LRT-1 Cavite Extension > station Dr. Santos > components > trackwork** (`line:lrt1-cavite/station/lrt1-dr-santos/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+
+## Unconfirmed (212)
+
+### The source site blocks automatic checks (2)
+
+- **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
+- **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
+
+### From a source that is not on the approved list, such as Wikipedia (94)
+
+- **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
+- **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
+- **ref:nscr-6** (`ref:nscr-6`): Context.ph is not on the publishers list. The page text matches the claim: it says construction on the Malanday depot and the seven Valenzuela to Malolos stations 'has reached nearly 90 percent completion', dated November 29, 2026.
+- **ref:nscr-7** (`ref:nscr-7`): Context.ph is not on the publishers list. The page text matches the claim: Package CP06 covers 8.063 km of elevated structures and stations in Solis and Tutuban, bids due on or before February 24, 2027, dated November 26, 2026.
+- **ref:nscr-10** (`ref:nscr-10`): Context.ph is not on the publishers list. The page text matches the claim: 'As of August this year, Contract Package N-04' reached 87.34 percent overall progress, with the Clark station 73.29 percent complete, dated September 30, 2026.
+- **ref:mmsp-6** (`ref:mmsp-6`): The Tunnelling Journal (tunnellingjournal.com) is not on the publishers list. The page text matches the claim: CP101 overall progress 62%, shield tunnelling 71%, station construction 62%, depot building works 27%, and the sixth and final TBM launched, dated 16/11/2026.
+- **ref:mmsp-18** (`ref:mmsp-18`): Rests only on Wikipedia, which is not on the publishers list. The page opened and carries a station list, but a Wikipedia page cannot verify the claim.
+- **ref:mrt7-1** (`ref:mrt7-1`): Gulf News (gulfnews.com) is not on the publishers list. The page text does match the claim: 'As of March 2026, construction was 86.5% complete', 12 stations in Q2 2027, final two 'by 2028'; it is dated August 04, 2026.
+- **ref:mrt7-15** (`ref:mrt7-15`): StockAnalysis (stockanalysis.com) is not on the publishers list. The transcript text does match: 'MRT 7 continues to advance steadily with overall completion rate at 84.42%, where civil works and site development activities are ongoing', on the Q2 2026 call dated Aug 17, 2026.
+- **ref:mrt7-w1** (`ref:mrt7-w1`): Rests only on Wikipedia, which is not on the publishers list. The page text does say 'As of March 4, 2025, 35 train sets, which consisted of 105 train cars, have been delivered' and lists the stations.
+- **ref:mrt7-w4** (`ref:mrt7-w4`): Rests only on Wikipedia (list of LRT and MRT stations), which is not on the publishers list. Map positions are outside what the page text can confirm.
+- **ref:lrt1-8** (`ref:lrt1-8`): Newswav (newswav.com) is not on the publishers list, even though it credits The Manila Times. The page text does match: 'In package 3, we [have acquired] 100-percent RoW' and 'less than 70 percent' for package 2 (Las Piñas and Zapote; package 3 is Niog), dated 26 Feb 2026.
+- **ref:lrt1-w5** (`ref:lrt1-w5`): Rests only on Wikipedia, which is not on the publishers list. The page text does say Talaba was announced on June 16, 2025 and lists 2031 for Phases 2 and 3.
+- **ref:lrt1-w7** (`ref:lrt1-w7`): Rests only on Wikipedia, which is not on the publishers list. The Dr. Santos page does say it is elevated and opened on November 16, 2024.
+- **ref:lrt1-w9** (`ref:lrt1-w9`): Rests only on Wikipedia, which is not on the publishers list. The page does say Zapote is in Bacoor, at the Zapote Satellite Depot, and built at grade.
+- **ref:lrt1-w10** (`ref:lrt1-w10`): Rests only on Wikipedia, which is not on the publishers list. The page does say Niog is elevated, at Aguinaldo Highway and Niog Road, with the proposed LRT-6.
+- **North-South Commuter Railway > station New Clark City** (`line:nscr/station/nscr-new-clark-city`): The only source is Wikipedia. Its text matches: New Clark City is in Capas, Tarlac, it is in the PNR Clark 2 list, and it is marked with a dagger in the proposed stations table.
+- **North-South Commuter Railway > station Clark International Airport** (`line:nscr/station/nscr-clark-airport`): The city (Mabalacat, Pampanga) and the contractor (EEI / Acciona) come only from Wikipedia. The Wikipedia page does match the claim: its station table puts Clark International Airport station in Mabalacat, Pampanga, and it lists CP N-04 (Clark (Mabalacat) to Clark International Airport section) as built by EEI Corporation and Acciona. The approved Manila Times article supports the rest: an underground station at Clark International Airport, in package N-04, with N-04 at 87.34% as of August 2026. Manila Times does not name the contractor or the city.
+- **North-South Commuter Railway > station Clark** (`line:nscr/station/nscr-clark`): Rests only on Wikipedia. Its text matches: N-03 ends and N-04 starts at Clark (Mabalacat), with Italian-Thai Development and EEI-Acciona as contractors. The elevated structure is not stated for this station.
+- **North-South Commuter Railway > station Angeles** (`line:nscr/station/nscr-angeles`): Rests only on Wikipedia. Angeles is listed, and N-03 (Mexico to Clark, Italian-Thai Development) covers that stretch, though Wikipedia does not name the station's package outright.
+- **North-South Commuter Railway > station San Fernando** (`line:nscr/station/nscr-san-fernando`): Rests only on Wikipedia, which matches: N-02 covers Santo Tomas to San Fernando, contractors Acciona and DL E&C.
+- **North-South Commuter Railway > station Apalit** (`line:nscr/station/nscr-apalit`): Rests only on Wikipedia, which matches: N-01 covers Malolos to San Simon, contractors Megawide, Hyundai E&C and Dong-ah Geological.
+- **North-South Commuter Railway > station Calumpit** (`line:nscr/station/nscr-calumpit`): Rests only on Wikipedia, which matches: Calumpit is in Bulacan, and N-01 covers Malolos to San Simon, contractors Megawide, Hyundai E&C and Dong-ah Geological.
+- **North-South Commuter Railway > station Malolos** (`line:nscr/station/nscr-malolos`): Rests only on Wikipedia, and its text does not match the contractor: the CP 02 (Bocaue to Malolos) row names 'Arsocia Construction', not Sumitomo Mitsui Construction.
+- **North-South Commuter Railway > station Guiguinto** (`line:nscr/station/nscr-guiguinto`): Rests only on Wikipedia, and its text does not match the contractor: the CP 02 (Bocaue to Malolos) row names 'Arsocia Construction', not Sumitomo Mitsui Construction. Daily Tribune Mar 7, which this claim does not cite, says Guiguinto's station work is done by 'Sumitomo'.
+- **North-South Commuter Railway > station Balagtas** (`line:nscr/station/nscr-balagtas`): Rests only on Wikipedia. The Balagtas article matches the elevated structure and the Balagtas, Bulacan location. The contractor does not match: the main article's CP 02 row names 'Arsocia Construction', not Sumitomo Mitsui Construction. Daily Tribune Dec 7, which this claim does not cite, says the station was built by 'Japan's Sumitomo Corporation'.
+- **North-South Commuter Railway > station Bocaue** (`line:nscr/station/nscr-bocaue`): Rests only on Wikipedia. The package boundary matches (CP 01 covers Solis to Bocaue with Taisei and DMCI; CP 02 covers Bocaue to Malolos). The CP 02 contractor does not match: Wikipedia names 'Arsocia Construction', not Sumitomo Mitsui Construction.
+- **North-South Commuter Railway > station Marilao** (`line:nscr/station/nscr-marilao`): Every field (city, segment, Elevated structure, package CP01, contractor Taisei / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia page lists Marilao station and gives CP 01 to Taisei and DMCI, so its text broadly matches.
+- **North-South Commuter Railway > station Meycauayan** (`line:nscr/station/nscr-meycauayan`): Every field (city, segment, Elevated structure, package CP01, contractor Taisei / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia page lists Meycauayan station and gives CP 01 to Taisei and DMCI, so its text broadly matches.
+- **North-South Commuter Railway > station Valenzuela (Malanday)** (`line:nscr/station/nscr-valenzuela`): Every field (name Valenzuela (Malanday), segment, Elevated structure, package CP01, contractor Taisei / DMCI, and the note that the Malanday main depot is beside the station) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text matches: it says the Malanday depot is 'located beside the Valenzuela station' and will be the main depot.
+- **North-South Commuter Railway > station Caloocan** (`line:nscr/station/nscr-caloocan`): All fields rest on Wikipedia and context.ph, neither on the publishers list. Wikipedia matches CP06 (Caloocan–Solis section, bidding ongoing) and 'Construction pending'. context.ph names only 'two stations in Solis and Tutuban' for CP06 (spanning parts of Manila and Caloocan) and does not name a Caloocan station. No approved source confirms package, contractor status or structure.
+- **North-South Commuter Railway > station Solis** (`line:nscr/station/nscr-solis`): All fields rest on Wikipedia and context.ph, neither on the publishers list. Both pages put Solis in package CP06 with bidding open, and Wikipedia lists the Abad Santos LRT-1 link, so the text matches, but no approved source confirms it.
+- **North-South Commuter Railway > station Tutuban** (`line:nscr/station/nscr-tutuban`): All fields rest on Wikipedia and context.ph, neither on the publishers list. Wikipedia gives Tutuban–Solis as CP05 and context.ph puts Tutuban in CP06, which matches 'sources differ'; the LRT-2 interchange and 'Construction pending' are from Wikipedia only.
+- **North-South Commuter Railway > station Blumentritt** (`line:nscr/station/nscr-blumentritt`): Every field (segment, Elevated, package S-01, contractor PT Adhi Karya / PT PP, LRT-1 Blumentritt interchange) rests only on Wikipedia, not on the publishers list. Wikipedia's contractor table matches (CP S-01, Solis–Blumentritt, PT Adhi Karya PT PP).
+- **North-South Commuter Railway > station España** (`line:nscr/station/nscr-espana`): Every field (city, segment, package S-02, contractor Acciona / DMCI) rests only on Wikipedia, not on the publishers list. Wikipedia matches: CP S-02 Blumentritt–Paco, Acciona DMCI.
+- **North-South Commuter Railway > station Santa Mesa** (`line:nscr/station/nscr-santa-mesa`): Every field (package S-02, contractor Acciona / DMCI, LRT-2 Pureza and Pasig River Ferry interchanges) rests only on Wikipedia, not on the publishers list. Wikipedia's text matches.
+- **North-South Commuter Railway > station Paco** (`line:nscr/station/nscr-paco`): Package boundary S-02 / S-03a and the two contractor pairs rest only on Wikipedia, not on the publishers list. Wikipedia matches: S-02 ends at Paco and S-03a starts there.
+- **North-South Commuter Railway > station Buendia** (`line:nscr/station/nscr-buendia`): Every field rests only on Wikipedia, not on the publishers list. Wikipedia puts Paco–Senate in S-03a. Note: Daily Tribune (nscr-17, not cited for this station) says S-03B includes 'the elevated Buendia station', so 'S-03a or S-03b (sources differ)' could be tightened if nscr-17 is added as a source.
+- **North-South Commuter Railway > station EDSA** (`line:nscr/station/nscr-edsa`): After the changes, package S-03b, contractor Leighton-First Balfour and the cleared site are backed by Daily Tribune (7 March 2026), but city Makati and the MRT-3 Magallanes interchange rest only on Wikipedia, which is not on the publishers list (its text lists both). The site-cleared date 'Dec 2025' is not in the Tribune article; it says sites were cleared 'so far' in a 7 March 2026 article, so it changes to Mar 2026.
+- **North-South Commuter Railway > station Senate-DepEd** (`line:nscr/station/nscr-senate-deped`): Every field (city Taguig, package S-03b, contractor, Elevated, Metro Manila Subway interchange, 'Formerly Nichols') rests only on Wikipedia, not on the publishers list. Wikipedia lists Senate–DepEd and S-03b (Senate–FTI, tunneling to Subway Senate station).
+- **North-South Commuter Railway > station FTI** (`line:nscr/station/nscr-fti`): Package boundary S-03b / S-03c, contractors and Subway interchange rest only on Wikipedia, not on the publishers list. Wikipedia's table puts FTI at the end of S-03b, which matches.
+- **North-South Commuter Railway > station Bicutan** (`line:nscr/station/nscr-bicutan`): City, package S-03c, contractor PT Adhi Karya / PT PP and Subway interchange rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Sucat** (`line:nscr/station/nscr-sucat`): City, Elevated, package boundary S-03c / S-04 and contractors rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Alabang** (`line:nscr/station/nscr-alabang`): City, package S-04 and contractor Hyundai E&C / Dong-ah rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Muntinlupa** (`line:nscr/station/nscr-muntinlupa`): City, package S-04 and contractor Hyundai E&C / Dong-ah rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station San Pedro** (`line:nscr/station/nscr-san-pedro`): City, package boundary S-04 / S-05 and contractor rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Pacita** (`line:nscr/station/nscr-pacita`): City, package S-05 and contractor rest only on Wikipedia, not on the publishers list. Wikipedia names the station 'Pacita Main Gate'.
+- **North-South Commuter Railway > station Biñan** (`line:nscr/station/nscr-binan`): City, package S-05 and contractor rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Santa Rosa** (`line:nscr/station/nscr-santa-rosa`): The cleared site is backed by Daily Tribune (date changed from 'Dec 2025', which the article does not give, to Mar 2026, its publication date). Package S-05, contractor, Elevated and the note on the old PNR station vs the new site rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Cabuyao** (`line:nscr/station/nscr-cabuyao`): The cleared site is backed by Daily Tribune (date changed from 'Dec 2025', which the article does not give, to Mar 2026). Package boundary S-05 / S-06 and contractor rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Banlic** (`line:nscr/station/nscr-banlic`): Daily Tribune backs the cleared Banlic depot site (date changed from 'Dec 2025', which the article does not give, to March 2026). City, Elevated, package S-06, contractor and the depot's package S-07 rest only on Wikipedia, not on the publishers list.
+- **North-South Commuter Railway > station Calamba** (`line:nscr/station/nscr-calamba`): City, package S-06 and contractor Hyundai E&C / Dong-ah rest only on Wikipedia, not on the publishers list.
+- **Metro Manila Subway > rollingStock** (`line:mmsp/rollingStock`): The approved sources give 30 eight-car train sets (Philstar: "designed to operate 30 eight-car train sets"). But the status "Ordered" rests only on Wikipedia, whose text matches: it lists rolling stock package CP107 as awarded to Sumitomo Corporation / J-TREC in December 2020 and says an order for thirty 8-car trainsets was finalized. No approved source attached here says the trains were ordered. "No delivery reported" is the tracker's own statement about its sources (a change cuts it).
+- **Metro Manila Subway > station East Valenzuela** (`line:mmsp/station/mmsp-east-valenzuela`): The city, structure, package CP101, the Shimizu / Fujita / Takenaka / EEI contractor and "inside the Valenzuela depot" rest only on Wikipedia, whose text matches (CP101 lists those four contractors; "The East Valenzuela station will be located in the subway's depot"). The Manila Times (mmsp-1) backs the excavated tunnels but names the end point "Quirino Avenue", not Quirino Highway.
+- **Metro Manila Subway > station Quirino Highway** (`line:mmsp/station/mmsp-quirino-highway`): The city, structure, package CP101 and contractor rest only on Wikipedia, whose table lists CP101 as Shimizu / Fujita / Takenaka / EEI. The Manila Times (mmsp-1) does not state any of these station details.
+- **Metro Manila Subway > station Tandang Sora** (`line:mmsp/station/mmsp-tandang-sora`): The city, structure, package CP101 and contractor rest only on Wikipedia, which matches them. The note is backed by approved sources: the Manila Times says the North Avenue to Tandang Sora tunnel works reached 100 percent completion.
+- **Metro Manila Subway > station North Avenue** (`line:mmsp/station/mmsp-north-avenue`): The city, structure, package CP101, contractor and the LRT-1 / MRT-3 / MRT-7 interchanges rest only on Wikipedia, which shows out-of-station interchanges at North Triangle. The Manila Times (mmsp-1) does not state these station details.
+- **Metro Manila Subway > station Quezon Avenue** (`line:mmsp/station/mmsp-quezon-avenue`): The JICA page backs package CP102 and the Nishimatsu-DMCI contractor, but the city (Quezon City) and the MRT-3 Quezon Avenue interchange rest only on Wikipedia, which matches. The old note said "southbound" tunnel and "Sep 2026"; JICA states neither which bore nor when the TBM arrived (only the Sep 23 visit to the breakthrough site), so a change rewords the note to JICA's sentence, dated by the release.
+- **Metro Manila Subway > station East Avenue** (`line:mmsp/station/mmsp-east-avenue`): Rests only on Wikipedia. Its table lists CP102 (Quezon Avenue and East Avenue stations) with Nishimatsu Construction / DMCI, which matches the claim.
+- **Metro Manila Subway > station Anonas** (`line:mmsp/station/mmsp-anonas`): Rests only on Wikipedia, and Wikipedia contradicts the contractor: its CP103 row (Anonas and Katipunan stations) now names "Arsocia Construction", not Sumitomo Mitsui Construction, though its own references cite a Philstar headline "Sumitomo Mitsui bags contract to build 2 Metro Manila subway stations". That may be an edit error on Wikipedia, so the owner should check it against an approved source. Wikipedia does show the LRT-2 Anonas interchange.
+- **Metro Manila Subway > station Camp Aguinaldo** (`line:mmsp/station/mmsp-camp-aguinaldo`): Rests only on Wikipedia, and Wikipedia contradicts the contractor: its CP103 row now names "Arsocia Construction", not Sumitomo Mitsui Construction, and calls the station Katipunan in that row. No approved source is attached.
+- **Metro Manila Subway > station Ortigas** (`line:mmsp/station/mmsp-ortigas`): The only attached source is Wikipedia. It matches CP104 with Megawide / Tokyu / Tobishima and shows a planned MRT-4 out-of-station interchange. Philstar (mmsp-9) states CP104, the Tokyu-Tobishima-Megawide JV and an underground station in Pasig, but it is not attached to this claim, and no approved source mentions MRT-4.
+- **Metro Manila Subway > station Shaw Boulevard** (`line:mmsp/station/mmsp-shaw`): The only attached source is Wikipedia, which matches CP104 and the Megawide / Tokyu / Tobishima contractor. Philstar (mmsp-9) states the same details and that the station is underground in Pasig City, but it is not attached to this claim.
+- **Metro Manila Subway > station Kalayaan Avenue** (`line:mmsp/station/mmsp-kalayaan`): Every fact (Taguig, underground, CP105, Nishimatsu / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it lists Kalayaan Avenue under Taguig and gives CP105 to Nishimatsu Construction and DMCI.
+- **Metro Manila Subway > station Bonifacio Global City** (`line:mmsp/station/mmsp-bgc`): Every fact (Taguig, underground, CP105, Nishimatsu / DMCI) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it lists Bonifacio Global City under Taguig and gives CP105 to Nishimatsu Construction and DMCI.
+- **Metro Manila Subway > station Lawton** (`line:mmsp/station/mmsp-lawton`): The city (Taguig), CP108 and 'not yet awarded' rest on Wikipedia, which is not on the publishers list. The only approved source (Philstar, Apr 6, 2026) did not open (HTTP 0). Wikipedia does list CP108 (Lawton and Senate–DepEd stations) as 'TBD' and 'Ongoing bidding'. Its station table does not clearly place Lawton in Taguig.
+- **Metro Manila Subway > station Senate-DepEd** (`line:mmsp/station/mmsp-senate-deped`): The city (Taguig), CP108, 'not yet awarded' and the NSCR interchange rest on Wikipedia, which is not on the publishers list. The only approved source (Philstar, Apr 6, 2026) did not open (HTTP 0). Wikipedia does list CP108 (Lawton and Senate–DepEd stations) as 'TBD' and 'Ongoing bidding'.
+- **Metro Manila Subway > station FTI** (`line:mmsp/station/mmsp-fti`): Every fact (Taguig, underground, package S-03b, Leighton / First Balfour, NSCR interchange) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it gives CP S-03b (Senate–FTI section) to Leighton Contractors (Asia) and First Balfour, and says that package includes the FTI station.
+- **Metro Manila Subway > station Bicutan** (`line:mmsp/station/mmsp-bicutan`): Every fact (Parañaque, package S-03b, Leighton / First Balfour, NSCR interchange) rests only on Wikipedia, which is not on the publishers list. The Wikipedia text does match: it lists Bicutan under Parañaque and says package S-03b (Leighton Contractors (Asia) and First Balfour) includes the Bicutan station.
+- **Metro Manila Subway > station NAIA Terminal 3** (`line:mmsp/station/mmsp-naia-t3`): Pasay, underground, CP109, Taisei / DMCI and the NAIA Terminal 3 interchange rest on Wikipedia, which is not on the publishers list. The only approved source (Philstar, Apr 6, 2026) did not open (HTTP 0). Wikipedia does give CP109 (NAIA spur line) to Taisei Corporation and DMCI and lists the station under Pasay.
+- **MRT Line 7 > rollingStock** (`line:mrt7/rollingStock`): '35 of 36 trainsets delivered' as of Mar 4, 2025 rests only on Wikipedia, which is not on the publishers list. Its page says '35 trainsets (105 cars) delivered as of March 2025' (month only, no day 4). The other facts are backed: 36 trainsets (SMC Infrastructure), the Apr 27, 2026 test run on Commonwealth Avenue (Daily Tribune), and 89.91% rolling stock progress (Philippine Star, Mar 6, 2026).
+- **MRT Line 7 > station North Avenue** (`line:mrt7/station/mrt7-north-avenue`): City, 'Elevated' structure and interchanges rest only on Wikipedia, which is not on the publishers list. The Common Station's 67.98% (Feb 2026) rests only on inquirer.net, which answered HTTP 403. Manila Bulletin does support the partial-operations target for early 2028.
+- **MRT Line 7 > station Quezon Memorial Circle** (`line:mrt7/station/mrt7-qmc`): Name, city, segment, structure 'Below ground level (depressed)' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Depressed, matching the claim.
+- **MRT Line 7 > station University Avenue** (`line:mrt7/station/mrt7-university-avenue`): Name, city, segment, structure 'Below ground level (depressed)' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Depressed, matching the claim.
+- **MRT Line 7 > station Tandang Sora** (`line:mrt7/station/mrt7-tandang-sora`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
+- **MRT Line 7 > station Don Antonio** (`line:mrt7/station/mrt7-don-antonio`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
+- **MRT Line 7 > station Batasan** (`line:mrt7/station/mrt7-batasan`): Structure 'Elevated' and the segment rest only on Wikipedia, which is not on the publishers list; its station table lists Batasan as Elevated, matching the claim. Top Gear Philippines (Jun 13, 2025) backs the name, Quezon City, 'almost complete' at the DOTr inspection that week, and the gates, ticket counters and platforms being ready.
+- **MRT Line 7 > station Manggahan** (`line:mrt7/station/mrt7-manggahan`): Name, city, segment, structure 'At grade' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as At-grade, matching the claim.
+- **MRT Line 7 > station Doña Carmen** (`line:mrt7/station/mrt7-dona-carmen`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
+- **MRT Line 7 > station Regalado Avenue** (`line:mrt7/station/mrt7-regalado`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
+- **MRT Line 7 > station Mindanao Avenue** (`line:mrt7/station/mrt7-mindanao-avenue`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
+- **MRT Line 7 > station Quirino** (`line:mrt7/station/mrt7-quirino`): Name, city, segment, structure 'Elevated' and status rest only on Wikipedia, which is not on the publishers list. The Wikipedia station table lists this station as Elevated, matching the claim.
+- **MRT Line 7 > station Sacred Heart** (`line:mrt7/station/mrt7-sacred-heart`): The structure 'Elevated' and the sentence 'Temporary end of the line until Tala and San Jose del Monte open' rest only on Wikipedia, which is not on the publishers list. Wikipedia's text matches both: its station table lists Sacred Heart as Elevated, and its infobox gives June 2027 for North EDSA to Sacred Heart and March 2028 for Tala and San Jose del Monte. The approved source cited for this station, the Daily Tribune photo report of Jul 28, 2026, backs the city (North Caloocan) and the status and note part 'Still under construction on Jul 28, 2026'.
+- **MRT Line 7 > station Tala** (`line:mrt7/station/mrt7-tala`): Three facts rest only on Wikipedia, which is not on the publishers list: the city (Caloocan), the 'Tala bus terminal' interchange (Wikipedia names it 'Tala Intermodal Transportation Terminal'), and the 'Elevated' structure. Wikipedia's station table matches the structure and, in its city column, Caloocan. The only approved source that places Tala, Daily Tribune Aug 2025, says 'Tala and San Jose del Monte stations in Bulacan', which is ambiguous and does not confirm Caloocan. Approved sources back the status (DZRH: construction of Tala and San Jose is ongoing) and the note (Daily Tribune: civil works to start in 2026 and be completed by the fourth quarter of 2028, which is October to December 2028).
+- **MRT Line 7 > station San Jose del Monte** (`line:mrt7/station/mrt7-sjdm`): The structure 'Elevated' for San Jose del Monte station rests only on Wikipedia, which is not on the publishers list; Wikipedia's station table matches. Daily Tribune calls the whole line elevated, which does not settle one station (the tracker lists Manggahan as at grade). The status 'Under preparation' contradicted DZRH (Jul 2026), which says construction of Tala and San Jose is ongoing, so it is changed to 'Under construction'. Approved sources back the city, the last-two group, the new status and the note (fourth quarter of 2028 = October to December 2028).
+- **LRT-1 Cavite Extension > station Redemptorist-Aseana** (`line:lrt1-cavite/station/lrt1-redemptorist`): These facts rest only on Wikipedia, which is not on the publishers list: Elevated structure, city Parañaque, Package 1, and contractor Bouygues (civil works) / Alstom (signalling). Wikipedia's text does state the Bouygues/Alstom roles and that the station is in Parañaque. GMA supports the name, Phase 1, and Operational status.
+- **LRT-1 Cavite Extension > station MIA Road** (`line:lrt1-cavite/station/lrt1-mia-road`): These facts rest only on Wikipedia, which is not on the publishers list: Elevated structure, city Parañaque, Package 1, and contractor Bouygues (civil works) / Alstom (signalling). GMA supports the name, Phase 1, and Operational status.
+- **LRT-1 Cavite Extension > station PITX** (`line:lrt1-cavite/station/lrt1-pitx`): These facts rest only on Wikipedia, which is not on the publishers list: Elevated structure, city Parañaque, Package 1, and contractor Bouygues (civil works) / Alstom (signalling). The "PITX bus terminal" interchange is stated by none of the pages read. GMA supports the name, Phase 1, and Operational status.
+- **LRT-1 Cavite Extension > station Ninoy Aquino Avenue** (`line:lrt1-cavite/station/lrt1-ninoy-aquino`): The contractor, Package 1 and the elevated structure rest only on Wikipedia, which is not on the publishers list. Wikipedia's line page does say LRMC partnered with Bouygues for civil works and Alstom for signalling; no page read says 'Package 1'. The Dr. Santos page (the cited station page) lists Ninoy Aquino Avenue as one of the five LRT-1 stations in Parañaque but does not say it is elevated. GMA News (approved) supports only that Ninoy Aquino Avenue is one of the five operating Phase 1 stations.
+- **LRT-1 Cavite Extension > station Dr. Santos** (`line:lrt1-cavite/station/lrt1-dr-santos`): The contractor, Package 1 and the elevated structure rest only on Wikipedia, which is not on the publishers list. Wikipedia's Dr. Santos page says it is an elevated station in Parañaque, and the line page says LRMC partnered with Bouygues for civil works and Alstom for signalling; no page read says 'Package 1'. GMA News (approved) supports Dr. Santos being in Parañaque and operating.
+- **LRT-1 Cavite Extension > station Las Piñas** (`line:lrt1-cavite/station/lrt1-las-pinas`): Package 2, Phase 2, 'None appointed' and 'Pre-construction' rest only on Wikipedia, which is not on the publishers list; the Wikipedia line page read does not say 'Package 2' or name the Phase 2 contractor status in those words. The LRTA page (approved) supports only the September 2026 land donation agreement for the station site.
+- **LRT-1 Cavite Extension > station Zapote** (`line:lrt1-cavite/station/lrt1-zapote`): Every fact rests only on Wikipedia, which is not on the publishers list. The Wikipedia Zapote page does say it is a proposed station in Bacoor, Cavite, to be built at grade, opening 2031; no page read says 'Package 2' or 'None appointed'.
+- **LRT-1 Cavite Extension > station Talaba** (`line:lrt1-cavite/station/lrt1-talaba`): The Talaba station and its Jun 16, 2025 announcement rest only on Wikipedia, which is not on the publishers list. The Wikipedia line page text does match: it says that on June 16, 2025 the Transportation Secretary announced a ninth station, Talaba, between Zapote and Niog, at the request of Bacoor's local government.
+- **LRT-1 Cavite Extension > station Niog** (`line:lrt1-cavite/station/lrt1-niog`): The elevated structure, Bacoor location, Package 3, the planned LRT-6 interchange and 'None appointed' rest on Wikipedia; the right-of-way note rests on a Newswav copy of a Manila Times story. Neither newswav.com nor Wikipedia is on the publishers list (manilatimes.net is, but the original was not read). The Newswav text does match the note and Package 3 ('In package 3, we [have acquired] 100-percent RoW'; package 3 ends at Niog Station in Bacoor), and the Wikipedia Niog page says elevated, Bacoor and proposed LRT-6. No page read says 'None appointed'.
+
+### News links marked "Not checked" in the data (116)
+
+- Extension gets an allocation in the proposed 2027 budget (BusinessMirror, 2026-09-08)
+- Court of Appeals stops an order for DOTr to deposit payment for MRT-7 depot land (BusinessMirror, 2026-07-15)
+- LRTA status of LRT projects as of July 31, 2026 (PDF) (Light Rail Transit Authority, 2026-07)
+- Right-of-way problems beset the extension (BusinessMirror, 2026-06-29)
+- Lawmaker backs DOTr call for the Villar Group to act on right of way (BusinessMirror, 2026-06-24)
+- Subway reported 54% complete (BusinessMirror, 2026-02-13)
+- First tunnel boring breakthrough (Philippine Daily Inquirer, 2026)
+- Right-of-way acquisition targeted to reach 100% by June (Philippine News Agency, 2026)
+- Third tunnel boring machine deployed (BusinessMirror, 2025-10-07)
+- Economy and Development Council approves the NSCR operations and maintenance project (BusinessMirror, 2025-07-16)
+- Phase 2 right-of-way issue said to be nearing resolution (Philippine Daily Inquirer, 2025)
+- Six tunnel boring machines expected by yearend (Philippine News Agency, 2024)
+- Phase 1 of the extension reported 97% complete (LRMC) (Philippine Daily Inquirer, 2024)
+- Tunnel boring machine launch, the start of subway tunnelling (Philippine Daily Inquirer, 2023)
+- Palace release on the tunnel boring machine launch (Presidential Communications Office, 2023)
+- MRT-7 reported 63% complete (Philippine News Agency, 2023)
+- Phase 1 of the extension reported 83% complete (Philippine Daily Inquirer, 2023)
+- Phase 1 of the extension reported at 88% (Philippine Daily Inquirer, 2023)
+- Embassy of Japan release on the NSCR electrical and mechanical contract (Embassy of Japan in the Philippines, 2023)
+- JICA second loan for the subway (Philippine Daily Inquirer, 2022)
+- Subway reported 30% complete (Philippine News Agency, 2022)
+- Contract Package 104 signed (Philippine News Agency, 2022)
+- Embassy of Japan release on the second subway loan (Embassy of Japan in the Philippines, 2022)
+- LRT-1 Cavite Extension gears up for a 2024 start of operations (Philippine Daily Inquirer, 2022)
+- Embassy of Japan release on the Baclaran depot expansion (Embassy of Japan in the Philippines, 2022)
+- San Miguel installs a second batch of MRT-7 trains (BusinessMirror, 2021-10-25)
+- First tunnel boring machine unveiled (Philippine Daily Inquirer, 2021)
+- DOTr on subway construction progress and the 2027 target (Philippine Daily Inquirer, 2021)
+- MRT-7 trains arriving (Philippine News Agency, 2021)
+- Contract signed for 240 train cars (Philippine Daily Inquirer, 2020)
+- 240 train cars ordered for the subway (Philippine News Agency, 2020)
+- DOTr: tunnel boring machines to start arriving by January 2021 (Department of Transportation, 2020)
+- Underground work on MRT-7 to continue (Philippine News Agency, 2020)
+- Feature on the subway as a "project of the century" (Philippine Daily Inquirer, 2019)
+- Groundbreaking of the subway (Philippine Daily Inquirer, 2019)
+- Contract signed for the subway's first three stations (Philippine Daily Inquirer, 2019)
+- Official DOTr release on the subway groundbreaking (Department of Transportation, 2019)
+- LRT-1 extension project set to start (Philippine Daily Inquirer, 2019)
+- Right-of-way status of the extension (Philippine News Agency, 2019)
+- Consultant contract for the subway awarded to a Japanese group (BusinessMirror, 2018-11-22)
+- Target for the start of extension works (Philippine News Agency, 2018)
+- Philippines and Japan expected to sign the subway loan (BusinessMirror, 2017-04-18)
+- JICA study on the subway nearing completion (Philippine Daily Inquirer, 2017)
+- NEDA Board approval of the subway (Philippine News Agency, 2017)
+- NEDA Board approves the Metro Manila Subway (official release) (NEDA, 2017)
+- NEDA ICC-CabCom approves the subway Phase 1 (official release) (NEDA, 2017)
+- LRT-1 to get new train cars from Japan's Mitsubishi (Philippine Daily Inquirer, 2017)
+- JICA ex-ante evaluation of the Metro Manila Subway Project (PDF) (JICA, 2017)
+- Official Gazette: construction of MRT Line 7 begins (Official Gazette, 2016-04-20)
+- Official Gazette: new North-South Railway set (Official Gazette, 2015-12-01)
+- Official Gazette: NEDA Board approves six transport projects (Official Gazette, 2015-02-16)
+- LRT-1 passes to Ayala and Metro Pacific management (Philippine Daily Inquirer, 2015)
+- JICA report: Information Collection Survey for the Mega Manila Subway Project (PDF) (JICA, 2015)
+- JICA report: supplementary survey on the North-South commuter rail (PDF) (JICA, 2015)
+- Official Gazette: DOTC awards the LRT-1 Cavite Extension PPP (Official Gazette, 2014-09-13)
+- Government awards the LRT-1 contract (Philippine Daily Inquirer, 2014)
+- JICA report: Roadmap for Transport Infrastructure Development for Metro Manila (the Dream Plan), final report (PDF) (JICA, 2014)
+- Official Gazette: seven transport projects get NEDA approval (Official Gazette, 2013-11-22)
+- DOTC to speed up bidding of the LRT-1 Cavite Extension (Philippine Daily Inquirer, 2013)
+- JICA ex-ante evaluation of the loan for LRT-1 trains and depot, signed March 27, 2013 (PDF) (JICA, 2013)
+- JICA railway strategy study covering the LRT Line 1 south extension (PDF) (JICA, 2013)
+- PPP Center project information memorandum for the LRT-1 Cavite Extension (PDF) (PPP Center, 2012-06)
+- NEDA approves the LRT-1 extension (PPP Center, 2012)
+- Official Gazette: Roxas on the Northrail contract (Official Gazette, 2011-09-05)
+- JICA report: Metro Manila Urban Transportation Integration Study (MMUTIS) master plan (PDF) (JICA, 1999)
+- MRT-7 construction status (Philippine Daily Inquirer, undefined)
+- MRT-7 construction seen to start in 2014 (Philippine Daily Inquirer, undefined)
+- MRT-7 construction delayed by a House probe (Philippine Daily Inquirer, undefined)
+- DOTC says the MRT-7 project is good to go (Philippine Daily Inquirer, undefined)
+- San Miguel seals financing for MRT-7 (Philippine Daily Inquirer, undefined)
+- MRT-7 groundbreaking (Philippine Daily Inquirer, undefined)
+- MRT-7 seen completed and ready by 2019 (Philippine Daily Inquirer, undefined)
+- Right-of-way problems threaten to delay MRT-7 (Philippine Daily Inquirer, undefined)
+- MRT-7 reported almost 50% complete (Philippine Daily Inquirer, undefined)
+- Courts clear the way for the MRT-7 depot (Philippine Daily Inquirer, undefined)
+- MRT-7 reported over 50% complete (Philippine Daily Inquirer, undefined)
+- Quezon City lifts its stoppage order on an MRT-7 station (Philippine Daily Inquirer, undefined)
+- MRT-7 reported 54% finished, with a December 2022 target (Philippine Daily Inquirer, undefined)
+- DOTr targets full MRT-7 operations by 2024 to 2025 (Philippine Daily Inquirer, undefined)
+- San Miguel seals a loan deal for MRT-7 (Philippine Daily Inquirer, undefined)
+- DOTr eyes opening 12 of 14 MRT-7 stations by 2027 (Philippine Daily Inquirer, undefined)
+- MRT-7 partial operations targeted for Q4 2022 (Philippine News Agency, undefined)
+- San Miguel acquires MRT-7 in full (PPP Center, undefined)
+- Government gives the MRT-7 proponent six months to secure financing (PPP Center, undefined)
+- NEDA Board approves seven infrastructure and health projects (NEDA, undefined)
+- Bidding for the LRT-1 Cavite project set for April 2013 (PPP Center, undefined)
+- Full LRT line to Cavite still years from operating (Philippine Daily Inquirer, undefined)
+- President Marcos opens Phase 1 of the extension (Philippine Daily Inquirer, undefined)
+- DOTr says an LRT-1 fare increase is needed for the Cavite extension (Philippine Daily Inquirer, undefined)
+- DOTr plans a new LRT-1 station in Bacoor (Philippine Daily Inquirer, undefined)
+- Palace release on the inauguration of Phase 1 (Presidential Communications Office, undefined)
+- Extension reported 50% complete (Philippine News Agency, undefined)
+- New LRT-1 trains arrive (Philippine News Agency, undefined)
+- More new LRT-1 trains arrive (Philippine News Agency, undefined)
+- Extension reported 58% complete (Philippine News Agency, undefined)
+- Viaduct work on the extension (Philippine News Agency, undefined)
+- Extension reported 94% complete (Philippine News Agency, undefined)
+- Full extension targeted for 2031 (Philippine News Agency, undefined)
+- Opening of Phase 1 of the extension (Philippine News Agency, undefined)
+- Opening of Phase 1 of the extension, second report (Philippine News Agency, undefined)
+- Villar Group right-of-way agreement (Philippine News Agency, undefined)
+- PNR train service stops from March 28, 2024 for NSCR construction (Philippine Daily Inquirer, undefined)
+- Malolos-Clark opening moved to 2026 (Philippine Daily Inquirer, undefined)
+- Northrail corporation abolished (Philippine Daily Inquirer, undefined)
+- 304 more train cars for the NSCR (Philippine Daily Inquirer, undefined)
+- ADB loan for the Malolos-Clark Railway (Philippine Daily Inquirer, undefined)
+- Contract for PNR Clark Phase 1 (Philippine Daily Inquirer, undefined)
+- New railway to link Manila and Clark (Philippine Daily Inquirer, undefined)
+- Transport master plan through 2030 (Philippine Daily Inquirer, undefined)
+- Bidding for the South Line PPP (Philippine Daily Inquirer, undefined)
+- Clark segment targeted by 2029 (Philippine Daily Inquirer, undefined)
+- North-South Railway PPP draws 30 investors (PPP Center, undefined)
+- JICA report: Preparatory Survey for the Metro Manila Subway Project (PDF) (JICA, undefined)
+- JICA feasibility study for the North South Railway Project (PDF) (JICA, undefined)
+- JICA feasibility study for the Malolos-Clark Railway Project (PDF) (JICA, undefined)
+- ADB report and recommendation on the South Commuter Railway loan (PDF) (Asian Development Bank, undefined)
+
+## Text changed to match the sources
+
+- `line:lrt1-cavite` (src/data/lrt1.js)
+  - old: "The tracker found no report that construction has started. Dates for the full extension differ: before 2028 (LRTA commitment) or 2031 (other listings)."
+  - new: "Dates for the full extension differ: before the Marcos administration's term ends in 2028 (LRTA commitment) or 2031 (other listings)."
+  - source: "The LRTA had committed that the entire stretch of the LRT-1 Cavite Extension project would be finished before the Marcos administration ends its term in 2028." https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/
+- `line:lrt1-cavite/segment/lrt1-p1` (src/data/lrt1.js)
+  - old: "{ id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational',"
+  - new: "{ id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational', sourceIds: ['lrt1-4'],"
+  - source: "through five stations: Redemptorist-ASEANA Station, MIA Road Station, PITX Station, Ninoy Aquino Avenue Station, and Dr. Santos Station." https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/
+- `line:mmsp` (src/data/mmsp.js)
+  - old: "They measure different things. Full-opening dates differ between sources. The earliest is July to September 2031 and the latest is 2032."
+  - new: "The DOTr said it can have full operations by 2032 or the last quarter of 2031. Completion is also reported as scheduled for July to September 2031."
+  - source: "we can have full operations by 2032, or last quarter of 2031." https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/
+- `line:mmsp/targetFull` (src/data/mmsp.js)
+  - old: "text: 'Jul to Sep 2031, or 2032 (sources differ)'"
+  - new: "text: 'Jul to Sep 2031, or 2032'"
+  - source: "is scheduled for completion in the third quarter of 2031." https://www.philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station
+- `line:mmsp/rollingStock` (src/data/mmsp.js)
+  - old: "detail: '30 eight-car trainsets. No delivery reported.'"
+  - new: "detail: '30 eight-car trainsets.'"
+  - source: "The Metro Manila subway system, designed to operate 30 eight-car train sets at speeds of up to 80 kilometers per hour" https://www.philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station
+- `line:mmsp/targetPartial` (src/data/mmsp.js)
+  - old: "text: 'Demo run by Jan to Mar 2028, East Valenzuela to Quirino Highway'"
+  - new: "text: 'Demo run by Jan to Mar 2028, East Valenzuela to Quirino station'"
+  - source: "This will be from the East Valenzuela subway depot all the way to Quirino station in Quezon City." https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/
+- `line:mmsp/segment/mmsp-cp101/targetOpening` (src/data/mmsp.js)
+  - old: "text: 'Demo run to Quirino Highway by Jan to Mar 2028'"
+  - new: "text: 'Demo run to Quirino station by Jan to Mar 2028'"
+  - source: "This will be from the East Valenzuela subway depot all the way to Quirino station in Quezon City." https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/
+- `line:mmsp/station/mmsp-quezon-avenue` (src/data/mmsp.js)
+  - old: "note: 'The southbound tunnel from North Avenue broke through here in Sep 2026.'"
+  - new: "note: 'A tunnel boring machine from North Avenue reached this station (reported Sep 23, 2026).'"
+  - source: "The Metro Manila Subway Project (MMSP) marks another construction milestone as the Tunnel Boring Machine (TBM) reached Quezon Avenue Station from North Avenue Station." https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_MMSP_TunnelBreakthroughCP102.html
+- `line:mmsp/station/mmsp-kalayaan/components/civil` (src/data/mmsp.js)
+  - old: "'CP105', ND, [], 14.558436, 121.056018, { components: going('Groundbreaking Feb 13, 2026'"
+  - new: "'CP105', ND, [], 14.558436, 121.056018, { components: going('Groundbreaking held (reported Feb 14, 2026)'"
+  - source: "led the groundbreaking of the Kalayaan Avenue and Bonifacio Global City (BGC) stations in Taguig City." https://www.philstar.com/headlines/2026/02/14/2507894/metro-manila-subway-project-moving-quickly-president-marcos
+- `line:mmsp/station/mmsp-bgc/components/civil` (src/data/mmsp.js)
+  - old: "'CP105', ND, [], 14.549355, 121.05483, { components: going('Groundbreaking Feb 13, 2026'"
+  - new: "'CP105', ND, [], 14.549355, 121.05483, { components: going('Groundbreaking held (reported Feb 14, 2026)'"
+  - source: "led the groundbreaking of the Kalayaan Avenue and Bonifacio Global City (BGC) stations in Taguig City." https://www.philstar.com/headlines/2026/02/14/2507894/metro-manila-subway-project-moving-quickly-president-marcos
+- `line:mrt7/station/mrt7-north-avenue/completion` (src/data/mrt7.js)
+  - old: " No source gives a figure for this station alone.' };"
+  - new: "' };"
+  - source: "As of now, the overall progress on the 12 stations is around 87 percent" https://tribune.net.ph/2026/05/31/dotr-debunks-sjdm-station-removal-from-mrt-7-says-full-route-to-be-finished-in-2028
+- `line:mrt7` (src/data/mrt7.js)
+  - old: "No public source gives a figure for any single station. The first 12 stations show the one group figure that exists, about 87% (DOTr chief, May 2026). He also said seven of them, counting from Tandang Sora, were around 95%, but did not name them, so the tracker assigns that figure to no station."
+  - new: "In a radio interview reported on May 31, 2026, the DOTr chief said the first 12 stations were around 87% overall, and that seven of them, from Tandang Sora onward, were around 95%."
+  - source: "As of now, the overall progress on the 12 stations is around 87 percent, but the seven stations from Tandang Sora to the 12 station I think around 95 percent" https://tribune.net.ph/2026/05/31/dotr-debunks-sjdm-station-removal-from-mrt-7-says-full-route-to-be-finished-in-2028
+- `line:mrt7/completion` (src/data/mrt7.js)
+  - old: "San Miguel: 84.42% (Aug 17, 2026). Gulf News gave 86.5% as of March 2026.'"
+  - new: "San Miguel: 84.42% (Aug 17, 2026).'"
+  - source: "According to the DoTr, the MRT-7 is currently 89% complete." https://bworldonline.com/economy/2026/07/28/766521/nscr-mrt-7-on-track-to-start-some-operations-by-2027-dotr/
+- `line:mrt7/segment/mrt7-first12` (src/data/mrt7.js)
+  - old: "{ id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction',"
+  - new: "{ id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction', sourceIds: ['mrt7-5'],"
+  - source: "construction of the first 12 stations of the route, going from North Avenue to Sacred Heart in Caloocan was still on track of its targeted operational date in the second quarter of 2027" https://tribune.net.ph/2026/05/31/dotr-debunks-sjdm-station-removal-from-mrt-7-says-full-route-to-be-finished-in-2028
+- `line:mrt7/segment/mrt7-last2` (src/data/mrt7.js)
+  - old: "{ id: B, name: 'Tala to San Jose del Monte', note: '2 stations. Delayed by right-of-way issues', status: 'Under construction',"
+  - new: "{ id: B, name: 'Tala to San Jose del Monte', note: '2 stations. Delayed by right-of-way issues', status: 'Under construction', sourceIds: ['mrt7-8'],"
+  - source: "is ongoing, with completion targeted by 2028 due to right-of-way issues still being resolved." https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr
+- `line:mrt7/station/mrt7-sjdm` (src/data/mrt7.js)
+  - old: "{ status: 'Under preparation', note: 'The DOTr said in August 2025"
+  - new: "{ status: 'Under construction', note: 'The DOTr said in August 2025"
+  - source: "Construction of the remaining two stations &mdash; Tala and San Jose &mdash; is ongoing, with completion targeted by 2028 due to right-of-way issues still being resolved." https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr
+- `line:nscr` (src/data/nscr.js)
+  - old: "147 km from Clark, Pampanga to Calamba, Laguna. No section carries passengers yet."
+  - new: "147 km from Clark, Pampanga to Calamba, Laguna."
+  - source: "The NSCR is a 147-kilometer electrified railway system that will connect Clark, Pampanga; Metro Manila; and Calamba, Laguna" https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_NSCR_ThirdTrainsetTurnover.html
+- `line:nscr` (src/data/nscr.js)
+  - old: "No public source gives a whole-line completion figure for 2026. The Department of Transportation (DOTr) chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Opening dates for Valenzuela to Malolos differ between sources: December 2027 (Palace, Japan International Cooperation Agency), January to March 2028 and March or April 2028 (DOTr officials in later reports)."
+  - new: "The Department of Transportation (DOTr) chief put the seven Valenzuela to Malolos stations at more than 80% on average (Daily Tribune, Dec 7, 2026). Dates for Valenzuela to Malolos differ between sources: operations from December 2027 (Palace), completion in the first quarter of 2028 and operations by March or April 2028 (DOTr officials in later reports)."
+  - source: "He furthered that the Valenzuela-Malolos, Bulacan segment of the NSCR will completed in the first quarter of 2028" https://tribune.net.ph/2026/11/16/dotr-eyes-completion-of-nscr
+- `line:nscr/segment/nscr-p1/targetOpening` (src/data/nscr.js)
+  - old: "Rest: Oct to Dec 2031"
+  - new: "Clark to Solis: Oct to Dec 2031"
+  - source: "While the third partial operation of Clark-Solis, Alabang to Calamba, will be in the fourth quarter of 2031." https://tribune.net.ph/2026/09/17/palace-nscr-full-operations-delayed-by-one-year
+- `line:nscr/station/nscr-clark-airport/components/civil` (src/data/nscr.js)
+  - old: "First main support girder installed (reported Feb 2026)"
+  - new: "First main support girder on the Clark segment installed under package N-04 (reported Feb 2026)"
+  - source: "These include the installation of the first main support girder on the Clark Segment and the inaugural rail welding at the Mabalacat Depot" https://tribune.net.ph/2026/02/02/nscr-extension-advances-as-girders-rise-rail-welding-begins
+- `line:nscr/station/nscr-edsa` (src/data/nscr.js)
+  - old: "'S-03a or S-03b (sources differ)', LFB, ['MRT-3 Magallanes']"
+  - new: "'S-03b', LFB, ['MRT-3 Magallanes']"
+  - source: "Contract Package S-03B, funded by the Asian Development Bank and worth P22.13 billion, covers viaducts and at-grade structures, including the elevated Buendia station and stations at EDSA and Senate-DepEd." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- `line:nscr/station/nscr-edsa` (src/data/nscr.js)
+  - old: "121.0165, { status: 'Station site cleared (Dec 2025)'"
+  - new: "121.0165, { status: 'Station site cleared (as of Mar 2026)'"
+  - source: "Only four of the 19 planned station sites have been cleared so far — EDSA, Cabuyao, Sta. Rosa in Laguna and the Banlic depot." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- `line:nscr/station/nscr-santa-rosa` (src/data/nscr.js)
+  - old: "121.1098, { status: 'Station site cleared (Dec 2025)'"
+  - new: "121.1098, { status: 'Station site cleared (as of Mar 2026)'"
+  - source: "Only four of the 19 planned station sites have been cleared so far — EDSA, Cabuyao, Sta. Rosa in Laguna and the Banlic depot." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- `line:nscr/station/nscr-cabuyao` (src/data/nscr.js)
+  - old: "121.1262, { status: 'Station site cleared (Dec 2025)'"
+  - new: "121.1262, { status: 'Station site cleared (as of Mar 2026)'"
+  - source: "Only four of the 19 planned station sites have been cleared so far — EDSA, Cabuyao, Sta. Rosa in Laguna and the Banlic depot." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- `line:nscr/station/nscr-banlic` (src/data/nscr.js)
+  - old: "its site was cleared as of Dec 2025."
+  - new: "its site was cleared as of March 2026."
+  - source: "Only four of the 19 planned station sites have been cleared so far — EDSA, Cabuyao, Sta. Rosa in Laguna and the Banlic depot." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- `news:manilatimes.net/2026/12/20/news/national/senate-secures-p19128b-for-2-major-rail-projects/2494800` (src/data/news.json)
+  - old: "The 2027 budget approved by the bicameral committee gives P123.84 billion to the NSCR and P67.44 billion to the Metro Manila Subway Phase 1 as government counterpart funding, the Senate President said."
+  - new: "The Senate President said the Senate secured full funding for both projects in the 2027 budget approved by the bicameral committee. The Metro Manila Subway Phase 1 received P67.44 billion and the NSCR P123.84 billion as the national government's counterpart funding."
+  - source: "The Metro Manila Subway Project received P67.44 billion, while the North-South Commuter Railway was allocated P123.84 billion as the national government’s counterpart funding." https://www.manilatimes.net/2026/12/20/news/national/senate-secures-p19128b-for-2-major-rail-projects/2494800
+- `news:gmanetwork.com/news/topstories/nation/1013143/senate-secures-funding-for-nscr-subway-projects-during-budget-bicam-sp-gatchalian/story` (src/data/news.json)
+  - old: "the bicameral committee kept full funding for both projects in the 2027 budget"
+  - new: "the Senate secured full funding for both projects during the bicameral talks on the 2027 budget"
+  - source: "The Senate was able to secure full funding for two big-ticket railway projects during the recently concluded bicameral conference deliberations on the proposed P7.2-trillion 2027 national budget" https://www.gmanetwork.com/news/topstories/nation/1013143/senate-secures-funding-for-nscr-subway-projects-during-budget-bicam-sp-gatchalian/story/
+- `news:manilastandard.net/business/transport-tourism/314830787/9-firms-eye-nscr-segment-in-metro-manila.html` (src/data/news.json)
+  - old: "The prime contractor must be Japanese under JICA rules"
+  - new: "The prime contractor should be Japanese under JICA rules"
+  - source: "The prime contractor should be Japanese, while subcontractors may come from any country." https://manilastandard.net/business/transport-tourism/314830787/9-firms-eye-nscr-segment-in-metro-manila.html
+- `news:bettergov.ph/news/6383` (src/data/news.json)
+  - old: "all station-area right-of-way for contract package 109 was secured"
+  - new: "100 percent of the station-area right-of-way had already been secured"
+  - source: "100 percent of the station-area right-of-way has already been secured" https://bettergov.ph/news/6383
+- `news:philstar.com/nation/2026/08/25/2551582/lrt-1-las-pias-line-hurdles-resolved` (src/data/news.json)
+  - old: "The LRTA said pre-construction work for Phase 2 moved forward in July after the Las Piñas station location was settled and financial aid was paid to informal settlers."
+  - new: "Pre-construction work on the LRT-1's Las Piñas line moved forward in July after the station location was settled and financial aid was paid to informal settlers."
+  - source: "picked up pre-construction progress in July following the resolution of where the LRT-1 station would be located and the payout of financial aid to informal settlers." https://www.philstar.com/nation/2026/08/25/2551582/lrt-1-las-pias-line-hurdles-resolved
+- `news:mb.com.ph/2026/08/07/construction-on-lrt-1-extension-set-for-early-2027-after-villar-land-deal` (src/data/news.json)
+  - old: "The acting transport secretary said construction of the extension to Cavite is expected to begin early next year after the Villar family agreed to the terms for donating land."
+  - new: "Construction of the extension to Cavite is expected to begin early next year. The acting transport secretary said the Villar family agreed to the department's terms for donating land."
+  - source: "The extension of the Light Rail Transit Line 1 (LRT-1) to Cavite is expected to begin construction early next year" https://mb.com.ph/2026/08/07/construction-on-lrt-1-extension-set-for-early-2027-after-villar-land-deal
+- `news:rappler.com/business/industries/38670-mrt-7-awaits-aquino-s-go-signal` (src/data/news.json)
+  - old: "was submitted to the NEDA Board, the last requirement before the board, chaired by President Aquino, could decide on the long delayed project."
+  - new: "was submitted to the NEDA Board, which President Aquino chairs, as the latest of the board's requirements for starting construction of the long delayed project."
+  - source: "The cost comparison is the latest of the requirements the board imposed to start the construction" https://www.rappler.com/business/industries/38670-mrt-7-awaits-aquino-s-go-signal/
+- `news:rappler.com/business/industries/37598-lrt1-bidding-failure` (src/data/news.json)
+  - old: "because the lone bidder did not comply with the terms."
+  - new: "because the lone bidder did not comply with requirements."
+  - source: "because the lone bidder did not comply with requirements" https://www.rappler.com/business/industries/37598-lrt1-bidding-failure/
+- `news:philstar.com/business/2013/08/16/1094921/bidding-lrt-1-ext-derailed` (src/data/news.json)
+  - old: "Only one of four prequalified groups, the Light Rail Manila Consortium,"
+  - new: "Only one prequalified group, the Light Rail Manila Consortium,"
+  - source: "told reporters yesterday that only one pre-qualified bidder submitted a technical proposal yesterday. The three others withdrew." https://www.philstar.com/business/2013/08/16/1094921/bidding-lrt-1-ext-derailed
+- `news:rappler.com/business/13960-dotc-still-eyeing-rail-over-nlex-to-improve-access-to-clark-airport` (src/data/news.json)
+  - old: "With Northrail stalled, the DOTC said"
+  - new: "With Northrail long delayed, the DOTC said"
+  - source: "the scandal-driven and long-delayed Northrail project" https://www.rappler.com/business/13960-dotc-still-eyeing-rail-over-nlex-to-improve-access-to-clark-airport/
+- `news:philstar.com/headlines/2012/09/26/852997/phl-china-drop-north-rail` (src/data/news.json)
+  - old: "Interior Secretary Mar Roxas said the Philippines and China"
+  - new: "Interior Secretary Manuel Roxas II said the Philippines and China"
+  - source: "from the North Rail contract, Interior Secretary Manuel Roxas II said yesterday." https://www.philstar.com/headlines/2012/09/26/852997/phl-china-drop-north-rail
+- `news:rappler.com/business/5421-japan-s-marubeni-to-build-us1-b-mrt-extension-project` (src/data/news.json)
+  - old: "line from Quezon City to Bulacan for Universal LRT."
+  - new: "line from Quezon City to Bulacan, a project of a unit of San Miguel Corp."
+  - source: "for the MRT-7 train system, a project of a unit of conglomerate San Miguel Corp." https://www.rappler.com/business/5421-japan-s-marubeni-to-build-us1-b-mrt-extension-project/
+- `news:manilatimes.net/2010/01/05/business/business-top/mrt-7-faces-delay-as-investors-run-into-funding-problem/641352` (src/data/news.json)
+  - old: "He said the company blamed the global financial crisis and was given more time to close its financing."
+  - new: "He said the company failed to get the required capital because of the global financial crisis and was given more time to close its financing."
+  - source: "Universal LRT Corp. (ULC) failed to get the required capital because of the global financial crisis" https://www.manilatimes.net/2010/01/05/business/business-top/mrt-7-faces-delay-as-investors-run-into-funding-problem/641352
+- `news:philstar.com/headlines/2008/07/02/70571/gma-scraps-china-deal-northrail` (src/data/news.json)
+  - old: "Northrail's chairman said President Arroyo had cancelled the China contracts for the Northrail project and that the Chinese contractor's staff had left the site, while the Chinese embassy denied the project was cancelled."
+  - new: "The government said President Arroyo had cancelled all contracts with China for the Northrail project, and Northrail's chairman said the Chinese contractor's technical staff had left, while sources at the Chinese embassy denied the project was cancelled."
+  - source: "President Arroyo has cancelled all contracts with China connected to the Northrail project, according to the government." https://www.philstar.com/headlines/2008/07/02/70571/gma-scraps-china-deal-northrail
+- `news:gmanetwork.com/news/money/companies/32023/1-2b-mrt-7-project-opened-to-rival-bids/story` (src/data/news.json)
+  - old: "The original proponent, the Universal LRT consortium, was the group other bidders would have to beat."
+  - new: "The original proponent, the Universal LRT consortium, would have 30 days to match any rival offer."
+  - source: "which made the original unsolicited proposal to construct the 23-kilometer rail line on a build-operate-transfer basis, will have 30 days to match the offer of interested parties." https://www.gmanetwork.com/news/money/companies/32023/1-2b-mrt-7-project-opened-to-rival-bids/story/
+- `news:philstar.com/headlines/2005/07/24/287962/dbm-china-loan-north-rail-project-aboveboard` (src/data/news.json)
+  - old: "for the Northrail project, the earlier Caloocan to Malolos railway whose route the NSCR now follows, citing"
+  - new: "for the Northrail project, citing"
+  - source: "China offered very good terms for payment by giving the government 20 years to pay off the loan that will fund the construction of the North Rail project at a three-percent fixed interest rate" https://www.philstar.com/headlines/2005/07/24/287962/dbm-china-loan-north-rail-project-aboveboard
+- `news:philstar.com/business/2004/03/11/242131/dbcc-says-mrt-7-must-have-no-impact-budget-deficit` (src/data/news.json)
+  - old: "A government budget committee said the MRT-7 proposal would not be approved unless it had no effect on the budget deficit and kept the state's possible liabilities to a minimum."
+  - new: "The technical board of the Development Budget Coordination Committee proposed that the MRT-7 project have no effect on the budget deficit and keep the state's possible liabilities to a minimum. The committee itself only noted the proposal, leaving approval to the Investment Coordination Committee."
+  - source: "The DBCC-ETB had proposed that the MRT-7 project should have no impact on the government" https://www.philstar.com/business/2004/03/11/242131/dbcc-says-mrt-7-must-have-no-impact-budget-deficit
+- `news:mb.com.ph/2026/05/05/marcos-approves-mrt-7-refinements-patrol-craft-project-adjustment` (src/data/news.json)
+  - old: "to deal with construction problems and help get the line finished."
+  - new: "to address implementation challenges and help complete the line."
+  - source: "The council cleared the technical aspects of a project variation for MRT-7 to address implementation challenges and facilitate its completion" https://mb.com.ph/2026/05/05/marcos-approves-mrt-7-refinements-patrol-craft-project-adjustment
+- `news:philstar.com/nation/2026/02/26/2510526/turnover-lrt-cavite-right-way-seen-year` (src/data/news.json)
+  - old: "less than 70 percent done for the second, and construction may resume next year if plans hold."
+  - new: "less than 70 percent done for the second. If things go as planned, the LRT-1's private operator may be able to resume construction of the extension next year."
+  - source: "the private operator of the Light Rail Transit Line 1 (LRT-1) may be able to resume construction of the railway's extension line to Cavite next year." https://www.philstar.com/nation/2026/02/26/2510526/turnover-lrt-cavite-right-way-seen-year
+- `news:philstar.com/business/2026/02/20/2509104/lrt-1-sees-daily-ridership-hit-450k` (src/data/news.json)
+  - old: "LRMC's president said LRT-1 was carrying 440,000 passengers a day after gaining riders from the 2024 southern extension, and expected to return to its pre-pandemic level of 450,000 this year."
+  - new: "LRMC's president said LRT-1 was close to returning to its pre-pandemic level of 450,000 passengers a day and was projected to close 2026 at that level. It was carrying 440,000 a day after gaining riders from its 2024 southern extension."
+  - source: "Benipayo said at this rate, LRT-1 is projected to close 2026 with a daily passenger volume of 450,000." https://www.philstar.com/business/2026/02/20/2509104/lrt-1-sees-daily-ridership-hit-450k
+- `news:manilastandard.net/business/transport-tourism/314668808/lrt-1-cavite-extension-project-faces-delay-on-funding-woes.html` (src/data/news.json)
+  - old: "LRMC's president said Phases 2 and 3 could be delayed because the company is waiting for the government to pay claims and adjust the concession agreement."
+  - new: "LRMC said construction of Phases 2 and 3 could be delayed. Its president said the company is waiting for the government to pay claims and adjust the concession agreement before that construction can proceed."
+  - source: "LRMC president and chief executive Enrico Benipayo said the company waits for the government to pay claims, rebalance debts with lenders and adjust the concession agreement before the construction of phases 2 and 3 can proceed." https://manilastandard.net/business/transport-tourism/314668808/lrt-1-cavite-extension-project-faces-delay-on-funding-woes.html
+- `news:gmanetwork.com/news/money/companies/963633/chavit-singson-dotr-metro-manila-subway-project/story` (src/data/news.json)
+  - old: "Metrowalk property in Pasig to the DOTr"
+  - new: "Metrowalk property to the DOTr"
+  - source: "Former Ilocos Sur Governor Luis "Chavit" Singson and his family have turned over a portion of their Metrowalk property to the Department of Transportation (DOTr) to give way for the construction of the Metro Manila Subway Project (MMSP)." https://www.gmanetwork.com/news/money/companies/963633/chavit-singson-dotr-metro-manila-subway-project/story/
+- `news:mb.com.ph/2025/10/08/dotr-fast-tracks-housing-for-families-displaced-by-nscr-project` (src/data/news.json)
+  - old: "The DOTr ordered faster construction of housing for families displaced by the NSCR, and Manila Bulletin reported the railway's construction progress as of July."
+  - new: "Acting Transportation Secretary Giovanni Lopez ordered faster construction of housing for families displaced by the NSCR. Construction of the 147-kilometer railway had reached 32.4 percent as of July."
+  - source: "As of July, the construction progress of the 147-kilometer railway linking Clark to Calamba has reached 32.4 percent." https://mb.com.ph/2025/10/08/dotr-fast-tracks-housing-for-families-displaced-by-nscr-project
+- `news:tribune.net.ph/2025/10/08/metro-manila-subway-pnr-to-face-4-year-delay-amid-funding-cuts-insertions` (src/data/news.json)
+  - old: "A minority lawmaker said funding cuts would delay the subway by four years, from 2028 to 2032. Acting Secretary Lopez said the project is targeted for completion by 2032."
+  - new: "The Daily Tribune reported that, due to a lack of funding, completion of the subway would be delayed four years, from 2028 to 2032, and the NSCR from 2029 to 2034. A minority lawmaker said budgets for big-ticket projects were slashed to make room for lawmakers' insertions. Acting Secretary Lopez said the subway is targeted for completion by 2032."
+  - source: "Due to a lack of funding, the completion of the Metro Manila Subway and the NSCR will be delayed for four years—from 2028 to 2032 and 2029 to 2034, respectively." https://tribune.net.ph/2025/10/08/metro-manila-subway-pnr-to-face-4-year-delay-amid-funding-cuts-insertions
+- `news:bworldonline.com/the-nation/2025/07/30/688590/metro-manila-subway-partial-operations-remain-uncertain` (src/data/news.json)
+  - old: "The DOTr said it was pushing for partial operations by 2028 but the target was uncertain. The whole line is targeted for 2032."
+  - new: "The DOTr was working to start partial operations of the subway by 2028, though the target remained uncertain. Dizon said the whole line is targeted for completion in 2032."
+  - source: "THE Department of Transportation (DoTr) is working to start the partial operations of the Metro Manila Subway by 2028, although the target remained uncertain as the project’s completion encountered delays." https://bworldonline.com/the-nation/2025/07/30/688590/metro-manila-subway-partial-operations-remain-uncertain/
+- `news:tribune.net.ph/2025/07/30/dizon-subway-partly-ready-2028` (src/data/news.json)
+  - old: "Dizon said the whole subway will not be operating within President Marcos' term and targeted 2032, but the DOTr committed to finish at least three stations by 2028."
+  - new: "Dizon said the whole subway line is targeted to operate in 2032. The Daily Tribune said the full line will not be operational within President Marcos' term, but the DOTr has committed to complete at least three stations by 2028."
+  - source: "will not be operational within the term of President Ferdinand Marcos Jr., but the Department of Transportation (DOTr) has committed to complete at least three stations by 2028." https://tribune.net.ph/2025/07/30/dizon-subway-partly-ready-2028
+- `news:gmanetwork.com/news/topstories/metro/953396/dotr-calls-out-mrt-7-skyway-over-issues-amid-floods/story` (src/data/news.json)
+  - old: "along Commonwealth Avenue, after the line's construction was blamed for flooding there."
+  - new: "along Commonwealth Avenue. The MMDA had said construction of the line's Batasan Station could have worsened flooding there."
+  - source: "The MMDA earlier said the construction of the MRT-7 Batasan Station on Commonwealth Avenue in Quezon City could have partially obstructed the flow of rainwater, worsening the flood in the area." https://www.gmanetwork.com/news/topstories/metro/953396/dotr-calls-out-mrt-7-skyway-over-issues-amid-floods/story/
+- `news:gmanetwork.com/news/topstories/nation/949629/dizon-3-out-of-5-major-row-issues-hounding-subway-project-addressed/story` (src/data/news.json)
+  - old: "Dizon said three of the five major right-of-way problems delaying the subway had been addressed since he took over the DOTr in February."
+  - new: "Dizon said three of the five major right-of-way issues hounding the subway had been addressed."
+  - source: "Right now, we've addressed three out of five for major right-of-way issues" https://www.gmanetwork.com/news/topstories/nation/949629/dizon-3-out-of-5-major-row-issues-hounding-subway-project-addressed/story/
+- `news:philstar.com/business/2025/06/09/2449071/dotr-seeks-review-right-way-rules` (src/data/news.json)
+  - old: "The DOTr asked the Department of Justice to review a legal opinion that could block right-of-way payments for the NSCR and the subway, and reported NSCR progress of 29.23 percent as of May."
+  - new: "The DOTr asked the Department of Justice to reassess a legal opinion that could obstruct right-of-way acquisition for the country's biggest rail projects, including the NSCR and the subway. The NSCR had a progress rate of 29.23 percent as of May."
+  - source: "The Department of Transportation (DOTr) is urging the Department of Justice (DOJ) to reassess its legal opinion that could obstruct right-of-way (ROW) acquisition for the country's biggest rail projects." https://www.philstar.com/business/2025/06/09/2449071/dotr-seeks-review-right-way-rules
+- `news:rappler.com/business/unified-grand-central-common-station-dotr-target-2027` (src/data/news.json)
+  - old: "Transport Secretary Vince Dizon told a Senate hearing the department hoped to finish the common station by 2027. He said the station matters because MRT7 will end there."
+  - new: "The DOTr hopes to finish the common station by 2027. At a Senate hearing, Transport Secretary Vince Dizon said finishing it matters because MRT7 goes through the common station."
+  - source: "the MRT 7 goes through the common station, Mr. Chairman." https://www.rappler.com/business/unified-grand-central-common-station-dotr-target-2027/
+- `news:rappler.com/business/infrastructure/vince-dizon-expects-metro-manila-subway-open-2032` (src/data/news.json)
+  - old: "Transportation Secretary Vince Dizon said partial operations of the subway might come by 2032 because of right-of-way problems. The first three stations were originally due in 2022."
+  - new: "Transportation Secretary Vince Dizon said partial operations of the subway might come by 2032, as the department is still acquiring right of way for the stations and faces project delays with its partners. The first three stations were originally due in 2022."
+  - source: "Dizon said they are still working on acquiring right of way for the stations, and also cited project delays between the Department of Transportation (DOTr) and their partners." https://www.rappler.com/business/infrastructure/vince-dizon-expects-metro-manila-subway-open-2032/
+- `news:philstar.com/headlines/2024/11/16/2400603/president-marcos-inaugurates-lrt-1-extension-5-new-stations-start-operations` (src/data/news.json)
+  - old: "Five new LRT-1 stations began operations after President Marcos inaugurated Phase 1 of the Cavite extension in Parañaque."
+  - new: "Five new LRT-1 stations were set to start serving the public the day after President Marcos inaugurated Phase 1 of the Cavite extension in Parañaque."
+  - source: "City will start serving the riding public today." https://www.philstar.com/headlines/2024/11/16/2400603/president-marcos-inaugurates-lrt-1-extension-5-new-stations-start-operations
+- `news:philstar.com/business/2024/08/12/2377135/final-leg-lrt-1-extension-stalled-until-2026` (src/data/news.json)
+  - old: "A transport undersecretary said the government had acquired 80 percent of the right of way for the remaining segments, so LRMC may have to wait until 2026 to build them."
+  - new: "A transport undersecretary said the government had acquired 80 percent of the right of way for the remaining segments. He estimated the rest would take until the end of 2025 to acquire, so LRMC may have to wait until 2026 to build them."
+  - source: "However, Regino estimates that it would take the rest of 2024 and the whole of 2025 to acquire the remainder of the properties, leaving 2026 as the earliest time for LRMC to start construction of the railway." https://www.philstar.com/business/2024/08/12/2377135/final-leg-lrt-1-extension-stalled-until-2026
+- `news:bworldonline.com/economy/2024/07/18/609072/nscr-bulacan-station-nearing-completion` (src/data/news.json)
+  - old: "The Transportation department said the NSCR's Balagtas station was nearing completion, the northern leg had reached 60% construction progress as of May and the Malanday depot was 72.10% complete."
+  - new: "The Transportation department said the NSCR's Balagtas station was nearing completion. The Philippine National Railways said the northern leg had reached 60% construction progress as of May. The Malanday depot was 72.10% complete."
+  - source: "Taken as a whole, the northern leg of the NSCR project has made 60% construction progress as of May, the Philippine National Railways said." https://www.bworldonline.com/economy/2024/07/18/609072/nscr-bulacan-station-nearing-completion/
+- `news:philstar.com/headlines/2024/06/05/2360560/mrt-7-partially-operate-12-stations-end-2025-following-delays` (src/data/news.json)
+  - old: "A transport official said 12 MRT-7 stations in Quezon City would open by the end of 2025, with Tala station to follow by the end of 2026 and the San Jose del Monte station by 2027 once alignment issues are settled."
+  - new: "A transport official said MRT-7 would have partial operations of 12 stations by the end of 2025, with Tala station to follow by the end of 2026 and the San Jose del Monte station expected to be completed by 2027 once alignment issues are resolved."
+  - source: "Aquino said that the San Jose del Monte (SJDM) Station in Bulacan is expected to be completed by 2027 once "alignment issues" have been resolved." https://www.philstar.com/headlines/2024/06/05/2360560/mrt-7-partially-operate-12-stations-end-2025-following-delays
+- `news:mb.com.ph/2024/5/24/mrt-7-now-70-complete-dotr-says` (src/data/news.json)
+  - old: "Transport Secretary Jaime Bautista said MRT-7 was 70 percent complete after inspecting the line, and that the Quezon City leg would be running at the end of 2025."
+  - new: "Transport Secretary Jaime Bautista said MRT-7 was 70 percent complete and, during an inspection at the MRT-7 depot, that the Quezon City leg would be running at the end of 2025."
+  - source: "I saw the full speed construction and I'm very happy that they are completing the Quezon City leg of MRT-7 which will be operational at the end of 2025,” said Bautista during an inspection at the MRT-7 depot at Station 6 (Batasan Station)." https://mb.com.ph/2024/5/24/mrt-7-now-70-complete-dotr-says
+- `news:philstar.com/nation/2025/01/08/2412597/government-redesign-lrt-1-cavite-line` (src/data/news.json)
+  - old: "The transport secretary said the Cavite extension must be redesigned because the public works department built a flyover where the railway was supposed to run, so commuters may have to wait longer."
+  - new: "Commuters may have to wait longer for the LRT-1 Cavite extension. The transport secretary said it must be redesigned because the public works department built a flyover where the railway was supposed to run."
+  - source: "Commuters may have to wait longer before they can travel to Cavite faster through the Light Rail Transit Line 1 (LRT-1) as the government needs to redesign the extension" https://www.philstar.com/nation/2025/01/08/2412597/government-redesign-lrt-1-cavite-line
+- `news:jica.go.jp/english/information/press/2023/20240327_10.html` (src/data/news.json)
+  - old: "150,000 million yen for the third tranche of Metro Manila Subway Project Phase 1."
+  - new: "150,000 million yen for the Metro Manila Subway Project (Phase 1) (III)."
+  - source: "(2) Metro Manila Subway Project (Phase 1) (III) (loan amount: 150,000 million yen)" https://www.jica.go.jp/english/information/press/2023/20240327_10.html
+- `news:philstar.com/business/2024/03/14/2340309/dotr-speedy-row-resolution-key-nscr-timetable` (src/data/news.json)
+  - old: "DOTr Undersecretary Jeremy Regino said quickly settling right-of-way issues"
+  - new: "The DOTr said quickly settling right-of-way issues"
+  - source: "are crucial components for the on-time completion of the vital transportation infrastructure, the Department of Transportation (DOTr) said." https://www.philstar.com/business/2024/03/14/2340309/dotr-speedy-row-resolution-key-nscr-timetable
+- `news:topgear.com.ph/news/motoring-news/progress-report-metro-manila-subway-a5100-20230710` (src/data/news.json)
+  - old: "with 190 meters bored so far between Valenzuela and Quirino Highway."
+  - new: "with 190 meters bored so far."
+  - source: "According to the TV5 reporter, daily progress in the tunnel is at three to five meters per day. So far, 190 meters have been bored out." https://www.topgear.com.ph/news/motoring-news/progress-report-metro-manila-subway-a5100-20230710
+- `news:philstar.com/business/2023/06/28/2277002/smc-secures-p100-billion-loan-mrt-7-project` (src/data/news.json)
+  - old: "The company put the project at 61.92 percent complete as of June 14, 2023."
+  - new: "The project was 61.92 percent complete as of June 14, 2023."
+  - source: "will help SMC complete the construction of the MRT-7, which is at 61.92 percent completion as of June 14, 2023." https://www.philstar.com/business/2023/06/28/2277002/smc-secures-p100-billion-loan-mrt-7-project
+- `news:rappler.com/business/philippine-national-railway-suspend-alabang-calamba-trips-july-2-2023` (src/data/news.json)
+  - old: "The PNR said its Alabang to Calamba trips would stop starting July 2"
+  - new: "The PNR's Alabang to Calamba trips would stop starting July 2"
+  - source: "The daily morning and evening trips of the Philippine National Railway (PNR) along the Alabang to Calamba route will be temporarily stopped starting July 2." https://www.rappler.com/business/philippine-national-railway-suspend-alabang-calamba-trips-july-2-2023/
+- `news:gmanetwork.com/news/topstories/metro/875391/dotr-bares-progress-in-construction-of-metro-manila-subway/story` (src/data/news.json)
+  - old: "The DOTr showed the tunnel works for the first time. A 24 Oras report said 200 meters of the southbound tunnel had been built from the Valenzuela depot."
+  - new: "The DOTr showed the subway's construction progress for the first time. A 24 Oras report said 200 meters of the subway's southbound lane had been built from the Valenzuela depot."
+  - source: "According to Joseph Morong's report on "24 Oras," 200 meters of the subway's southbound lane have already been constructed from the Valenzuela depot" https://www.gmanetwork.com/news/topstories/metro/875391/dotr-bares-progress-in-construction-of-metro-manila-subway/story/
+- `news:jica.go.jp/english/news/press/2022/20230210_10e.html` (src/data/news.json)
+  - old: "for the second tranches of the North-South Commuter Railway (Malolos to Tutuban) and its extension project."
+  - new: "for the North-South Commuter Railway Project (Malolos - Tutuban) (II) and the North-South Commuter Railway Extension Project (II)."
+  - source: "(1) North-South Commuter Railway Project (Malolos - Tutuban) (II) (loan amount: 107,017 million yen)" https://www.jica.go.jp/english/news/press/2022/20230210_10e.html
+- `news:bworldonline.com/top-stories/2023/01/25/500680/full-mrt-7-operations-seen-by-2nd-quarter-2025` (src/data/news.json)
+  - old: "planned demonstration run and partial opening"
+  - new: "planned demonstration and partial operability"
+  - source: "THE planned demonstration and partial operability for San Miguel Corp.’s (SMC) Metro Rail Transit Line 7 (MRT-7) will no longer push through, an official from the Department of Transportation (DoTr) said." https://bworldonline.com/top-stories/2023/01/25/500680/full-mrt-7-operations-seen-by-2nd-quarter-2025/
+- `news:bworldonline.com/top-stories/2023/01/24/500415/malolos-clark-rail-project-faces-delay` (src/data/news.json)
+  - old: "would not be finished until 2025, moved from October 2024 to June 2025, because of the delayed turnover of the 36-hectare Clark depot site."
+  - new: "would not be finished until 2025 because of the delayed turnover of the 36-hectare Clark depot site, and was now expected to be completed by June 2025."
+  - source: "The project, which was originally planned for completion by October next year, is now expected to be completed by June 2025, according to the department." https://www.bworldonline.com/top-stories/2023/01/24/500415/malolos-clark-rail-project-faces-delay/
+- `news:gmanetwork.com/news/money/economy/857989/philippines-jica-working-on-next-tranches-of-financing-for-metro-manila-subway-project/story` (src/data/news.json)
+  - old: "said they were working on the next loan tranches"
+  - new: "were working on the next loan tranches"
+  - source: "The Philippine government and the Japan International Cooperation Agency (JICA) are working on the next tranches of financing for the Metro Manila Subway project." https://www.gmanetwork.com/news/money/economy/857989/philippines-jica-working-on-next-tranches-of-financing-for-metro-manila-subway-project/story/
+- `news:philstar.com/business/2023/01/02/2234691/all-contracts-metro-manila-subway-awarded-year-dotr` (src/data/news.json)
+  - old: "all remaining subway contract packages"
+  - new: "all subway contract packages"
+  - source: "Transportation Secretary Jaime Bautista told reporters the government plans to award all of the P488.48 billion CPs for the subway within 2023 to ensure that the project will be finished on time." https://www.philstar.com/business/2023/01/02/2234691/all-contracts-metro-manila-subway-awarded-year-dotr
+- `news:gmanetwork.com/news/topstories/nation/851405/lrt1-cavite-extension-on-track-to-start-operations-in-september-2024/story` (src/data/news.json)
+  - old: "for the five Phase 1 stations"
+  - new: "for five of its stations"
+  - source: "In a statement, the DOTr said construction of the stations of the LRT1 Cavite Extension is ongoing, with the Dr. Santos station at 48.03%, the Ninoy Aquino station at 34.06%, the Redemptorist station at 30.17%, the Asia World station at 37.12%, and the MIA Station at 35.47%." https://www.gmanetwork.com/news/topstories/nation/851405/lrt1-cavite-extension-on-track-to-start-operations-in-september-2024/story/
+- `news:philstar.com/headlines/2022/10/03/2213990/work-begins-crown-jewel-metro-manila-subway-project` (src/data/news.json)
+  - old: "Officials including President Marcos broke ground"
+  - new: "Government officials broke ground"
+  - source: "Government officials broke ground for the two main stations of the planned Metro Manila Subway Project in Pasig City on October 3, 2022." https://www.philstar.com/headlines/2022/10/03/2213990/work-begins-crown-jewel-metro-manila-subway-project
+- `news:gmanetwork.com/news/money/companies/833426/san-miguel-starts-construction-of-mrt7-depot-in-bulacan/story` (src/data/news.json)
+  - old: "It estimated the overall project at over 60% complete."
+  - new: "The overall project was estimated at over 60% complete."
+  - source: "The project is estimated to be ready to support essential operations by the end of 2023, with a completion estimate of over 60%." https://www.gmanetwork.com/news/money/companies/833426/san-miguel-starts-construction-of-mrt7-depot-in-bulacan/story/
+- `news:topgear.com.ph/news/motoring-news/dotr-mrt-7-unveiling-new-trains-a4354-20211216` (src/data/news.json)
+  - old: "San Miguel said it aimed to begin test runs by December 2022."
+  - new: "San Miguel was aiming to begin test runs by December 2022."
+  - source: "SMC has procured 108 train cars or 36 train sets for this project and is eyeing to begin test runs by December 2022." https://www.topgear.com.ph/news/motoring-news/dotr-mrt-7-unveiling-new-trains-a4354-20211216
+- `news:gmanetwork.com/news/money/companies/814656/dotr-says-mrt-7-now-62-complete/story` (src/data/news.json)
+  - old: "over 62% finished, a day before the new train sets were to be unveiled."
+  - new: "over 62% finished, and that the new train sets were to be unveiled on Thursday."
+  - source: "President Rodrigo Duterte and Transportation Secretary Arthur Tugade are set to unveil on Thursday the new MRT-7 train sets that came from South Korea, DOTr noted." https://www.gmanetwork.com/news/money/companies/814656/dotr-says-mrt-7-now-62-complete/story/
+- `news:topgear.com.ph/news/motoring-news/new-mrt-7-train-cars-a962-20211026` (src/data/news.json)
+  - old: "San Miguel said the project was over 56% complete."
+  - new: "The report put the whole project at over 56% complete."
+  - source: "With this update, the entire 22km MRT-7 project is now over 56% complete." https://www.topgear.com.ph/news/motoring-news/new-mrt-7-train-cars-a962-20211026
+- `news:gmanetwork.com/news/money/economy/803788/pnr-malolos-clark-segment-generated-7-000-jobs-dotr/story` (src/data/news.json)
+  - old: "The DOTr said building the Malolos to Clark line had opened thousands of jobs, and gave progress figures for both PNR Clark phases as of July 2021."
+  - new: "The DOTr said building the Malolos to Clark line had opened thousands of jobs. The report put PNR Clark Phase 2 at 32% and Phase 1, Tutuban to Malolos, at 48% as of July 2021."
+  - source: "As of July 2021, PNR Clark Phase 2 recorded an overall progress rate of 32%, while PNR Clark Phase 1 or the Tutuban to Malolos segment is at a 48%." https://www.gmanetwork.com/news/money/economy/803788/pnr-malolos-clark-segment-generated-7-000-jobs-dotr/story/
+- `news:bworldonline.com/corporate/2021/06/25/378112/delivery-of-mrt-7-train-cars-expected-this-year` (src/data/news.json)
+  - old: "\"date\": \"2021-06-25\",\n  \"category\": \"schedule\""
+  - new: "\"date\": \"2021-06-25\",\n  \"category\": \"progress\""
+  - source: "As of April 2021, the MRT-7 project is halfway finished, with a total completion rate of 54.87%" https://www.bworldonline.com/corporate/2021/06/25/378112/delivery-of-mrt-7-train-cars-expected-this-year/
+- `news:bworldonline.com/corporate/2021/06/25/378112/delivery-of-mrt-7-train-cars-expected-this-year` (src/data/news.json)
+  - old: "could start arriving in the Philippines within the year."
+  - new: "could start arriving in the Philippines within the year. Its finance chief put the project at 54.87% complete as of April 2021."
+  - source: "“As of April 2021, the MRT-7 project is halfway finished, with a total completion rate of 54.87%,” Mr. Romulo said." https://www.bworldonline.com/corporate/2021/06/25/378112/delivery-of-mrt-7-train-cars-expected-this-year/
+- `news:philstar.com/headlines/2021/03/09/2082973/pnr-clark-phase-1-2-completion-track-dotr` (src/data/news.json)
+  - old: "The DOTr said it was fast-tracking PNR Clark Phases 1 and 2, reporting 43 percent overall progress for Tutuban to Malolos and 27.79 percent for Malolos to Clark as of end-January."
+  - new: "The DOTr was pushing to fast-track PNR Clark Phases 1 and 2. The report put overall progress at 43 percent for Tutuban to Malolos and 27.79 percent for Malolos to Clark as of end-January."
+  - source: "The Department of Transportation (DOTr) is pushing to fast-track the construction of Philippine National Railways (PNR) Clark Phases 1 and 2" https://www.philstar.com/headlines/2021/03/09/2082973/pnr-clark-phase-1-2-completion-track-dotr
+- `news:rappler.com/business/san-miguel-corporation-sets-mrt7-full-operations-december-2022` (src/data/news.json)
+  - old: "moved full operations to December 2022"
+  - new: "expected full operations in December 2022"
+  - source: "said that the full operations of the Metro Rail Transit Line 7 (MRT7) can be expected in December 2022, as construction is now about 54% completed." https://www.rappler.com/business/san-miguel-corporation-sets-mrt7-full-operations-december-2022/
+- `news:sunstar.com.ph/pampanga/local-news/malolos-clark-railway-project-starts` (src/data/news.json)
+  - old: "Clark and reported the segment's overall progress rate as of January 31, 2021."
+  - new: "Clark. The segment's overall progress rate was 27.79 percent as of January 31, 2021."
+  - source: "The 54-kilometer PNR Clark Phase 2 segment now stands at 27.79 percent overall progress rate, as of January 31, 2021." https://www.sunstar.com.ph/pampanga/local-news/malolos-clark-railway-project-starts
+- `news:bworldonline.com/editors-picks/2020/10/08/321726/pnr-malolos-clark-rail-line-construction-to-start-this-quarter` (src/data/news.json)
+  - old: "within the fourth quarter of 2020"
+  - new: "within the fourth quarter"
+  - source: "THE Transportation department said Thursday that it plans to start construction of the Philippine National Railways (PNR) Clark Phase 2 rail line connecting Malolos to Clark within the fourth quarter" https://www.bworldonline.com/editors-picks/2020/10/08/321726/pnr-malolos-clark-rail-line-construction-to-start-this-quarter/
+- `news:philstar.com/business/2020/10/03/2046748/new-technology-speeds-works-lrt-1-cavite-line` (src/data/news.json)
+  - old: "\"date\": \"2020-10-03\",\n  \"category\": \"schedule\""
+  - new: "\"date\": \"2020-10-03\",\n  \"category\": \"progress\""
+  - source: "The DOTr said the LRT-1 Cavite Extension Project has an overall progress rate of 48.43 percent as of end-August." https://www.philstar.com/business/2020/10/03/2046748/new-technology-speeds-works-lrt-1-cavite-line
+- `news:philstar.com/business/2020/10/03/2046748/new-technology-speeds-works-lrt-1-cavite-line` (src/data/news.json)
+  - old: "using above-ground launchers to install 203 girders."
+  - new: "using above-ground launchers to install 203 girders. It put overall progress at 48.43 percent as of end-August."
+  - source: "The DOTr said the LRT-1 Cavite Extension Project has an overall progress rate of 48.43 percent as of end-August." https://www.philstar.com/business/2020/10/03/2046748/new-technology-speeds-works-lrt-1-cavite-line
+- `news:gmanetwork.com/news/money/companies/776681/mrt-7-more-than-halfway-complete-opening-set-in-december-2022/story` (src/data/news.json)
+  - old: "and set the opening for December 2022."
+  - new: "and the report said the opening was set for December 2022."
+  - source: "San Miguel Corp.'s (SMC) Metro Rail Transit Line 7 (MRT7) is halfway to its completion with its opening set in December 2022." https://www.gmanetwork.com/news/money/companies/776681/mrt-7-more-than-halfway-complete-opening-set-in-december-2022/story/
+- `news:mb.com.ph/2020/09/07/lrt-1-cavite-extension-project-40-complete` (src/data/news.json)
+  - old: "LRMC said it had completed 40% of the work within its scope since civil works began in September 2019."
+  - new: "Since civil works began in September 2019, LRMC has completed 40% of the project aspects within its scope."
+  - source: "Since the start of the civil works in September 2019, LRMC has completed 40% of the project aspects within its scope to date." https://mb.com.ph/2020/09/07/lrt-1-cavite-extension-project-40-complete/
+- `news:rappler.com/philippines/tunnel-boring-machines-metro-manila-subway-arrive-early-2021-dotr` (src/data/news.json)
+  - old: "The DOTr said tunnel boring machines for the subway were expected to arrive by January and February 2021, after showing 6 machines in a virtual tour."
+  - new: "The DOTr said tunnel boring machines for the subway were expected to arrive by January and February 2021. Tugade and JICA unveiled 6 of the machines in a virtual tour."
+  - source: "Tugade, along with the Japan International Cooperation Agency (JICA) and MMSP Japanese partners unveiled in a virtual tour 6 TBMs that would be used for the subway project." https://www.rappler.com/philippines/tunnel-boring-machines-metro-manila-subway-arrive-early-2021-dotr/
+- `news:philstar.com/nation/2020/02/29/1996844/quezon-city-lifts-halt-order-mrt-7-station` (src/data/news.json)
+  - old: "Mayor Joy Belmonte said she lifted the February 18 stop order on the MRT-7 Quezon Memorial Circle station after contractors presented a revised design that keeps the view of the memorial clear."
+  - new: "Mayor Joy Belmonte said she lifted the cease-and-desist order on the MRT-7 station, issued on Feb. 18, after contractors presented a revised design that no longer included a mall at the heritage site. She said the new plan leaves no obstructed view of the pylon."
+  - source: "Mayor Joy Belmonte said she lifted the cease-and-desist order, issued on Feb. 18, after contractors presented a revised design that no longer included a mall at the heritage site." https://www.philstar.com/nation/2020/02/29/1996844/quezon-city-lifts-halt-order-mrt-7-station
+- `news:gmanetwork.com/news/topstories/metro/727774/qc-lifts-cease-and-desist-order-on-mrt-7-above-ground-construction/story` (src/data/news.json)
+  - old: "Quezon City Mayor Joy Belmonte lifted the stop order on the MRT-7 station at the Quezon Memorial Circle after the builders cut the above ground structure from almost 11,000 square meters to 426 square meters."
+  - new: "Quezon City Mayor Joy Belmonte lifted the cease and desist order on MRT-7 above-ground construction at the Quezon Memorial Circle after officials approved a new design from EEI and San Miguel. The above-ground structure was cut from almost 11,000 square meters to 426 square meters."
+  - source: "Belmonte announced the lifting after concerned officials approved the new structure design presented by the EEI and San Miguel Corporations." https://www.gmanetwork.com/news/topstories/metro/727774/qc-lifts-cease-and-desist-order-on-mrt-7-above-ground-construction/story/
+- `news:rappler.com/business/252203-san-miguel-open-to-mrt7-design-revision-quezon-city-stops-construction` (src/data/news.json)
+  - old: "After Quezon City's mayor stopped work on the MRT7 station at the Quezon Memorial Circle, San Miguel president Ramon Ang said the company was willing to change the design and that nothing had been built above ground there yet."
+  - new: "After Quezon City's mayor stopped work on the MRT7 station at the Quezon Memorial Circle, San Miguel president Ramon Ang said the company was open to revising the design and that no major above ground structure had been built there yet."
+  - source: "He also said that most of the railway work at the QMC area is still underground and no major aboveground structure has been built yet." https://www.rappler.com/business/252203-san-miguel-open-to-mrt7-design-revision-quezon-city-stops-construction/
+- `news:bworldonline.com/editors-picks/2020/01/29/275567/3-japan-firms-keen-on-manila-subway-contract` (src/data/news.json)
+  - old: "The DOTr said at least three Japanese firms showed interest in bidding to supply the subway's trains and electrical and mechanical systems."
+  - new: "At least three Japanese firms signaled interest in bidding to supply the subway's train sets and electrical and mechanical systems. The DOTr said Mitsui, Mitsubishi and Sumitomo had bought bidding documents."
+  - source: "Department of Transportation (DoTr) Undersecretary for Railways Timothy John R. Batan said that as of Jan. 21, three Japanese firms, namely: Mitsui & Co. Ltd., Mitsubishi Corp., and Sumitomo Corp., have purchased bidding documents." https://bworldonline.com/editors-picks/2020/01/29/275567/3-japan-firms-keen-on-manila-subway-contract/
+- `news:philstar.com/business/2020/01/17/1985356/mrt-7-construction-halfway-complete` (src/data/news.json)
+  - old: "The transport department said MRT-7 construction was halfway done at 51 percent and on track to start operations the next year."
+  - new: "The transport department said MRT-7 construction was halfway done at 51 percent. The line was on track to start operations the next year."
+  - source: "is on track to start operations next year with the construction going full blast." https://www.philstar.com/business/2020/01/17/1985356/mrt-7-construction-halfway-complete
+- `news:gmanetwork.com/news/news/metro/719844/dotr-begins-clearing-partial-operability-site-for-metro-manila-subway/story` (src/data/news.json)
+  - old: "The DOTr began clearing the site of the subway's first section and depot in Valenzuela, and handed checks to affected landowners."
+  - new: "The DOTr began clearing the site of the subway's partial operability section and depot in Valenzuela, and handed checks to affected landowners."
+  - source: "The Department of Transportation (DOTr) on Saturday began clearing a site for the partial operability section of the Metro Manila Subway, even as officials distributed checks to land-owners affected by the railway project." https://gmanetwork.com/news/news/metro/719844/dotr-begins-clearing-partial-operability-site-for-metro-manila-subway/story
+- `news:lrmc.ph/2019/12/18/lrmc-lauded-by-dotr-for-construction-progress-of-lrt-1-cavite-extension-project` (src/data/news.json)
+  - old: "LRMC said the pre-cast yard and staging area were finished and the first piers and portals were built after civil works started on September 1, 2019."
+  - new: "LRMC said the pre-cast yard and staging area were finished and six piers and five portals were built after civil works started on September 1, 2019."
+  - source: "Six piers and five portals have also been built from the pre-cast yard towards the area of Dr. Santos station." https://lrmc.ph/2019/12/18/lrmc-lauded-by-dotr-for-construction-progress-of-lrt-1-cavite-extension-project/
+- `news:manilastandard.net/business/corporate/312053/smc-wants-to-extend-mrt-line-7-to-bocaue.html` (src/data/news.json)
+  - old: "\"date\": \"2019-12-09\""
+  - new: "\"date\": \"2019-12-08\""
+  - source: "December 8, 2019, 7:20 PM" https://manilastandard.net/business/corporate/312053/smc-wants-to-extend-mrt-line-7-to-bocaue.html
+- `news:bworldonline.com/editors-picks/2019/11/28/266705/mrt-7-clears-key-hurdle` (src/data/news.json)
+  - old: "BusinessWorld reported that MRT-7 cleared a major right of way obstacle when work on its depot began. The problem had forced San Miguel to move the completion date back two years to 2022."
+  - new: "BusinessWorld reported that MRT-7 overcame a major right of way obstacle after two Quezon City courts ordered that the government take possession of its planned depot site. The problem had forced San Miguel to move the completion date back two years to 2022."
+  - source: "two Quezon City courts issued orders for the government to take possession of a site eyed for the project’s planned depot" https://bworldonline.com/editors-picks/2019/11/28/266705/mrt-7-clears-key-hurdle/
+- `news:gmanetwork.com/news/money/companies/716925/mrt7-depot-works-commence-as-qc-court-grants-dotr-smmrt7-writ-of-possession/story` (src/data/news.json)
+  - old: "Work on the MRT7 depot in Quezon City started on November 26, 2019 after a Quezon City court gave the transport department and San Miguel's rail unit possession of the land. The department put the project at 49.15% complete as of October 2019."
+  - new: "Work on the MRT7 depot in Quezon City started on November 26, 2019 after a Quezon City court gave the transport department and its concessionaire, SMC Mass Rail Transit 7, possession of the land. The project was 49.15% complete as of October 2019."
+  - source: "As of October 2019, the MRT-7 project is 49.15% complete." https://www.gmanetwork.com/news/money/companies/716925/mrt7-depot-works-commence-as-qc-court-grants-dotr-smmrt7-writ-of-possession/story/
+- `news:gmanetwork.com/news/money/economy/701315/mrt-7-partial-operations-to-happen-in-2021-not-2020-dotr/story` (src/data/news.json)
+  - old: "The transport department moved the start of MRT-7 partial operations from 2020 to the end of 2021, citing right of way problems."
+  - new: "The transport department moved the start of MRT-7 commercial operations from 2020 to 2021, citing right of way problems, with partial operations to start in the last quarter of 2021."
+  - source: "Commercial operations of the Metro Rail Transit System Line 7 (MRT-7) has been moved to 2021 from 2020, the Department of Transportation said on Wednesday, citing issues in right-of-way acquisitions." https://www.gmanetwork.com/news/money/economy/701315/mrt-7-partial-operations-to-happen-in-2021-not-2020-dotr/story/
+- `news:rappler.com/business/229873-lrt1-cavite-extension-construction-full-steam-ahead-may-2019` (src/data/news.json)
+  - old: "The transport department held a ceremony to mark the start of construction and said the first five stations were expected to open by the fourth quarter of 2021."
+  - new: "A ceremony was held to mark the start of construction. The first five stations were expected to begin operations by the fourth quarter of 2021."
+  - source: "The first 5 stations of the LRT1 Cavite extension are expected to begin operations by the 4th quarter of 2021" https://www.rappler.com/business/229873-lrt1-cavite-extension-construction-full-steam-ahead-may-2019/
+- `news:philstar.com/business/2019/02/15/1893943/ground-broken-pnr-clark-phase-1` (src/data/news.json)
+  - old: "Construction of PNR Clark Phase 1 from Tutuban to Malolos officially began with a groundbreaking led by Transportation Secretary Arthur Tugade, with operations then targeted for 2021."
+  - new: "Construction of PNR Clark Phase 1 officially began with a groundbreaking led by Transportation Secretary Arthur Tugade, with operations then targeted for 2021."
+  - source: "Construction of the Phase 1 of the Philippine National Railways Clark officially began on Friday, with the project seen reducing travel time to and from Manila and Bulacan to only 35 minutes once operational." https://www.philstar.com/business/2019/02/15/1893943/ground-broken-pnr-clark-phase-1
+- `news:philstar.com/business/2019/02/25/1896418/lrt-1-cavite-extension-construction-start-april` (src/data/news.json)
+  - old: "would start in April, moved from the earlier first-quarter target."
+  - new: "would start in April. The start had been moved to the second quarter from the earlier first-quarter target."
+  - source: "despite the start of the construction officially being moved to the second quarter from the previous target of first quarter." https://www.philstar.com/business/2019/02/25/1896418/lrt-1-cavite-extension-construction-start-april
+- `news:philstar.com/business/2018/12/03/1873622/lrt-1-cavite-extension-may-be-delayed-anew` (src/data/news.json)
+  - old: "LRMC's president said the start of Cavite extension construction may be delayed again, citing about P400 million in lost revenue in 2018 from the stalled fare increase."
+  - new: "LRMC's president said the start of Cavite extension construction may be delayed again, possibly to the second quarter of 2019, and that forgone revenue from the stalled fare increase reached P400 million in 2018."
+  - source: "there are chances that it may be moved to the second quarter of next year from the previous target of first quarter." https://www.philstar.com/business/2018/12/03/1873622/lrt-1-cavite-extension-may-be-delayed-anew
+- `news:bworldonline.com/editors-picks/2018/11/09/198223/neda-icc-cabcom-approves-increase-in-north-south-commuter-railway-project-cost` (src/data/news.json)
+  - old: "covering a 147-kilometer elevated line with 36 stations from Clark to Calamba."
+  - new: "covering a 147-kilometer elevated line with 36 stations."
+  - source: "The project entails building a 147-kilometer stretch of an elevated, double-track railway with 36 stations." https://www.bworldonline.com/editors-picks/2018/11/09/198223/neda-icc-cabcom-approves-increase-in-north-south-commuter-railway-project-cost/
+- `news:rappler.com/business/215666-metro-manila-subway-groundbreaking-december-2018` (src/data/news.json)
+  - old: "Transport officials were fast-tracking the choice of a contractor so the subway could break ground in December 2018. Tugade said it could slip to January if equipment delivery was delayed."
+  - new: "Railways Undersecretary Timothy John Batan said contracts for the first three subway stations should be awarded by November. Tugade said groundbreaking was targeted for December but could be pushed to January if equipment delivery was delayed."
+  - source: "Railways Undersecretary Timothy John Batan said on Wednesday, October 31, that the awarding of contracts for the partial operations of the initial 3 subway stations, its depot, and the Philippine Railway Institute should be done by November." https://www.rappler.com/business/215666-metro-manila-subway-groundbreaking-december-2018/
+- `news:bworldonline.com/editors-picks/2018/08/31/184114/lrmc-to-push-through-with-cavite-extension-despite-fare-hike-delay` (src/data/news.json)
+  - old: "and that it had issued the notice to proceed to its contractor."
+  - new: "and that it had issued the notice to proceed to its contractors, Bouygues and Alstom."
+  - source: "We have already issued the Notice to Proceed to the EPC (engineering, procurement and construction) contractors Bouygues and Alstom" https://www.bworldonline.com/editors-picks/2018/08/31/184114/lrmc-to-push-through-with-cavite-extension-despite-fare-hike-delay/
+- `news:gmanetwork.com/news/money/companies/654181/right-of-way-issues-for-phase-1-of-lrt1-cavite-extension-70-80-completed-lrmc/story` (src/data/news.json)
+  - old: "LRMC said right-of-way for the first five stations was around 70 to 80 percent complete and that civil works would start later in 2018."
+  - new: "LRMC said right-of-way for the five phase 1 stations was around 70 to 80 percent complete and that construction of the first phase would start later in 2018."
+  - source: "Construction works for the first phase of the P64-billion Light Rail Transit Line (LRT1) extension to Bacoor, Cavite, will commence later this year as right-of-way issues were substantially addressed, private sector operator Light Rail Manila Corp. (LRMC) said Tuesday." https://www.gmanetwork.com/news/money/companies/654181/right-of-way-issues-for-phase-1-of-lrt1-cavite-extension-70-80-completed-lrmc/story/
+- `news:gmanetwork.com/news/money/companies/654181/right-of-way-issues-for-phase-1-of-lrt1-cavite-extension-70-80-completed-lrmc/story` (src/data/news.json)
+  - old: "\"date\": \"2018-05-22\",\n  \"category\": \"schedule\","
+  - new: "\"date\": \"2018-05-22\",\n  \"category\": \"progress\","
+  - source: "is around "70 to 80 percent completed."" https://www.gmanetwork.com/news/money/companies/654181/right-of-way-issues-for-phase-1-of-lrt1-cavite-extension-70-80-completed-lrmc/story/
+- `news:philstar.com/business/2018/01/06/1774957/dotr-groundbreaks-manila-clark-rail-project` (src/data/news.json)
+  - old: "for the first phase of the Manila to Clark railway after a groundbreaking in Marilao, Bulacan."
+  - new: "for the first phase of the Manila to Clark railway and held a groundbreaking in Marilao, Bulacan."
+  - source: "During the groundbreaking ceremony held yesterday in Marilao, Bulacan for the Advance Contruction Mobilization for Phase 1 of the PNR Clark Railway" https://www.philstar.com/business/2018/01/06/1774957/dotr-groundbreaks-manila-clark-rail-project
+- `news:bworldonline.com/editors-picks/2017/12/02/85725/dotr-signs-contracts-pnr-lrt-1-extension-projects` (src/data/news.json)
+  - old: "The DOTr signed a consulting contract with the NSTRen Consortium led by Oriental Consultants Global for PNR Clark Phase 1 from Tutuban to Malolos, with groundbreaking expected by year-end or January."
+  - new: "The DOTr signed a contract with consultants of the NSTRen Consortium for PNR Clark Phase 1 from Tutuban to Malolos, with groundbreaking expected by year-end or January. It also signed a contract with Mitsubishi Corp. for 120 light rail vehicles to extend LRT-1 to Cavite."
+  - source: "THE Department of Transportation (DOTr) and consultants of the NSTRen Consortium signed on Friday a contract for construction of the Philippine National Railway Clark Phase 1, connecting Tutuban and Malolos." https://bworldonline.com/editors-picks/2017/12/02/85725/dotr-signs-contracts-pnr-lrt-1-extension-projects/
+- `news:rappler.com/business/mrt-lrt-common-station-groundbreaking` (src/data/news.json)
+  - old: "Construction began on the common station in Quezon City that will connect MRT7 with MRT3 and LRT1."
+  - new: "Construction began on the common station that will connect MRT7 with MRT3 and LRT1."
+  - source: "will connect the MRT7, MRT Line 3 (MRT3), and LRT Line 1 (LRT1)" https://www.rappler.com/business/mrt-lrt-common-station-groundbreaking
+- `news:philstar.com/business/2017/09/03/1735474/lrt-1-awaits-notice-secure-new-trains` (src/data/news.json)
+  - old: "by mid-November, after bidders Marubeni-Rotem and Mitsubishi-CAF submitted financial proposals."
+  - new: "by mid-November, and that bidders Marubeni-Rotem and Mitsubishi-CAF had submitted their financial proposals."
+  - source: "the financial proposals from bidders Marubeni-Rotem and Mitsubishi-CAF have been submitted to the Bids and Awards Committee." https://www.philstar.com/business/2017/09/03/1735474/lrt-1-awaits-notice-secure-new-trains
+- `news:manilastandard.net/business/corporate/238838/smc-to-finish-mrt-7-by-2019.html` (src/data/news.json)
+  - old: "\"date\": \"2017-06-09\""
+  - new: "\"date\": \"2017-06-08\""
+  - source: "June 8, 2017, 7:53 PM" https://manilastandard.net/business/corporate/238838/smc-to-finish-mrt-7-by-2019.html
+- `news:philstar.com/business/2017/03/02/1675895/smc-seeks-mrt-7-funding` (src/data/news.json)
+  - old: "with the remaining 30 percent to come from its own money."
+  - new: "with the other 30 percent to come from equity."
+  - source: "received financing proposals from local and foreign banks to raise 70 percent of the project cost. The 30 percent will come from equity." https://www.philstar.com/business/2017/03/02/1675895/smc-seeks-mrt-7-funding
+- `news:philstar.com/business/2017/02/23/1673985/malolos-tutuban-railway-project-start-2019` (src/data/news.json)
+  - old: "with the detailed design to be finished within 2017"
+  - new: "with the detailed engineering design to be completed within the year"
+  - source: "the detailed engineering design for the project would be completed within the year" https://www.philstar.com/business/2017/02/23/1673985/malolos-tutuban-railway-project-start-2019
+- `news:rappler.com/business/industries/147475-lrt-mrt-common-station-sm-north-trinoma-dotr` (src/data/news.json)
+  - old: "The transport department said the common station that MRT7 will share"
+  - new: "The common station that MRT7 will share"
+  - source: "will be  constructed between SM North EDSA and TriNoma malls." https://www.rappler.com/business/industries/147475-lrt-mrt-common-station-sm-north-trinoma-dotr/
+- `news:rappler.com/business/industries/147475-lrt-mrt-common-station-sm-north-trinoma-dotr` (src/data/news.json)
+  - old: "meant to end the long dispute that had held back MRT7"
+  - new: "meant to end the impasse that had hampered the construction of MRT7"
+  - source: "This is to end the impasse over the 2009 train station project, which hampered  the construction of some badly-needed mass transit infrastructure projects, like the MRT Line 7 (MRT7)." https://www.rappler.com/business/industries/147475-lrt-mrt-common-station-sm-north-trinoma-dotr/
+- `news:rappler.com/business/industries/119178-lrt1-cavite-extension-compensation-ayala` (src/data/news.json)
+  - old: "The PPP Center said the amount was not yet final."
+  - new: "The PPP Center said both parties had not come up with any figure yet."
+  - source: "Both parties have not come up with any figure at this point." https://www.rappler.com/business/industries/119178-lrt1-cavite-extension-compensation-ayala/
+- `news:rappler.com/business/industries/112246-poe-mrt7-lrt-mrt-common-station-status` (src/data/news.json)
+  - old: "and the common station dispute that was delaying it."
+  - new: "and why construction of the common station had not yet started."
+  - source: "Poe asked transportation officials at the hearing why the construction of the MRT3 and LRT1 common station has not yet started." https://www.rappler.com/business/industries/112246-poe-mrt7-lrt-mrt-common-station-status/
+- `news:manilatimes.net/2014/08/24/business/dof-signs-performance-undertaking-mrt-7/121310` (src/data/news.json)
+  - old: "the government guarantee the project needed before its builder could arrange financing"
+  - new: "a guaranty issued by the government, and that the next step was to commence financial close"
+  - source: "A performance undertaking is a guaranty issued by the government" https://www.manilatimes.net/2014/08/24/business/dof-signs-performance-undertaking-mrt-7/121310/
+- `news:rappler.com/business/160610-lrt1-cavite-extension-lrmc-february` (src/data/news.json)
+  - old: "instead of waiting for a full notice to proceed"
+  - new: "instead of waiting for a notice to proceed"
+  - source: "need notice to proceed, I just need permit to enter" https://www.rappler.com/business/160610-lrt1-cavite-extension-lrmc-february/
+- `news:philstar.com/business/2016/12/17/1654081/govt-complete-northrail-project-within-dutertes-term` (src/data/news.json)
+  - old: "the old Northrail project"
+  - new: "the NorthRail project"
+  - source: "The government is determined to complete the NorthRail project within the term of President Duterte amid an ongoing arbitration case involving the 85-kilometer railroad that would connect Manila and Clark." https://www.philstar.com/business/2016/12/17/1654081/govt-complete-northrail-project-within-dutertes-term
+- `news:rappler.com/business/industries/123287-mrt7-right-of-way-san-miguel` (src/data/news.json)
+  - old: "handed over any of the right of way San Miguel's group needed to start building MRT7"
+  - new: "handed over any right of way for MRT7 to San Miguel's concessionaire"
+  - source: "as the government has not yet delivered any right of way (ROW) to concessionaire San Miguel Corporation-backed Universal LRT Corporation BVI Limited (ULC)" https://www.rappler.com/business/industries/123287-mrt7-right-of-way-san-miguel/
+- `news:rappler.com/business/industries/122572-mrt7-groundbreaking-san-miguel-ulc` (src/data/news.json)
+  - old: "Universal LRT Corp. said it had reached financial closure for MRT7 after more than seven years of delay, and planned to start building in February"
+  - new: "Universal LRT Corp. had reached financial closure for MRT7 after more than seven years of delay, and was ready to start building in February"
+  - source: "With the submission of the documents, San Miguel’s ULC has achieved financial closure under the terms of the MRT7’s concession agreement." https://www.rappler.com/business/industries/122572-mrt7-groundbreaking-san-miguel-ulc/
+- `news:philstar.com/business/2015/11/20/1524085/connecting-tutuban-and-malolos-japan-lends-2-b-railway-project` (src/data/news.json)
+  - old: "which the Department of Foreign Affairs called Japan's largest for a single project in the country"
+  - new: "which the Department of Foreign Affairs called the largest ever for a single project in the country"
+  - source: "represents the largest ever for a single project in the country, the Department of Foreign Affairs (DFA) said." https://www.philstar.com/business/2015/11/20/1524085/connecting-tutuban-and-malolos-japan-lends-2-b-railway-project
+- `news:gmanetwork.com/news/money/companies/543698/mrt-7-construction-remains-uncertain-dotc/story` (src/data/news.json)
+  - old: "financing questions on the builder's side"
+  - new: "financial questions on the concessionaire's side"
+  - source: "Transportation and Communications Secretary Joseph Emilio Abaya said that issues surrounding the construction of a common station for the country's mass railways as well as the financial questions on the side of the concessionaire have been the reason for the delay." https://www.gmanetwork.com/news/money/companies/543698/mrt-7-construction-remains-uncertain-dotc/story/
+- `news:rappler.com/business/industries/94267-san-miguel-lrt-mrt-common-station` (src/data/news.json)
+  - old: "It said the row was holding up the financing for its MRT7 project."
+  - new: "It said the row was affecting the financial closure for its MRT7 project."
+  - source: "The dispute between SM and DOTC is affecting the financial closure for the MRT7 project, according to San Miguel Holdings Corp. (SMHC) Chief Financial Officer Raoul Eduardo Romulo." https://www.rappler.com/business/industries/94267-san-miguel-lrt-mrt-common-station/
+- `news:manilatimes.net/2014/10/02/business/lrmc-signs-32-yr-pact-govt-run-lrt-1-cavite-extension/131308` (src/data/news.json)
+  - old: "for the P65-billion LRT-1 Cavite extension and the operation of the line"
+  - new: "for the operation and maintenance of the P65-billion LRT-1 Cavite extension"
+  - source: "signed a 32-year concession agreement for the operation and maintenance of the P65 billion LRT-1 Cavite Extension Project with the Department of Transportation and Communications (DOTC) and the Light Rail Transit Authority (LRTA)." https://www.manilatimes.net/2014/10/02/business/lrmc-signs-32-yr-pact-govt-run-lrt-1-cavite-extension/131308
+- `photo:mrt7-north-avenue/mrt7/north-avenue.jpg` (src/data/photos.json)
+  - old: "The Common Station at North Avenue, seen from the street"
+  - new: "The North Avenue Common Station under construction"
+  - source: "Categories : North Avenue Common station construction" https://commons.wikimedia.org/wiki/File:Unified_Grand_Central_Station,_Q.C.,_Aug_2026.jpg
+- `photo:mrt7-qmc/mrt7/qmc.jpg` (src/data/photos.json)
+  - old: "The station building under construction, behind site fencing"
+  - new: "The station building under construction"
+  - source: "Category : Quezon Memorial Circle station construction" https://commons.wikimedia.org/wiki/File:MRT_Line_7_Quezon_Memorial_Circle_station_on_April_30,_2026.jpg
+- `photo:mrt7-tandang-sora/mrt7/tandang-sora.jpg` (src/data/photos.json)
+  - old: "The station and its footbridge under construction"
+  - new: "The station under construction"
+  - source: "Picture of the under-construction Tandang Sora station of MRT Line 7." https://commons.wikimedia.org/wiki/File:MRT_Line_7_Tandang_Sora_station_construction_-_May_9,_2026.jpg
+- `photo:mrt7-don-antonio/mrt7/don-antonio.jpg` (src/data/photos.json)
+  - old: "The station with a train on the viaduct"
+  - new: "The station under construction, with a Class 000 Hyundai Rotem in view"
+  - source: "A Class 000 Hyundai Rotem can be seen." https://commons.wikimedia.org/wiki/File:Don_Antonio_station_construction_30Nov2025_14.jpg
+- `photo:mrt7-batasan/mrt7/batasan.jpg` (src/data/photos.json)
+  - old: "The station and viaduct over Commonwealth Avenue"
+  - new: "The elevated station under construction along Commonwealth Avenue"
+  - source: "Elevated (70%) along Commonwealth Avenue in Batasan Hills, Quezon City, Philippines" https://commons.wikimedia.org/wiki/File:S06_Batasan_station_under-construction_May_1,_2026_Sandiganbayan_COA_side_02.jpg
+- `photo:mrt7-dona-carmen/mrt7/dona-carmen.jpg` (src/data/photos.json)
+  - old: "The station building beside the viaduct"
+  - new: "The elevated station under construction"
+  - source: "Fairview, Novaliches, Quezon City under-construction (70%) elevated" https://commons.wikimedia.org/wiki/File:S08_MRT-7_Do%C3%B1a_Carmen_under-construction_May_1,_2026_05.jpg
+- `photo:mrt7-regalado/mrt7/regalado.jpg` (src/data/photos.json)
+  - old: "The station and viaduct seen from the street"
+  - new: "The station under construction, seen from the northbound side of Commonwealth Avenue"
+  - source: "Taken on northbound side of Commonwealth Avenue" https://commons.wikimedia.org/wiki/File:Regalado_Avenue_station_30Nov2025_01.jpg
+- `photo:mrt7-mindanao-avenue/mrt7/mindanao-avenue.jpg` (src/data/photos.json)
+  - old: "The station under construction, with work on the building beside it"
+  - new: "The station under construction"
+  - source: "Picture of the under-construction Mindanao Avenue station of MRT Line 7." https://commons.wikimedia.org/wiki/File:MRT_Line_7_Mindanao_Avenue_station_construction_01_-_May_2,_2026.jpg
+- `photo:mrt7-sacred-heart/mrt7/sacred-heart.jpg` (src/data/photos.json)
+  - old: "Steel frame of the station going up beside the viaduct"
+  - new: "The elevated station under construction on Quirino Highway"
+  - source: "Quirino Highway under-construction (30%) elevated" https://commons.wikimedia.org/wiki/File:Sacred_Heart_station_under-construction_May_1,_2026_02.jpg
+- `photo:mrt7-tala/mrt7/tala.jpg` (src/data/photos.json)
+  - old: "Viaduct columns at the station site. No station building is visible yet"
+  - new: "The elevated station under construction"
+  - source: "Tala station under-construction (10%) elevated in Tala, Caloocan" https://commons.wikimedia.org/wiki/File:S11_Tala_station_under-construction_May_1,_2026_03.jpg
+- `photo:nscr-clark/nscr/clark.jpg` (src/data/photos.json)
+  - old: "Station construction seen from the road"
+  - new: "Station construction, with the SM City Clark skyline in the background"
+  - source: "NSCR Clark phase 2 the backround is SM City clark skyline." https://commons.wikimedia.org/wiki/File:NSCR_Clark_2_near_sm.jpg
+- `photo:nscr-san-fernando/nscr/san-fernando.jpg` (src/data/photos.json)
+  - old: "Early works at the San Fernando station site"
+  - new: "Construction at the San Fernando station site"
+  - source: "Construction of San Fernando railway station (Pampanga)" https://commons.wikimedia.org/wiki/File:Construction_of_San_Fernando_station_Pampanga_03.jpg
+- `photo:nscr-apalit/nscr/apalit.jpg` (src/data/photos.json)
+  - old: "The station under construction, with its roof frame up"
+  - new: "The station and viaducts under construction"
+  - source: "viaduct and station framework under construction Contract Package N-01" https://commons.wikimedia.org/wiki/File:Apalit_station_%26_viaducts_June_20_2026_Sampaga_San_Vicente_construction_01.jpg
+- `photo:nscr-guiguinto/nscr/guiguinto.jpg` (src/data/photos.json)
+  - old: "The station and viaduct under construction"
+  - new: "The station under construction"
+  - source: "Category : Construction of Guiguinto station" https://commons.wikimedia.org/wiki/File:Guiguinto_station_May_31_2026_construction_Barangay_Tabang_01.jpg
+- `photo:nscr-balagtas/nscr/balagtas.jpg` (src/data/photos.json)
+  - old: "The viaduct, with the station roof behind it"
+  - new: "The station exterior along Balagtas-Pandi Road, under construction"
+  - source: "left exterior (along Balagtas-Pandi Road" https://commons.wikimedia.org/wiki/File:Balagtas_station_May_31_2026_construction_02.jpg
+- `photo:nscr-bocaue/nscr/bocaue.jpg` (src/data/photos.json)
+  - old: "The viaduct, with the station under scaffolding on the right"
+  - new: "Completed viaducts in the Bocaue section along Fortunato Halili Avenue"
+  - source: "Completed innovative fabricated viaducts (installed in Bocaue section" https://commons.wikimedia.org/wiki/File:Newly_Completed_Bocaue_railway_fabricated_viaducts_July_30_2026_Barangay_Tur%C3%B4_2nd_Fortunato_Halili_Avenue_01.jpg
+- `photo:nscr-marilao/nscr/marilao.jpg` (src/data/photos.json)
+  - old: "Station construction along the highway"
+  - new: "Construction of the station"
+  - source: "English Construction of Marilao station" https://commons.wikimedia.org/wiki/File:Construction_of_Marilao_station_654.jpg
+- `photo:nscr-meycauayan/nscr/meycauayan.jpg` (src/data/photos.json)
+  - old: "Viaduct construction beside the old station building"
+  - new: "A launching gantry used in building the station"
+  - source: "Launching gantry used in Construction of Meycauayan station (Malhacan and Pandayan) - December 2021" https://commons.wikimedia.org/wiki/File:Construction_of_Meycauayan_station_gantry_cranes_15.jpg
+- `photo:nscr-valenzuela/nscr/valenzuela.jpg` (src/data/photos.json)
+  - old: "The old station building wrapped for protection during construction"
+  - new: "Construction at the site of the old Polo station"
+  - source: "Construction of Valenzuela railway station (Dalandanan section) in Dalandanan, Valenzuela (site of the Old Polo Train Station or Valenzuela station" https://commons.wikimedia.org/wiki/File:Construction_of_Valenzuela_railway_station_Dalandanan_02.jpg
+- `photo:nscr-caloocan/nscr/caloocan.jpg` (src/data/photos.json)
+  - old: "Platform of the old PNR Caloocan station"
+  - new: "Caloocan station"
+  - source: "Caloocan station Sangandaan station." https://commons.wikimedia.org/wiki/File:Caloocan_station_07.jpg
+- `photo:nscr-tutuban/nscr/tutuban.jpg` (src/data/photos.json)
+  - old: "A PNR train at the old Tutuban station"
+  - new: "A PNR train at PNR Tutuban station"
+  - source: "PNR Tutuban station in December 2019, with a 8000 class DMU built by PT INKA parked in a platform" https://commons.wikimedia.org/wiki/File:Tutuban_PNR_station_2019-12-21.jpg
+- `photo:nscr-blumentritt/nscr/blumentritt.jpg` (src/data/photos.json)
+  - old: "A PNR train at the old Blumentritt station"
+  - new: "PNR Blumentritt Station"
+  - source: "PNR Blumentritt Station, Rizal Avenue, Santa Cruz, Manila" https://commons.wikimedia.org/wiki/File:PNR_Blumentritt_Station_(Rizal_Avenue,_Santa_Cruz,_Manila;_03-27-2024).jpg
+- `photo:nscr-espana/nscr/espana.jpg` (src/data/photos.json)
+  - old: "The old PNR España station"
+  - new: "PNR España Station"
+  - source: "PNR España Station, Sampaloc, Manila" https://commons.wikimedia.org/wiki/File:PNR_Espa%C3%B1a_Station_(Sampaloc,_Manila;_03-23-2024).jpg
+- `photo:nscr-santa-mesa/nscr/santa-mesa.jpg` (src/data/photos.json)
+  - old: "A PNR train at the old Santa Mesa station"
+  - new: "An INKA 8104 train at the PNR Santa Mesa Station platform"
+  - source: "PNR Santa Mesa Station platform with INKA 8104 train, Anonas Street, Santa Mesa, Manila" https://commons.wikimedia.org/wiki/File:PNR_Santa_Mesa_Station_platform,_INKA_8104_train_(Anonas_Street,_Santa_Mesa,_Manila;_03-27-2024).jpg
+- `photo:nscr-paco/nscr/paco.jpg` (src/data/photos.json)
+  - old: "A PNR train at the old Paco station"
+  - new: "Paco station"
+  - source: "My own work with my own camera used in this photo - Paco station" https://commons.wikimedia.org/wiki/File:Ermita_Paco_Manila_41.jpg
+- `photo:nscr-buendia/nscr/buendia.jpg` (src/data/photos.json)
+  - old: "The old PNR Buendia station after it closed"
+  - new: "The defunct Buendia PNR station"
+  - source: "The defunct Buendia PNR station in Manila, Mar 2024" https://commons.wikimedia.org/wiki/File:202403_The_defunct_Buendia_PNR_station,_Manila_02.jpg
+- `photo:nscr-edsa/nscr/edsa.jpg` (src/data/photos.json)
+  - old: "Passengers at the old PNR EDSA station"
+  - new: "Platform of PNR EDSA Magallanes Station"
+  - source: "PNR EDSA Magallanes Station NB platform unloading" https://commons.wikimedia.org/wiki/File:PNR_EDSA_Magallanes_Station_NB_platform_unloading_(Makati;_03-25-2024).jpg
+- `photo:nscr-fti/nscr/fti.jpg` (src/data/photos.json)
+  - old: "Platform of the old PNR FTI station"
+  - new: "Platform of PNR FTI station"
+  - source: "PNR FTI station, taken in June 12, 2019" https://commons.wikimedia.org/wiki/File:PNRFTIstationplatform.jpg
+- `photo:nscr-bicutan/nscr/bicutan.jpg` (src/data/photos.json)
+  - old: "A PNR train at the old Bicutan station"
+  - new: "An EMU 04 train at PNR Bicutan Station"
+  - source: "PNR Bicutan Station with EMU 04 train, General Santos Avenue, Taguig City" https://commons.wikimedia.org/wiki/File:PNR_Bicutan_Station,_EMU_04_train_(General_Santos_Avenue,_Taguig;_03-25-2024).jpg
+- `photo:nscr-sucat/nscr/sucat.jpg` (src/data/photos.json)
+  - old: "The old PNR Sucat station"
+  - new: "Sucat railway station"
+  - source: "Sucat railway station in or from and to Dr. A. Santos Avenue" https://commons.wikimedia.org/wiki/File:6340Sucat_railway_station_05.jpg
+- `photo:nscr-alabang/nscr/alabang.jpg` (src/data/photos.json)
+  - old: "A PNR train at the old Alabang station"
+  - new: "PNR Alabang Station"
+  - source: "PNR Alabang Station, T. Molina, Muntinlupa City" https://commons.wikimedia.org/wiki/File:PNR_Alabang_Station_(T._Molina,_Muntinlupa;_06-28-2023).jpg
+- `photo:nscr-muntinlupa/nscr/muntinlupa.jpg` (src/data/photos.json)
+  - old: "The old PNR Muntinlupa station"
+  - new: "PNR Muntinlupa Station"
+  - source: "PNR Muntinlupa Station, Rizal Street, Muntinlupa City" https://commons.wikimedia.org/wiki/File:PNR_Muntinlupa_Station_(Rizal_Street,_Muntinlupa;_06-28-2023).jpg
+- `photo:nscr-san-pedro/nscr/san-pedro.jpg` (src/data/photos.json)
+  - old: "The old PNR San Pedro station"
+  - new: "PNR San Pedro Laguna Station"
+  - source: "PNR San Pedro Laguna Station, G. Garcia, San Pedro City, Laguna" https://commons.wikimedia.org/wiki/File:PNR_San_Pedro_Laguna_Station_(G._Garcia,_San_Pedro,_Laguna;_06-28-2023).jpg
+- `photo:nscr-pacita/nscr/pacita.jpg` (src/data/photos.json)
+  - old: "Platform of the old PNR Pacita Main Gate station"
+  - new: "Platform of the old Pacita Main Gate station"
+  - source: "Old and dilapidated Pacita Main Gate station" https://commons.wikimedia.org/wiki/File:Photo_of_PMG_on_its_platform,_facing_south.jpg
+- `photo:nscr-binan/nscr/binan.jpg` (src/data/photos.json)
+  - old: "Platform of the old PNR Biñan station"
+  - new: "Platform of PNR Biñan Station"
+  - source: "PNR Biñan Station platform (Gen. Malvar, Biñan, Laguna; 06-28-2023)" https://commons.wikimedia.org/wiki/File:PNR_Bi%C3%B1an_Station_platform_(Gen._Malvar,_Bi%C3%B1an,_Laguna;_06-28-2023).jpg
+- `photo:nscr-santa-rosa/nscr/santa-rosa.jpg` (src/data/photos.json)
+  - old: "Platform of the old PNR Santa Rosa station"
+  - new: "Platform of PNR Santa Rosa Station"
+  - source: "PNR Santa Rosa Station platform (Rizal Boulevard, Santa Rosa, Laguna; 06-28-2023)" https://commons.wikimedia.org/wiki/File:PNR_Santa_Rosa_Station_platform_(Rizal_Boulevard,_Santa_Rosa,_Laguna;_06-28-2023).jpg
+- `photo:nscr-calamba/nscr/calamba.jpg` (src/data/photos.json)
+  - old: "The old PNR Calamba station"
+  - new: "PNR Calamba Station"
+  - source: "PNR Calamba Station, JP Rizal, Calamba City, Laguna" https://commons.wikimedia.org/wiki/File:PNR_Calamba_Station_(JP_Rizal,_Calamba,_Laguna;_06-28-2023).jpg
+- `photo:lrt1-redemptorist/lrt1/redemptorist.jpg` (src/data/photos.json)
+  - old: "Platform level of the station"
+  - new: "The station with people waiting for a train"
+  - source: "The station with people waiting for a train." https://commons.wikimedia.org/wiki/File:LRT_Redemptorist-Aseana_station.jpg
+- `photo:lrt1-mia-road/lrt1/mia-road.jpg` (src/data/photos.json)
+  - old: "A train at the platform"
+  - new: "The southbound platform"
+  - source: "A photograph of the southbound platform of MIA Road station of the LRT Line 1 in Manila, Philippines." https://commons.wikimedia.org/wiki/File:MIAPlatform-A.jpg
+- `photo:lrt1-pitx/lrt1/pitx.jpg` (src/data/photos.json)
+  - old: "The platforms seen from above"
+  - new: "The station platform"
+  - source: "LRT-1 PITX Station Platform, Sep 2026 (1)" https://commons.wikimedia.org/wiki/File:LRT-1_PITX_Station_Platform,_Sep_2026_(1).jpg
+- `photo:lrt1-zapote/lrt1/zapote.jpg` (src/data/photos.json)
+  - old: "The satellite depot site at Zapote, where the station is planned"
+  - new: "The LRT-1 satellite depot in Zapote, built as part of the Cavite Extension"
+  - source: "Satellite Depot of LRT-1 in Zapote, built as part of the Cavite Extension." https://commons.wikimedia.org/wiki/File:LRT-1_Zapote_Satellite_Depot_2024-07-07.jpg
+- `photo:nscr-calumpit/nscr/calumpit.jpg` (src/data/photos.json)
+  - old: "Calumpit station under construction"
+  - new: "North-South Commuter Railway double track under construction at Iba O'Este, Calumpit"
+  - source: "North-South Commuter Railway Extension Project NSCR-EX CP-N-01 standard-gauge double track at Iba O'Este, Calumpit, Bulacan" https://commons.wikimedia.org/wiki/File:Calumpit_railway_station_June_18_2026_construction_08.jpg
+- `photo:nscr-angeles/nscr/angeles.jpg` (src/data/photos.json)
+  - old: "The Angeles station site early in construction"
+  - new: "Construction of Angeles station"
+  - source: "English Construction of Angeles station" https://commons.wikimedia.org/wiki/File:Construction_of_Angeles_station_04.jpg
+- `ref:mmsp-3` (src/data/mmsp.js)
+  - old: "completion targeted Q3 2031"
+  - new: "subway completion targeted Q3 2031"
+  - source: "The Metro Manila subway system, designed to operate 30 eight-car train sets at speeds of up to 80 kilometers per hour, is scheduled for completion in the third quarter of 2031." https://www.philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station
+- `ref:nscr-9` (src/data/nscr.js)
+  - old: "13 sets in first order"
+  - new: "13 eight-car trainsets overall"
+  - source: "Overall, 13 trainsets, each composed of eight cars, are being manufactured and supplied by the Japan Transport Engineering Company (J-TREC)-Sumitomo Joint Venture." https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_NSCR_ThirdTrainsetTurnover.html
+- `ref:nscr-14` (src/data/nscr.js)
+  - old: "October 2028 partial opening"
+  - new: "partial opening targeted October 2028"
+  - source: "Partial operation in Valenzuela and Malolos through CRK is targeted in October 2028" https://www.manilatimes.net/2026/05/27/regions/adb-eyes-north-south-rail-as-ph-banner-project/2351759
+- `ref:nscr-17` (src/data/nscr.js)
+  - old: "cleared as of Dec 2025 (EDSA"
+  - new: "cleared (EDSA"
+  - source: "Only four of the 19 planned station sites have been cleared so far — EDSA, Cabuyao, Sta. Rosa in Laguna and the Banlic depot." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- `ref:mmsp-1` (src/data/mmsp.js)
+  - old: "Valenzuela to Quirino Highway and North Avenue to Tandang Sora tunnels complete; demo run by 2028"
+  - new: "Valenzuela to Quirino Avenue and North Avenue to Tandang Sora tunnels complete; demo run targeted by 2028"
+  - source: "the tunnel excavation for both northbound and southbound tracks between Valenzuela and Quirino Avenue has been completed" https://www.manilatimes.net/2026/07/27/news/national/metro-subway-demo-run-set-for-2028-dotr/2391680
+- `ref:mmsp-10` (src/data/mmsp.js)
+  - old: "Demo run targeted Q1 2028, East Valenzuela to Quirino Highway"
+  - new: "Demo run targeted Q1 2028, East Valenzuela to Quirino Avenue"
+  - source: "the demo run will cover the subway's initial segment in northern Metro Manila from East Valenzuela to Quirino Avenue" https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/
+- `ref:mrt7-8` (src/data/mrt7.js)
+  - old: "Tala and San Jose del Monte delayed to 2028 by right-of-way issues"
+  - new: "Tala and San Jose completion targeted by 2028 due to right-of-way issues"
+  - source: "is ongoing, with completion targeted by 2028 due to right-of-way issues still being resolved." https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr
+- `ref:lrt1-4` (src/data/lrt1.js)
+  - old: "LRTA commits to finish the whole extension before 2028"
+  - new: "LRTA committed to finish the whole extension before the Marcos administration ends its term in 2028"
+  - source: "The LRTA had committed that the entire stretch of the LRT-1 Cavite Extension project would be finished before the Marcos administration ends its term in 2028." https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/
+- `line:lrt1-cavite` (src/data/lrt1.js)
+  - old: "11.7 km from Baclaran to Niog, Bacoor. The first five stations opened on Nov 16, 2024. Work on the rest has not started."
+  - new: "11.7 km from Parañaque to Bacoor, Cavite. Package 1 began operation on Nov 16, 2024, and five Phase 1 stations are in commercial operation. The other three stations have yet to be built."
+  - source: "intends to add 11.7 kilometers (km) and eight new stations from Parañaque to Bacoor, Cavite." https://mb.com.ph/2026/09/03/cavite-leg-of-lrt-1-extension-to-break-ground-before-years-end-lopez-assures-solons
+- `line:lrt1-cavite` (src/data/lrt1.js)
+  - old: "Phase 2 at 0% with no construction contractor appointed."
+  - new: "Phase 2 at 0%, with the concessionaire (LRMC) still to acquire a construction contractor for Packages 2 and 3."
+  - source: "Delay in the construction works for Packages 2 & 3 The Concessionaire (LRMC) to acquire Engineering, Procurement, Construction Contractor (EPCC)" https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf
+- `line:lrt1-cavite` (src/data/lrt1.js)
+  - old: "Dates for the full extension differ: before the Marcos administration\\'s term ends in 2028 (LRTA commitment) or 2031 (other listings)."
+  - new: "The LRTA report gives a project timeline of 4th quarter 2017 to 4th quarter 2027; the LRTA has also committed to finish the whole extension before the Marcos administration\\'s term ends in 2028."
+  - source: "Project Timeline: 4th Quarter 2017 to 4th Quarter 2027" https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf
+- `line:lrt1-cavite/targetPartial` (src/data/lrt1.js)
+  - old: "Opened Nov 16, 2024 (5 stations)"
+  - new: "Package 1 opened Nov 16, 2024"
+  - source: "Package 1 Operation: November 16, 2024" https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf
+- `line:lrt1-cavite/station/lrt1-redemptorist/components/civil` (src/data/lrt1.js)
+  - old: "note: 'The LRTA reported Phase 1 100% complete and in service'"
+  - new: "note: 'The LRTA reported Phase 1 100% complete'"
+  - source: "Cavite Extension - Phase 1 100.00%" https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf
+- `line:nscr` (src/data/nscr.js)
+  - old: "Dates for Valenzuela to Malolos differ between sources: operations from December 2027 (Palace), completion in the first quarter of 2028 and operations by March or April 2028 (DOTr officials in later reports)."
+  - new: "Valenzuela to Malolos dates: first partial operation in December 2027 (Palace, reported Sep 17, 2026), completion in the first quarter of 2028 (DOTr, reported Nov 16, 2026), and a target to begin operations by March or April 2028 (Daily Tribune, Dec 7, 2026)."
+  - source: "is targeted to begin operations by March or April 2028" https://tribune.net.ph/2026/12/07/seven-bulacan-rail-stations-target-2028-operations
+- `line:mmsp` (src/data/mmsp.js)
+  - old: "Completion is also reported as scheduled for July to September 2031."
+  - new: "Completion is also reported as scheduled for the third quarter of 2031."
+  - source: "is scheduled for completion in the third quarter of 2031." https://www.philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station
+- `line:mmsp/segment/mmsp-cp101` (src/data/mmsp.js)
+  - old: "name: 'East Valenzuela to North Avenue', note: 'Package CP101, with the Valenzuela depot'"
+  - new: "name: 'Valenzuela to North Avenue', note: 'Package CP101, with the Ugong depot'"
+  - source: "The contract covers the 30.7-hectare Ugong depot as well as the MMSP Valenzuela, Quirino Highway, Tandang Sora, and North Avenue stations." https://www.bworldonline.com/top-stories/2026/03/26/738855/jica-backed-rail-projects-on-track-with-targets-despite-rising-costs/
+- `line:nscr/rollingStock`: "First order; a 4th has arrived in the country. 51 commuter sets planned." became "A 4th has arrived in the country." (51 is only in a blocked BusinessMirror page; "first order" is in no source.)
+- Philstar link in `src/data/mmsp.js` moved to its www address; three news links moved to Progress got their required quote.

@@ -1,7 +1,7 @@
 // LRT-1 Cavite Extension data fragment. Researched 2026-12-15.
 const A = 'lrt1-p1', B = 'lrt1-p2', C = 'lrt1-p3';
 const LRTA = ['lrt1-1'];
-const done = { status: 'Completed', note: 'The LRTA reported Phase 1 100% complete and in service', sourceIds: LRTA };
+const done = { status: 'Completed', note: 'The LRTA reported Phase 1 100% complete', sourceIds: LRTA };
 const p1 = { value: 100, basis: 'phase', asOf: '2026-08-31', sourceIds: LRTA };
 const p2 = { value: 0, basis: 'phase', asOf: '2026-08-31', sourceIds: LRTA };
 
@@ -20,7 +20,7 @@ module.exports = {
   refs: {
     'lrt1-1': { claim: 'LRT-1 Cavite Extension overall 74.74%; Phase 1 100%; Phase 2 0.00%; rolling stock 100%; depot 100%; right-of-way 96.68%; no contractor yet for Packages 2 and 3', source: 'LRTA: Status Report of Key Projects as of Aug 31, 2026', date: '2026-08-31', type: 'Official report', url: 'https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf' },
     'lrt1-2': { claim: 'Land donation agreement signed for the Las Piñas station site', source: 'LRTA', date: '2026-09-14', type: 'Official report', url: 'https://www.lrta.gov.ph/lrta-villar-group-sign-moa-for-right-of-way-donation-for-lrt-1-las-pinas-station/' },
-    'lrt1-4': { claim: 'LRTA commits to finish the whole extension before 2028; five Phase 1 stations operating; Las Piñas, Zapote and Niog pending', source: 'GMA News', date: '2026-09-10', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/' },
+    'lrt1-4': { claim: 'LRTA committed to finish the whole extension before the Marcos administration ends its term in 2028; five Phase 1 stations operating; Las Piñas, Zapote and Niog pending', source: 'GMA News', date: '2026-09-10', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/' },
     'lrt1-7': { claim: 'DOTr to Congress: Phase 2 construction to start before the end of 2026', source: 'Manila Bulletin', date: '2026-09-03', type: 'News article', url: 'https://mb.com.ph/2026/09/03/cavite-leg-of-lrt-1-extension-to-break-ground-before-years-end-lopez-assures-solons' },
     'lrt1-8': { claim: 'Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%', source: 'The Manila Times via Newswav', date: '2026-02-26', type: 'News article', url: 'https://newswav.com/article/lrt-line-1-cavite-extension-right-of-way-almost-complete-A2602_rvWszr' },
     'lrt1-w5': { claim: 'Extension station order; Talaba station announced Jun 16, 2025; contractors; 2031 listed for Phases 2 and 3', source: 'Wikipedia: LRT Line 1 (Metro Manila)', date: '2026-12-12', type: 'Reference', url: 'https://en.wikipedia.org/wiki/LRT_Line_1_(Metro_Manila)' },
@@ -31,14 +31,14 @@ module.exports = {
   line: {
     id: 'lrt1-cavite', name: 'LRT-1 Cavite Extension', shortName: 'LRT-1 Cavite',
     status: 'Partially operational',
-    summary: '11.7 km from Baclaran to Niog, Bacoor. The first five stations opened on Nov 16, 2024. Work on the rest has not started.',
-    note: 'As of Aug 31, 2026 the Light Rail Transit Authority (LRTA) reported Phase 2 at 0% with no construction contractor appointed. The tracker found no report that construction has started. Dates for the full extension differ: before 2028 (LRTA commitment) or 2031 (other listings).',
+    summary: '11.7 km from Parañaque to Bacoor, Cavite. Package 1 began operation on Nov 16, 2024, and five Phase 1 stations are in commercial operation. The other three stations have yet to be built.',
+    note: 'As of Aug 31, 2026 the Light Rail Transit Authority (LRTA) reported Phase 2 at 0%, with the concessionaire (LRMC) still to acquire a construction contractor for Packages 2 and 3. The LRTA report gives a project timeline of 4th quarter 2017 to 4th quarter 2027; the LRTA has also committed to finish the whole extension before the Marcos administration\'s term ends in 2028.',
     completion: { value: 74.74, asOf: '2026-08-31', sourceIds: LRTA },
-    targetPartial: { text: 'Opened Nov 16, 2024 (5 stations)', sourceIds: ['lrt1-1', 'lrt1-4'] },
-    targetFull: { text: '2028 to 2031 (sources differ)', sourceIds: ['lrt1-4', 'lrt1-w5'] },
+    targetPartial: { text: 'Package 1 opened Nov 16, 2024', sourceIds: ['lrt1-1', 'lrt1-4'] },
+    targetFull: { text: 'LRTA project timeline ends Oct to Dec 2027; LRTA committed to finish before the Marcos term ends in 2028', sourceIds: ['lrt1-1', 'lrt1-4'] },
     rollingStock: { status: 'Delivered', detail: '30 four-car trainsets (120 cars); the LRTA reported rolling stock at 100%', sourceIds: LRTA },
     segments: [
-      { id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational',
+      { id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational', sourceIds: ['lrt1-4'],
         completion: p1, targetLabel: 'Opened', targetOpening: { text: 'Nov 16, 2024', sourceIds: ['lrt1-1', 'lrt1-4'] } },
       { id: B, name: 'Phase 2: Las Piñas and Zapote', note: 'No contractor appointed. Right-of-way under 70% (Feb 2026)', status: 'Pre-construction',
         completion: p2, targetOpening: { text: null, sourceIds: [] } },

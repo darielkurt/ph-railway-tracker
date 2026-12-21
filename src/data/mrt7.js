@@ -3,7 +3,7 @@ const W = ['mrt7-w1', 'mrt7-w4'];
 const A = 'mrt7-first12', B = 'mrt7-last2';
 // The only figure that covers stations is one the DOTr chief gave for the first 12 as a group.
 const grp = { value: 87, approx: true, basis: 'group', asOf: '2026-05-31', asOfBasis: 'reported', sourceIds: ['mrt7-5'],
-  note: 'The DOTr chief gave about 87% for the first 12 stations together. No source gives a figure for this station alone.' };
+  note: 'The DOTr chief gave about 87% for the first 12 stations together.' };
 
 function st(id, name, city, segmentId, structure, interchanges, lat, lng, extra) {
   return Object.assign({
@@ -17,7 +17,7 @@ module.exports = {
     'mrt7-1': { claim: 'MRT-7 86.5% complete as of March 2026; 12 stations in Q2 2027; last two by 2028', source: 'Gulf News', date: '2026-08-04', type: 'News article', url: 'https://gulfnews.com/business/energy/manila-mrt-7-nears-finish-line-as-government-approves-changes-35-minute-commute-in-sight-instead-of-3-hrs-1.500630676' },
     'mrt7-5': { claim: 'About 87% for the first 12 stations and around 95% for seven of them, counting from Tandang Sora (DOTr chief); all 14 stations kept; Tala and San Jose del Monte in 2028', source: 'Daily Tribune', date: '2026-05-31', type: 'News article', url: 'https://tribune.net.ph/2026/05/31/dotr-debunks-sjdm-station-removal-from-mrt-7-says-full-route-to-be-finished-in-2028' },
     'mrt7-6': { claim: 'DOTr commits to 12 stations operating by Q2 2027; Tala and San Jose del Monte in 2028', source: 'GMA News', date: '2026-09-03', type: 'News article', url: 'https://www.gmanetwork.com/news/topstories/metro/1000982/dotr-commits-to-have-12-mrt-7-stations-operational-by-q2-2027/story/' },
-    'mrt7-8': { claim: '12 of 14 stations by Q2 2027; Tala and San Jose del Monte delayed to 2028 by right-of-way issues', source: 'DZRH', date: '2026-07-23', type: 'News article', url: 'https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr' },
+    'mrt7-8': { claim: '12 of 14 stations by Q2 2027; Tala and San Jose completion targeted by 2028 due to right-of-way issues', source: 'DZRH', date: '2026-07-23', type: 'News article', url: 'https://www.dzrh.com.ph/post/12-mrt-7-stations-set-to-open-by-q2-in-2027-dotr' },
     'mrt7-12': { claim: 'Train test run on Commonwealth Avenue on Apr 27, 2026', source: 'Daily Tribune', date: '2026-04-28', type: 'News article', url: 'https://tribune.net.ph/amp/story/2026/04/28/mrt7-train-2' },
     'mrt7-13': { claim: 'Fleet of 36 trainsets (108 cars); 22 km; 14 stations', source: 'SMC Infrastructure', date: '', type: 'Official report', url: 'https://smcinfrastructure.com.ph/our-businesses/railways/mass-rail-transit-7-mrt7' },
     'mrt7-14': { claim: 'DOTr: MRT-7 is 89% complete', source: 'BusinessWorld', date: '2026-07-28', type: 'News article', url: 'https://bworldonline.com/economy/2026/07/28/766521/nscr-mrt-7-on-track-to-start-some-operations-by-2027-dotr/' },
@@ -35,16 +35,16 @@ module.exports = {
     id: 'mrt7', name: 'MRT Line 7', shortName: 'MRT-7',
     status: 'Under construction',
     summary: '22 km from North Avenue, Quezon City to San Jose del Monte, Bulacan. 14 stations. Not yet operating.',
-    note: 'Sources differ on the whole line. The Department of Transportation (DOTr) said 89% in July 2026, and San Miguel said 84.42% on its August 2026 earnings call. No public source gives a figure for any single station. The first 12 stations show the one group figure that exists, about 87% (DOTr chief, May 2026). He also said seven of them, counting from Tandang Sora, were around 95%, but did not name them, so the tracker assigns that figure to no station.',
-    completion: { range: [84.42, 89], asOf: '2026-08-17', asOfBasis: 'reported', sourceIds: ['mrt7-14', 'mrt7-15'], note: 'DOTr: 89% (Jul 28, 2026). San Miguel: 84.42% (Aug 17, 2026). Gulf News gave 86.5% as of March 2026.' },
+    note: 'The Department of Transportation (DOTr) said the line was 89% complete in July 2026. In a radio interview reported on May 31, 2026, the DOTr chief said the first 12 stations were around 87% overall, and that seven of them, from Tandang Sora onward, were around 95%.',
+    completion: { value: 89, asOf: '2026-07-28', asOfBasis: 'reported', sourceIds: ['mrt7-14'], note: 'DOTr: 89% (Jul 28, 2026).' },
     targetPartial: { text: 'Apr to Jun 2027, North Avenue to Sacred Heart (12 stations)', sourceIds: ['mrt7-6', 'mrt7-8'] },
     targetFull: { text: '2028', sourceIds: ['mrt7-6', 'mrt7-8', 'mrt7-5'] },
     rollingStock: { status: '35 of 36 trainsets delivered', detail: 'As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. The Philippine Star reported rolling stock progress at 89.91% in March 2026.', sourceIds: ['mrt7-w1', 'mrt7-13', 'mrt7-12', 'mrt7-21'] },
     segments: [
-      { id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction',
+      { id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction', sourceIds: ['mrt7-5'],
         completion: { value: 87, approx: true, asOf: '2026-05-31', asOfBasis: 'reported', sourceIds: ['mrt7-5'] },
         targetOpening: { text: 'Apr to Jun 2027', sourceIds: ['mrt7-6', 'mrt7-8'] } },
-      { id: B, name: 'Tala to San Jose del Monte', note: '2 stations. Delayed by right-of-way issues', status: 'Under construction',
+      { id: B, name: 'Tala to San Jose del Monte', note: '2 stations. Delayed by right-of-way issues', status: 'Under construction', sourceIds: ['mrt7-8'],
         completion: { value: null, sourceIds: [] },
         targetOpening: { text: '2028', sourceIds: ['mrt7-8', 'mrt7-6'] } },
     ],
@@ -62,7 +62,7 @@ module.exports = {
       st('quirino', 'Quirino', 'Quezon City', A, 'Elevated', [], 14.73546, 121.06692, { completion: grp }),
       st('sacred-heart', 'Sacred Heart', 'Caloocan', A, 'Elevated', [], 14.75388889, 121.08502778, { completion: grp, note: 'Temporary end of the line until Tala and San Jose del Monte open. Still under construction on Jul 28, 2026.', sourceIds: W.concat(['mrt7-19']) }),
       st('tala', 'Tala', 'Caloocan', B, 'Elevated', ['Tala bus terminal'], null, null, { note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
-      st('sjdm', 'San Jose del Monte', 'San Jose del Monte, Bulacan', B, 'Elevated', [], null, null, { status: 'Under preparation', note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
+      st('sjdm', 'San Jose del Monte', 'San Jose del Monte, Bulacan', B, 'Elevated', [], null, null, { status: 'Under construction', note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
     ],
   },
 };

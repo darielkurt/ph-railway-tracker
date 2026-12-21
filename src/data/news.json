@@ -8,7 +8,7 @@
    "nscr",
    "mmsp"
   ],
-  "summary": "The 2027 budget approved by the bicameral committee gives P123.84 billion to the NSCR and P67.44 billion to the Metro Manila Subway Phase 1 as government counterpart funding, the Senate President said.",
+  "summary": "The Senate President said the Senate secured full funding for both projects in the 2027 budget approved by the bicameral committee. The Metro Manila Subway Phase 1 received P67.44 billion and the NSCR P123.84 billion as the national government's counterpart funding.",
   "source": "The Manila Times",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -22,7 +22,7 @@
    "nscr",
    "mmsp"
   ],
-  "summary": "The Senate President said the bicameral committee kept full funding for both projects in the 2027 budget: P123.84 billion for the NSCR and P67.44 billion for the subway.",
+  "summary": "The Senate President said the Senate secured full funding for both projects during the bicameral talks on the 2027 budget: P123.84 billion for the NSCR and P67.44 billion for the subway.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -89,7 +89,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr named nine local and foreign companies interested in NSCR Package CP06 in Manila and Caloocan. The prime contractor must be Japanese under JICA rules, and bids open on Feb. 24, 2027.",
+  "summary": "The DOTr named nine local and foreign companies interested in NSCR Package CP06 in Manila and Caloocan. The prime contractor should be Japanese under JICA rules, and bids open on Feb. 24, 2027.",
   "source": "Manila Standard",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -332,7 +332,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "At the groundbreaking of the NAIA Terminal 3 station, the President said the subway had reached nearly 60 percent overall progress and all station-area right-of-way for contract package 109 was secured.",
+  "summary": "At the groundbreaking of the NAIA Terminal 3 station, the President said the subway had reached nearly 60 percent overall progress and 100 percent of the station-area right-of-way had already been secured.",
   "quote": "The President also noted that the whole Metro Manila Subway project has achieved nearly 60 percent overall progress, with construction activities underway across much of its alignment.",
   "source": "Presidential Communications Office",
   "added": "2026-12-20",
@@ -414,7 +414,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The LRTA said pre-construction work for Phase 2 moved forward in July after the Las Piñas station location was settled and financial aid was paid to informal settlers.",
+  "summary": "Pre-construction work on the LRT-1's Las Piñas line moved forward in July after the station location was settled and financial aid was paid to informal settlers.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -440,7 +440,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The acting transport secretary said construction of the extension to Cavite is expected to begin early next year after the Villar family agreed to the terms for donating land.",
+  "summary": "Construction of the extension to Cavite is expected to begin early next year. The acting transport secretary said the Villar family agreed to the department's terms for donating land.",
   "source": "Manila Bulletin",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -620,7 +620,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "The Economy and Development Council, chaired by President Marcos, approved changes to how the MRT-7 project is carried out, to deal with construction problems and help get the line finished.",
+  "summary": "The Economy and Development Council, chaired by President Marcos, approved changes to how the MRT-7 project is carried out, to address implementation challenges and help complete the line.",
   "source": "Manila Bulletin",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -685,7 +685,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The LRTA said right-of-way acquisition was complete for the third section to Bacoor but less than 70 percent done for the second, and construction may resume next year if plans hold.",
+  "summary": "The LRTA said right-of-way acquisition was complete for the third section to Bacoor but less than 70 percent done for the second. If things go as planned, the LRT-1's private operator may be able to resume construction of the extension next year.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -711,7 +711,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC's president said LRT-1 was carrying 440,000 passengers a day after gaining riders from the 2024 southern extension, and expected to return to its pre-pandemic level of 450,000 this year.",
+  "summary": "LRMC's president said LRT-1 was close to returning to its pre-pandemic level of 450,000 passengers a day and was projected to close 2026 at that level. It was carrying 440,000 a day after gaining riders from its 2024 southern extension.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -868,7 +868,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC's president said Phases 2 and 3 could be delayed because the company is waiting for the government to pay claims and adjust the concession agreement.",
+  "summary": "LRMC said construction of Phases 2 and 3 could be delayed. Its president said the company is waiting for the government to pay claims and adjust the concession agreement before that construction can proceed.",
   "source": "Manila Standard",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -881,7 +881,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Chavit Singson and his family turned over part of their Metrowalk property in Pasig to the DOTr for the subway. The DOTr said it had acquired 82% of the right-of-way.",
+  "summary": "Chavit Singson and his family turned over part of their Metrowalk property to the DOTr for the subway. The DOTr said it had acquired 82% of the right-of-way.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -921,7 +921,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr ordered faster construction of housing for families displaced by the NSCR, and Manila Bulletin reported the railway's construction progress as of July.",
+  "summary": "Acting Transportation Secretary Giovanni Lopez ordered faster construction of housing for families displaced by the NSCR. Construction of the 147-kilometer railway had reached 32.4 percent as of July.",
   "quote": "As of July, the construction progress of the 147-kilometer railway linking Clark to Calamba has reached 32.4 percent.",
   "source": "Manila Bulletin",
   "added": "2026-12-20",
@@ -936,7 +936,7 @@
    "mmsp",
    "nscr"
   ],
-  "summary": "A minority lawmaker said funding cuts would delay the subway by four years, from 2028 to 2032. Acting Secretary Lopez said the project is targeted for completion by 2032.",
+  "summary": "The Daily Tribune reported that, due to a lack of funding, completion of the subway would be delayed four years, from 2028 to 2032, and the NSCR from 2029 to 2034. A minority lawmaker said budgets for big-ticket projects were slashed to make room for lawmakers' insertions. Acting Secretary Lopez said the subway is targeted for completion by 2032.",
   "source": "Daily Tribune",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1095,7 +1095,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "The DOTr said it was pushing for partial operations by 2028 but the target was uncertain. The whole line is targeted for 2032.",
+  "summary": "The DOTr was working to start partial operations of the subway by 2028, though the target remained uncertain. Dizon said the whole line is targeted for completion in 2032.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1108,7 +1108,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Dizon said the whole subway will not be operating within President Marcos' term and targeted 2032, but the DOTr committed to finish at least three stations by 2028.",
+  "summary": "Dizon said the whole subway line is targeted to operate in 2032. The Daily Tribune said the full line will not be operational within President Marcos' term, but the DOTr has committed to complete at least three stations by 2028.",
   "source": "Daily Tribune",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1135,7 +1135,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Transport Secretary Vince Dizon said he told MRT-7 contractors to clear whatever was blocking the drains along Commonwealth Avenue, after the line's construction was blamed for flooding there.",
+  "summary": "Transport Secretary Vince Dizon said he told MRT-7 contractors to clear whatever was blocking the drains along Commonwealth Avenue. The MMDA had said construction of the line's Batasan Station could have worsened flooding there.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1173,7 +1173,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Dizon said three of the five major right-of-way problems delaying the subway had been addressed since he took over the DOTr in February.",
+  "summary": "Dizon said three of the five major right-of-way issues hounding the subway had been addressed.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1200,7 +1200,7 @@
    "nscr",
    "mmsp"
   ],
-  "summary": "The DOTr asked the Department of Justice to review a legal opinion that could block right-of-way payments for the NSCR and the subway, and reported NSCR progress of 29.23 percent as of May.",
+  "summary": "The DOTr asked the Department of Justice to reassess a legal opinion that could obstruct right-of-way acquisition for the country's biggest rail projects, including the NSCR and the subway. The NSCR had a progress rate of 29.23 percent as of May.",
   "quote": "By segment, the project has hit 51.25-percent completion in the Tutuban-Malolos section; 39.86 percent in the Malolos-Clark line; and 12.66 percent in the Solis-Calamba stretch.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -1240,7 +1240,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Transport Secretary Vince Dizon told a Senate hearing the department hoped to finish the common station by 2027. He said the station matters because MRT7 will end there.",
+  "summary": "The DOTr hopes to finish the common station by 2027. At a Senate hearing, Transport Secretary Vince Dizon said finishing it matters because MRT7 goes through the common station.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1347,7 +1347,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Transportation Secretary Vince Dizon said partial operations of the subway might come by 2032 because of right-of-way problems. The first three stations were originally due in 2022.",
+  "summary": "Transportation Secretary Vince Dizon said partial operations of the subway might come by 2032, as the department is still acquiring right of way for the stations and faces project delays with its partners. The first three stations were originally due in 2022.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1401,7 +1401,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The transport secretary said the Cavite extension must be redesigned because the public works department built a flyover where the railway was supposed to run, so commuters may have to wait longer.",
+  "summary": "Commuters may have to wait longer for the LRT-1 Cavite extension. The transport secretary said it must be redesigned because the public works department built a flyover where the railway was supposed to run.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1453,7 +1453,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "Five new LRT-1 stations began operations after President Marcos inaugurated Phase 1 of the Cavite extension in Parañaque.",
+  "summary": "Five new LRT-1 stations were set to start serving the public the day after President Marcos inaugurated Phase 1 of the Cavite extension in Parañaque.",
   "quote": "Five new stations of the Light Rail Transit Line 1 (LRT 1) from Baclaran to Sucat in Parañaque City will start serving the riding public today.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -1576,7 +1576,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "A transport undersecretary said the government had acquired 80 percent of the right of way for the remaining segments, so LRMC may have to wait until 2026 to build them.",
+  "summary": "A transport undersecretary said the government had acquired 80 percent of the right of way for the remaining segments. He estimated the rest would take until the end of 2025 to acquire, so LRMC may have to wait until 2026 to build them.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1616,7 +1616,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The Transportation department said the NSCR's Balagtas station was nearing completion, the northern leg had reached 60% construction progress as of May and the Malanday depot was 72.10% complete.",
+  "summary": "The Transportation department said the NSCR's Balagtas station was nearing completion. The Philippine National Railways said the northern leg had reached 60% construction progress as of May. The Malanday depot was 72.10% complete.",
   "quote": "Taken as a whole, the northern leg of the NSCR project has made 60% construction progress as of May, the Philippine National Railways said.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
@@ -1684,7 +1684,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "A transport official said 12 MRT-7 stations in Quezon City would open by the end of 2025, with Tala station to follow by the end of 2026 and the San Jose del Monte station by 2027 once alignment issues are settled.",
+  "summary": "A transport official said MRT-7 would have partial operations of 12 stations by the end of 2025, with Tala station to follow by the end of 2026 and the San Jose del Monte station expected to be completed by 2027 once alignment issues are resolved.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1711,7 +1711,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Transport Secretary Jaime Bautista said MRT-7 was 70 percent complete after inspecting the line, and that the Quezon City leg would be running at the end of 2025.",
+  "summary": "Transport Secretary Jaime Bautista said MRT-7 was 70 percent complete and, during an inspection at the MRT-7 depot, that the Quezon City leg would be running at the end of 2025.",
   "quote": "The construction of the Metro Rail Transit Line 7 (MRT-7) is now 70 percent complete and is on the right track of being fully operational by the end of 2025, Department of Transportation (DOTr) Secretary Jaime J. Bautista said.",
   "source": "Manila Bulletin",
   "added": "2026-12-20",
@@ -1834,7 +1834,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "JICA signed two loan agreements with the Philippines on March 26, including 150,000 million yen for the third tranche of Metro Manila Subway Project Phase 1.",
+  "summary": "JICA signed two loan agreements with the Philippines on March 26, including 150,000 million yen for the Metro Manila Subway Project (Phase 1) (III).",
   "source": "JICA",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -1860,7 +1860,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "DOTr Undersecretary Jeremy Regino said quickly settling right-of-way issues and relocating informal settlers along the route were key to finishing the 147-kilometer NSCR on time.",
+  "summary": "The DOTr said quickly settling right-of-way issues and relocating informal settlers along the route were key to finishing the 147-kilometer NSCR on time.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -2195,7 +2195,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "The DOTr showed the tunnel works for the first time. A 24 Oras report said 200 meters of the southbound tunnel had been built from the Valenzuela depot.",
+  "summary": "The DOTr showed the subway's construction progress for the first time. A 24 Oras report said 200 meters of the subway's southbound lane had been built from the Valenzuela depot.",
   "quote": "According to Joseph Morong's report on \"24 Oras,\" 200 meters of the subway's southbound lane have already been constructed from the Valenzuela depot since the tunnel boring machine started digging in January.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -2209,7 +2209,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Citing a TV5 report, the article says the tunnel was advancing three to five meters per day, with 190 meters bored so far between Valenzuela and Quirino Highway.",
+  "summary": "Citing a TV5 report, the article says the tunnel was advancing three to five meters per day, with 190 meters bored so far.",
   "quote": "So far, 190 meters have been bored out.",
   "source": "Top Gear Philippines",
   "added": "2026-12-20",
@@ -2237,7 +2237,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel's infrastructure unit secured a P100 billion loan from a group of Philippine banks to finish MRT-7. The company put the project at 61.92 percent complete as of June 14, 2023.",
+  "summary": "San Miguel's infrastructure unit secured a P100 billion loan from a group of Philippine banks to finish MRT-7. The project was 61.92 percent complete as of June 14, 2023.",
   "quote": "The fund, which reached financial close last June 1, will help SMC complete the construction of the MRT-7, which is at 61.92 percent completion as of June 14, 2023.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -2251,7 +2251,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The PNR said its Alabang to Calamba trips would stop starting July 2 to make way for NSCR construction, a closure the DOTr said would speed up the work by eight months and save up to P15 billion.",
+  "summary": "The PNR's Alabang to Calamba trips would stop starting July 2 to make way for NSCR construction, a closure the DOTr said would speed up the work by eight months and save up to P15 billion.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -2373,7 +2373,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "JICA announced it signed loan agreements with the Philippines for up to a total of 377,017 million yen for the second tranches of the North-South Commuter Railway (Malolos to Tutuban) and its extension project.",
+  "summary": "JICA announced it signed loan agreements with the Philippines for up to a total of 377,017 million yen for the North-South Commuter Railway Project (Malolos - Tutuban) (II) and the North-South Commuter Railway Extension Project (II).",
   "source": "JICA",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -2412,7 +2412,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "A transport official said the planned demonstration run and partial opening of MRT-7 would no longer happen, and full operations were now targeted for the second quarter of 2025. He put the project at 60.35% complete.",
+  "summary": "A transport official said the planned demonstration and partial operability of MRT-7 would no longer happen, and full operations were now targeted for the second quarter of 2025. He put the project at 60.35% complete.",
   "quote": "The DoTr official said the MRT-7 project is now 60.35% complete and that the stations in Tandang Sora, Don Antonio, Batasan, and Manggahan in Quezon City will be finished by June this year.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
@@ -2426,7 +2426,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr said the Malolos-Clark segment would not be finished until 2025, moved from October 2024 to June 2025, because of the delayed turnover of the 36-hectare Clark depot site.",
+  "summary": "The DOTr said the Malolos-Clark segment would not be finished until 2025 because of the delayed turnover of the 36-hectare Clark depot site, and was now expected to be completed by June 2025.",
   "quote": "More than 33% of the planned construction has been completed as of Dec. 31, 2022, the DoTr said.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
@@ -2440,7 +2440,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "The government and JICA said they were working on the next loan tranches for the subway, after two tranches signed so far.",
+  "summary": "The government and JICA were working on the next loan tranches for the subway, after two tranches signed so far.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -2481,7 +2481,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Transportation Secretary Jaime Bautista said the government plans to award all remaining subway contract packages within 2023, keeping its target of finishing the railway by 2028.",
+  "summary": "Transportation Secretary Jaime Bautista said the government plans to award all subway contract packages within 2023, keeping its target of finishing the railway by 2028.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -2580,7 +2580,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The transport department said the extension was set to open in September 2024 and gave completion figures for the five Phase 1 stations.",
+  "summary": "The transport department said the extension was set to open in September 2024 and gave completion figures for five of its stations.",
   "quote": "In a statement, the DOTr said construction of the stations of the LRT1 Cavite Extension is ongoing, with the Dr. Santos station at 48.03%, the Ninoy Aquino station at 34.06%, the Redemptorist station at 30.17%, the Asia World station at 37.12%, and the MIA Station at 35.47%.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -2661,7 +2661,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Officials including President Marcos broke ground for the Ortigas and Shaw Boulevard stations in Pasig City.",
+  "summary": "Government officials broke ground for the Ortigas and Shaw Boulevard stations in Pasig City.",
   "quote": "Government officials broke ground for the two main stations of the planned Metro Manila Subway Project in Pasig City on October 3, 2022.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -2743,7 +2743,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel started building the MRT7 train depot on a 20-hectare property in San Jose del Monte, Bulacan. It estimated the overall project at over 60% complete.",
+  "summary": "San Miguel started building the MRT7 train depot on a 20-hectare property in San Jose del Monte, Bulacan. The overall project was estimated at over 60% complete.",
   "quote": "San Miguel Corp. (SMC) has officially started the construction of the train depot for the upcoming Metro Rail Transit Line 7 (MRT7) in Bulacan, the diversified conglomerate announced Tuesday.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -3100,7 +3100,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "The transport department and San Miguel unveiled six new MRT-7 train sets, or 18 cars. San Miguel said it aimed to begin test runs by December 2022.",
+  "summary": "The transport department and San Miguel unveiled six new MRT-7 train sets, or 18 cars. San Miguel was aiming to begin test runs by December 2022.",
   "quote": "Now, the Department of Transportation (DOTr) and San Miguel Corporation (SMC) have officially unveiled the new train cars that will operate along the new rail line.",
   "source": "Top Gear Philippines",
   "added": "2026-12-20",
@@ -3114,7 +3114,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "The transport department said MRT-7 was over 62% finished, a day before the new train sets were to be unveiled.",
+  "summary": "The transport department said MRT-7 was over 62% finished, and that the new train sets were to be unveiled on Thursday.",
   "quote": "The Metro Rail Transit Line 7 (MRT-7) that would link North Avenue in Quezon City to San Jose del Monte, Bulacan is now over 62% finished, the Department of Transportation (DOTr) said on Wednesday.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -3184,7 +3184,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Top Gear reported that the latest batch of Hyundai Rotem train cars for MRT-7 arrived from South Korea and were mounted on the tracks. San Miguel said the project was over 56% complete.",
+  "summary": "Top Gear reported that the latest batch of Hyundai Rotem train cars for MRT-7 arrived from South Korea and were mounted on the tracks. The report put the whole project at over 56% complete.",
   "quote": "With this update, the entire 22km MRT-7 project is now over 56% complete.",
   "source": "Top Gear Philippines",
   "added": "2026-12-20",
@@ -3210,7 +3210,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr said building the Malolos to Clark line had opened thousands of jobs, and gave progress figures for both PNR Clark phases as of July 2021.",
+  "summary": "The DOTr said building the Malolos to Clark line had opened thousands of jobs. The report put PNR Clark Phase 2 at 32% and Phase 1, Tutuban to Malolos, at 48% as of July 2021.",
   "quote": "As of July 2021, PNR Clark Phase 2 recorded an overall progress rate of 32%, while PNR Clark Phase 1 or the Tutuban to Malolos segment is at a 48%.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -3303,11 +3303,12 @@
   "url": "https://www.bworldonline.com/corporate/2021/06/25/378112/delivery-of-mrt-7-train-cars-expected-this-year/",
   "title": "Delivery of MRT-7 train cars expected this year",
   "date": "2021-06-25",
-  "category": "schedule",
+  "category": "progress",
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel Holdings said the MRT-7 train cars had been built and could start arriving in the Philippines within the year.",
+  "summary": "San Miguel Holdings said the MRT-7 train cars had been built and could start arriving in the Philippines within the year. Its finance chief put the project at 54.87% complete as of April 2021.",
+  "quote": "“As of April 2021, the MRT-7 project is halfway finished, with a total completion rate of 54.87%,” Mr. Romulo said.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3348,7 +3349,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr said it was fast-tracking PNR Clark Phases 1 and 2, reporting 43 percent overall progress for Tutuban to Malolos and 27.79 percent for Malolos to Clark as of end-January.",
+  "summary": "The DOTr was pushing to fast-track PNR Clark Phases 1 and 2. The report put overall progress at 43 percent for Tutuban to Malolos and 27.79 percent for Malolos to Clark as of end-January.",
   "quote": "Overall progress rate is at 43 percent, with construction phase rate of 11.78 percent as of end-January.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -3362,7 +3363,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel said MRT7 civil works were 51.73% complete and electrical and mechanical works 55.31%, and set the opening for December 2022.",
+  "summary": "San Miguel said MRT7 civil works were 51.73% complete and electrical and mechanical works 55.31%, and the report said the opening was set for December 2022.",
   "quote": "In a statement on Friday, SMC said the civil works now of the project is now 51.73% complete, while the electrical and mechanical (E&M) works are at 55.31% completion rate.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -3376,7 +3377,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel said MRT7 construction was about 54% done and moved full operations to December 2022, with a first test run planned for June 2022. Partial operations had earlier been eyed for the end of 2021.",
+  "summary": "San Miguel said MRT7 construction was about 54% done and expected full operations in December 2022, with a first test run planned for June 2022. Partial operations had earlier been eyed for the end of 2021.",
   "quote": "San Miguel Corporation on Friday, February 19, said that the full operations of the Metro Rail Transit Line 7 (MRT7) can be expected in December 2022, as construction is now about 54% completed.",
   "source": "Rappler",
   "added": "2026-12-20",
@@ -3390,7 +3391,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr announced the start of the PNR Clark Phase 2 project from Malolos to Clark and reported the segment's overall progress rate as of January 31, 2021.",
+  "summary": "The DOTr announced the start of the PNR Clark Phase 2 project from Malolos to Clark. The segment's overall progress rate was 27.79 percent as of January 31, 2021.",
   "quote": "The 54-kilometer PNR Clark Phase 2 segment now stands at 27.79 percent overall progress rate, as of January 31, 2021.",
   "source": "SunStar",
   "added": "2026-12-20",
@@ -3562,7 +3563,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr said construction of the Malolos to Clark line would start within the fourth quarter of 2020, and gave completion figures of 40.48% for the Tutuban to Malolos phase, 27.07% for Malolos to Clark and an estimated 20.42% for the Calamba segment.",
+  "summary": "The DOTr said construction of the Malolos to Clark line would start within the fourth quarter, and gave completion figures of 40.48% for the Tutuban to Malolos phase, 27.07% for Malolos to Clark and an estimated 20.42% for the Calamba segment.",
   "quote": "The project is now 40.48% complete.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
@@ -3572,11 +3573,12 @@
   "url": "https://www.philstar.com/business/2020/10/03/2046748/new-technology-speeds-works-lrt-1-cavite-line",
   "title": "New technology speeds up works in LRT-1 Cavite line",
   "date": "2020-10-03",
-  "category": "schedule",
+  "category": "progress",
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The transport department said work was being sped up for partial operation the following year, using above-ground launchers to install 203 girders.",
+  "summary": "The transport department said work was being sped up for partial operation the following year, using above-ground launchers to install 203 girders. It put overall progress at 48.43 percent as of end-August.",
+  "quote": "The DOTr said the LRT-1 Cavite Extension Project has an overall progress rate of 48.43 percent as of end-August.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3602,7 +3604,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC said it had completed 40% of the work within its scope since civil works began in September 2019.",
+  "summary": "Since civil works began in September 2019, LRMC has completed 40% of the project aspects within its scope.",
   "quote": "Since the start of the civil works in September 2019, LRMC has completed 40% of the project aspects within its scope to date.",
   "source": "Manila Bulletin",
   "added": "2026-12-20",
@@ -3629,7 +3631,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "The DOTr said tunnel boring machines for the subway were expected to arrive by January and February 2021, after showing 6 machines in a virtual tour.",
+  "summary": "The DOTr said tunnel boring machines for the subway were expected to arrive by January and February 2021. Tugade and JICA unveiled 6 of the machines in a virtual tour.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3737,7 +3739,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Mayor Joy Belmonte said she lifted the February 18 stop order on the MRT-7 Quezon Memorial Circle station after contractors presented a revised design that keeps the view of the memorial clear.",
+  "summary": "Mayor Joy Belmonte said she lifted the cease-and-desist order on the MRT-7 station, issued on Feb. 18, after contractors presented a revised design that no longer included a mall at the heritage site. She said the new plan leaves no obstructed view of the pylon.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3750,7 +3752,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Quezon City Mayor Joy Belmonte lifted the stop order on the MRT-7 station at the Quezon Memorial Circle after the builders cut the above ground structure from almost 11,000 square meters to 426 square meters.",
+  "summary": "Quezon City Mayor Joy Belmonte lifted the cease and desist order on MRT-7 above-ground construction at the Quezon Memorial Circle after officials approved a new design from EEI and San Miguel. The above-ground structure was cut from almost 11,000 square meters to 426 square meters.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3776,7 +3778,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "After Quezon City's mayor stopped work on the MRT7 station at the Quezon Memorial Circle, San Miguel president Ramon Ang said the company was willing to change the design and that nothing had been built above ground there yet.",
+  "summary": "After Quezon City's mayor stopped work on the MRT7 station at the Quezon Memorial Circle, San Miguel president Ramon Ang said the company was open to revising the design and that no major above ground structure had been built there yet.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3802,7 +3804,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "The DOTr said at least three Japanese firms showed interest in bidding to supply the subway's trains and electrical and mechanical systems.",
+  "summary": "At least three Japanese firms signaled interest in bidding to supply the subway's train sets and electrical and mechanical systems. The DOTr said Mitsui, Mitsubishi and Sumitomo had bought bidding documents.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -3815,7 +3817,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "The transport department said MRT-7 construction was halfway done at 51 percent and on track to start operations the next year.",
+  "summary": "The transport department said MRT-7 construction was halfway done at 51 percent. The line was on track to start operations the next year.",
   "quote": "The Department of Transportation (DOTr) said yesterday construction of the MRT-7 is now halfway done, with the completion rate reaching 51 percent.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -3877,7 +3879,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "The DOTr began clearing the site of the subway's first section and depot in Valenzuela, and handed checks to affected landowners.",
+  "summary": "The DOTr began clearing the site of the subway's partial operability section and depot in Valenzuela, and handed checks to affected landowners.",
   "quote": "The Department of Transportation (DOTr) on Saturday began clearing a site for the partial operability section of the Metro Manila Subway, even as officials distributed checks to land-owners affected by the railway project.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -3905,7 +3907,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC said the pre-cast yard and staging area were finished and the first piers and portals were built after civil works started on September 1, 2019.",
+  "summary": "LRMC said the pre-cast yard and staging area were finished and six piers and five portals were built after civil works started on September 1, 2019.",
   "quote": "Since the start of civil works on September 1, 2019, the pre-cast yard and staging area have been completed.",
   "source": "Light Rail Manila Corporation",
   "added": "2026-12-20",
@@ -3914,7 +3916,7 @@
  {
   "url": "https://manilastandard.net/business/corporate/312053/smc-wants-to-extend-mrt-line-7-to-bocaue.html",
   "title": "SMC wants to extend MRT Line 7 to Bocaue",
-  "date": "2019-12-09",
+  "date": "2019-12-08",
   "category": "planning",
   "lines": [
    "mrt7"
@@ -3932,7 +3934,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "BusinessWorld reported that MRT-7 cleared a major right of way obstacle when work on its depot began. The problem had forced San Miguel to move the completion date back two years to 2022.",
+  "summary": "BusinessWorld reported that MRT-7 overcame a major right of way obstacle after two Quezon City courts ordered that the government take possession of its planned depot site. The problem had forced San Miguel to move the completion date back two years to 2022.",
   "quote": "The project was 49.15% complete as of October, DoTr said on Wednesday.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
@@ -3946,7 +3948,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Work on the MRT7 depot in Quezon City started on November 26, 2019 after a Quezon City court gave the transport department and San Miguel's rail unit possession of the land. The department put the project at 49.15% complete as of October 2019.",
+  "summary": "Work on the MRT7 depot in Quezon City started on November 26, 2019 after a Quezon City court gave the transport department and its concessionaire, SMC Mass Rail Transit 7, possession of the land. The project was 49.15% complete as of October 2019.",
   "quote": "As of October 2019, the MRT-7 project is 49.15% complete.",
   "source": "GMA News",
   "added": "2026-12-20",
@@ -3974,7 +3976,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "The transport department moved the start of MRT-7 partial operations from 2020 to the end of 2021, citing right of way problems.",
+  "summary": "The transport department moved the start of MRT-7 commercial operations from 2020 to 2021, citing right of way problems, with partial operations to start in the last quarter of 2021.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4052,7 +4054,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The transport department held a ceremony to mark the start of construction and said the first five stations were expected to open by the fourth quarter of 2021.",
+  "summary": "A ceremony was held to mark the start of construction. The first five stations were expected to begin operations by the fourth quarter of 2021.",
   "quote": "A ceremony was held on Tuesday to mark the beginning of the construction.",
   "source": "Rappler",
   "added": "2026-12-20",
@@ -4134,7 +4136,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The transport department said construction of the LRT-1 Cavite extension would start in April, moved from the earlier first-quarter target.",
+  "summary": "The transport department said construction of the LRT-1 Cavite extension would start in April. The start had been moved to the second quarter from the earlier first-quarter target.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4173,7 +4175,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "Construction of PNR Clark Phase 1 from Tutuban to Malolos officially began with a groundbreaking led by Transportation Secretary Arthur Tugade, with operations then targeted for 2021.",
+  "summary": "Construction of PNR Clark Phase 1 officially began with a groundbreaking led by Transportation Secretary Arthur Tugade, with operations then targeted for 2021.",
   "quote": "Construction of the Phase 1 of the Philippine National Railways Clark officially began on Friday, with the project seen reducing travel time to and from Manila and Bulacan to only 35 minutes once operational.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -4298,7 +4300,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC's president said the start of Cavite extension construction may be delayed again, citing about P400 million in lost revenue in 2018 from the stalled fare increase.",
+  "summary": "LRMC's president said the start of Cavite extension construction may be delayed again, possibly to the second quarter of 2019, and that forgone revenue from the stalled fare increase reached P400 million in 2018.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4336,7 +4338,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "NEDA's Investment Coordination Committee approved raising the North-South Commuter Railway's total cost to P777.551 billion from P440.881 billion, covering a 147-kilometer elevated line with 36 stations from Clark to Calamba.",
+  "summary": "NEDA's Investment Coordination Committee approved raising the North-South Commuter Railway's total cost to P777.551 billion from P440.881 billion, covering a 147-kilometer elevated line with 36 stations.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4349,7 +4351,7 @@
   "lines": [
    "mmsp"
   ],
-  "summary": "Transport officials were fast-tracking the choice of a contractor so the subway could break ground in December 2018. Tugade said it could slip to January if equipment delivery was delayed.",
+  "summary": "Railways Undersecretary Timothy John Batan said contracts for the first three subway stations should be awarded by November. Tugade said groundbreaking was targeted for December but could be pushed to January if equipment delivery was delayed.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4375,7 +4377,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC said it would go ahead with building the Cavite extension even if its requested fare increase is delayed, and that it had issued the notice to proceed to its contractor.",
+  "summary": "LRMC said it would go ahead with building the Cavite extension even if its requested fare increase is delayed, and that it had issued the notice to proceed to its contractors, Bouygues and Alstom.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4423,11 +4425,12 @@
   "url": "https://www.gmanetwork.com/news/money/companies/654181/right-of-way-issues-for-phase-1-of-lrt1-cavite-extension-70-80-completed-lrmc/story/",
   "title": "Right-of-way issues for phase 1 of LRT1 Cavite extension 70-80% completed —LRMC",
   "date": "2018-05-22",
-  "category": "schedule",
+  "category": "progress",
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC said right-of-way for the first five stations was around 70 to 80 percent complete and that civil works would start later in 2018.",
+  "summary": "LRMC said right-of-way for the five phase 1 stations was around 70 to 80 percent complete and that construction of the first phase would start later in 2018.",
+  "quote": "LRMC president and CEO Juan Alfonso told reporters in a press conference in Pasay City that righ-of-way for the phase 1 or \"package 1\" — Redemptorist, MIA, Asiaworld, Ninoy Aquino, and Dr. Santos — is around \"70 to 80 percent completed.\"",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4518,7 +4521,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr started pre-construction work such as site clearing and utility relocation for the first phase of the Manila to Clark railway after a groundbreaking in Marilao, Bulacan.",
+  "summary": "The DOTr started pre-construction work such as site clearing and utility relocation for the first phase of the Manila to Clark railway and held a groundbreaking in Marilao, Bulacan.",
   "quote": "The Department of Transportation (DOTr) started yesterday pre-construction activities for the first phase of the Philippine National Railways line linking Metro Manila to Clark.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
@@ -4559,7 +4562,7 @@
    "nscr",
    "lrt1-cavite"
   ],
-  "summary": "The DOTr signed a consulting contract with the NSTRen Consortium led by Oriental Consultants Global for PNR Clark Phase 1 from Tutuban to Malolos, with groundbreaking expected by year-end or January.",
+  "summary": "The DOTr signed a contract with consultants of the NSTRen Consortium for PNR Clark Phase 1 from Tutuban to Malolos, with groundbreaking expected by year-end or January. It also signed a contract with Mitsubishi Corp. for 120 light rail vehicles to extend LRT-1 to Cavite.",
   "source": "BusinessWorld",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4598,7 +4601,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Construction began on the common station in Quezon City that will connect MRT7 with MRT3 and LRT1. The transport department aimed to finish it in about two and a half years.",
+  "summary": "Construction began on the common station that will connect MRT7 with MRT3 and LRT1. The transport department aimed to finish it in about two and a half years.",
   "quote": "The construction of the common station connecting the Metro Rail Transit (MRT) and the Light Rail Transit (LRT) , a landmark project 10 years in the making, finally began on Friday, September 29.",
   "source": "Rappler",
   "added": "2026-12-20",
@@ -4678,7 +4681,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC's president said he expected the notice to proceed for new LRT-1 trains by mid-November, after bidders Marubeni-Rotem and Mitsubishi-CAF submitted financial proposals.",
+  "summary": "LRMC's president said he expected the notice to proceed for new LRT-1 trains by mid-November, and that bidders Marubeni-Rotem and Mitsubishi-CAF had submitted their financial proposals.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4752,7 +4755,7 @@
  {
   "url": "https://manilastandard.net/business/corporate/238838/smc-to-finish-mrt-7-by-2019.html",
   "title": "SMC to finish MRT 7 by 2019",
-  "date": "2017-06-09",
+  "date": "2017-06-08",
   "category": "schedule",
   "lines": [
    "mrt7"
@@ -4810,7 +4813,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel said it was in talks with local and foreign banks to borrow 70 percent of the $1.6 billion cost of MRT-7, with the remaining 30 percent to come from its own money.",
+  "summary": "San Miguel said it was in talks with local and foreign banks to borrow 70 percent of the $1.6 billion cost of MRT-7, with the other 30 percent to come from equity.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4823,7 +4826,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The DOTr said construction of the Malolos to Tutuban commuter railway was scheduled to start in the first half of 2019, with the detailed design to be finished within 2017 and operations expected between 2021 and 2022.",
+  "summary": "The DOTr said construction of the Malolos to Tutuban commuter railway was scheduled to start in the first half of 2019, with the detailed engineering design to be completed within the year and operations expected between 2021 and 2022.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4836,7 +4839,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "LRMC's president said the company would break ground on the Cavite extension in late February or early March, using a permit to enter instead of waiting for a full notice to proceed.",
+  "summary": "LRMC's president said the company would break ground on the Cavite extension in late February or early March, using a permit to enter instead of waiting for a notice to proceed.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4921,7 +4924,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "BCDA chief Vince Dizon said the government planned to finish the Manila to Clark railway, the old Northrail project, within President Duterte's term despite an ongoing arbitration case.",
+  "summary": "BCDA chief Vince Dizon said the government planned to finish the Manila to Clark railway, the NorthRail project, within President Duterte's term despite an ongoing arbitration case.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -4947,7 +4950,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "The transport department said the common station that MRT7 will share with LRT1 and MRT3 would be built between SM North EDSA and TriNoma, under a compromise deal meant to end the long dispute that had held back MRT7.",
+  "summary": "The common station that MRT7 will share with LRT1 and MRT3 would be built between SM North EDSA and TriNoma, under a compromise deal meant to end the impasse that had hampered the construction of MRT7.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5052,7 +5055,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Rappler reported that the government had not yet handed over any of the right of way San Miguel's group needed to start building MRT7, even after the financing was settled.",
+  "summary": "Rappler reported that the government had not yet handed over any right of way for MRT7 to San Miguel's concessionaire, even after the financing was settled.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5091,7 +5094,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel-backed Universal LRT Corp. said it had reached financial closure for MRT7 after more than seven years of delay, and planned to start building in February.",
+  "summary": "San Miguel-backed Universal LRT Corp. had reached financial closure for MRT7 after more than seven years of delay, and was ready to start building in February.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5117,7 +5120,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "An official of the concessionaire said the government was paying the LRT-1 Cavite extension winner P1.8 billion for delays and unmet contract obligations. The PPP Center said the amount was not yet final.",
+  "summary": "An official of the concessionaire said the government was paying the LRT-1 Cavite extension winner P1.8 billion for delays and unmet contract obligations. The PPP Center said both parties had not come up with any figure yet.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5181,7 +5184,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "The Philippines and Japan signed a $2-billion loan for the 36.7-kilometer North-South Commuter Railway between Tutuban and Malolos, which the Department of Foreign Affairs called Japan's largest for a single project in the country.",
+  "summary": "The Philippines and Japan signed a $2-billion loan for the 36.7-kilometer North-South Commuter Railway between Tutuban and Malolos, which the Department of Foreign Affairs called the largest ever for a single project in the country.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5194,7 +5197,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "At a Senate hearing, Senator Grace Poe questioned transport officials about the status of MRT7 and the common station dispute that was delaying it.",
+  "summary": "At a Senate hearing, Senator Grace Poe questioned transport officials about the status of MRT7 and why construction of the common station had not yet started.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5207,7 +5210,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Transport Secretary Joseph Emilio Abaya told a Senate hearing that MRT-7 was still uncertain. He blamed the unresolved common station issue and financing questions on the builder's side for the delay.",
+  "summary": "Transport Secretary Joseph Emilio Abaya told a Senate hearing that MRT-7 was still uncertain. He blamed the unresolved common station issue and financial questions on the concessionaire's side for the delay.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5285,7 +5288,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "San Miguel asked for a quick end to the dispute over where to put the LRT and MRT common station. It said the row was holding up the financing for its MRT7 project.",
+  "summary": "San Miguel asked for a quick end to the dispute over where to put the LRT and MRT common station. It said the row was affecting the financial closure for its MRT7 project.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5398,7 +5401,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "Light Rail Manila Corp. signed a 32-year concession agreement with the transport department and the LRTA for the P65-billion LRT-1 Cavite extension and the operation of the line.",
+  "summary": "Light Rail Manila Corp. signed a 32-year concession agreement with the transport department and the LRTA for the operation and maintenance of the P65-billion LRT-1 Cavite extension.",
   "source": "The Manila Times",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5449,7 +5452,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Transport Secretary Joseph Emilio Abaya said the finance department had signed the performance undertaking for MRT 7, the government guarantee the project needed before its builder could arrange financing.",
+  "summary": "Transport Secretary Joseph Emilio Abaya said the finance department had signed the performance undertaking for MRT 7, a guaranty issued by the government, and that the next step was to commence financial close.",
   "source": "The Manila Times",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5617,7 +5620,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "A cost comparison between MRT-7 and Metro Manila's other rail lines was submitted to the NEDA Board, the last requirement before the board, chaired by President Aquino, could decide on the long delayed project.",
+  "summary": "A cost comparison between MRT-7 and Metro Manila's other rail lines was submitted to the NEDA Board, which President Aquino chairs, as the latest of the board's requirements for starting construction of the long delayed project.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5630,7 +5633,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "The transport department said it would rebid the LRT-1 Cavite extension after the first bidding was declared a failure because the lone bidder did not comply with the terms.",
+  "summary": "The transport department said it would rebid the LRT-1 Cavite extension after the first bidding was declared a failure because the lone bidder did not comply with requirements.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5643,7 +5646,7 @@
   "lines": [
    "lrt1-cavite"
   ],
-  "summary": "Only one of four prequalified groups, the Light Rail Manila Consortium, submitted a bid for the P60-billion LRT-1 extension, and officials described the bid as non-compliant. The three other groups withdrew.",
+  "summary": "Only one prequalified group, the Light Rail Manila Consortium, submitted a bid for the P60-billion LRT-1 extension, and officials described the bid as non-compliant. The three other groups withdrew.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5718,7 +5721,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "With Northrail stalled, the DOTC said it was studying an airport express to connect Metro Manila to Clark by high-speed rail, using either the old PNR alignment or the NLEx alignment.",
+  "summary": "With Northrail long delayed, the DOTC said it was studying an airport express to connect Metro Manila to Clark by high-speed rail, using either the old PNR alignment or the NLEx alignment.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5744,7 +5747,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "Interior Secretary Mar Roxas said the Philippines and China agreed to disengage from the Northrail contract, with Manila to pay back the project loan over the next two years.",
+  "summary": "Interior Secretary Manuel Roxas II said the Philippines and China agreed to disengage from the Northrail contract, with Manila to pay back the project loan over the next two years.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5795,7 +5798,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "Marubeni and a unit of DMCI Holdings signed on to build the MRT-7 line from Quezon City to Bulacan for Universal LRT.",
+  "summary": "Marubeni and a unit of DMCI Holdings signed on to build the MRT-7 line from Quezon City to Bulacan, a project of a unit of San Miguel Corp.",
   "source": "Rappler",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5949,7 +5952,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "A transport department official said MRT 7 construction would likely be delayed because proponent Universal LRT Corp. had not secured the funding it needed. He said the company blamed the global financial crisis and was given more time to close its financing.",
+  "summary": "A transport department official said MRT 7 construction would likely be delayed because proponent Universal LRT Corp. had not secured the funding it needed. He said the company failed to get the required capital because of the global financial crisis and was given more time to close its financing.",
   "source": "The Manila Times",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -5988,7 +5991,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "Northrail's chairman said President Arroyo had cancelled the China contracts for the Northrail project and that the Chinese contractor's staff had left the site, while the Chinese embassy denied the project was cancelled.",
+  "summary": "The government said President Arroyo had cancelled all contracts with China for the Northrail project, and Northrail's chairman said the Chinese contractor's technical staff had left, while sources at the Chinese embassy denied the project was cancelled.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -6014,7 +6017,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "A transport department committee recommended opening the MRT-7 project to competing proposals, and Transport Secretary Leandro Mendoza approved it. The original proponent, the Universal LRT consortium, was the group other bidders would have to beat.",
+  "summary": "A transport department committee recommended opening the MRT-7 project to competing proposals, and Transport Secretary Leandro Mendoza approved it. The original proponent, the Universal LRT consortium, would have 30 days to match any rival offer.",
   "source": "GMA News",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -6040,7 +6043,7 @@
   "lines": [
    "nscr"
   ],
-  "summary": "Budget Secretary Romulo Neri defended the $400-million China loan for the Northrail project, the earlier Caloocan to Malolos railway whose route the NSCR now follows, citing its three-percent fixed interest and 20-year term.",
+  "summary": "Budget Secretary Romulo Neri defended the $400-million China loan for the Northrail project, citing its three-percent fixed interest and 20-year term.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
@@ -6079,7 +6082,7 @@
   "lines": [
    "mrt7"
   ],
-  "summary": "A government budget committee said the MRT-7 proposal would not be approved unless it had no effect on the budget deficit and kept the state's possible liabilities to a minimum.",
+  "summary": "The technical board of the Development Budget Coordination Committee proposed that the MRT-7 project have no effect on the budget deficit and keep the state's possible liabilities to a minimum. The committee itself only noted the proposal, leaving approval to the Investment Coordination Committee.",
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
