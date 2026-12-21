@@ -25,12 +25,20 @@ You are the checker, and the source page is the only witness. What you remember 
    [{ "id": "ref:mrt7-14", "verdict": "verified",
       "evidence": [{ "url": "https://...", "quote": "Sentence copied from the read output." }] },
     { "id": "line:lrt1-cavite", "verdict": "speculation",
-      "reason": "\"The tracker found no report that construction has started\" is our own reading. No source says it." },
+      "reason": "\"The tracker found no report that construction has started\" is our own reading. No source says it.",
+      "readerReason": "No report we found says construction has started. This is how we read the sources, not something one of them states." },
     { "id": "ref:nscr-9", "verdict": "unverified-source", "sourceState": "blocked",
-      "reason": "inquirer.net answered HTTP 403." }]
+      "reason": "inquirer.net answered HTTP 403.",
+      "readerReason": "inquirer.net blocks automated reading, so we could not open the page to match the text. This does not mean it is wrong." }]
    ```
 
-6. **Record.** Run `node factcheck-tools.js record <file>`. It rejects a `verified` verdict unless every quote is on its page word for word and the site is on the publishers list, and rejects `blocked` when the page opens. Fix each rejected verdict and record again. A rejected `verified` that you cannot fix with a real quote becomes one of the other two verdicts. Done when `node factcheck-tools.js gate` exits 0 (for a full run: when `status` also shows 0 not checked yet).
+   `reason` is for the checker. `readerReason` is what the site shows in the label's pop-up, and every `speculation` and `unverified-source` verdict needs one: one or two plain sentences (under 320 characters) on what the fact is based on and why it isn't confirmed. Keep it true to `reason`, never suggest the fact was made up, and print no figure, date or name that no source gives. Facts with the same cause share wording, for example:
+   - Component rows from a phase figure: "Based on the LRTA's report that Phase 1 is 100% complete. The report gives one figure for the whole phase, not one for each station."
+   - Wikipedia: "This comes from Wikipedia. We show it, but we only confirm facts against the news outlets and official reports on our approved list."
+
+   To change only the reason for readers of a current verdict, record `{ "id": "...", "readerReason": "..." }` with no `verdict`. Unchecked news links need neither: they all share one standard reason, set in `src/lib/factcheck.js`.
+
+6. **Record.** Run `node factcheck-tools.js record <file>`. It rejects a `verified` verdict unless every quote is on its page word for word and the site is on the publishers list, rejects `blocked` when the page opens, and rejects a flagged verdict without a `readerReason`. Fix each rejected verdict and record again. A rejected `verified` that you cannot fix with a real quote becomes one of the other two verdicts. Done when `node factcheck-tools.js gate` exits 0 (it also fails while any Our reading or Unconfirmed claim lacks a `readerReason`) (for a full run: when `status` also shows 0 not checked yet).
 
 7. **Build and stage.** If step 4 changed a data file, run `npm run build`. Stage `src/data/factcheck.json` with the content it covers.
 
@@ -44,7 +52,7 @@ You are the checker, and the source page is the only witness. What you remember 
 
 Take the first that fits. A claim with several facts takes the verdict of its weakest fact, and `reason` names that fact.
 
-The ledger keys stay as below. Readers and reports use the labels in `LABELS` in `factcheck-tools.js`: `verified` is **Confirmed**, `speculation` is **Our reading**, `unverified-source` is **Unconfirmed**. Unconfirmed means only that the check could not be done, never that the claim is wrong; `REASONS` gives the reader a short reason per `sourceState`.
+The ledger keys stay as below. Readers and reports use the labels in `LABELS` in `factcheck-tools.js`: `verified` is **Confirmed**, `speculation` is **Our reading**, `unverified-source` is **Unconfirmed**. Unconfirmed means only that the check could not be done, never that the claim is wrong. Readers see each flagged claim's `readerReason`; `REASONS` names the groups in the report.
 
 - `unverified-source`, with `sourceState`:
   - `blocked`: the page did not open.

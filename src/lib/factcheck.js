@@ -8,7 +8,8 @@ import path from 'node:path';
 const require = createRequire(path.join(process.cwd(), 'package.json'));
 const LEDGER = require('./src/data/factcheck.json');
 
-// General reasons, by verdict and source state.
+// General reasons, by verdict and source state. Shown only when the ledger entry has no
+// readerReason (the short reason for readers that `record` takes with each flagged verdict).
 const OUR = 'Based on what our sources report, but not stated in these exact terms.';
 const UNC = {
   'not-approved': 'This comes from a source that is not on our approved list. We show it, but we only confirm facts against the news outlets and official reports on that list.',
@@ -51,10 +52,13 @@ const REF_UNC = {
 const isWikipedia = r => /(^|\.)wikipedia\.org$/i.test(host(r));
 
 // { kind: 'our' | 'unc', label, reason } for a claim id, or null when it needs no label.
-// Pass the reference as `ref` for a source's own label, so the reason names the site.
+// The reason is the claim's own reason for readers when the ledger has one. Otherwise it is
+// the general one; pass the reference as `ref` for a source's label, so that one names the site.
 export function factLabel(id, ref) {
   const e = id && LEDGER[id];
   if (!e) return null;
+  const label = { speculation: ['our', 'Our reading'], 'unverified-source': ['unc', 'Unconfirmed'] }[e.verdict];
+  if (label && e.readerReason) return { kind: label[0], label: label[1], reason: e.readerReason };
   if (ref && e.verdict === 'unverified-source') {
     const why = isWikipedia(ref) ? REF_UNC.wikipedia : REF_UNC[e.sourceState];
     if (why) return { kind: 'unc', label: 'Unconfirmed', reason: why(ref) };

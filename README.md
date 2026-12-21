@@ -142,13 +142,15 @@ Every claim the site shows (a reference, a sourced statement, a news link, a pho
 | Our reading | `speculation` | The tracker's own conclusion: the claim says more than its sources do |
 | Unconfirmed | `unverified-source` | The check could not be done: the source blocks the tool, cannot be read, or its site is not on the approved list. Not a sign the claim is wrong |
 
+Each Our reading and Unconfirmed verdict also carries `readerReason`: one or two plain sentences that the site shows when a reader taps the label's ?, saying what the fact is based on and why it isn't confirmed. The ledger's `reason` is the checker's note and is not shown. `node factcheck-tools.js record` refuses a flagged verdict without one. Unchecked news links share one standard reason instead.
+
 Turn on the commit check once per copy of the repository:
 
 ```bash
 npm run hooks
 ```
 
-After that, a commit that adds or changes a claim is stopped until the claim has a verdict. In Claude Code, `/fact-check` does the checking. `npm run factcheck` shows the counts.
+After that, a commit that adds or changes a claim is stopped until the claim has a verdict, and while any Our reading or Unconfirmed claim has no reason for readers. In Claude Code, `/fact-check` does the checking. `npm run factcheck` shows the counts.
 
 ## Known gaps
 
