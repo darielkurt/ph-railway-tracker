@@ -5,7 +5,7 @@
   --navy:#08286e;
   --bg:#f3f6fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
   --ink:#0c1b33; --ink-2:#44526b; --ink-3:#5a6780;
-  --b-pre:#8a94a6; --b-early:#c97a00; --b-mid:#0b4fd9; --b-done:#178048; --b-na:#8a94a6;
+  --b-pre:#8a94a6; --b-early:#c97a00; --b-done:#178048;
   --g:#178048; --g-na:#8a94a6;
   --warn-bg:#fff4dc; --warn-ink:#7a4b00;
   --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -17,7 +17,7 @@
     --navy:#061a47;
     --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
     --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
-    --b-pre:#8a94a6; --b-early:#f0a93a; --b-mid:#6f9bff; --b-done:#44c080; --b-na:#8a94a6;
+    --b-pre:#8a94a6; --b-early:#f0a93a; --b-done:#44c080;
     --g:#44c080; --g-na:#8a94a6;
     --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
   }
@@ -27,7 +27,7 @@
   --navy:#061a47;
   --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
   --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
-  --b-pre:#8a94a6; --b-early:#f0a93a; --b-mid:#6f9bff; --b-done:#44c080; --b-na:#8a94a6;
+  --b-pre:#8a94a6; --b-early:#f0a93a; --b-done:#44c080;
   --g:#44c080; --g-na:#8a94a6;
   --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
 }
