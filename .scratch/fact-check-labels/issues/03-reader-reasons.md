@@ -15,10 +15,15 @@ Examples agreed in the mockup:
 
 **Blocked by:** 01: Show the ? label on the station panel
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Recording an Our reading or Unconfirmed verdict without a reason for readers is rejected
 - [x] The gate fails when any flagged fact lacks a reason for readers, and passes once all have one
 - [x] All 139 non-news flagged facts have a reason that is true to the ledger's own reason and doesn't suggest the fact was invented (after ticket 07 split the station details, the real count is 390: 44 Our reading and 346 Unconfirmed; the 116 unchecked news links are unchanged)
 - [x] The PITX panel pop-ups show the specific reasons above
 - [x] The skill and README describe the new field
+
+## Comments
+
+Resolved in 1970f8b, merged in 5a1eb08.
+After ticket 07 split the station details, 390 flagged facts got their own reason (not 139); the 116 unchecked news links keep the standard reason. Merge was clean; check, build and gate pass.
