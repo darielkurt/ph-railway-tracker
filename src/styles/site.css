@@ -85,11 +85,18 @@ main{padding:28px 0 96px}
 .kv{font-size:13px;color:var(--ink-2)}
 .kv b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:500;font-size:13px}
 .kv strong{color:var(--ink);font-weight:700}
-.dot{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;background:var(--surface);border:2px dashed var(--g-na)}
-/* Same green scale as the home page dots (.pg below): green outline + fill by percent, grey dashed = no number. */
-.dot.pg{background:var(--fill);border:2.5px solid var(--g)}
-/* An outer ring means the figure is shared by a group of stations or a contract package. */
-.dot.shared{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--g);margin-left:4px;margin-right:9px}
+/* Station dots, three looks only, the same on the home strip, the station list, the legend and the map.
+   Solid green = a source gives a percent. Green outline = started with no percent, or 0%.
+   Small grey dot = no source gives anything. A pale green halo = the figure is shared by a group of
+   stations or a contract package. */
+.dot{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;background:var(--surface);border:2px solid var(--g-na)}
+.dot.na{width:10px;height:10px;margin:0 7px 0 2px;vertical-align:0}
+.dot.pg{background:var(--g);border:2.5px solid var(--g)}
+.dot.st,.dot.p0{background:var(--surface)}
+.dot.shared{box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,var(--surface));margin-left:4px;margin-right:9px}
+/* Badges carry text, so they take a pale tint of the green. */
+.pg{--tint:color-mix(in srgb,var(--g) 14%,var(--surface))}
+.pg.st,.pg.p0{--tint:var(--surface)}
 .src{font-size:12px;color:var(--ink-3)}
 .src a{color:var(--ink-3)}
 .unrep{color:var(--ink-3);font-weight:600}
@@ -156,8 +163,8 @@ main{padding:28px 0 96px}
 .dg-arw{position:relative;display:grid;place-items:center;width:28px;height:28px;margin-top:6px;background:var(--ink);color:var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .dg-end:first-child .dg-arw svg{transform:scaleX(-1)}
 .dg-end:active .dg-arw{transform:scale(.97)}
-.dg-end span{margin-top:5px;font-size:12px;line-height:1.25;text-align:center;color:var(--ink-3)}
-.dg-end span b{display:block;font-size:12.5px;font-weight:600;color:var(--ink)}
+.dg-to,.dg-fin{margin-top:5px;font-size:12px;line-height:1.25;text-align:center;color:var(--ink-3)}
+.dg-end b{display:block;font-size:12.5px;font-weight:600;color:var(--ink)}
 .dg-fin,[aria-disabled="true"]>.dg-to{display:none}
 [aria-disabled="true"]>.dg-fin{display:inline}
 .dg-end[aria-disabled="true"]{cursor:default}
@@ -216,8 +223,7 @@ main{padding:28px 0 96px}
 .srow .nm small{display:block;color:var(--ink-3);font-size:12px}
 .badge{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;color:var(--ink);background:var(--surface);white-space:nowrap}
 .badge.pg{background:var(--tint);border:1.5px solid var(--g)}
-.badge.na{background:transparent;color:var(--ink-3);border:1.5px dashed var(--g-na)}
-.badge.shared{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--g)}
+.badge.na{background:transparent;color:var(--ink-3);border:1.5px solid var(--g-na)}
 .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 .leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;color:#0c1b33}
 .leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;font-weight:600;font-size:12px;color:var(--ink-2);padding:0}

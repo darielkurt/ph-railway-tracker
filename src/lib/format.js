@@ -30,9 +30,9 @@ export function ptxt(o) {
 }
 export function asOfTxt(o) { return (o && o.asOf) ? (o.asOfBasis === 'reported' ? 'reported ' : 'as of ') + fmtDate(o.asOf) : ''; }
 export function pctText(v) { return v == null ? 'Unreported' : (Math.round(v * 100) / 100) + '%'; }
-// Green dot scale, used for every station dot, badge and map marker. Returns the classes and the --p value; site.css draws it.
-// 'pg' = a source gives a percent (p0 at 0%, p100 at 100%), 'na' = no source gives a number.
-// A started station with no percent gets the lightest green (the 10% shade) and class 'st'.
+// The look of every station dot, badge and map marker. Returns the classes; site.css draws them.
+// 'pg' = a source gives a percent (p0 at 0%, p100 at 100%), 'na' = no source gives a number,
+// 'pg st' = started with no percent. The --p value is kept for anything that wants the number.
 export function dotScale(v, isStarted) {
   if (v == null) return isStarted ? { cls: 'pg st', style: '--p:10' } : { cls: 'na', style: undefined };
   const p = Math.max(0, Math.min(100, v));

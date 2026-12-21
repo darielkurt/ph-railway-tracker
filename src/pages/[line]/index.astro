@@ -53,10 +53,10 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
         {noPos > 0 && <div class="mapnote plain">{noPos} station{noPos > 1 ? 's have' : ' has'} no published map position and appear{noPos > 1 ? '' : 's'} in the list only.</div>}
         <div id="map" role="application" aria-label={'Route map of ' + L.name}></div>
         <div class="legend">
-          <span><i class="dot pg p0" style="--p:0"></i><i class="dot pg" style="--p:50"></i><i class="dot pg p100" style="--p:100"></i>Green: a source gives a percent. The fuller the dot, the more is built.</span>
-          <span><i class="dot pg st" style="--p:10"></i>Lightest green, no percent shown: a source says work has started but gives no percent</span>
-          <span><i class="dot na"></i>Grey dashed: no source gives a number</span>
-          <span><i class="dot pg shared" style="--p:50"></i>Outer ring: the figure is shared by a group of stations or a contract package, not this station alone</span>
+          <span><i class="dot pg"></i>Solid green: a source gives a percent</span>
+          <span><i class="dot pg st"></i>Green outline: a source says work has started but gives no percent</span>
+          <span><i class="dot na"></i>Small grey dot: no source gives a number</span>
+          <span><i class="dot pg shared"></i>Pale green around it: the figure is shared by a group of stations or a contract package, not this station alone</span>
           <span>Route lines are drawn straight between stations.</span>
         </div>
       </section>
@@ -156,24 +156,15 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
         LF.polyline(pts, { color: css('--ink-2'), weight: 4, opacity: .9 }).addTo(map);
       }
     });
-    // Same green scale as the dots in the list (dotScale and .pg in site.css), worked out here because
-    // the map draws in SVG. Fill = green mixed into the page colour by 12% + p * 0.88%; 0% is empty, 100% solid.
+    // The same three looks as the dots in the list (.dot in site.css), drawn here because the map is SVG.
     const G = css('--g'), GNA = css('--g-na'), SURF = css('--surface');
-    // The build may shorten #ffffff to #fff, so read both forms.
-    const rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
-    const mixG = p => {
-      if (p <= 0) return SURF; if (p >= 100) return G;
-      const f = .12 + p * .0088, a = rgb(G), b = rgb(SURF);
-      return 'rgb(' + a.map((v, i) => Math.round(v * f + b[i] * (1 - f))).join(',') + ')';
-    };
     M.stations.forEach(s => {
-      // A started station with no percent gets the lightest green, the shade of a 10% station (dotScale).
       const na = s.pct == null && !s.started;
-      // Shared figure: a second green ring outside the marker, as on the home page.
-      if (s.shared) LF.circleMarker([s.lat, s.lng], { radius: 12, weight: 2, color: G, fill: false, interactive: false }).addTo(map);
+      // Shared figure: a pale green halo behind the marker.
+      if (s.shared) LF.circleMarker([s.lat, s.lng], { radius: 14, stroke: false, fillColor: G, fillOpacity: .22, interactive: false }).addTo(map);
       const m = LF.circleMarker([s.lat, s.lng], na
-        ? { radius: 8, weight: 2.5, color: GNA, dashArray: '3 3', fillColor: SURF, fillOpacity: 1 }
-        : { radius: 8, weight: 3, color: G, fillColor: mixG(s.pct == null ? 10 : Math.max(0, Math.min(100, s.pct))), fillOpacity: 1 });
+        ? { radius: 5, weight: 2, color: GNA, fillColor: SURF, fillOpacity: 1 }
+        : { radius: 8, weight: 3, color: G, fillColor: s.pct > 0 ? G : SURF, fillOpacity: 1 });
       m.bindTooltip(document.createTextNode(s.name + ': ' + s.txt), { direction: 'top', offset: [0, -8] });
       m.on('click', () => openStation(s.slug));
       m.addTo(map); markers[s.slug] = m;
