@@ -51,7 +51,8 @@
 // news               built from news.json and the cited references:
 //                    { categories[] { id, label }, items[] { url, title (headline,
 //                      optional), summary, source, date, category, lines[], cited,
-//                      unchecked (not confirmed against the live page) } }
+//                      unchecked (not confirmed against the live page),
+//                      ref (a cited source's id: its label comes from the ledger) } }
 // alignments[]       lists of station ids to join with a route line; use more
 //                    than one list for a branch. Default: all stations in order.
 //
@@ -157,7 +158,9 @@ function load() {
     const k = urlKey(r.url), u = use[id];
     const lines = u ? [...u.lines] : data.lines.filter(l => l.id.split('-')[0] === id.split('-')[0]).map(l => l.id);
     if (byUrl.has(k)) byUrl.get(k).cited = true;
-    else byUrl.set(k, { url: r.url, summary: r.claim, source: r.source, date: r.date, category: u ? u.cat : 'news', lines, cited: !!u, unchecked: true });
+    // A cited source carries its own fact-check verdict (ledger id ref:<id>), so the news
+    // page labels it from that, not as an unchecked link.
+    else byUrl.set(k, { url: r.url, summary: r.claim, source: r.source, date: r.date, category: u ? u.cat : 'news', lines, cited: !!u, ref: id });
   });
   data.news = {
     categories: Object.keys(newsCfg.categories).map(id => ({ id, label: newsCfg.categories[id].label })),

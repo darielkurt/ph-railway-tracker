@@ -46,7 +46,11 @@ export function factLabel(id, ref) {
   return null;
 }
 
-// The label for a link on the news page: Unconfirmed when the data marks it unchecked, else none.
+// The label for a link on the news page. A link that is one of the tracker's cited sources
+// takes that source's own label (none when Confirmed). Any other link the data marks
+// unchecked is Unconfirmed, with the shared reason; the rest get none.
 export function newsLabel(it) {
-  return it && it.unchecked ? { kind: 'unc', label: LABELS['unverified-source'], reason: NEWS } : null;
+  if (!it) return null;
+  if (it.ref) return factLabel(claimId.ref(it.ref), it);
+  return it.unchecked ? { kind: 'unc', label: LABELS['unverified-source'], reason: NEWS } : null;
 }

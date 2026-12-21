@@ -14,7 +14,7 @@ let lastYear = null;
 const items = N.items.map(it => {
   const yr = String(it.date || '').slice(0, 4) || 'Date unreported';
   const head = yr !== lastYear; lastYear = yr;
-  return { it, yr, head };
+  return { it, yr, head, label: newsLabel(it) };
 });
 ---
 <Base title="Railway news" description="Links to news reports and official releases about the four railway lines, newest first.">
@@ -29,11 +29,11 @@ const items = N.items.map(it => {
       <label class="chk"><input type="checkbox" id="newsChecked"> Hide unconfirmed links</label></div>
     <div class="news" id="newsEmpty" hidden><p class="news-empty">No links match these filters yet.</p></div>
     <ul class="news" id="newsList">
-      {items.map(({ it, yr, head }) => (
+      {items.map(({ it, yr, head, label }) => (
         <Fragment>
           {head && <li class="yr" data-yr={yr}>{yr}</li>}
-          <li data-cat={it.category} data-lines={it.lines.join(' ')} data-in={yr} data-unchecked={it.unchecked ? '' : undefined}>
-            <div class="nm"><span class={'pill n-' + it.category}>{labels[it.category] || it.category}</span>{it.lines.map(id => { const L = lineById(id); return L && <span class="tag">{L.shortName}</span>; })}<span>{fmtDate(it.date) || 'Date unreported'}</span><span>{it.source}</span>{it.cited && <span>Cited in the tracker</span>}{it.unchecked && <FactMark label={newsLabel(it)} />}</div>
+          <li data-cat={it.category} data-lines={it.lines.join(' ')} data-in={yr} data-unchecked={label ? '' : undefined}>
+            <div class="nm"><span class={'pill n-' + it.category}>{labels[it.category] || it.category}</span>{it.lines.map(id => { const L = lineById(id); return L && <span class="tag">{L.shortName}</span>; })}<span>{fmtDate(it.date) || 'Date unreported'}</span><span>{it.source}</span>{it.cited && <span>Cited in the tracker</span>}{label && <FactMark label={label} />}</div>
             <a class="nt" href={it.url} target="_blank" rel="noopener">{it.title || it.summary}</a>
             {it.title && it.summary && <p>{it.summary}</p>}
           </li>
