@@ -24,6 +24,7 @@ export const claimId = {
   line: L => 'line:' + L.id,
   station: (L, s) => 'line:' + L.id + '/station/' + s.id,
   completion: (L, s) => 'line:' + L.id + '/station/' + s.id + '/completion',
+  started: (L, s) => 'line:' + L.id + '/station/' + s.id + '/started',
   component: (L, s, key) => 'line:' + L.id + '/station/' + s.id + '/components/' + key,
   rollingStock: L => 'line:' + L.id + '/rollingStock',
   ref: refId => 'ref:' + refId,

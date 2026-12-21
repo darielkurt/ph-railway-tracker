@@ -32,11 +32,21 @@ export function asOfTxt(o) { return (o && o.asOf) ? (o.asOfBasis === 'reported' 
 export function pctText(v) { return v == null ? 'Unreported' : (Math.round(v * 100) / 100) + '%'; }
 // Green dot scale, used for every station dot, badge and map marker. Returns the classes and the --p value; site.css draws it.
 // 'pg' = a source gives a percent (p0 at 0%, p100 at 100%), 'na' = no source gives a number.
-export function dotScale(v) {
-  if (v == null) return { cls: 'na', style: undefined };
+// A started station with no percent gets the lightest green (the 10% shade) and class 'st'.
+export function dotScale(v, isStarted) {
+  if (v == null) return isStarted ? { cls: 'pg st', style: '--p:10' } : { cls: 'na', style: undefined };
   const p = Math.max(0, Math.min(100, v));
   return { cls: 'pg' + (p <= 0 ? ' p0' : p >= 100 ? ' p100' : ''), style: '--p:' + p };
 }
+// "Started" is a sourced status, never a number: { text, basis "station" | "section",
+// asOf, asOfBasis, sourceIds }. It counts only for a station with no percent.
+export const STARTED = 'Started, no percent reported';
+export function started(s) { return !!(s && pct(s.completion) == null && hasSrc(s.started) && s.started.text); }
+// What shows where a station's percent would be.
+export function stationTxt(s) { return started(s) ? STARTED : ptxt(s && s.completion); }
+// The label under a group of stations: its own percent, else "started" when one of its
+// stations is started, else Unreported.
+export function groupTxt(S, sts) { return pct(S.completion) == null && (sts || []).some(started) ? STARTED : ptxt(S.completion); }
 // An outer ring means the figure is shared by a group of stations or a contract package.
 export function shared(s) { const c = s && s.completion; return pct(c) != null && (c.basis === 'group' || c.basis === 'package'); }
 export function text(o) { return (o && o.text && hasSrc(o)) ? o.text : null; }
