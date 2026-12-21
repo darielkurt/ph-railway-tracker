@@ -6,10 +6,9 @@ import SrcLinks from '../components/SrcLinks.astro';
 import Bar from '../components/Bar.astro';
 import { D } from '../lib/data.js';
 import { photoFile } from '../lib/photos.js';
-import { SHORT_BANDS, asOfTxt, band, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, shownPhoto, statusClass, text } from '../lib/format.js';
+import { asOfTxt, dotScale, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, headerPhotos, statusClass, text } from '../lib/format.js';
 
 const lines = D.lines.map(L => {
-  const lead = L.stations.find(x => x.id === L.leadStation), p = lead && shownPhoto(lead);
   const first = L.stations[0], last = L.stations[L.stations.length - 1];
   const H = headline(L), tp = L.targetPartial, tf = L.targetFull;
   // The three facts in the header. A target shows its date alone, with the note under it.
@@ -17,8 +16,8 @@ const lines = D.lines.map(L => {
   return {
     L, facts: [fact(tp, 'First part opens'), fact(tf, 'Whole line opens'),
       { lab: 'Built so far', main: H.na ? null : H.txt, note: H.na ? '' : H.sub.charAt(0).toUpperCase() + H.sub.slice(1), o: H.o }],
-    // Up to four photos: the lead station first, then the next stations that have one.
-    shots: [lead, ...L.stations.filter(x => x !== lead)].filter(Boolean).map(x => ({ s: x, p: shownPhoto(x) })).filter(x => x.p).slice(0, 4).map(x => ({ ...x, img: photoFile(x.p) })),
+    // Up to four photos, the first one large. See headerPhotos.
+    shots: headerPhotos(L).map(x => ({ ...x, img: photoFile(x.p) })),
     def: first.name + ' to ' + last.name + ', ' + L.stations.length + ' stations. Select a station to open it.',
     segs: (L.segments || []).map(S => ({ S, sts: L.stations.filter(s => s.segmentId === S.id) })).filter(x => x.sts.length),
   };
@@ -37,7 +36,6 @@ const lines = D.lines.map(L => {
   <section class="intro"><div class="wrap"><h1>When can we ride our new trains?</h1>
     <p>These are target dates, and they can still change. We update this page when a new date is reported. Every date and percentage has a link to its source.</p></div></section>
   <main><div class="wrap">
-    <div class="legend top">{SHORT_BANDS.map(b => <span><i class={'dot ' + b[0]}></i>{b[1]}</span>)}</div>
     <div class="dgs">
       {lines.map(({ L, facts, shots, def, segs }) => (
         <article class="dg">
@@ -55,8 +53,8 @@ const lines = D.lines.map(L => {
           <div class="dg-scroll"><div class="dg-map" style={'min-width:' + (L.stations.length * 21 + 110) + 'px'}>
             {segs.map(({ S, sts }) => (
               <div class="dg-seg" style={'flex:' + sts.length + ' 1 0'}><div class="dg-stops">
-                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion); return (
-                  <a class:list={['rt-st', band(pct(s.completion)), shared(s) && 'shared']} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
+                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion), d = dotScale(pct(s.completion)); return (
+                  <a class:list={['rt-st', d.cls, shared(s) && 'shared']} style={d.style} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
                 ); })}
               </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {ptxt(S.completion)}</div></div>
             ))}

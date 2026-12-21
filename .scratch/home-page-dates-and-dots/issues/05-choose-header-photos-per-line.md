@@ -4,10 +4,15 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] A line can list the stations for its header photos, in order. The first is the large photo
-- [ ] A line that lists none keeps today's automatic choice
-- [ ] A listed station with no usable photo (missing author, licence, date or source) is skipped, never shown without its credit
-- [ ] The four lines each have a chosen set that spreads along the route
-- [ ] A line with one photo shows no small photos, and a line with none shows no photo area
+- [x] A line can list the stations for its header photos, in order. The first is the large photo
+- [x] A line that lists none keeps today's automatic choice
+- [x] A listed station with no usable photo (missing author, licence, date or source) is skipped, never shown without its credit
+- [x] The four lines each have a chosen set that spreads along the route
+- [x] A line with one photo shows no small photos, and a line with none shows no photo area
+
+## Comments
+
+Resolved in c242ed2, merged in 117e4d4.
+Merged cleanly; no claims changed, so the ledger was untouched.

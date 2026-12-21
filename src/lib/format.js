@@ -7,7 +7,6 @@ export const COMPONENTS = [
   ['platformDoors', 'Platform railings or screen doors'],
   ['trackwork', 'Trackwork and signalling'],
 ];
-export const SHORT_BANDS = [['pre', '0%'], ['early', '1 to 49%'], ['mid', '50 to 89%'], ['done', '90 to 100%'], ['shared mid', 'Ring: figure shared by a group'], ['na', 'Unreported']];
 export const BANDS = [['pre', '0%, pre-construction'], ['early', '1 to 49%, early works'], ['mid', '50 to 89%, structure and fit-out'], ['done', '90 to 100%, complete'], ['shared mid', 'Ring: figure shared by a group of stations'], ['na', 'Unreported']];
 export const BASIS = { station: 'Station completion', package: 'Figure is for the whole contract package, not this station alone', group: 'Figure is for a group of stations, not this station alone', phase: 'Figure is for the whole phase, not this station alone' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -32,6 +31,13 @@ export function ptxt(o) {
 }
 export function asOfTxt(o) { return (o && o.asOf) ? (o.asOfBasis === 'reported' ? 'reported ' : 'as of ') + fmtDate(o.asOf) : ''; }
 export function pctText(v) { return v == null ? 'Unreported' : (Math.round(v * 100) / 100) + '%'; }
+// Green dot scale. Returns the classes and the --p value for a station dot; site.css draws it.
+// 'pg' = a source gives a percent (p0 at 0%, p100 at 100%), 'na' = no source gives a number.
+export function dotScale(v) {
+  if (v == null) return { cls: 'na', style: undefined };
+  const p = Math.max(0, Math.min(100, v));
+  return { cls: 'pg' + (p <= 0 ? ' p0' : p >= 100 ? ' p100' : ''), style: '--p:' + p };
+}
 export function band(v) { if (v == null) return 'na'; if (v >= 90) return 'done'; if (v >= 50) return 'mid'; if (v > 0) return 'early'; return 'pre'; }
 // A ring means the figure is shared by a group of stations or a contract package.
 export function shared(s) { const c = s && s.completion; return pct(c) != null && (c.basis === 'group' || c.basis === 'package'); }
@@ -74,6 +80,17 @@ export function compValue(c) {
 }
 // A station's first photo. A photo with no author, licence, date or source is never shown.
 export function shownPhoto(s) { return (s.photos || []).find(x => x.file && x.author && x.licence && x.takenOn && x.sourceUrl); }
+// The photos in a line's header on the home page, up to four, as { s: station, p: photo }.
+// The line's headerStations in order if it lists any; otherwise its lead station, then the
+// next stations along the route. A station with no photo that can be shown is skipped.
+export function headerPhotos(L) {
+  const at = id => L.stations.find(x => x.id === id);
+  const lead = at(L.leadStation);
+  const picks = L.headerStations && L.headerStations.length
+    ? L.headerStations.map(at)
+    : [lead, ...L.stations.filter(x => x !== lead)];
+  return picks.filter(Boolean).map(s => ({ s, p: shownPhoto(s) })).filter(x => x.p).slice(0, 4);
+}
 
 // Page addresses.
 export function lineHref(L) { return '/' + L.id + '/'; }
