@@ -1,0 +1,35 @@
+// The fact-check verdicts, read from the ledger once per build, and the label readers see
+// for each. A Confirmed fact, or one with no ledger entry, gets no label.
+// The ledger is written only by `node factcheck-tools.js record`; the commit hook makes sure
+// every claim's entry matches its current text, so this reads it as it is.
+import { createRequire } from 'node:module';
+import path from 'node:path';
+
+const require = createRequire(path.join(process.cwd(), 'package.json'));
+const LEDGER = require('./src/data/factcheck.json');
+
+// General reasons, by verdict and source state.
+const OUR = 'Based on what our sources report, but not stated in these exact terms.';
+const UNC = {
+  'not-approved': 'This comes from a source that is not on our approved list. We show it, but we only confirm facts against the news outlets and official reports on that list.',
+  blocked: "The publisher's site blocks automated reading, so we could not open the page to match the text. This does not mean it is wrong.",
+  unreadable: 'We could not read the source page to match the text. This does not mean it is wrong.',
+};
+
+// Claim ids, as factcheck-tools.js builds them.
+export const claimId = {
+  line: L => 'line:' + L.id,
+  station: (L, s) => 'line:' + L.id + '/station/' + s.id,
+  completion: (L, s) => 'line:' + L.id + '/station/' + s.id + '/completion',
+  component: (L, s, key) => 'line:' + L.id + '/station/' + s.id + '/components/' + key,
+  rollingStock: L => 'line:' + L.id + '/rollingStock',
+};
+
+// { kind: 'our' | 'unc', label, reason } for a claim id, or null when it needs no label.
+export function factLabel(id) {
+  const e = id && LEDGER[id];
+  if (!e) return null;
+  if (e.verdict === 'speculation') return { kind: 'our', label: 'Our reading', reason: OUR };
+  if (e.verdict === 'unverified-source') return { kind: 'unc', label: 'Unconfirmed', reason: UNC[e.sourceState] || UNC.unreadable };
+  return null;
+}

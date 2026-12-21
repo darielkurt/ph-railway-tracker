@@ -3,6 +3,8 @@
 // line page loads it from there into the station panel.
 import { Image } from 'astro:assets';
 import RefList from './RefList.astro';
+import FactMark from './FactMark.astro';
+import { claimId } from '../lib/factcheck.js';
 import { photoFile } from '../lib/photos.js';
 import { BASIS, COMPONENTS, asOfTxt, band, collectIds, compValue, fmtDate, hasSrc, pct, ptxt, shared, shownPhoto, statusClass } from '../lib/format.js';
 
@@ -13,6 +15,8 @@ const basis = s.completion && s.completion.basis;
 const p = shownPhoto(s), img = photoFile(p);
 const tag = p && (p.kind === 'render' ? "Artist's impression" : p.shows === 'old-station' ? 'Old station on this site' : '');
 const r = L.rollingStock, trains = r && hasSrc(r);
+// The station's own details (status, structure, package, contractor) are one claim.
+const sid = claimId.station(L, s);
 ---
 <div class="d-body">
   {p
@@ -20,26 +24,26 @@ const r = L.rollingStock, trains = r && hasSrc(r);
         <figcaption>{p.caption}<span class="src">{p.kind === 'render' ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}. {p.kind === 'render' ? 'Image' : 'Photo'}: {p.author}, {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener">{p.licence}</a> : p.licence}, <a href={p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>
     : <p class="src">No photo yet.</p>}
   <div>
-    <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class:list={['badge', 'num', band(v), shared(s) && 'shared']} style="font-size:20px;padding:4px 12px">{ptxt(s.completion)}</span>
+    <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class:list={['badge', 'num', band(v), shared(s) && 'shared']} style="font-size:20px;padding:4px 12px">{ptxt(s.completion)}</span>{v != null && <FactMark id={claimId.completion(L, s)} />}
       <span class="kv">{v != null ? (BASIS[basis] || BASIS.station) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') : 'No public completion figure for this station'}</span></div>
     {v != null && s.completion.note && <p class="kv" style="margin-top:14px">{s.completion.note}</p>}
-    {s.status && <p style="margin-top:14px"><span class:list={['pill', statusClass(s.status)]}>{s.status}</span></p>}
+    {s.status && <p style="margin-top:14px"><span class:list={['pill', statusClass(s.status)]}>{s.status}</span><FactMark id={sid} /></p>}
     {s.note && <p class="kv" style="margin-top:14px">{s.note}</p>}
   </div>
   <div class="facts">
-    <div class="kv"><b>Contract package</b>{s.packageId ? <strong>{s.packageId}</strong> : <span class="unrep">Unreported</span>}</div>
-    <div class="kv"><b>Contractor</b>{s.contractor ? <strong>{s.contractor}</strong> : <span class="unrep">Unreported</span>}</div>
+    <div class="kv"><b>Contract package</b>{s.packageId ? <strong>{s.packageId}<FactMark id={sid} /></strong> : <span class="unrep">Unreported</span>}</div>
+    <div class="kv"><b>Contractor</b>{s.contractor ? <strong>{s.contractor}<FactMark id={sid} /></strong> : <span class="unrep">Unreported</span>}</div>
   </div>
   <div><h4>Planned station features</h4><div class="tags">
-    <span class="tag">{s.structure || 'Structure type unreported'}</span>
+    <span class="tag">{s.structure || 'Structure type unreported'}{s.structure && <FactMark id={sid} />}</span>
     {(s.interchanges || []).map(x => <span class="tag x-int">Transfer: {x}</span>)}
     {(s.amenities || []).map(x => <span class="tag">{x}</span>)}
   </div>{!(s.amenities || []).length && <p class="src" style="margin-top:12px">Commuter amenities are unreported.</p>}</div>
   <div><h4>Component progress</h4><ul class="check">
     {COMPONENTS.map(c => { const cv = compValue(comps[c[0]]); return (
-      <li><span class="c-n">{c[1]}{comps[c[0]] && comps[c[0]].note && <small>{comps[c[0]].note}</small>}</span><span class:list={['c-v', cv.u && 'u']}>{cv.t}</span></li>
+      <li><span class="c-n">{c[1]}{comps[c[0]] && comps[c[0]].note && <small>{comps[c[0]].note}</small>}</span><span class:list={['c-v', cv.u && 'u']}>{cv.t}{!cv.u && <FactMark id={claimId.component(L, s, c[0])} />}</span></li>
     ); })}
-    <li><span class="c-n">Trainset delivery<small>For the whole line{trains && r.detail ? '. ' + r.detail : ''}</small></span><span class:list={['c-v', !trains && 'u']}>{trains ? r.status : 'Unreported'}</span></li>
+    <li><span class="c-n">Trainset delivery<small>For the whole line{trains && r.detail ? '. ' + r.detail : ''}</small></span><span class:list={['c-v', !trains && 'u']}>{trains ? r.status : 'Unreported'}{trains && <FactMark id={claimId.rollingStock(L)} />}</span></li>
   </ul></div>
   <div><h4>Sources for this station</h4><RefList ids={Object.keys(ids)} /></div>
   {s.coordApprox !== false && <p class="src">Map position is approximate.</p>}

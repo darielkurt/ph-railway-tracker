@@ -53,7 +53,9 @@ const ogImage = image && Astro.site ? new URL(image, Astro.site).href : null;
 </div></footer>
 <script>
   import { initDrawers } from '../scripts/drawer.js';
+  import { initFactPop } from '../scripts/factpop.js';
   initDrawers();
+  initFactPop();
 </script>
 </body>
 </html>
