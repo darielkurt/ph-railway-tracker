@@ -260,11 +260,10 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--li
 .news .nt:hover{text-decoration:underline;text-underline-offset:3px}
 .news p{font-size:14px;color:var(--ink-2);max-width:75ch}
 .news .tag{font-size:12px;padding:1px 8px}
+.news .nm .fq{margin-left:0}
 .pill.n-progress{color:var(--b-done)} .pill.n-schedule{color:var(--b-early)} .pill.n-funding{color:var(--ink-2)} .pill.n-news{color:var(--b-pre)} .pill.n-planning{color:var(--ink-2)}
-.unck{border:1px dashed var(--b-na);border-radius:6px;padding:0 7px;font-weight:600;color:var(--ink-2)}
 .chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--ink)}
-.nnote{font-size:13px;color:var(--ink-3);max-width:80ch;margin:-8px 0 24px}
 .news-empty{padding:40px 28px;color:var(--ink-3);font-weight:600}
 @media (max-width:860px){.news li{padding:20px 22px}}
 .callout{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:18px 22px;font-size:14px}
@@ -321,3 +320,39 @@ a.srcbtn{display:inline-block}
 .src-page .filters{margin-bottom:24px}
 [hidden]{display:none!important}
 .lv-head h1{font-size:24px;font-weight:700;margin-right:auto}
+/* Fact-check ?: after a fact marked Our reading (amber) or Unconfirmed (grey dashed).
+   The invisible ::after gives a tap area of about 44px. */
+.fq{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;background:none;color:inherit;font:800 11px/1 var(--font);cursor:pointer;vertical-align:middle;flex:none;text-align:center}
+.fq::after{content:"";position:absolute;inset:-13px}
+.fq:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fq.our,.fqpop b.our{background:var(--warn-bg);color:var(--warn-ink);border:1px solid color-mix(in srgb,var(--warn-ink) 40%,transparent)}
+.fq.unc,.fqpop b.unc{background:transparent;color:var(--ink-2);border:1px dashed var(--ink-3)}
+/* Its pop-up: attached to the icon, grows out of it, leaves a little faster. No dimming. */
+.fqpop{position:fixed;inset:auto;margin:0;width:min(300px,calc(100vw - 24px));padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(12,27,51,.18),0 2px 6px rgba(12,27,51,.08);text-align:left;font-weight:400;
+  transform-origin:var(--ox,50%) var(--oy,0px);transition:opacity 150ms cubic-bezier(.23,1,.32,1),transform 150ms cubic-bezier(.23,1,.32,1),display 150ms allow-discrete,overlay 150ms allow-discrete}
+.fqpop:not(:popover-open){opacity:0;transform:scale(.96);transition-duration:100ms}
+@starting-style{.fqpop:popover-open{opacity:0;transform:scale(.96)}}
+.fqpop[data-instant]{transition:none}
+@media (prefers-reduced-motion:reduce){.fqpop:not(:popover-open){transform:none}@starting-style{.fqpop:popover-open{transform:none}}}
+.fqpop b{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px}
+.fqpop p{margin:10px 0 8px;font-size:14px;line-height:1.5}
+.fqpop a{font-size:13px;color:var(--ink-3)}
+/* How we check page. The icons reuse .fq so they match the site; .demo makes them plain marks. */
+.hwc{max-width:760px}
+.hwc h2{font-size:20px;font-weight:700;margin:0 0 6px}
+.hwc>h2{margin-top:48px}
+.hwc p{max-width:65ch;line-height:1.6;color:var(--ink-2)}
+.hwc-out{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.hwc-out li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.hwc-out h2{font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hwc-out p{margin:0}
+.hwc-ic{display:flex;justify-content:center;padding-top:3px}
+.hwc-ic .fq{margin-left:0}
+.hwc-note{font-size:12px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+.fq.demo{cursor:default}
+.fq.demo::after{content:none}
+.hwc-tip{margin-top:16px;font-size:14px}
+.hwc-pubs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
+.hwc-pubs li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hwc-pubs span{color:var(--ink-3);font-size:13px}
+footer a{color:#fff;text-underline-offset:3px}

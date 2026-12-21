@@ -12,9 +12,14 @@ Also list the approved publishers, so "our approved list" has something to point
 
 **Blocked by:** 01: Show the ? label on the station panel
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The page exists, is linked from the site footer or header, and is linked from every pop-up
-- [ ] It shows both icons exactly as they appear on the site
-- [ ] It lists the approved publishers from the same list the fact check uses, so the two cannot drift apart
-- [ ] No sentence on the page suggests the tracker invents facts
+- [x] The page exists, is linked from the site footer or header, and is linked from every pop-up
+- [x] It shows both icons exactly as they appear on the site
+- [x] It lists the approved publishers from the same list the fact check uses, so the two cannot drift apart
+- [x] No sentence on the page suggests the tracker invents facts
+
+## Comments
+
+Resolved in d4d8ae7, merged in d471e91.
+The publisher list is read at build time from the `publishers` list in src/data/news.js, the same list factcheck-tools.js uses. No claim data changed.

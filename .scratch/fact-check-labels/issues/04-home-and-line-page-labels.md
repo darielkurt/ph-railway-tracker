@@ -10,8 +10,13 @@ The other open effort, `home-page-dates-and-dots`, is rewriting the home page he
 
 **Blocked by:** 01: Show the ? label on the station panel; home-page-dates-and-dots 01: Fact-check the eight target date claims
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Every flagged phase note, phase date and headline figure on the home page and line pages shows the right icon, and nothing Confirmed does
-- [ ] The pop-ups behave as in ticket 01, including near the right edge of the card and on a phone
-- [ ] The home page header changes from the other effort are kept as they are
+- [x] Every flagged phase note, phase date and headline figure on the home page and line pages shows the right icon, and nothing Confirmed does
+- [x] The pop-ups behave as in ticket 01, including near the right edge of the card and on a phone
+- [x] The home page header changes from the other effort are kept as they are
+
+## Comments
+
+Resolved in 25c71e4, merged in a4436ca.
+Icons follow the ledger, so MMSP and MRT-7 Trains also show Unconfirmed, not just LRT-1; one merge conflict in src/lib/factcheck.js (claimId.ref from labels-06 kept next to the new claimId helpers).

@@ -74,11 +74,11 @@ export function collectIds(o, out = {}) {
 // One answer for "how far along is this line", used by the dashboard and the line page.
 // With no whole-line figure, lead with the newest segment figure and say so.
 export function headline(L) {
-  if (pct(L.completion) != null) return { txt: ptxt(L.completion), sub: 'whole line, ' + asOfTxt(L.completion), o: L.completion, note: L.completion.note };
+  if (pct(L.completion) != null) return { txt: ptxt(L.completion), sub: 'whole line, ' + asOfTxt(L.completion), o: L.completion, note: L.completion.note, seg: null };
   let best = null;
   (L.segments || []).forEach(S => { if (pct(S.completion) != null && (!best || String(S.completion.asOf || '') > String(best.completion.asOf || ''))) best = S; });
   if (!best) return { txt: 'Unreported', sub: 'whole line', o: null, na: true };
-  return { txt: ptxt(best.completion), sub: best.name + ' only' + (best.completion.asOf ? ', ' + asOfTxt(best.completion) : ''), o: best.completion, part: true };
+  return { txt: ptxt(best.completion), sub: best.name + ' only' + (best.completion.asOf ? ', ' + asOfTxt(best.completion) : ''), o: best.completion, part: true, seg: best };
 }
 export function compValue(c) {
   if (c && hasSrc(c)) {

@@ -1,0 +1,11 @@
+---
+// The small ? after a fact the fact check marked Our reading or Unconfirmed.
+// Confirmed facts, and facts with no ledger entry, render nothing.
+// Pass `label` (a { kind, label, reason } or null) instead of `id` when the label does not come
+// from the ledger, as on the news page.
+// src/scripts/factpop.js opens the pop-up; it reads the label and reason from the button.
+import { factLabel } from '../lib/factcheck.js';
+const { id, label } = Astro.props;
+const f = label !== undefined ? label : factLabel(id);
+---
+{f && <button type="button" class:list={['fq', f.kind]} data-fq={f.kind} data-label={f.label} data-reason={f.reason} aria-label={f.label + '. Why?'} aria-haspopup="dialog" aria-expanded="false">?</button>}

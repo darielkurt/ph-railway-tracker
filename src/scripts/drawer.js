@@ -1,4 +1,5 @@
 // The slide-in panels: station details on a line page, and the sources behind a figure.
+import { closeFactPop } from './factpop.js';
 const $ = id => document.getElementById(id);
 const IDS = ['inspector', 'refs'];
 let lastFocus = null, onClose = null;
@@ -24,6 +25,7 @@ function el(tag, attrs, kids) {
 
 // o: { title, titleId, sub, closeLabel, body (a node), from (where focus returns), closed (callback) }
 export function openDrawer(id, o) {
+  closeFactPop();
   IDS.forEach(d => { if (d !== id) $(d).classList.remove('on'); });
   if (onClose && o.closed !== onClose) { const f = onClose; onClose = null; f(); }
   if (o.from !== undefined) lastFocus = o.from;
@@ -40,6 +42,7 @@ export function openDrawer(id, o) {
 
 export function closeDrawers() {
   if (!document.querySelector('.drawer.on')) return;
+  closeFactPop();
   IDS.forEach(d => $(d).classList.remove('on'));
   $('scrim').classList.remove('on'); document.body.classList.remove('locked');
   if (onClose) { const f = onClose; onClose = null; f(); }
