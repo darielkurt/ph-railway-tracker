@@ -3,6 +3,8 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import SrcLinks from '../../components/SrcLinks.astro';
+import FactMark from '../../components/FactMark.astro';
+import { claimId } from '../../lib/factcheck.js';
 import { D } from '../../lib/data.js';
 import { photoFile } from '../../lib/photos.js';
 import { BANDS, band, hasSrc, headline, lineHref, pct, ptxt, segName, shared, shownPhoto, stationHref, statusClass, text } from '../../lib/format.js';
@@ -38,10 +40,10 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
       {D.lines.map(x => <a class="tab" href={lineHref(x)} aria-current={x.id === L.id ? 'page' : undefined}>{x.shortName}</a>)}</nav>
     <div class="lv-head"><h1 class="lv-title">{L.name}</h1><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span><a class="btn" href={'/news/?line=' + L.id}>News about this line</a></div>
     <div class="summary">
-      <div><div class="k">Completion</div><div class="v num">{H.txt}</div><div class="src">{H.sub}{H.part ? '. Whole line: Unreported' : ''}{H.note ? '. ' + H.note : ''}</div><SrcLinks o={H.o} /></div>
-      <div><div class="k">Partial opening target</div><div class="v sm">{text(L.targetPartial) || <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetPartial} /></div>
-      <div><div class="k">Full opening target</div><div class="v sm">{text(L.targetFull) || <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetFull} /></div>
-      <div><div class="k">Trains</div><div class="v sm">{L.rollingStock && hasSrc(L.rollingStock) ? L.rollingStock.status : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.rollingStock} /></div>
+      <div><div class="k">Completion</div><div class="v num">{H.txt}{!H.na && <FactMark id={claimId.headline(L, H)} />}</div><div class="src">{H.sub}{H.part ? '. Whole line: Unreported' : ''}{H.note ? '. ' + H.note : ''}</div><SrcLinks o={H.o} /></div>
+      <div><div class="k">Partial opening target</div><div class="v sm">{text(L.targetPartial) ? <Fragment>{text(L.targetPartial)}<FactMark id={claimId.lineField(L, 'targetPartial')} /></Fragment> : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetPartial} /></div>
+      <div><div class="k">Full opening target</div><div class="v sm">{text(L.targetFull) ? <Fragment>{text(L.targetFull)}<FactMark id={claimId.lineField(L, 'targetFull')} /></Fragment> : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetFull} /></div>
+      <div><div class="k">Trains</div><div class="v sm">{L.rollingStock && hasSrc(L.rollingStock) ? <Fragment>{L.rollingStock.status}<FactMark id={claimId.rollingStock(L)} /></Fragment> : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.rollingStock} /></div>
     </div>
     {L.note && <p class="callout" style="margin-bottom:32px">{L.note}</p>}
     <div class="grid">
