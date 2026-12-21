@@ -7,7 +7,7 @@ import FactMark from '../../components/FactMark.astro';
 import { claimId } from '../../lib/factcheck.js';
 import { D } from '../../lib/data.js';
 import { photoFile } from '../../lib/photos.js';
-import { asOfTxt, lineHref, panelHref, pct, ptxt, segName, shownPhoto, stationHref } from '../../lib/format.js';
+import { asOfTxt, lineHref, panelHref, pct, ptxt, segName, shownPhoto, started, STARTED, stationHref } from '../../lib/format.js';
 
 export function getStaticPaths() {
   return D.lines.flatMap(L => L.stations.map((s, i) => ({
@@ -21,7 +21,7 @@ const rest = ', ' + L.shortName + (seg ? ', ' + seg : '');
 const sub = (s.city || 'City unreported') + rest;
 const v = pct(s.completion);
 const desc = s.name + ' station on the ' + L.name + (s.city ? ' in ' + s.city : '') + '. ' +
-  (v != null ? 'Completion: ' + ptxt(s.completion) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') + '.' : 'No public completion figure yet.');
+  (v != null ? 'Completion: ' + ptxt(s.completion) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') + '.' : started(s) ? STARTED + '.' : 'No public completion figure yet.');
 const p = shownPhoto(s), img = photoFile(p);
 // Link previews read JPEG more reliably than newer formats.
 // They need the site's full address, so the copy is made only once SITE_URL is set.

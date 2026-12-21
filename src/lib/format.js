@@ -7,7 +7,6 @@ export const COMPONENTS = [
   ['platformDoors', 'Platform railings or screen doors'],
   ['trackwork', 'Trackwork and signalling'],
 ];
-export const BANDS = [['pre', '0%, pre-construction'], ['early', '1 to 49%, early works'], ['mid', '50 to 89%, structure and fit-out'], ['done', '90 to 100%, complete'], ['shared mid', 'Ring: figure shared by a group of stations'], ['na', 'Unreported']];
 export const BASIS = { station: 'Station completion', package: 'Figure is for the whole contract package, not this station alone', group: 'Figure is for a group of stations, not this station alone', phase: 'Figure is for the whole phase, not this station alone' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -21,7 +20,7 @@ export function fmtDate(d) {
 }
 export function hasSrc(o) { return !!(o && o.sourceIds && o.sourceIds.length); }
 // A figure counts only if it carries a number AND a source. Otherwise it is Unreported.
-// For a range, the lower bound sets the colour band; the text shows the range as published.
+// For a range, the lower bound sets the shade of green; the text shows the range as published.
 export function pct(o) { if (!o || !hasSrc(o)) return null; if (typeof o.value === 'number') return o.value; if (o.range) return o.range[0]; return null; }
 export function ptxt(o) {
   if (!o || !hasSrc(o)) return 'Unreported';
@@ -31,15 +30,24 @@ export function ptxt(o) {
 }
 export function asOfTxt(o) { return (o && o.asOf) ? (o.asOfBasis === 'reported' ? 'reported ' : 'as of ') + fmtDate(o.asOf) : ''; }
 export function pctText(v) { return v == null ? 'Unreported' : (Math.round(v * 100) / 100) + '%'; }
-// Green dot scale. Returns the classes and the --p value for a station dot; site.css draws it.
+// Green dot scale, used for every station dot, badge and map marker. Returns the classes and the --p value; site.css draws it.
 // 'pg' = a source gives a percent (p0 at 0%, p100 at 100%), 'na' = no source gives a number.
-export function dotScale(v) {
-  if (v == null) return { cls: 'na', style: undefined };
+// A started station with no percent gets the lightest green (the 10% shade) and class 'st'.
+export function dotScale(v, isStarted) {
+  if (v == null) return isStarted ? { cls: 'pg st', style: '--p:10' } : { cls: 'na', style: undefined };
   const p = Math.max(0, Math.min(100, v));
   return { cls: 'pg' + (p <= 0 ? ' p0' : p >= 100 ? ' p100' : ''), style: '--p:' + p };
 }
-export function band(v) { if (v == null) return 'na'; if (v >= 90) return 'done'; if (v >= 50) return 'mid'; if (v > 0) return 'early'; return 'pre'; }
-// A ring means the figure is shared by a group of stations or a contract package.
+// "Started" is a sourced status, never a number: { text, basis "station" | "section",
+// asOf, asOfBasis, sourceIds }. It counts only for a station with no percent.
+export const STARTED = 'Started, no percent reported';
+export function started(s) { return !!(s && pct(s.completion) == null && hasSrc(s.started) && s.started.text); }
+// What shows where a station's percent would be.
+export function stationTxt(s) { return started(s) ? STARTED : ptxt(s && s.completion); }
+// The label under a group of stations: its own percent, else "started" when one of its
+// stations is started, else Unreported.
+export function groupTxt(S, sts) { return pct(S.completion) == null && (sts || []).some(started) ? STARTED : ptxt(S.completion); }
+// An outer ring means the figure is shared by a group of stations or a contract package.
 export function shared(s) { const c = s && s.completion; return pct(c) != null && (c.basis === 'group' || c.basis === 'package'); }
 export function text(o) { return (o && o.text && hasSrc(o)) ? o.text : null; }
 export function statusClass(s) {
@@ -64,11 +72,11 @@ export function collectIds(o, out = {}) {
 // One answer for "how far along is this line", used by the dashboard and the line page.
 // With no whole-line figure, lead with the newest segment figure and say so.
 export function headline(L) {
-  if (pct(L.completion) != null) return { txt: ptxt(L.completion), sub: 'whole line, ' + asOfTxt(L.completion), o: L.completion, note: L.completion.note };
+  if (pct(L.completion) != null) return { txt: ptxt(L.completion), sub: 'whole line, ' + asOfTxt(L.completion), o: L.completion, note: L.completion.note, seg: null };
   let best = null;
   (L.segments || []).forEach(S => { if (pct(S.completion) != null && (!best || String(S.completion.asOf || '') > String(best.completion.asOf || ''))) best = S; });
   if (!best) return { txt: 'Unreported', sub: 'whole line', o: null, na: true };
-  return { txt: ptxt(best.completion), sub: best.name + ' only' + (best.completion.asOf ? ', ' + asOfTxt(best.completion) : ''), o: best.completion, part: true };
+  return { txt: ptxt(best.completion), sub: best.name + ' only' + (best.completion.asOf ? ', ' + asOfTxt(best.completion) : ''), o: best.completion, part: true, seg: best };
 }
 export function compValue(c) {
   if (c && hasSrc(c)) {

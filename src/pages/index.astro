@@ -4,18 +4,20 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SrcLinks from '../components/SrcLinks.astro';
 import Bar from '../components/Bar.astro';
+import FactMark from '../components/FactMark.astro';
+import { claimId } from '../lib/factcheck.js';
 import { D } from '../lib/data.js';
 import { photoFile } from '../lib/photos.js';
-import { asOfTxt, dotScale, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, headerPhotos, statusClass, text } from '../lib/format.js';
+import { asOfTxt, dotScale, fmtDate, groupTxt, headline, lineHref, panelHref, pct, shared, headerPhotos, started, stationTxt, statusClass, text } from '../lib/format.js';
 
 const lines = D.lines.map(L => {
   const first = L.stations[0], last = L.stations[L.stations.length - 1];
   const H = headline(L), tp = L.targetPartial, tf = L.targetFull;
   // The three facts in the header. A target shows its date alone, with the note under it.
-  const fact = (o, lab) => ({ lab: (o && o.label) || lab, main: text(o) ? (o.date || o.text) : null, note: (text(o) && o.note) || '', o });
+  const fact = (o, lab, id) => ({ lab: (o && o.label) || lab, main: text(o) ? (o.date || o.text) : null, note: (text(o) && o.note) || '', o, id: text(o) ? id : null });
   return {
-    L, facts: [fact(tp, 'First part opens'), fact(tf, 'Whole line opens'),
-      { lab: 'Built so far', main: H.na ? null : H.txt, note: H.na ? '' : H.sub.charAt(0).toUpperCase() + H.sub.slice(1), o: H.o }],
+    L, facts: [fact(tp, 'First part opens', claimId.lineField(L, 'targetPartial')), fact(tf, 'Whole line opens', claimId.lineField(L, 'targetFull')),
+      { lab: 'Built so far', main: H.na ? null : H.txt, note: H.na ? '' : H.sub.charAt(0).toUpperCase() + H.sub.slice(1), o: H.o, id: claimId.headline(L, H) }],
     // Up to four photos, the first one large. See headerPhotos.
     shots: headerPhotos(L).map(x => ({ ...x, img: photoFile(x.p) })),
     def: first.name + ' to ' + last.name + ', ' + L.stations.length + ' stations. Select a station to open it.',
@@ -48,25 +50,25 @@ const lines = D.lines.map(L => {
             <div class="dg-id"><h2><a href={lineHref(L)}>{L.name}</a> <span class="abbr">{L.shortName}</span></h2>
               <p class="dg-sum"><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span>{L.summary || ''}</p>
               <dl class="dg-facts">{facts.map(f => <div><dt>{f.lab}</dt>
-                <dd><b class="num">{f.main || <span class="unrep">Unreported</span>}</b>{f.note && <span>{f.note}</span>}</dd><dd class="s"><SrcLinks o={f.o} /></dd></div>)}</dl></div>
+                <dd><b class="num">{f.main || <span class="unrep">Unreported</span>}{f.id && <FactMark id={f.id} />}</b>{f.note && <span>{f.note}</span>}</dd><dd class="s"><SrcLinks o={f.o} /></dd></div>)}</dl></div>
           </header>
           <div class="dg-scroll"><div class="dg-map" style={'min-width:' + (L.stations.length * 21 + 110) + 'px'}>
             {segs.map(({ S, sts }) => (
               <div class="dg-seg" style={'flex:' + sts.length + ' 1 0'}><div class="dg-stops">
-                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion), d = dotScale(pct(s.completion)); return (
+                {sts.map(s => { const cap = s.name + ', ' + stationTxt(s), d = dotScale(pct(s.completion), started(s)); return (
                   <a class:list={['rt-st', d.cls, shared(s) && 'shared']} style={d.style} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
                 ); })}
-              </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {ptxt(S.completion)}</div></div>
+              </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {groupTxt(S, sts)}</div></div>
             ))}
           </div></div>
           <p class="rt-cap" aria-live="polite" data-default={def}>{def}</p>
           <!-- A segment's status shows only when it differs from the line's. An unreported segment gets no bar. -->
           <div class="segs">
-            {(L.segments || []).map(S => { const sv = pct(S.completion), t = text(S.targetOpening); return (
-              <div class="seg"><div class="n">{S.name}{S.note && <small>{S.note}</small>}</div>
+            {(L.segments || []).map(S => { const sv = pct(S.completion), t = text(S.targetOpening), gt = groupTxt(S, L.stations.filter(s => s.segmentId === S.id)); return (
+              <div class="seg"><div class="n">{S.name}{S.note ? <small>{S.note}<FactMark id={claimId.segment(L, S)} /></small> : <FactMark id={claimId.segment(L, S)} />}</div>
                 {S.status && S.status !== L.status ? <span class:list={['pill', statusClass(S.status)]}>{S.status}</span> : <span></span>}
-                <div class="p"><span class:list={['num', sv == null && 'unrep']}>{ptxt(S.completion)}{sv != null && S.completion.asOf && <Fragment>{' '}<span class="src">{asOfTxt(S.completion)}</span></Fragment>}</span>{sv != null && <Bar v={sv} />}</div>
-                <div class="t"><b>{S.targetLabel || 'Target opening'}</b>{t || <span class="unrep">Unreported</span>}</div></div>
+                <div class="p"><span class:list={['num', gt === 'Unreported' && 'unrep']}>{gt}{sv != null && <FactMark id={claimId.segmentField(L, S, 'completion')} />}{sv != null && S.completion.asOf && <Fragment>{' '}<span class="src">{asOfTxt(S.completion)}</span></Fragment>}</span>{sv != null && <Bar v={sv} />}</div>
+                <div class="t"><b>{S.targetLabel || 'Target opening'}</b>{t ? <Fragment>{t}<FactMark id={claimId.segmentField(L, S, 'targetOpening')} /></Fragment> : <span class="unrep">Unreported</span>}</div></div>
             ); })}
           </div>
           <div class="dg-foot">

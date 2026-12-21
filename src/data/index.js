@@ -28,7 +28,7 @@
 //                      structure "Elevated" | "Underground" | "At grade" | null,
 //                      packageId, contractor, interchanges[], amenities[],
 //                      lat, lng (null = not on the map), coordApprox,
-//                      status, note, completion, components{}, sourceIds[],
+//                      status, note, completion, started, components{}, sourceIds[],
 //                      photos[] (optional, from photos.js),
 //                      slug (added here: the id without its line prefix, used in
 //                      the page address, e.g. /nscr/balagtas/) }
@@ -38,6 +38,11 @@
 //                      No photos = "No photo yet". A line's leadStation (optional) names
 //                      the station whose photo shows on the dashboard, and headerStations
 //                      (optional) lists the station ids for its header photos, in order.
+// started            { text, basis "station" | "section", asOf, asOfBasis, sourceIds[] }
+//                    A source says work has begun on this station or its section (a
+//                    whole line "under construction" is not enough). Counts only when the
+//                    station has no percent: it shows "Started, no percent reported" and the
+//                    lightest green dot. Never store it as a number.
 // components{}       keys: civil, roofing, elevators, platformDoors, trackwork
 //                    each one of: { value: 70, sourceIds }      -> "70%"
 //                                 { status: "Delivered", sourceIds }
@@ -82,6 +87,14 @@ function load() {
   })(data.lines);
   if (missing.size) throw new Error('Unknown sourceIds: ' + [...missing].join(', '));
 
+  // "Started" is a sourced status, not a figure.
+  data.lines.forEach(l => l.stations.forEach(s => {
+    const g = s.started;
+    if (g === undefined) return;
+    if (!g || !g.text || !(g.sourceIds || []).length || !['station', 'section'].includes(g.basis) || 'value' in g || 'range' in g)
+      throw new Error('Started on ' + s.id + ' needs text, sourceIds and basis "station" or "section", and no number');
+  }));
+
   // Page addresses: a station's slug is its id without the line prefix. Two stations on
   // one line must not share a slug.
   data.lines.forEach(l => {
@@ -122,7 +135,7 @@ function load() {
   // How the tracker uses each cited source decides its category: a source behind a completion
   // figure is "progress", one behind only an opening target is "schedule", the rest "news".
   const RANK = { progress: 3, schedule: 2, news: 1 };
-  const CTX = { completion: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
+  const CTX = { completion: 'progress', started: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
   const use = {};
   data.lines.forEach(L => (function walk(o, ctx) {
     if (!o || typeof o !== 'object') return;

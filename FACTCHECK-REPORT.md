@@ -1,10 +1,10 @@
 # Fact-check report, 2026-12-21
 
-All 1129 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1147 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 623 | An approved source states every fact |
+| Confirmed | 641 | An approved source states every fact |
 | Our reading | 44 | The tracker's own conclusion; no source says it in those words |
 | Unconfirmed | 462 | The check could not be done. Not a sign the claim is wrong |
 

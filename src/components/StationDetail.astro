@@ -3,10 +3,11 @@
 // line page loads it from there into the station panel.
 import { Image } from 'astro:assets';
 import RefList from './RefList.astro';
+import SrcLinks from './SrcLinks.astro';
 import FactMark from './FactMark.astro';
 import { claimId } from '../lib/factcheck.js';
 import { photoFile } from '../lib/photos.js';
-import { BASIS, COMPONENTS, asOfTxt, band, collectIds, compValue, fmtDate, hasSrc, pct, ptxt, shared, shownPhoto, statusClass } from '../lib/format.js';
+import { BASIS, COMPONENTS, asOfTxt, collectIds, compValue, dotScale, fmtDate, hasSrc, pct, shared, shownPhoto, started, stationTxt, statusClass } from '../lib/format.js';
 
 const { line: L, station: s } = Astro.props;
 const v = pct(s.completion), comps = s.components || {};
@@ -25,8 +26,9 @@ const inter = s.interchanges || [];
         <figcaption>{p.caption}<span class="src">{p.kind === 'render' ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}. {p.kind === 'render' ? 'Image' : 'Photo'}: {p.author}, {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener">{p.licence}</a> : p.licence}, <a href={p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>
     : <p class="src">No photo yet.</p>}
   <div>
-    <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class:list={['badge', 'num', band(v), shared(s) && 'shared']} style="font-size:20px;padding:4px 12px">{ptxt(s.completion)}</span>{v != null && <FactMark id={claimId.completion(L, s)} />}
+    <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class:list={['badge', 'num', dotScale(v, started(s)).cls, shared(s) && 'shared']} style={[dotScale(v, started(s)).style, 'font-size:20px;padding:4px 12px'].filter(Boolean).join(';')}>{stationTxt(s)}</span>{v != null && <FactMark id={claimId.completion(L, s)} />}
       <span class="kv">{v != null ? (BASIS[basis] || BASIS.station) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') : 'No public completion figure for this station'}</span></div>
+    {started(s) && <p class="kv" style="margin-top:14px">{s.started.text}{s.started.asOf ? ' ' + asOfTxt(s.started).replace(/^./, c => c.toUpperCase()) + '.' : ''} <FactMark id={claimId.started(L, s)} /> <SrcLinks o={s.started} /></p>}
     {v != null && s.completion.note && <p class="kv" style="margin-top:14px">{s.completion.note}</p>}
     {s.status && <p style="margin-top:14px"><span class:list={['pill', statusClass(s.status)]}>{s.status}</span><FactMark id={did('status')} /></p>}
     {s.note && <p class="kv" style="margin-top:14px">{s.note}<FactMark id={did('note')} /></p>}

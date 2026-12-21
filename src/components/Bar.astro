@@ -1,7 +1,7 @@
 ---
-import { band, pctText } from '../lib/format.js';
+import { pctText } from '../lib/format.js';
 const { v } = Astro.props;
 ---
 {v == null
   ? <div class="bar na" role="img" aria-label="Completion unreported"></div>
-  : <div class="bar" role="img" aria-label={pctText(v) + ' complete'}><i style={'width:' + Math.max(0, Math.min(100, v)) + '%;background:var(--b-' + band(v) + ')'}></i></div>}
+  : <div class="bar" role="img" aria-label={pctText(v) + ' complete'}><i style={'width:' + Math.max(0, Math.min(100, v)) + '%'}></i></div>}
