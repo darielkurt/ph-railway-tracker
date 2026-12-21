@@ -200,7 +200,7 @@ function load() {
   return { cfg, parts, lineIds: parts.map(p => p.line.id) };
 }
 
-module.exports = { urlKey, publisherOf, check };
+module.exports = { urlKey, publisherOf, check, fetchPage, norm, plain, feedId, feedJson, FEED };
 
 
 if (require.main === module) (async () => {

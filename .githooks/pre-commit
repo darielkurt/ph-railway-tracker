@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stops a commit that adds or changes site content without a fact-check verdict.
+# Turned on by: npm run hooks
+git diff --cached --name-only | grep -q '^src/data/' || exit 0
+if ! git diff --quiet -- src/data/factcheck.json; then
+  echo "Commit stopped: src/data/factcheck.json has changes that are not staged. Stage it and commit again." >&2
+  exit 1
+fi
+node factcheck-tools.js gate

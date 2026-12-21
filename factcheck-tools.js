@@ -1,0 +1,266 @@
+// Fact-check ledger, used by the fact-check skill and the commit hook.
+//   node factcheck-tools.js status            counts per tag, and what blocks a commit
+//   node factcheck-tools.js todo [--all] [--type ref|line|news|photo] [--limit n]
+//                                             claims waiting for a check, with their sources, as JSON.
+//                                             Default: new and changed claims. --all adds the backlog.
+//   node factcheck-tools.js read <url>        the text of a source page, as the check will see it
+//   node factcheck-tools.js record <file.json>  check the verdicts in the file and write them to the ledger
+//   node factcheck-tools.js gate              exit 1 if a new or changed claim has no verdict (commit hook)
+//
+// A CLAIM is one piece of content the site shows: a reference, a sourced statement in a line
+// file, a news link, or a photo credit. The ledger (src/data/factcheck.json) keeps one verdict
+// per claim, with a hash of the claim's text. Edit the claim and the hash no longer matches,
+// so the claim needs a new check.
+//
+// Verdicts:
+//   verified           every fact in the claim is stated in a cited source. Needs evidence:
+//                      [{ url, quote }]. This tool opens each url and refuses the verdict
+//                      unless the quote is on the page word for word.
+//   speculation        the claim says more than its sources do. Needs reason.
+//   unverified-source  the source could not be read, or is not one that can stand behind a
+//                      fact. Needs sourceState "blocked" | "unreadable" | "not-approved" and
+//                      reason. "blocked" is refused if the page opens. A site can stand
+//                      behind a fact only if it is on the publishers list in src/data/news.js.
+//   pending            in the ledger from before the first full run. Never accepted by record.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const dir = __dirname;
+const LEDGER = process.env.FACTCHECK_LEDGER || path.join(dir, 'src/data/factcheck.json');
+const news = require('./news-tools.js');
+const LINE_FILES = ['nscr', 'mmsp', 'mrt7', 'lrt1'];
+const VERDICTS = ['verified', 'speculation', 'unverified-source'];
+const STATES = ['blocked', 'unreadable', 'not-approved'];
+// The words readers see. The ledger keeps the keys above; these are the labels for them.
+const LABELS = { verified: 'Confirmed', speculation: 'Our reading', 'unverified-source': 'Unconfirmed' };
+// Under "Unconfirmed", a short reason for the reader.
+const REASONS = {
+  blocked: 'The source site blocks automatic checks',
+  unreadable: 'The source could not be read',
+  'not-approved': 'From a source that is not on the approved list, such as Wikipedia',
+};
+// Not facts from a source: ids and page addresses, map positions (marked approximate on the
+// site), and the parts that are claims of their own.
+const SKIP = new Set(['id', 'slug', 'lat', 'lng', 'coordApprox', 'photos', 'segments', 'stations', 'alignments', 'leadStation']);
+
+const hash = o => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
+const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
+const empty = v => v == null || v === '' || (Array.isArray(v) && !v.length);
+
+// Every claim in the tracker: { id, type, text{}, sources[] { id?, url, source?, date?, type? } }
+function claims() {
+  const out = [];
+  const newsCfg = require('./src/data/news.js');
+  const parts = LINE_FILES.map(n => require('./src/data/' + n + '.js'));
+  const refs = Object.assign({}, ...parts.map(p => p.refs));
+  const src = id => Object.assign({ id }, refs[id]);
+
+  Object.keys(refs).forEach(id => {
+    const r = refs[id];
+    out.push({ id: 'ref:' + id, type: 'ref', text: r, sources: [{ id, url: r.url, source: r.source, date: r.date, type: r.type }] });
+  });
+
+  parts.forEach(p => {
+    const L = p.line, lineRefs = Object.keys(p.refs);
+    // The text an object carries itself. Nested objects with their own sourceIds are claims
+    // of their own, so they are left out here.
+    const own = o => {
+      const t = {};
+      Object.keys(o).forEach(k => {
+        const v = o[k];
+        if (SKIP.has(k) || k === 'sourceIds' || empty(v)) return;
+        if (isObj(v)) { if (!('sourceIds' in v)) { const c = own(v); if (Object.keys(c).length) t[k] = c; } }
+        else t[k] = v;
+      });
+      return t;
+    };
+    const visit = (o, id, about) => {
+      const t = own(o), ids = o.sourceIds || [];
+      // A node with no text shows as "Unreported" and claims nothing.
+      if (Object.keys(t).length) {
+        // The line's own summary and note cite no ids; any of the line's sources may back them.
+        const use = o === L ? lineRefs : ids;
+        out.push({ id, type: 'line', about, text: t, sourceIds: ids, sources: use.map(src) });
+      }
+      Object.keys(o).forEach(k => {
+        if (SKIP.has(k)) return;
+        const v = o[k];
+        if (isObj(v) && 'sourceIds' in v) visit(v, id + '/' + k, about + ' > ' + k);
+        else if (isObj(v)) Object.keys(v).forEach(k2 => { if (isObj(v[k2]) && 'sourceIds' in v[k2]) visit(v[k2], id + '/' + k + '/' + k2, about + ' > ' + k + ' > ' + k2); });
+      });
+    };
+    visit(L, 'line:' + L.id, L.name);
+    (L.segments || []).forEach(S => visit(S, 'line:' + L.id + '/segment/' + S.id, L.name + ' > segment ' + S.name));
+    (L.stations || []).forEach(S => visit(S, 'line:' + L.id + '/station/' + S.id, L.name + ' > station ' + S.name));
+  });
+
+  newsCfg.items.forEach(it => {
+    const t = {};
+    ['title', 'date', 'category', 'lines', 'summary', 'quote', 'source', 'unchecked'].forEach(k => { if (!empty(it[k])) t[k] = it[k]; });
+    out.push({ id: 'news:' + news.urlKey(it.url), type: 'news', text: t, unchecked: it.unchecked === true, sources: [{ url: it.url, source: it.source, date: it.date }] });
+  });
+
+  const photos = require('./src/data/photos.js').photos;
+  Object.keys(photos).forEach(st => photos[st].forEach(ph => {
+    const t = {};
+    ['caption', 'takenOn', 'author', 'licence', 'licenceUrl', 'kind', 'shows'].forEach(k => { if (!empty(ph[k])) t[k] = ph[k]; });
+    out.push({ id: 'photo:' + st + '/' + ph.file, type: 'photo', about: st, text: t, sources: [{ url: ph.sourceUrl }] });
+  }));
+
+  // The hash covers the text and where it is said to come from.
+  out.forEach(c => { c.hash = hash([c.text, c.sourceIds || [], c.sources.map(s => s.url)]); });
+  return out;
+}
+
+const readLedger = () => { try { return JSON.parse(fs.readFileSync(LEDGER, 'utf8')); } catch (e) { return {}; } };
+function writeLedger(led) {
+  const keys = Object.keys(led).sort();
+  fs.writeFileSync(LEDGER, '{\n' + keys.map(k => ' ' + JSON.stringify(k) + ': ' + JSON.stringify(led[k])).join(',\n') + '\n}\n');
+}
+
+// Where each claim stands. A news link already marked "unchecked" is tagged by the data
+// itself: the site shows it as "Not checked".
+function state(c, led) {
+  if (c.unchecked) return 'unverified-source';
+  const e = led[c.id];
+  if (!e || e.hash !== c.hash) return 'todo';
+  return e.verdict;
+}
+function sort(all, led) {
+  const by = { todo: [], pending: [], verified: [], speculation: [], 'unverified-source': [] };
+  all.forEach(c => by[state(c, led)].push(c));
+  return by;
+}
+
+// ---- Reading a source page ----
+// The text of a PDF, or '' when it cannot be had. -layout keeps each table row on one line,
+// so a label and its figure can be quoted together.
+function pdfText(url) {
+  const { execFile } = require('child_process'), os = require('os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'factcheck-')), file = path.join(tmp, 'source.pdf');
+  const run = (cmd, a) => new Promise(r => execFile(cmd, a, { maxBuffer: 64 * 1024 * 1024 }, (e, out) => r(e ? null : out)));
+  return run('curl', ['-sL', '-m', '60', '-A', 'Mozilla/5.0', '-o', file, url])
+    .then(ok => ok === null ? '' : run('pdftotext', ['-layout', '-enc', 'UTF-8', file, '-']))
+    .then(t => { fs.rmSync(tmp, { recursive: true, force: true }); return (t || '').trim(); });
+}
+const cache = new Map(), lastHit = {};
+async function page(url, tries) {
+  if (cache.has(url)) return cache.get(url);
+  let res;
+  const id = news.feedId(url);
+  if (id) {
+    // Government releases are read from the feed itself (see news-tools.js).
+    const a = await news.feedJson(news.FEED + '/' + id);
+    res = a && a.id ? { ok: true, code: 200, html: a.description + '\n' + a.body } : { ok: false, code: 0, html: '' };
+  } else {
+    let host = ''; try { host = new URL(url).hostname; } catch (e) {}
+    let code = 0, html = '';
+    for (let i = 0; i < (tries || 3); i++) {
+      // One request per site at a time, with a pause: some sites block a burst.
+      const wait = (lastHit[host] || 0) + 1500 - Date.now();
+      if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      ({ code, html } = await news.fetchPage(url));
+      lastHit[host] = Date.now();
+      if (code === 200 && html.length >= 2000) break;
+      if (i < (tries || 3) - 1) await new Promise(r => setTimeout(r, 6000));
+    }
+    const pdf = /^%PDF/.test(html);
+    if (pdf && code === 200) {
+      // A PDF is read as text with pdftotext (poppler). One that holds only scanned images
+      // gives no text and stays unreadable.
+      const text = await pdfText(url);
+      res = { ok: text.length >= 200, code, html: text, pdf: text.length < 200 };
+    } else res = { ok: code === 200 && html.length >= 2000 && !pdf, code, html, pdf };
+  }
+  cache.set(url, res);
+  return res;
+}
+
+// Returns a list of problems with one verdict. An empty list means it can be recorded.
+async function checkVerdict(v, c) {
+  const probs = [];
+  if (!c) return ['no such claim (run todo for the current ids)'];
+  if (c.unchecked) return ['this news link is marked unchecked, which already tags it; no verdict is needed'];
+  if (!VERDICTS.includes(v.verdict)) return ['verdict must be one of: ' + VERDICTS.join(', ')];
+  const allowed = new Set(c.sources.map(s => s.url));
+  // A source can stand behind a fact only if its site is on the publishers list in
+  // src/data/news.js. A photo's own Wikimedia Commons page is the source for its credit.
+  const pubs = require('./src/data/news.js').publishers;
+  const approved = u => !!news.publisherOf(u, pubs) || (c.type === 'photo' && /^https:\/\/commons\.wikimedia\.org\//.test(u));
+  if (v.verdict === 'verified') {
+    if (!Array.isArray(v.evidence) || !v.evidence.length) return ['verified needs evidence: [{ url, quote }]'];
+    for (const ev of v.evidence) {
+      if (!ev || !allowed.has(ev.url)) { probs.push('evidence url is not one of this claim\'s sources: ' + (ev && ev.url)); continue; }
+      if (!approved(ev.url)) { probs.push('site is not on the publishers list, so it cannot make a claim verified (use unverified-source, sourceState "not-approved"): ' + ev.url); continue; }
+      if (!ev.quote || news.norm(ev.quote).length < 12) { probs.push('quote is missing or too short to prove anything'); continue; }
+      const p = await page(ev.url);
+      if (!p.ok) probs.push('source did not open (HTTP ' + p.code + (p.pdf ? ', PDF' : '') + '): ' + ev.url);
+      else if (!news.norm(p.html).includes(news.norm(ev.quote))) probs.push('quote not found on the page word for word: "' + ev.quote.slice(0, 80) + '"');
+    }
+  } else {
+    if (!v.reason || !v.reason.trim()) probs.push(v.verdict + ' needs a reason');
+    if (v.verdict === 'unverified-source') {
+      if (!STATES.includes(v.sourceState)) probs.push('sourceState must be one of: ' + STATES.join(', '));
+      else if (v.sourceState === 'blocked') {
+        for (const s of c.sources) { const p = await page(s.url); if (p.ok) probs.push('sourceState is "blocked" but the page opens: ' + s.url); }
+      }
+      else if (v.sourceState === 'not-approved' && c.sources.length && c.sources.every(s => approved(s.url))) probs.push('sourceState is "not-approved" but every source is on the publishers list');
+    }
+  }
+  return probs;
+}
+
+module.exports = { claims, readLedger, state, sort, LABELS, REASONS };
+
+if (require.main === module) (async () => {
+  const args = process.argv.slice(2), cmd = args[0];
+  const opt = n => { const i = args.indexOf('--' + n); return i < 0 ? null : (args[i + 1] || true); };
+  const today = new Date().toISOString().slice(0, 10);
+  const all = claims(), led = readLedger(), by = sort(all, led);
+  if (cmd === 'status' || cmd === 'gate') {
+    const line = k => String(by[k].length).padStart(5) + '  ';
+    console.log(line('verified') + LABELS.verified + ' (verified)\n' + line('speculation') + LABELS.speculation + ' (speculation)\n' + line('unverified-source') + LABELS['unverified-source'] + ' (unverified-source)\n'
+      + line('pending') + 'not checked yet (from before the first full run)\n' + line('todo') + 'new or changed, no verdict');
+    if (by.todo.length) {
+      by.todo.slice(0, 20).forEach(c => console.log('  ' + c.id));
+      if (by.todo.length > 20) console.log('  and ' + (by.todo.length - 20) + ' more');
+    }
+    if (cmd === 'gate' && by.todo.length) {
+      console.error('\nCommit stopped: ' + by.todo.length + ' new or changed claim(s) have no fact-check verdict.\nRun the fact-check skill (/fact-check), then stage src/data/factcheck.json and commit again.');
+      process.exit(1);
+    }
+  } else if (cmd === 'todo') {
+    let list = by.todo.concat(opt('all') ? by.pending : []);
+    if (opt('type')) list = list.filter(c => c.type === opt('type'));
+    if (opt('limit')) list = list.slice(0, +opt('limit'));
+    console.log(JSON.stringify(list.map(c => ({ id: c.id, type: c.type, about: c.about, claim: c.text, sources: c.sources })), null, 1));
+    console.error(list.length + ' claim(s).');
+  } else if (cmd === 'read' && args[1]) {
+    const p = await page(args[1], 2);
+    if (!p.ok) { console.error('Did not open (HTTP ' + p.code + (p.pdf ? ', PDF: this tool cannot read it' : '') + ').'); process.exit(1); }
+    console.log(news.plain(p.html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ')));
+  } else if (cmd === 'record' && args[1]) {
+    const incoming = JSON.parse(fs.readFileSync(args[1], 'utf8'));
+    const byId = Object.fromEntries(all.map(c => [c.id, c]));
+    const errs = [];
+    let ok = 0;
+    for (const v of incoming) {
+      const c = byId[v.id], probs = await checkVerdict(v, c);
+      process.stderr.write(probs.length ? 'x' : '.');
+      if (probs.length) { probs.forEach(p => errs.push(v.id + ': ' + p)); continue; }
+      const e = { hash: c.hash, verdict: v.verdict, checked: today };
+      if (v.verdict === 'verified') e.evidence = v.evidence.map(x => ({ url: x.url, quote: x.quote }));
+      else { e.reason = v.reason.trim(); if (v.sourceState) e.sourceState = v.sourceState; }
+      led[v.id] = e; ok++;
+    }
+    process.stderr.write('\n');
+    // Drop verdicts for claims that no longer exist.
+    Object.keys(led).forEach(k => { if (!byId[k]) delete led[k]; });
+    writeLedger(led);
+    console.log('Recorded ' + ok + ' of ' + incoming.length + '.');
+    if (errs.length) { console.error(errs.join('\n') + '\n' + errs.length + ' problem(s). Those verdicts were NOT recorded.'); process.exit(1); }
+  } else {
+    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo] [--limit n] | read <url> | record <file.json> | gate');
+    process.exit(1);
+  }
+})();

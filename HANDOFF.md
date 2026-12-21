@@ -24,6 +24,7 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 - `src/data/news.json`: links for the news page (`/news/`), added by the `railway-news` skill. `src/data/news.js` holds the categories and the list of approved sites.
 - `news-tools.js`: `node news-tools.js add <file.json>` checks and adds links; `urls` and `publishers` list what is known.
 - `.claude/skills/railway-news/SKILL.md`: the news run. Type `/railway-news`.
+- `.claude/skills/fact-check/SKILL.md`, `factcheck-tools.js`, `src/data/factcheck.json`, `.githooks/pre-commit`: the fact check (see below).
 - `.claude/launch.json`: local preview of the built `dist` folder on port 5198. Run `npm run build` first.
 
 ## Rules the data must follow
@@ -61,6 +62,15 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 - Do not use the Internet Archive or similar to get around a site's block.
 - The news run never changes a figure. It reports new figures for review.
 - PCO releases come in through the government news feed (`ws.e.gov.ph/pub/news`, the one bettergov.ph shows), which is open even though pco.gov.ph is not. `node news-tools.js feed <since>` lists railway articles, `article <id>` prints one. They are linked as `https://bettergov.ph/news/<id>` and checked against the feed. The feed has no search, so a long backfill is slow (about 5 minutes for 5 months).
+
+## Fact check
+
+- `.claude/skills/fact-check/SKILL.md` is the check. Type `/fact-check`. `factcheck-tools.js` lists the claims, reads source pages and writes verdicts to `src/data/factcheck.json`.
+- Verdicts: `verified`, `speculation`, `unverified-source`, shown to people as **Confirmed**, **Our reading** and **Unconfirmed** (`LABELS` and `REASONS` in `factcheck-tools.js`). `record` opens each source again and refuses `verified` unless the quote is on the page and the site is on the publishers list in `src/data/news.js`. PDFs with a text layer are read with `pdftotext` (poppler).
+- `.githooks/pre-commit` stops a commit that adds or changes a claim without a verdict. `npm run hooks` turns it on (done in this copy on 2026-12-21).
+- First full run done on 2026-12-21: 557 Confirmed, 43 Our reading, 212 Unconfirmed (116 of them news links already marked unchecked). No headline figure on the site is Unconfirmed. `FACTCHECK-REPORT.md` lists every Our reading and Unconfirmed claim with its reason. The verdicts do not show on the site yet.
+- Wikipedia, context.ph, tunnellingjournal.com, gulfnews.com, stockanalysis.com and newswav.com are cited but are not on the publishers list, so their claims can only be tagged Unconfirmed until the owner adds the site. Better: cite the original page Wikipedia cites.
+- Map positions are not checked.
 
 ## Published copies
 

@@ -99,6 +99,7 @@ It is a static site built with [Astro](https://astro.build). Every page is made 
 | `src/data/index.js` | Puts the data together and checks it. The build fails if a figure cites a source that does not exist |
 | `photos/` | Station photos. The build makes the sizes each page needs |
 | `news-tools.js` | Checks and adds news links |
+| `factcheck-tools.js`, `src/data/factcheck.json` | The fact-check tool and its verdicts |
 
 ## Rules for the data
 
@@ -130,6 +131,24 @@ Other commands:
 | `node news-tools.js article <id or link>` | Prints one article from the feed |
 
 Some sites block automated reading. We do not use web archives to get around a block. Those links are listed as "Not checked" instead.
+
+## Fact check
+
+Every claim the site shows (a reference, a sourced statement, a news link, a photo credit) has a verdict in `src/data/factcheck.json`:
+
+| Label | Ledger key | Meaning |
+| --- | --- | --- |
+| Confirmed | `verified` | Every fact in the claim is in the cited source. The tool found the quoted sentence on the page |
+| Our reading | `speculation` | The tracker's own conclusion: the claim says more than its sources do |
+| Unconfirmed | `unverified-source` | The check could not be done: the source blocks the tool, cannot be read, or its site is not on the approved list. Not a sign the claim is wrong |
+
+Turn on the commit check once per copy of the repository:
+
+```bash
+npm run hooks
+```
+
+After that, a commit that adds or changes a claim is stopped until the claim has a verdict. In Claude Code, `/fact-check` does the checking. `npm run factcheck` shows the counts.
 
 ## Known gaps
 
