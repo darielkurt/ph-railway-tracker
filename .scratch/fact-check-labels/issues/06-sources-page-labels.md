@@ -6,6 +6,6 @@
 
 **Status:** ready-for-agent
 
-- [ ] Every source with an Unconfirmed verdict shows the icon, and confirmed sources show nothing
-- [ ] The pop-up reason distinguishes "not on our approved list" from "the site blocked our check"
-- [ ] The icon also shows when the sources open in the panel from a "2 sources" link
+- [x] Every source with an Unconfirmed verdict shows the icon, and confirmed sources show nothing
+- [x] The pop-up reason distinguishes "not on our approved list" from "the site blocked our check"
+- [x] The icon also shows when the sources open in the panel from a "2 sources" link
