@@ -1,7 +1,7 @@
 // Metro Manila Subway data fragment. Researched 2026-12-15.
 const W = ['mmsp-18'];
 const A = 'mmsp-cp101', B = 'mmsp-main', C = 'mmsp-naia';
-const SHIMIZU = 'Shimizu / Fujita / Takenaka / EEI', ND = 'Nishimatsu / DMCI', CP103 = 'Arsocia Construction';
+const SHIMIZU = 'Shimizu / Fujita / Takenaka / EEI', ND = 'Nishimatsu / DMCI', CP103 = 'Arsocia Construction (formerly Sumitomo Mitsui Construction)';
 const { ftiStarted } = require('./shared.js');
 const TTM = 'Tokyu / Tobishima / Megawide', LFB = 'Leighton Contractors (Asia) / First Balfour';
 
@@ -24,6 +24,8 @@ module.exports = {
     'mmsp-2': { claim: '"Around 60 percent complete" (DOTr); Tandang Sora station under construction', source: 'The Philippine Star', date: '2026-07-27', type: 'News article', url: 'https://www.philstar.com/nation/2026/07/27/2544983/metro-manila-subway-construction-60-percent-complete-dotr' },
     'mmsp-3': { claim: 'NAIA Terminal 3 station groundbreaking; subway completion targeted Q3 2031; 30 eight-car trainsets', source: 'The Philippine Star', date: '2026-09-17', type: 'News article', url: 'https://www.philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station' },
     'mmsp-4': { claim: 'Tunnel boring machine reached Quezon Avenue from North Avenue (package CP102)', source: 'JICA Philippines', date: '2026-09-23', type: 'Official report', url: 'https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_MMSP_TunnelBreakthroughCP102.html' },
+    'mmsp-24': { claim: 'Sumitomo Mitsui Construction won package CP103: the Anonas and Katipunan (inside Camp Aguinaldo) stations and the tunnels between them', source: 'The Philippine Star', date: '2022-09-30', type: 'News article', url: 'https://philstar.com/business/2022/09/30/2213160/sumitomo-mitsui-bags-contract-build-2-metro-manila-subway-stations' },
+    'mmsp-25': { claim: 'Arsocia Construction Co., Ltd., formerly Sumitomo Mitsui Construction Co., Ltd.', source: 'BusinessWorld', date: '2026-12-14', type: 'News article', url: 'https://bworldonline.com/corporate/2026/12/14/801046/megawide-consunji-firms-eye-another-nscr-contract/' },
     'mmsp-19': { claim: 'CP101 about 52% complete; covers the Ugong depot and the Valenzuela, Quirino Highway, Tandang Sora and North Avenue stations', source: 'BusinessWorld', date: '2026-03-26', type: 'News article', url: 'https://www.bworldonline.com/top-stories/2026/03/26/738855/jica-backed-rail-projects-on-track-with-targets-despite-rising-costs/' },
     'mmsp-6': { claim: 'Package CP101 62% overall: tunnelling 71%, station construction 62%, depot buildings 27%; final tunnel boring machine launched', source: 'The Tunnelling Journal', date: '2026-11-16', type: 'Contractor or drone update', url: 'https://tunnellingjournal.com/final-tbm-launched-for-metro-manila-cp101/' },
     'mmsp-8': { claim: 'NAIA spur contract (CP109) awarded to Taisei-DMCI; CP108 the only package not yet awarded', source: 'The Philippine Star', date: '2026-04-06', type: 'News article', url: 'https://www.philstar.com/business/2026/04/06/2518877/dmci-bags-p16-billion-contract-build-naia-subway-line' },
@@ -59,8 +61,8 @@ module.exports = {
       st('north-avenue', 'North Avenue', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, ['LRT-1', 'MRT-3', 'MRT-7'], 14.657, 121.0362, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-19'] }),
       st('quezon-avenue', 'Quezon Avenue', 'Quezon City', B, null, 'CP102', ND, ['MRT-3 Quezon Avenue'], 14.6454, 121.0377, { started: cp102Started, note: 'A tunnel boring machine from North Avenue reached this station (reported Sep 23, 2026).', sourceIds: ['mmsp-18', 'mmsp-4', 'mmsp-8'] }),
       st('east-avenue', 'East Avenue', 'Quezon City', B, null, 'CP102', ND, [], 14.6365, 121.0514, { started: cp102Started, sourceIds: ['mmsp-18', 'mmsp-14'] }),
-      st('anonas', 'Anonas', 'Quezon City', B, null, 'CP103', CP103, ['LRT-2 Anonas'], 14.6274, 121.0639),
-      st('camp-aguinaldo', 'Camp Aguinaldo', 'Quezon City', B, null, 'CP103', CP103, [], 14.612, 121.0698),
+      st('anonas', 'Anonas', 'Quezon City', B, null, 'CP103', CP103, ['LRT-2 Anonas'], 14.6274, 121.0639, { sourceIds: [...W, 'mmsp-24', 'mmsp-25'] }),
+      st('camp-aguinaldo', 'Camp Aguinaldo', 'Quezon City', B, null, 'CP103', CP103, [], 14.612, 121.0698, { sourceIds: [...W, 'mmsp-24', 'mmsp-25'] }),
       st('ortigas', 'Ortigas', 'Pasig', B, 'Underground', 'CP104', TTM, ['MRT-4 (planned)'], 14.58742, 121.06426, { components: going('Site demolition 88.15% (reported Feb 14, 2026)', ['mmsp-9']) }),
       st('shaw', 'Shaw Boulevard', 'Pasig', B, 'Underground', 'CP104', TTM, [], 14.5765, 121.0621, { started: begun('Construction of the Shaw Boulevard station is ongoing.', '2026-02-14', ['mmsp-9']), components: going('Excavation 40.77% (reported Feb 14, 2026)', ['mmsp-9']) }),
       st('kalayaan', 'Kalayaan Avenue', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.558436, 121.056018, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'] }),

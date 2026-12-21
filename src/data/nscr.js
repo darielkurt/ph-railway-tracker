@@ -1,7 +1,7 @@
 // NSCR data fragment. Researched 2026-12-15. Every figure carries sourceIds.
 const WIKI = ['nscr-1', 'nscr-2'];
 const P1 = 'nscr-p1', P2 = 'nscr-p2', SC = 'nscr-south';
-const TM = 'Taisei / DMCI', CP02 = 'Arsocia Construction', HD = 'Hyundai E&C / Dong-ah Geological';
+const TM = 'Taisei / DMCI', CP02 = 'Arsocia Construction (formerly Sumitomo Mitsui Construction)', HD = 'Hyundai E&C / Dong-ah Geological';
 const LFB = 'Leighton Contractors (Asia) / First Balfour';
 const { ftiStarted } = require('./shared.js');
 
@@ -40,6 +40,8 @@ module.exports = {
     'nscr-14': { claim: 'Malolos to Clark construction 70.06%; contractors by section; partial opening targeted October 2028', source: 'The Manila Times', date: '2026-05-27', type: 'News article', url: 'https://www.manilatimes.net/2026/05/27/regions/adb-eyes-north-south-rail-as-ph-banner-project/2351759' },
     'nscr-17': { claim: '4 of 19 South Commuter station sites cleared (EDSA, Cabuyao, Santa Rosa, Banlic depot); package S-03B details', source: 'Daily Tribune', date: '2026-03-07', type: 'News article', url: 'https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway' },
     'nscr-18': { claim: 'First girder installed under package N-04; first rail welding at Mabalacat depot', source: 'Daily Tribune', date: '2026-02-02', type: 'News article', url: 'https://tribune.net.ph/2026/02/02/nscr-extension-advances-as-girders-rise-rail-welding-begins' },
+    'nscr-27': { claim: 'Arsocia Construction Co., Ltd., formerly Sumitomo Mitsui Construction Co., Ltd.', source: 'BusinessWorld', date: '2026-12-14', type: 'News article', url: 'https://bworldonline.com/corporate/2026/12/14/801046/megawide-consunji-firms-eye-another-nscr-contract/' },
+    'nscr-28': { claim: 'Contract Package 02 covers elevated structures and the Balagtas, Guiguinto and Malolos stations', source: 'Manila Bulletin', date: '2019-02-16', type: 'News article', url: 'https://mb.com.ph/2019/02/16/construction-of-tutuban-malolos-railway-begins/' },
     'nscr-26': { claim: 'DOTr awarded Contract Package S-03b of the South Commuter Railway to the joint venture of Leighton Contractors (Asia) Ltd. and First Balfour, Inc.', source: 'BusinessWorld', date: '2023-02-21', type: 'News article', url: 'https://bworldonline.com/economy/2023/02/21/506161/segment-of-south-commuter-railway-line-awarded-to-leighton-joint-venture/' },
     'nscr-23': { claim: 'South Commuter: 54.6 km Blumentritt to Calamba, 18 stations', source: 'Asian Development Bank', date: '', type: 'Official report', url: 'https://www.adb.org/where-we-work/philippines/south-commuter-railway-project' },
   },
@@ -59,7 +61,7 @@ module.exports = {
       { id: P1, name: 'Tutuban to Malolos', note: 'PNR Clark Phase 1. 38 km. Depot and seven Valenzuela to Malolos stations "nearly 90 percent" (Nov 2026)', status: 'Under construction',
         completion: { value: null, sourceIds: [] },
         targetOpening: { text: 'Valenzuela to Malolos: Dec 2027 to Apr 2028. Clark to Solis: Oct to Dec 2031', sourceIds: ['nscr-8', 'nscr-3', 'nscr-6'] } },
-      { id: SC, name: 'Manila to Calamba', note: 'South Commuter. About 55 km. 4 of 19 station sites cleared as of Mar 2026', status: 'Early works',
+      { id: SC, name: 'Manila to Calamba', note: 'South Commuter. 4 of 19 station sites cleared as of Mar 2026', status: 'Under construction (package S-03B)', sourceIds: ['nscr-17'],
         completion: { value: null, sourceIds: [] },
         targetOpening: { text: 'Alabang to Calamba: Oct to Dec 2031', sourceIds: ['nscr-8', 'nscr-17'] } },
     ],
@@ -74,11 +76,11 @@ module.exports = {
       st('san-fernando', 'San Fernando', 'San Fernando, Pampanga', P2, 'Elevated', 'N-02', 'Acciona / DL E&C', [], 15.02683, 120.68671, { started: malolosClarkStarted }),
       st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935, { started: malolosClarkStarted }),
       st('calumpit', 'Calumpit', 'Calumpit, Bulacan', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.91628, 120.76593, { started: malolosClarkStarted }),
-      st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.8553, 120.8133, { completion: near93, components: track }),
-      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', 'Sumitomo', [], 14.82997, 120.88395, { completion: near93, components: track, sourceIds: [...WIKI, 'nscr-17'] }),
+      st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.8553, 120.8133, { completion: near93, components: track, sourceIds: [...WIKI, 'nscr-27', 'nscr-28'] }),
+      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82997, 120.88395, { completion: near93, components: track, sourceIds: [...WIKI, 'nscr-17', 'nscr-27', 'nscr-28'] }),
       st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82521, 120.90603, {
-        completion: { value: 98, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'] }, components: track }),
-      st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + CP02 + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track }),
+        completion: { value: 98, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'] }, components: track, sourceIds: [...WIKI, 'nscr-27', 'nscr-28'] }),
+      st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + CP02 + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track, sourceIds: [...WIKI, 'nscr-27'] }),
       st('marilao', 'Marilao', 'Marilao, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.76373, 120.94968, { completion: grp, components: track }),
       st('meycauayan', 'Meycauayan', 'Meycauayan, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.73861, 120.96056, { completion: grp, components: track }),
       st('valenzuela', 'Valenzuela (Malanday)', 'Valenzuela', P1, 'Elevated', 'CP01', TM, [], 14.70859, 120.96028, { completion: grp, components: track, note: 'The Malanday main depot is beside this station.' }),

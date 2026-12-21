@@ -1,18 +1,18 @@
 # Fact-check report, 2026-12-21
 
-All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1152 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 674 | An approved source states every fact |
+| Confirmed | 686 | An approved source states every fact |
 | Our reading | 51 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 423 | The check could not be done. Not a sign the claim is wrong |
+| Unconfirmed | 415 | The check could not be done. Not a sign the claim is wrong |
 
 ## Our reading (51)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
 - **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing. The quoted figure seems to come from Context.ph, which is not on the publishers list. Approved later reports give lower figures: Daily Tribune Dec 7 says more than 80% on average, and Philippine Star Dec 8 says 70 to 90%.
-- **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): This segment claim cites no source, so 'About 55 km', the cleared sites and the status 'Early works' rest on nothing here. Daily Tribune (Mar 7, 2026) says four of 19 station sites were cleared 'so far' and dates its account 'As of March 2026' (the old 'Dec 2025' date was given by no source and was changed). The same article says S-03B construction began on 15 March 2024, which conflicts with 'Early works'. The ADB page gives 54.6 km for Blumentritt to Calamba.
+- **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): Status and note are backed by Daily Tribune (Mar 7, 2026): S-03B construction began 15 March 2024; four of 19 station sites cleared, as of March 2026. The segment name Manila to Calamba and the label South Commuter are the tracker's own names; the article calls it the southern section.
 - **North-South Commuter Railway > station Clark International Airport > components > civil** (`line:nscr/station/nscr-clark-airport/components/civil`): Daily Tribune (Feb 2) puts the first girder 'on the Clark Segment' under Contract Package N-04, along the alignment 'near Clark International Airport'. It does not say civil work is ongoing at the airport station itself. Tying the N-04 girder to this station needs Wikipedia's package list (not approved), so the station-level 'ongoing' flag is a conclusion drawn from two sources, and the claim has no package basis. The proposed note change is kept because it now matches the source.
 - **North-South Commuter Railway > station Malolos > components > trackwork** (`line:nscr/station/nscr-malolos/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Malolos station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
 - **North-South Commuter Railway > station Guiguinto > components > trackwork** (`line:nscr/station/nscr-guiguinto/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Guiguinto station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
@@ -25,8 +25,8 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Metro Manila Subway > segment Quezon Avenue to Bicutan** (`line:mmsp/segment/mmsp-main`): No source is attached to this segment. Nothing here backs "Packages CP102 to CP108". The JICA page (mmsp-4, Sep 23, 2026) says a tunnel boring machine reached Quezon Avenue under CP102, but it is not linked to this segment. The old text called it the 'first' tunnel, which no source says, and was changed.
 - **Metro Manila Subway > segment Quezon Avenue to Bicutan > targetOpening** (`line:mmsp/segment/mmsp-main/targetOpening`): The sources give these dates for the whole subway (GMA: "the entire stretch from Valenzuela all the way to NAIA"; Philstar: the system's completion in the third quarter of 2031). No source gives an opening date for the Quezon Avenue to Bicutan segment. Using the whole-line date for this segment is the tracker's inference.
 - **Metro Manila Subway > segment NAIA Terminal 3 spur** (`line:mmsp/segment/mmsp-naia`): No source is attached to this segment, so "Package CP109", "Groundbreaking Sep 2026" and the "Early works" status rest on nothing here. The Philstar groundbreaking story (mmsp-3) does name CP109 and the September 2026 groundbreaking, so attaching mmsp-3 would back those two facts. No source uses the words "early works".
-- **Metro Manila Subway > station Camp Aguinaldo > packageId** (`line:mmsp/station/mmsp-camp-aguinaldo/packageId`): Wikipedia's CP 103 row reads 'Construction of Anonas and Katipunan stations'; it never puts Camp Aguinaldo in CP 103, and treats the Camp Aguinaldo groundbreaking separately from the Katipunan and Anonas start. Treating Katipunan as Camp Aguinaldo is an inference no source states.
-- **Metro Manila Subway > station Camp Aguinaldo > contractor** (`line:mmsp/station/mmsp-camp-aguinaldo/contractor`): Wikipedia names Arsocia Construction for CP 103, which it describes as the Anonas and Katipunan stations. It never names Camp Aguinaldo in CP 103, so tying Arsocia to this station is an inference no source states.
+- **Metro Manila Subway > station Camp Aguinaldo > packageId** (`line:mmsp/station/mmsp-camp-aguinaldo/packageId`): Philippine Star (2022) says CP 103 covers the Anonas and Katipunan stations, Katipunan being inside Camp Aguinaldo. That the site's Camp Aguinaldo station is that Katipunan station is a reading of the names; no source says it.
+- **Metro Manila Subway > station Camp Aguinaldo > contractor** (`line:mmsp/station/mmsp-camp-aguinaldo/contractor`): Philippine Star (2022): SMCC won CP 103, Anonas and Katipunan (inside Camp Aguinaldo); BusinessWorld: Arsocia formerly SMCC. Matching Camp Aguinaldo station to Katipunan is a reading of the names.
 - **LRT-1 Cavite Extension > rollingStock** (`line:lrt1-cavite/rollingStock`): The detail text (30 four-car trains, 120 cars; rolling stock at 100%) is in the LRTA report, but the status 'Delivered' is our reading of a 100% accomplishment figure. The report never says the trains were delivered.
 - **LRT-1 Cavite Extension > segment Phase 1: Redemptorist-Aseana to Dr. Santos > targetOpening** (`line:lrt1-cavite/segment/lrt1-p1/targetOpening`): The claim dates Phase 1's opening to Nov 16, 2024. The LRTA gives that date for 'Package 1 Operation'; GMA says Phase 1 is operating but gives no date. That Package 1 is Phase 1 is our own link; neither cited approved source states it.
 - **LRT-1 Cavite Extension > segment Phase 2: Las Piñas and Zapote** (`line:lrt1-cavite/segment/lrt1-p2`): This segment cites no source. The LRTA report as of Aug 31, 2026 (readable PDF) gives Phase 2 at 0% and says LRMC has yet to acquire the construction contractor for Packages 2 & 3, but it is not linked here and does not name stations. 'Right-of-way under 70% (Feb 2026)' is in a Newswav copy (not approved). No approved source says Phase 2 covers exactly Las Piñas and Zapote: GMA and Manila Bulletin group Las Piñas, Zapote and Niog together as Phases 2 and 3.
@@ -62,14 +62,14 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **LRT-1 Cavite Extension > station Dr. Santos > components > platformDoors** (`line:lrt1-cavite/station/lrt1-dr-santos/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station Dr. Santos > components > trackwork** (`line:lrt1-cavite/station/lrt1-dr-santos/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 
-## Unconfirmed (423)
+## Unconfirmed (415)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (305)
+### From a source that is not on the approved list, such as Wikipedia (297)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
@@ -117,22 +117,18 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **North-South Commuter Railway > station Calumpit > structure** (`line:nscr/station/nscr-calumpit/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Calumpit > packageId** (`line:nscr/station/nscr-calumpit/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Calumpit > contractor** (`line:nscr/station/nscr-calumpit/contractor`): Rests only on Wikipedia, which is not on the approved list.
-- **North-South Commuter Railway > station Malolos > name** (`line:nscr/station/nscr-malolos/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Malolos > city** (`line:nscr/station/nscr-malolos/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Malolos > structure** (`line:nscr/station/nscr-malolos/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Malolos > packageId** (`line:nscr/station/nscr-malolos/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Malolos > contractor** (`line:nscr/station/nscr-malolos/contractor`): Rests only on Wikipedia, which is not on the approved list. The text now matches Wikipedia: its CP 02 row (Bocaue to Malolos) names Arsocia Construction.
-- **North-South Commuter Railway > station Guiguinto > packageId** (`line:nscr/station/nscr-guiguinto/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Balagtas > name** (`line:nscr/station/nscr-balagtas/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Malolos > contractor** (`line:nscr/station/nscr-malolos/contractor`): Wikipedia (not approved) names Arsocia Construction for CP 02. Approved sources: BusinessWorld says Arsocia was formerly Sumitomo Mitsui Construction; Manila Bulletin puts the station in CP 02; none of them names the CP 02 contractor.
+- **North-South Commuter Railway > station Guiguinto > contractor** (`line:nscr/station/nscr-guiguinto/contractor`): Daily Tribune (approved) says Guiguinto station work is done by Sumitomo, and BusinessWorld (approved) says Arsocia was formerly Sumitomo Mitsui Construction. That the Tribune's Sumitomo is this company rests on Wikipedia's CP 02 row (not approved).
 - **North-South Commuter Railway > station Balagtas > city** (`line:nscr/station/nscr-balagtas/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Balagtas > structure** (`line:nscr/station/nscr-balagtas/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Balagtas > packageId** (`line:nscr/station/nscr-balagtas/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Balagtas > contractor** (`line:nscr/station/nscr-balagtas/contractor`): Rests only on Wikipedia, which is not on the approved list. The text now matches Wikipedia: its CP 02 row (Bocaue to Malolos) names Arsocia Construction.
+- **North-South Commuter Railway > station Balagtas > contractor** (`line:nscr/station/nscr-balagtas/contractor`): Wikipedia (not approved) names Arsocia Construction for CP 02. Approved sources: BusinessWorld says Arsocia was formerly Sumitomo Mitsui Construction; Manila Bulletin puts the station in CP 02; none of them names the CP 02 contractor.
 - **North-South Commuter Railway > station Bocaue > name** (`line:nscr/station/nscr-bocaue/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Bocaue > city** (`line:nscr/station/nscr-bocaue/city`): Rests only on Wikipedia, which is not on the approved list.
 - **North-South Commuter Railway > station Bocaue > structure** (`line:nscr/station/nscr-bocaue/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Bocaue > packageId** (`line:nscr/station/nscr-bocaue/packageId`): Rests only on Wikipedia, which is not on the approved list.
-- **North-South Commuter Railway > station Bocaue > contractor** (`line:nscr/station/nscr-bocaue/contractor`): Rests only on Wikipedia, which is not on the approved list. The text now matches Wikipedia: its CP 02 row (Bocaue to Malolos) names Arsocia Construction, and its CP 01 row names Taisei Corporation and DMCI.
+- **North-South Commuter Railway > station Bocaue > contractor** (`line:nscr/station/nscr-bocaue/contractor`): Rests on Wikipedia (not approved): CP 01 Taisei and DMCI, CP 02 Arsocia Construction. BusinessWorld (approved) confirms Arsocia was formerly Sumitomo Mitsui Construction.
 - **North-South Commuter Railway > station Marilao > name** (`line:nscr/station/nscr-marilao/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Marilao > city** (`line:nscr/station/nscr-marilao/city`): Rests only on Wikipedia, which is not on the approved list.
 - **North-South Commuter Railway > station Marilao > structure** (`line:nscr/station/nscr-marilao/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
@@ -258,10 +254,6 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Metro Manila Subway > station Quezon Avenue > city** (`line:mmsp/station/mmsp-quezon-avenue/city`): JICA Philippines does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **Metro Manila Subway > station Quezon Avenue > interchanges** (`line:mmsp/station/mmsp-quezon-avenue/interchanges`): JICA Philippines does not state this. It rests only on Wikipedia, which is not on the approved list.
 - **Metro Manila Subway > station East Avenue > city** (`line:mmsp/station/mmsp-east-avenue/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **Metro Manila Subway > station Anonas > name** (`line:mmsp/station/mmsp-anonas/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **Metro Manila Subway > station Anonas > city** (`line:mmsp/station/mmsp-anonas/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **Metro Manila Subway > station Anonas > packageId** (`line:mmsp/station/mmsp-anonas/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **Metro Manila Subway > station Anonas > contractor** (`line:mmsp/station/mmsp-anonas/contractor`): Rests only on Wikipedia, which is not on the approved list. The text now matches Wikipedia: its CP 103 row names Arsocia Construction.
 - **Metro Manila Subway > station Anonas > interchanges** (`line:mmsp/station/mmsp-anonas/interchanges`): Rests only on Wikipedia, which is not on the approved list.
 - **Metro Manila Subway > station Camp Aguinaldo > name** (`line:mmsp/station/mmsp-camp-aguinaldo/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **Metro Manila Subway > station Camp Aguinaldo > city** (`line:mmsp/station/mmsp-camp-aguinaldo/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
@@ -1326,3 +1318,12 @@ All 1148 claims. Every verdict was recorded by `node factcheck-tools.js record`,
   - new: "'None appointed (as of Aug 2026)'" (lrt1-1 and lrt1-8 added to these stations' sources)
   - source: "Delay in the construction works for Packages 2 & 3 The Concessionaire (LRMC) to acquire Engineering, Procurement, Construction Contractor (EPCC)" (LRTA, as of August 31, 2026) https://www.lrta.gov.ph/wp-content/uploads/2026/09/Status-of-LRT-Projects-as-of-August-2026.pdf
 - Sources added, no text change: mmsp-19 to East Valenzuela, Quirino Highway, Tandang Sora and North Avenue (src/data/mmsp.js); mmsp-8 to Quezon Avenue and to the shared CP102 started fact; mmsp-14 to East Avenue, Kalayaan Avenue and Bonifacio Global City; nscr-17 to Buendia and Senate-DepEd (src/data/nscr.js).
+- `line:nscr/station/nscr-malolos|guiguinto|balagtas/contractor` and `nscr-bocaue/contractor` (src/data/nscr.js), `line:mmsp/station/mmsp-anonas|camp-aguinaldo/contractor` (src/data/mmsp.js)
+  - old: "'Arsocia Construction'" (Guiguinto: "'Sumitomo'")
+  - new: "'Arsocia Construction (formerly Sumitomo Mitsui Construction)'"
+  - source: "Arsocia Construction Co., Ltd., formerly Sumitomo Mitsui Construction Co., Ltd." https://bworldonline.com/corporate/2026/12/14/801046/megawide-consunji-firms-eye-another-nscr-contract/ ; for CP 103: "Based on the notice, SMCC will be paid P21.12 billion and Y14.94 billion for the delivery of work items under CP 103." https://philstar.com/business/2022/09/30/2213160/sumitomo-mitsui-bags-contract-build-2-metro-manila-subway-stations
+- `line:nscr/segment/nscr-south` (src/data/nscr.js)
+  - old: status "'Early works'", note "'South Commuter. About 55 km. 4 of 19 station sites cleared as of Mar 2026'"
+  - new: status "'Under construction (package S-03B)'", note "'South Commuter. 4 of 19 station sites cleared as of Mar 2026'" (nscr-17 now cited)
+  - source: "Construction began on 15 March 2024 under the Leighton-First Balfour Joint Venture, with a 54-month completion schedule." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
+- Sources added: nscr-27 and mmsp-25 (BusinessWorld, Dec 14, 2026), nscr-28 (Manila Bulletin, Feb 16, 2019), mmsp-24 (Philippine Star, Sep 30, 2022).
