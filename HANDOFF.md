@@ -4,22 +4,27 @@ Moved here on 2026-12-20 from a scratch folder in another repo.
 
 ## What it is
 
-A public tracker of Philippine railway construction, modelled on bettergov.ph. The goal is a site any Filipino can use. It is one static page: vanilla JS, Leaflet 1.9.4 from cdnjs, OpenStreetMap tiles, Figtree font.
+A public tracker of Philippine railway construction, modelled on bettergov.ph. The goal is a site any Filipino can use. It is a static site built with Astro (moved from a single page on 2026-12-21): every page is made ahead of time, with small browser scripts for the map, the station panel and the filters. Leaflet 1.9.4 from cdnjs, OpenStreetMap tiles, Figtree font.
 
 - Landing dashboard: no cards. Each line is a strip map with every station named, then its segments and opening targets. On phones the names hide and each segment gets its own row of dots. Blue means only the 50 to 89% band. Buttons and links are dark ink.
-- Line view (`#nscr`, `#mmsp`, `#mrt7`, `#lrt1-cavite`): map, station list, station panel, sources drawer.
+- Line pages (`/nscr/`, `/mmsp/`, `/mrt7/`, `/lrt1-cavite/`): map, station list, station panel.
+- Station pages (`/nscr/balagtas/` and so on): one per station. The address is the station id without its line prefix. The station panel on a line page loads its content from the station page, so the two never differ. `/nscr/#balagtas` opens the line page with that panel open.
+- `/news/` (`?line=nscr` picks a line) and `/sources/` (`?ids=a,b` shows only those).
+- Old addresses such as `/#nscr` and `/#news/nscr` redirect to the new pages.
 - 4 lines, 76 stations, 52 sources.
 
 ## Files
 
-- `src/app.html`: the page template and all UI code. The data is injected at `/*__RAILWAY_DATA__*/`.
+- `src/pages/`: `index.astro` (dashboard), `[line]/index.astro`, `[line]/[station].astro`, `news.astro`, `sources.astro`, `404.astro`.
+- `src/layouts/Base.astro`: the page frame. `src/components/StationDetail.astro`: everything shown about one station. `src/scripts/drawer.js`: the slide-in panels. `src/styles/site.css`: all styles.
+- `src/lib/format.js`: how figures are worded and coloured. `src/lib/photos.js`: finds photo files. `src/lib/data.js`: hands the data to the pages.
 - `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js`: one file per line, each exporting `{ refs, line }`.
-- `build.js`: run `node build.js`. It merges the data into `index.html` and fails if a figure cites a source id that does not exist.
-- `index.html`: the built page. Do not edit by hand.
-- `src/data/news.json`: links for the news page (`#news`), added by the `railway-news` skill. `src/data/news.js` holds the categories and the list of approved sites.
+- `src/data/index.js`: puts the data together and checks it. It fails if a figure cites a source id that does not exist. `npm run check` runs it alone.
+- `npm run build` writes the site to `dist`. `npm run dev` runs it with live reload; restart it after editing a data file.
+- `src/data/news.json`: links for the news page (`/news/`), added by the `railway-news` skill. `src/data/news.js` holds the categories and the list of approved sites.
 - `news-tools.js`: `node news-tools.js add <file.json>` checks and adds links; `urls` and `publishers` list what is known.
 - `.claude/skills/railway-news/SKILL.md`: the news run. Type `/railway-news`.
-- `.claude/launch.json`: local preview on port 5197.
+- `.claude/launch.json`: local preview of the built `dist` folder on port 5198. Run `npm run build` first.
 
 ## Rules the data must follow
 
@@ -36,14 +41,14 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 - A photo shows only with an author, a licence, a date and a source link. The build fails if one is missing or the file is not there. No stock or generated images. A station with none reads "No photo yet".
 - `node photo-tools.js find [line]` lists reusable Commons photos per station into `photos/candidates.json` and `photos/review.html` (neither is committed). It takes about 30 minutes because Wikimedia limits requests; a stopped run resumes.
 - `node photo-tools.js add <picks.json>` downloads the picked photos and writes `photos.json`. It reads licence, author and date from Commons itself.
-- `add` also saves a small copy (`<station>-small.jpg`, 250 px) for the station list. `node photo-tools.js thumbs` makes any that are missing.
-- Where photos show: the station panel (full photo and credit), the station list (small copy, credit is in the panel it opens) and the dashboard (one photo per line with its credit, chosen in `lead{}` in `photos.js`; the build rejects an old-station photo or a render there).
+- `add` also saves a small copy (`<station>-small.jpg`, 250 px). The old single page used it in the station list; the site build now makes its own. `node photo-tools.js thumbs` makes any that are missing.
+- Where photos show: the station panel (full photo and credit), the station page, the station list (a small version, credit is in the panel it opens) and the dashboard (one photo per line with its credit, chosen in `lead{}` in `photos.js`; the build rejects an old-station photo or a render there).
 - `node photo-tools.js search [line]` looks across all of Commons by station name plus line name. Commons often answers a search with a "too busy" error, so the run is slow. It saves after each station and resumes. On 2026-12-21 it was faster to read the category tree under `Category:North–South Commuter Railway` by hand, which gave Calumpit, Angeles and San Fernando.
 - Picked on 2026-12-20 and 21: 52 of 76 stations. 20 NSCR photos show the old PNR station on the site and carry `"shows": "old-station"`, which the page labels. Replace them as photos of the new stations appear. As of 2026-12-21 Commons has no station construction photos for Valenzuela to Calamba, only viaduct shots that do not show a station.
 - No photo: most subway stations (no Wikipedia article or Commons category yet), New Clark City, Clark International Airport, Senate-DepEd, Cabuyao, Banlic, San Jose del Monte, Las Piñas, Talaba, Niog.
 - Dates are when the photo was taken, as Commons records it. Some give only a year.
 - The Philippines has no freedom of panorama, and Commons sometimes deletes photos of recent buildings for that reason. Our copies stay, but check a photo's Commons page still exists before relying on its licence.
-- Photos are separate files. A single-file copy of the page (the Claude artifact) cannot load them and falls back to "No photo yet".
+- The site build reads the 960 px files and makes the smaller and WebP copies itself, so the pages no longer use the `-small.jpg` copies. `photo-tools.js` still makes them and its check still expects them, so keep the files until that step is removed from the tool.
 
 ## News page
 
@@ -59,7 +64,7 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 
 ## Published copies
 
-- Tracker (private Claude artifact): https://claude.ai/artifact/UrqgMvQCLUdrcFBGCWKQdu , slug `e19c3015-2bd6-450d-98b2-7df4af92ecd8`, last version `1797777893-0c91`. Street-map tiles do not load inside an artifact; the route still draws.
+- The private Claude artifact copy of the tracker was deleted on 2026-12-21. The site is now many pages, so there is no single-file copy.
 - Five-look picker from the design round (private, can be deleted): https://claude.ai/artifact/U8ir8JKNJGhGFmpuCnpeB8
 
 ## Known gaps
@@ -74,10 +79,10 @@ A public tracker of Philippine railway construction, modelled on bettergov.ph. T
 
 ## Publishing
 
-Hosting is set up on Cloudflare Workers. `wrangler.jsonc` and the README give the settings. These steps are still open:
+Hosting is set up on Cloudflare Workers. The build command in the Cloudflare dashboard must be `npm run build` (it was `node build.js dist`). `wrangler.jsonc` and the README give the settings. These steps are still open:
 
-1. Swap the OpenStreetMap tile URL (`TILE_URL` in `src/app.html`) for a provider with a free tier such as MapTiler, Stadia or Carto. OSM's own server is not for heavy public traffic.
-2. Add link-preview tags (title, description, image) for Facebook and Messenger.
+1. Swap the OpenStreetMap tile URL (`TILE_URL` in `src/pages/[line]/index.astro`) for a provider with a free tier such as MapTiler, Stadia or Carto. OSM's own server is not for heavy public traffic.
+2. Link-preview tags are in place. Set `SITE_URL` in the Cloudflare build settings so they carry full addresses and each station's photo.
 3. Add a "Report a wrong figure" link.
 4. Check the page on a phone.
 5. Owner adds a custom domain.

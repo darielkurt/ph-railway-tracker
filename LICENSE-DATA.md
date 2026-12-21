@@ -11,7 +11,7 @@ Summary: https://creativecommons.org/licenses/by/4.0/
 ## What this covers
 
 - The data files in `src/data/`
-- The same data as built into `index.html`
+- The same data as built into the published pages
 - The written text in this repository, such as summaries, notes and documentation
 
 The code is covered by the MIT License in `LICENSE`.

@@ -4,8 +4,8 @@
     {
       "name": "ph-railway-tracker",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "5197", "--bind", "127.0.0.1"],
-      "port": 5197
+      "runtimeArgs": ["-m", "http.server", "5198", "--bind", "127.0.0.1", "--directory", "dist"],
+      "port": 5198
     }
   ]
 }

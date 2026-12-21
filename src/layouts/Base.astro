@@ -1,0 +1,59 @@
+---
+import '../styles/site.css';
+import { D } from '../lib/data.js';
+import { fmtDate } from '../lib/format.js';
+
+const SITE = 'Philippine Railway Progress Tracker';
+const { title, description, image } = Astro.props;
+const full = title ? title + ' | ' + SITE : SITE;
+const desc = description || 'A public tracker of Philippine railway construction: the North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. Every figure links to its source.';
+// Link previews need full addresses, so these appear once SITE_URL is set.
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const ogImage = image && Astro.site ? new URL(image, Astro.site).href : null;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full}</title>
+<meta name="description" content={desc}>
+<meta property="og:site_name" content={SITE}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title || SITE}>
+<meta property="og:description" content={desc}>
+{canonical && <link rel="canonical" href={canonical}>}
+{canonical && <meta property="og:url" content={canonical}>}
+{ogImage && <meta property="og:image" content={ogImage}>}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<slot name="head" />
+</head>
+<body>
+<div class="strip"><div class="wrap"><b>BETA</b><span>Independent, volunteer-built tracker. Not an official government website.</span></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect class="a" width="38" height="38" rx="9"/><path class="b" d="M12 8h14a3 3 0 0 1 3 3v12a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V11a3 3 0 0 1 3-3z"/><rect class="a" x="12" y="11" width="14" height="7" rx="1.5"/><circle class="a" cx="14.5" cy="22.5" r="1.6"/><circle class="a" cx="23.5" cy="22.5" r="1.6"/><path class="b" d="M13 27l-3 4M25 27l3 4" style="stroke:var(--surface)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    <div><strong>{SITE}</strong><span>Every figure sourced</span></div>
+  </a>
+  <span class="updated">Last updated {fmtDate(D.meta.lastUpdated)}</span>
+  <a class="btn" href="/news/">News</a>
+  <a class="btn primary" href="/sources/">View all sources</a>
+</div></header>
+
+<slot />
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="inspector" role="dialog" aria-modal="true" aria-labelledby="insName" tabindex="-1"></aside>
+<aside class="drawer wide" id="refs" role="dialog" aria-modal="true" aria-labelledby="refsTitle" tabindex="-1"></aside>
+
+<footer><div class="wrap">
+  <div><h5>How to read this</h5><p>The tracker copies each percentage from the public source linked beside it, with the date that source gave. Where no public source gives a figure, the tracker says Unreported. It estimates nothing.</p></div>
+  <div><h5>About</h5><p>This is an independent project with no tie to the DOTr or any government agency. Station map positions are approximate unless marked otherwise.</p></div>
+</div></footer>
+<script>
+  import { initDrawers } from '../scripts/drawer.js';
+  initDrawers();
+</script>
+</body>
+</html>

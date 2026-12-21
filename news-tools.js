@@ -1,4 +1,4 @@
-// News feed helpers, shared by build.js and the railway-news skill.
+// News feed helpers, shared by the site build (src/data/index.js) and the railway-news skill.
 //   node news-tools.js urls              every link the tracker already has, one per line
 //   node news-tools.js publishers        the sites links may come from
 //   node news-tools.js verify <file.json>  open each link and check it against the live page; changes nothing
@@ -237,7 +237,7 @@ if (require.main === module) (async () => {
       Object.keys(it).forEach(k => { if (!keep.includes(k)) delete it[k]; });
     });
     save(cfg.items.concat(fresh));
-    console.log('Added ' + fresh.length + ', skipped ' + (incoming.length - fresh0.length) + ' already listed. Total ' + (cfg.items.length + fresh.length) + '. Now run: node build.js');
+    console.log('Added ' + fresh.length + ', skipped ' + (incoming.length - fresh0.length) + ' already listed. Total ' + (cfg.items.length + fresh.length) + '. Now run: npm run build');
     if (failed.length) stop(failed.concat(badUrl.size + ' link(s) failed the live check and were NOT added. Fix them, or run add again if the page only timed out.'));
   } else if (cmd === 'feed' && /^\d{4}-\d{2}-\d{2}$/.test(file || '')) {
     // Railway articles in the government news feed published on or after the given date.

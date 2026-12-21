@@ -1,0 +1,96 @@
+---
+// Dashboard: one strip map per line, a stop per station, grouped by segment. No boxes.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SrcLinks from '../components/SrcLinks.astro';
+import Bar from '../components/Bar.astro';
+import { D } from '../lib/data.js';
+import { photoFile } from '../lib/photos.js';
+import { SHORT_BANDS, asOfTxt, band, fmtDate, headline, lineHref, panelHref, pct, ptxt, shared, shownPhoto, statusClass, text } from '../lib/format.js';
+
+const lines = D.lines.map(L => {
+  const lead = L.stations.find(x => x.id === L.leadStation), p = lead && shownPhoto(lead);
+  const first = L.stations[0], last = L.stations[L.stations.length - 1];
+  return {
+    L, H: headline(L), lead: p ? { s: lead, p, img: photoFile(p) } : null,
+    def: first.name + ' to ' + last.name + ', ' + L.stations.length + ' stations. Select a station to open it.',
+    segs: (L.segments || []).map(S => ({ S, sts: L.stations.filter(s => s.segmentId === S.id) })).filter(x => x.sts.length),
+  };
+});
+---
+<Base>
+  <!-- Old addresses such as /#nscr and /#news/nscr move to the new pages. -->
+  <script is:inline define:vars={{ ids: D.lines.map(l => l.id) }}>
+    (function () {
+      var h = (location.hash || '').slice(1);
+      if (ids.indexOf(h) >= 0) location.replace('/' + h + '/');
+      else if (h === 'news') location.replace('/news/');
+      else if (h.indexOf('news/') === 0) location.replace(ids.indexOf(h.slice(5)) >= 0 ? '/news/?line=' + h.slice(5) : '/news/');
+    })();
+  </script>
+  <section class="intro"><div class="wrap"><h1>How far along are our new railways?</h1>
+    <p>Four lines, station by station. Every figure links to the public report or news article it came from.</p></div></section>
+  <main><div class="wrap">
+    <div class="legend top">{SHORT_BANDS.map(b => <span><i class={'dot ' + b[0]}></i>{b[1]}</span>)}</div>
+    <div class="dgs">
+      {lines.map(({ L, H, lead, def, segs }) => (
+        <article class="dg">
+          <header class="dg-head">
+            {lead && <figure class="dg-ph"><a href={panelHref(L, lead.s)} aria-label={'Open ' + lead.s.name + ' station'}><Image src={lead.img} alt={lead.p.caption} width={480} loading="lazy" /></a>
+              <figcaption><b>{lead.s.name} station, {fmtDate(lead.p.takenOn)}</b>Photo: {lead.p.author}, {lead.p.licenceUrl ? <a href={lead.p.licenceUrl} target="_blank" rel="noopener">{lead.p.licence}</a> : lead.p.licence}, <a href={lead.p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>}
+            <div><h2><a href={lineHref(L)}>{L.name}</a> <span class="abbr">{L.shortName}</span></h2>
+              <p class="dg-sum"><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span>{L.summary || ''}</p></div>
+            <div class="dg-num"><div class:list={['v', 'num', H.na && 'na']}>{H.txt}</div><div class="s">{H.sub}</div>
+              {H.part && <div class="s">Whole line: Unreported</div>}{H.note && <div class="s">{H.note}</div>}<div><SrcLinks o={H.o} /></div></div>
+          </header>
+          <div class="dg-scroll"><div class="dg-map" style={'min-width:' + (L.stations.length * 21 + 110) + 'px'}>
+            {segs.map(({ S, sts }) => (
+              <div class="dg-seg" style={'flex:' + sts.length + ' 1 0'}><div class="dg-stops">
+                {sts.map(s => { const cap = s.name + ', ' + ptxt(s.completion); return (
+                  <a class:list={['rt-st', band(pct(s.completion)), shared(s) && 'shared']} href={panelHref(L, s)} data-cap={cap} aria-label={cap}><span class="dg-nm">{s.name}</span><i></i></a>
+                ); })}
+              </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {ptxt(S.completion)}</div></div>
+            ))}
+          </div></div>
+          <p class="rt-cap" aria-live="polite" data-default={def}>{def}</p>
+          <!-- A segment's status shows only when it differs from the line's. An unreported segment gets no bar. -->
+          <div class="segs">
+            {(L.segments || []).map(S => { const sv = pct(S.completion), t = text(S.targetOpening); return (
+              <div class="seg"><div class="n">{S.name}{S.note && <small>{S.note}</small>}</div>
+                {S.status && S.status !== L.status ? <span class:list={['pill', statusClass(S.status)]}>{S.status}</span> : <span></span>}
+                <div class="p"><span class:list={['num', sv == null && 'unrep']}>{ptxt(S.completion)}{sv != null && S.completion.asOf && <Fragment>{' '}<span class="src">{asOfTxt(S.completion)}</span></Fragment>}</span>{sv != null && <Bar v={sv} />}</div>
+                <div class="t"><b>{S.targetLabel || 'Target opening'}</b>{t || <span class="unrep">Unreported</span>}</div></div>
+            ); })}
+          </div>
+          <div class="dg-foot">
+            <div class="kv"><b>Partial opening</b>{text(L.targetPartial) ? <strong>{text(L.targetPartial)}</strong> : <span class="unrep">Unreported</span>}</div>
+            <div class="kv"><b>Full opening</b>{text(L.targetFull) ? <strong>{text(L.targetFull)}</strong> : <span class="unrep">Unreported</span>}</div>
+            <a class="go" href={lineHref(L)}>Map and station details</a></div>
+        </article>
+      ))}
+    </div>
+  </div></main>
+</Base>
+<script>
+  // On a touch screen there is no hover and the names are hidden, so the first tap names
+  // the stop and the second opens it.
+  const touch = window.matchMedia && window.matchMedia('(hover:none)').matches;
+  if (touch) document.querySelectorAll('.rt-cap').forEach(c => {
+    const d = c.getAttribute('data-default').replace('Select a station to open it.', 'Tap a station to see its name.');
+    c.setAttribute('data-default', d); c.textContent = d;
+  });
+  document.querySelectorAll('.rt-st').forEach(b => {
+    const cap = b.closest('.dg').querySelector('.rt-cap');
+    const show = () => { const n = document.createElement('b'); n.textContent = b.getAttribute('data-cap'); cap.replaceChildren(n, touch ? '. Tap again to open.' : ''); };
+    const hide = () => { b.classList.remove('sel'); cap.textContent = cap.getAttribute('data-default'); };
+    b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+    b.addEventListener('mouseleave', hide); b.addEventListener('blur', hide);
+    b.addEventListener('click', e => {
+      if (touch && !b.classList.contains('sel')) {
+        e.preventDefault();
+        document.querySelectorAll('.rt-st.sel').forEach(o => o.classList.remove('sel'));
+        b.classList.add('sel'); show();
+      }
+    });
+  });
+</script>

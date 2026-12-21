@@ -5,7 +5,7 @@ description: Collect new article links about the four tracked Philippine railway
 
 # Railway news run
 
-Adds new links to `src/data/news.json`. The news page (`#news`) is built from that file plus the articles the tracker already cites.
+Adds new links to `src/data/news.json`. The news page (`/news/`) is built from that file plus the articles the tracker already cites.
 
 This run only collects and tags links. It never changes a figure in `src/data/nscr.js`, `mmsp.js`, `mrt7.js` or `lrt1.js`. New figures go in the report for the owner to review.
 
@@ -61,7 +61,7 @@ This run only collects and tags links. It never changes a figure in `src/data/ns
    - `summary` is your own sentence, not copied text. Plain words, no em or en dashes, no dot separators. Never put a number in it that is not in the article.
    - Leave out `source` and `added`; the tool fills them in.
 
-6. **Add and build.** Run `node news-tools.js add <file>`, then `node build.js`. The tool opens every link again and refuses the batch unless each page opens, shows the headline, gives the same date and, for a progress link, contains the quote word for word. Run `node news-tools.js verify <file>` first to see problems without adding anything. If the tool reports a problem, fix the entry and run it again; do not edit `news.json` by hand to get around a check.
+6. **Add and build.** Run `node news-tools.js add <file>`, then `npm run build`. The tool opens every link again and refuses the batch unless each page opens, shows the headline, gives the same date and, for a progress link, contains the quote word for word. Run `node news-tools.js verify <file>` first to see problems without adding anything. If the tool reports a problem, fix the entry and run it again; do not edit `news.json` by hand to get around a check.
 
 7. **Report** in a short table: date, line, category, headline. Then, if any:
    - **Figures to review**: each `progress` link whose figure is newer than, or different from, what the tracker shows for that line or station. Give the quote and the current tracker value. Do not apply it.

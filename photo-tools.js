@@ -1,4 +1,4 @@
-// Station photo helpers, shared by build.js.
+// Station photo helpers, shared by the site build (src/data/index.js).
 //   node photo-tools.js find [line]   list reusable Wikimedia Commons photos for each station
 //                                     (line: nscr, mmsp, mrt7 or lrt1; default all).
 //                                     Writes photos/candidates.json and photos/review.html.

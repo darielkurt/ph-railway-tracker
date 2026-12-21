@@ -5,5 +5,10 @@ photos/shortlist-*
 photos/search.json
 photos/search.html
 
-# Publishable site. Rebuilt by: node build.js dist
+# Publishable site. Rebuilt by: npm run build
 dist/
+
+# Installed packages and Astro's working files
+node_modules/
+.astro/
+.wrangler/

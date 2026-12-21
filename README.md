@@ -1,6 +1,6 @@
 # Philippine Railway Progress Tracker
 
-This repository holds the source code and data for the Philippine Railway Progress Tracker, a public page that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every figure links to where it came from.
+This repository holds the source code and data for the Philippine Railway Progress Tracker, a public site that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every figure links to where it came from.
 
 ## About this project
 
@@ -8,7 +8,7 @@ Railway updates in the Philippines are spread across agency reports, press relea
 
 Our goals:
 
-- **Plain and easy to use**: one page, plain words, works without an account
+- **Plain and easy to use**: plain words, works without an account, and every line and station has its own page to share
 - **Sourced figures only**: a number shows only if a source backs it. Everything else reads "Unreported"
 - **Honest about disagreement**: when sources differ, the page shows the range and says who said what
 - **Easy to check**: every figure opens the article or report behind it
@@ -24,36 +24,50 @@ The map uses [Leaflet](https://leafletjs.com) and [OpenStreetMap](https://www.op
 
 | Line | Page |
 | --- | --- |
-| North-South Commuter Railway (NSCR) | `#nscr` |
-| Metro Manila Subway (MMSP) | `#mmsp` |
-| MRT-7 | `#mrt7` |
-| LRT-1 Cavite Extension | `#lrt1-cavite` |
+| North-South Commuter Railway (NSCR) | `/nscr/` |
+| Metro Manila Subway (MMSP) | `/mmsp/` |
+| MRT-7 | `/mrt7/` |
+| LRT-1 Cavite Extension | `/lrt1-cavite/` |
+
+Each station has its own page under its line, for example `/nscr/balagtas/`.
 
 ## Features
 
 - **Dashboard**: one strip map per line with status, completion, every station, segments and opening targets
-- **Line view**: a map, a station list, a panel for each station and a drawer listing every source
+- **Line pages**: a map, a station list and a panel for each station
+- **Station pages**: one page per station with its photo, figures and sources, so a station can be linked and shared
+- **Sources page** (`/sources/`): every source the tracker cites
 - **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. Stations without one read "No photo yet". The station list shows a small copy and the dashboard shows one photo per line
-- **News page** (`#news`): links to railway articles, sorted into progress, schedule, funding, planning and news
+- **News page** (`/news/`): links to railway articles, sorted into progress, schedule, funding, planning and news
 - **Checked links**: a news link is added only after the page opens and matches the headline, date and quote. Links that could not be checked are marked "Not checked"
 
 ## How to run
 
-You need [Node.js](https://nodejs.org) to build and Python 3 to preview. There is nothing to install.
-
-Build the page:
+You need [Node.js](https://nodejs.org) 22.23.4 or newer (the version in `.node-version` is the one Cloudflare builds with). Install the packages once:
 
 ```bash
-node build.js
+npm install
 ```
 
-Preview it:
+Work on the site with live reload:
 
 ```bash
-python3 -m http.server 5197 --bind 127.0.0.1
+npm run dev
 ```
 
-Then open `http://127.0.0.1:5197`.
+Then open the address it prints. Restart it after editing a data file.
+
+Build the site into `dist`:
+
+```bash
+npm run build
+```
+
+Check the data alone, without building:
+
+```bash
+npm run check
+```
 
 ## How it is published
 
@@ -61,24 +75,29 @@ The site is hosted on Cloudflare (Workers, static files only). Every push to `ma
 
 | Setting | Value |
 | --- | --- |
-| Build command | `node build.js dist` |
+| Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Output folder | `dist`, set in `wrangler.jsonc` |
 
-`node build.js dist` builds the page as usual and also writes a `dist` folder holding only the page and the station photos. Notes, tools and source files are not published.
+`npm run build` writes a `dist` folder holding only the pages and the station photos. Notes, tools and source files are not published.
+
+Set `SITE_URL` to the site's address (for example `https://example.ph`) in the Cloudflare build settings. Link previews on Facebook and Messenger need it to show each page's address and photo.
 
 ## How it is put together
 
-It is one static page: plain JavaScript, no framework and no build tools beyond one script.
+It is a static site built with [Astro](https://astro.build). Every page is made ahead of time, and the browser only runs small scripts for the map, the station panel and the filters.
 
 | Path | What it is |
 | --- | --- |
-| `src/app.html` | The page template and all the interface code |
+| `src/pages/` | One file per kind of page: dashboard, line, station, news, sources |
+| `src/layouts/`, `src/components/` | The shared page frame and the parts pages reuse, such as the station details |
+| `src/scripts/`, `src/styles/` | The panel script and the site's styles |
+| `src/lib/` | How figures are worded and coloured, and how photos are found |
 | `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures and sources |
 | `src/data/news.json` | The links on the news page |
 | `src/data/news.js` | News categories and the list of approved news sites |
-| `build.js` | Merges the data into `index.html`. Fails if a figure cites a source that does not exist |
-| `index.html` | The built page. Do not edit it by hand |
+| `src/data/index.js` | Puts the data together and checks it. The build fails if a figure cites a source that does not exist |
+| `photos/` | Station photos. The build makes the sizes each page needs |
 | `news-tools.js` | Checks and adds news links |
 
 ## Rules for the data
@@ -125,8 +144,8 @@ Corrections are the most useful thing you can send. If a figure is wrong or out 
 
 For code or data changes:
 
-1. Edit the files in `src/`, not `index.html`.
-2. Run `node build.js` and make sure it passes.
+1. Edit the files in `src/`.
+2. Run `npm run build` and make sure it passes.
 3. Open a pull request and say which source backs each new figure.
 
 ## License

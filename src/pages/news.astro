@@ -1,0 +1,83 @@
+---
+// News page. /news/?line=nscr starts with one line picked.
+import Base from '../layouts/Base.astro';
+import { D, lineById } from '../lib/data.js';
+import { fmtDate } from '../lib/format.js';
+
+const N = D.news;
+const labels = Object.fromEntries(N.categories.map(c => [c.id, c.label]));
+const count = {};
+N.items.forEach(it => { count[it.category] = (count[it.category] || 0) + 1; });
+let lastYear = null;
+const items = N.items.map(it => {
+  const yr = String(it.date || '').slice(0, 4) || 'Date unreported';
+  const head = yr !== lastYear; lastYear = yr;
+  return { it, yr, head };
+});
+---
+<Base title="Railway news" description="Links to news reports and official releases about the four railway lines, newest first.">
+  <section class="intro"><div class="wrap"><h1>Railway news</h1>
+    <p>Links to news reports and official releases about the four lines, newest first. A link is tagged Progress when the article reports a completion figure or a construction milestone.</p></div></section>
+  <main><div class="wrap">
+    <div class="nfilters"><div class="tabs" role="group" aria-label="Filter by category">
+      <button type="button" class="tab" data-cat="all" aria-pressed="true">All<span class="ct num">{N.items.length}</span></button>
+      {N.categories.map(c => <button type="button" class="tab" data-cat={c.id} aria-pressed="false">{c.label}<span class="ct num">{count[c.id] || 0}</span></button>)}
+    </div>
+      <select id="newsLine" aria-label="Filter by line"><option value="all">All lines</option>{D.lines.map(L => <option value={L.id}>{L.shortName}</option>)}</select>
+      <label class="chk"><input type="checkbox" id="newsChecked"> Checked links only</label></div>
+    <p class="nnote"><b>Not checked</b> means the tracker's automatic check could not confirm the headline, date and content against the live page. Most of these are from sites that block automated reading, or are PDF reports. The text shown is the tracker's own description, not the headline.</p>
+    <div class="news" id="newsEmpty" hidden><p class="news-empty">No links match these filters yet.</p></div>
+    <ul class="news" id="newsList">
+      {items.map(({ it, yr, head }) => (
+        <Fragment>
+          {head && <li class="yr" data-yr={yr}>{yr}</li>}
+          <li data-cat={it.category} data-lines={it.lines.join(' ')} data-in={yr} data-unchecked={it.unchecked ? '' : undefined}>
+            <div class="nm"><span class={'pill n-' + it.category}>{labels[it.category] || it.category}</span>{it.lines.map(id => { const L = lineById(id); return L && <span class="tag">{L.shortName}</span>; })}<span>{fmtDate(it.date) || 'Date unreported'}</span><span>{it.source}</span>{it.cited && <span>Cited in the tracker</span>}{it.unchecked && <span class="unck">Not checked</span>}</div>
+            <a class="nt" href={it.url} target="_blank" rel="noopener">{it.title || it.summary}</a>
+            {it.title && it.summary && <p>{it.summary}</p>}
+          </li>
+        </Fragment>
+      ))}
+    </ul>
+  </div></main>
+</Base>
+<script>
+  // The whole list is on the page. The filters only hide and show items and recount.
+  const list = document.getElementById('newsList');
+  const items = [...list.querySelectorAll('li[data-cat]')];
+  const years = [...list.querySelectorAll('li.yr')];
+  const chips = [...document.querySelectorAll('[data-cat].tab')];
+  const sel = document.getElementById('newsLine'), chk = document.getElementById('newsChecked');
+  let cat = 'all';
+  const asked = new URLSearchParams(location.search).get('line');
+  if (asked && [...sel.options].some(o => o.value === asked)) sel.value = asked;
+
+  function apply() {
+    const line = sel.value, count = {}, yrs = new Set();
+    let inLine = 0, shown = 0;
+    items.forEach(li => {
+      const ok = (line === 'all' || li.getAttribute('data-lines').split(' ').includes(line)) && !(chk.checked && li.hasAttribute('data-unchecked'));
+      const c = li.getAttribute('data-cat');
+      if (ok) { inLine++; count[c] = (count[c] || 0) + 1; }
+      const show = ok && (cat === 'all' || c === cat);
+      li.hidden = !show;
+      if (show) { shown++; yrs.add(li.getAttribute('data-in')); }
+    });
+    years.forEach(y => { y.hidden = !yrs.has(y.getAttribute('data-yr')); });
+    chips.forEach(b => {
+      const id = b.getAttribute('data-cat');
+      b.setAttribute('aria-pressed', String(id === cat));
+      b.querySelector('.ct').textContent = id === 'all' ? inLine : (count[id] || 0);
+    });
+    list.hidden = !shown;
+    document.getElementById('newsEmpty').hidden = !!shown;
+  }
+  chips.forEach(b => b.addEventListener('click', () => { cat = b.getAttribute('data-cat'); apply(); }));
+  chk.addEventListener('change', apply);
+  sel.addEventListener('change', () => {
+    // Keep the address in step so a filtered view can be shared.
+    history.replaceState(null, '', sel.value === 'all' ? location.pathname : '?line=' + sel.value);
+    apply();
+  });
+  apply();
+</script>

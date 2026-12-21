@@ -1,0 +1,10 @@
+---
+// The source behind a figure. Several sources collapse into one link that opens them
+// in the sources panel (or, without scripts, on the sources page).
+import { D } from '../lib/data.js';
+import { fmtDate, hasSrc } from '../lib/format.js';
+const { o } = Astro.props;
+const known = hasSrc(o) ? o.sourceIds.filter(id => D.references[id]) : [];
+---
+{known.length > 1 && <a class="srcbtn" href={'/sources/?ids=' + known.join(',')} data-src={known.join(',')}>{known.length} sources</a>}
+{known.length === 1 && <span class="src">Source: {known.map(id => { const r = D.references[id]; return <a href={r.url} target="_blank" rel="noopener">{r.source}{r.date ? ' (' + fmtDate(r.date) + ')' : ''}</a>; })}</span>}

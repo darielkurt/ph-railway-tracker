@@ -1,0 +1,172 @@
+---
+// Line page: map, station list, and the station panel.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SrcLinks from '../../components/SrcLinks.astro';
+import { D } from '../../lib/data.js';
+import { photoFile } from '../../lib/photos.js';
+import { BANDS, band, hasSrc, headline, lineHref, pct, ptxt, segName, shared, shownPhoto, stationHref, statusClass, text } from '../../lib/format.js';
+
+export function getStaticPaths() {
+  return D.lines.map(L => ({ params: { line: L.id }, props: { L } }));
+}
+const { L } = Astro.props;
+const H = headline(L);
+const located = s => typeof s.lat === 'number' && typeof s.lng === 'number';
+const noPos = L.stations.filter(s => typeof s.lat !== 'number').length;
+const byId = Object.fromEntries(L.stations.map(s => [s.id, s]));
+const paths = (L.alignments && L.alignments.length ? L.alignments : [L.stations.map(s => s.id)])
+  .map(ids => ids.map(id => byId[id]).filter(s => s && typeof s.lat === 'number').map(s => [s.lat, s.lng]));
+// What the map script needs: where each station is and how to colour it.
+const mapData = {
+  paths,
+  stations: L.stations.filter(located).map(s => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, band: band(pct(s.completion)), shared: shared(s), txt: ptxt(s.completion) })),
+};
+let lastSeg = null;
+const rows = L.stations.map(s => {
+  const group = s.segmentId !== lastSeg ? segName(L, s.segmentId) : '';
+  lastSeg = s.segmentId;
+  const p = shownPhoto(s);
+  return { s, group, sv: pct(s.completion), img: photoFile(p) };
+});
+const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt + ' complete (' + H.sub + ')') + '. ' + L.stations.length + ' stations, each with its sources.';
+---
+<Base title={L.name} description={desc}>
+  <link slot="head" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <main><div class="wrap">
+    <nav class="tabs" aria-label="Railway lines"><a class="tab" href="/">Back to dashboard</a>
+      {D.lines.map(x => <a class="tab" href={lineHref(x)} aria-current={x.id === L.id ? 'page' : undefined}>{x.shortName}</a>)}</nav>
+    <div class="lv-head"><h1 class="lv-title">{L.name}</h1><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span><a class="btn" href={'/news/?line=' + L.id}>News about this line</a></div>
+    <div class="summary">
+      <div><div class="k">Completion</div><div class="v num">{H.txt}</div><div class="src">{H.sub}{H.part ? '. Whole line: Unreported' : ''}{H.note ? '. ' + H.note : ''}</div><SrcLinks o={H.o} /></div>
+      <div><div class="k">Partial opening target</div><div class="v sm">{text(L.targetPartial) || <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetPartial} /></div>
+      <div><div class="k">Full opening target</div><div class="v sm">{text(L.targetFull) || <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetFull} /></div>
+      <div><div class="k">Trains</div><div class="v sm">{L.rollingStock && hasSrc(L.rollingStock) ? L.rollingStock.status : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.rollingStock} /></div>
+    </div>
+    {L.note && <p class="callout" style="margin-bottom:32px">{L.note}</p>}
+    <div class="grid">
+      <section class="panel"><h3>Route map <span class="src">Select a station for details</span></h3>
+        <div id="mapnote" class="mapnote" hidden>Showing the route only. The street-map background could not load.</div>
+        {noPos > 0 && <div class="mapnote plain">{noPos} station{noPos > 1 ? 's have' : ' has'} no published map position and appear{noPos > 1 ? '' : 's'} in the list only.</div>}
+        <div id="map" role="application" aria-label={'Route map of ' + L.name}></div>
+        <div class="legend">{BANDS.map(b => <span><i class={'dot ' + b[0]}></i>{b[1]}</span>)}<span>Route lines are drawn straight between stations.</span></div>
+      </section>
+      <section class="panel"><h3>Stations <span class="src">{L.stations.length} in route order</span></h3><div class="slist">
+        {rows.map(({ s, group, sv, img }) => (
+          <Fragment>
+            {group && <div class="sgroup">{group}</div>}
+            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', band(sv), shared(s) && 'shared']}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">Unreported</span> : <span class:list={['badge', 'num', band(sv), shared(s) && 'shared']}>{ptxt(s.completion)}</span>}</a>
+          </Fragment>
+        ))}
+      </div></section>
+    </div>
+  </div></main>
+  <script type="application/json" id="mapdata" set:html={JSON.stringify(mapData).replace(/</g, '\\u003c')}></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</Base>
+<script>
+  import { openDrawer, closeDrawers, fetchDoc } from '../../scripts/drawer.js';
+
+  // Street-map background. For heavy public traffic, swap this for a tile provider with a usage plan.
+  const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const TILE_ATTR = '&copy; OpenStreetMap contributors';
+  const M = JSON.parse(document.getElementById('mapdata').textContent);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const rows = [...document.querySelectorAll('.srow')];
+  const rowFor = slug => rows.find(r => r.getAttribute('data-slug') === slug);
+  let map = null;
+  const markers = {};
+
+  /* ---------- Station panel: the station page's content, shown beside the map ---------- */
+  let showing = null;
+  function cleared() {
+    showing = null;
+    rows.forEach(r => r.classList.remove('on'));
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
+  async function openStation(slug, from) {
+    const row = rowFor(slug); if (!row) return;
+    showing = slug;
+    rows.forEach(r => r.classList.toggle('on', r === row));
+    history.replaceState(null, '', '#' + slug);
+    if (map && markers[slug]) map.panTo(markers[slug].getLatLng());
+    // Bring the station's row into view inside the list.
+    const sl = row.closest('.slist');
+    if (sl && sl.scrollHeight > sl.clientHeight) sl.scrollTop += row.getBoundingClientRect().top - sl.getBoundingClientRect().top - sl.clientHeight / 2;
+    const name = row.querySelector('.nm').firstChild.textContent;
+    const wait = document.createElement('div'); wait.className = 'd-body';
+    wait.innerHTML = '<p class="d-load">Loading station details</p>';
+    const base = { titleId: 'insName', closeLabel: 'Close station details', closed: cleared };
+    openDrawer('inspector', { ...base, title: name, sub: '', body: wait, from: from === undefined ? document.activeElement : from });
+    try {
+      const doc = await fetchDoc(row.href);
+      if (showing !== slug) return;
+      const st = doc.getElementById('station');
+      const body = document.importNode(st.querySelector('.d-body'), true);
+      const full = document.createElement('a');
+      full.className = 'd-full'; full.href = row.href; full.textContent = 'Open this station\u2019s own page';
+      body.append(full);
+      openDrawer('inspector', { ...base, title: st.getAttribute('data-name'), sub: st.getAttribute('data-sub'), body });
+    } catch (e) {
+      // The page could not be read here, so go to it, unless the reader has moved on.
+      if (showing === slug) location.href = row.href;
+    }
+  }
+  rows.forEach(r => {
+    r.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); openStation(r.getAttribute('data-slug'), r);
+    });
+    // Fetch ahead on hover so the panel opens without a wait.
+    r.addEventListener('mouseenter', () => { fetchDoc(r.href).catch(() => {}); });
+  });
+
+  /* ---------- Map ---------- */
+  function addLabels(LF) {
+    // Without a street map, label a spread of stations so the route is still readable.
+    const step = Math.max(1, Math.ceil(M.stations.length / 9));
+    M.stations.forEach((s, i) => {
+      if (i % step === 0 || i === M.stations.length - 1) {
+        LF.tooltip({ permanent: true, direction: 'right', offset: [10, 0], className: 'lbl' }).setLatLng([s.lat, s.lng]).setContent(document.createTextNode(s.name)).addTo(map);
+      }
+    });
+  }
+  function drawMap() {
+    const LF = window.L;
+    if (!LF) { document.getElementById('map').innerHTML = '<p style="padding:16px">The map could not load. Use the station list.</p>'; return; }
+    // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
+    map = LF.map('map', { scrollWheelZoom: false, attributionControl: true, dragging: !LF.Browser.mobile });
+    map.attributionControl.setPrefix(false);
+    M.paths.forEach(pts => {
+      if (pts.length > 1) {
+        LF.polyline(pts, { color: css('--surface'), weight: 9, opacity: 1 }).addTo(map);
+        LF.polyline(pts, { color: css('--ink-2'), weight: 4, opacity: .9 }).addTo(map);
+      }
+    });
+    M.stations.forEach(s => {
+      const b = s.band, col = css('--b-' + b);
+      const m = LF.circleMarker([s.lat, s.lng], s.shared ? { radius: 8, weight: 5, color: col, fillColor: css('--surface'), fillOpacity: 1 } : { radius: 9, weight: b === 'na' ? 2.5 : 2, color: b === 'na' ? col : css('--surface'), fillColor: b === 'na' ? css('--surface') : col, fillOpacity: 1 });
+      m.bindTooltip(document.createTextNode(s.name + ': ' + s.txt), { direction: 'top', offset: [0, -8] });
+      m.on('click', () => openStation(s.slug));
+      m.addTo(map); markers[s.slug] = m;
+    });
+    if (M.stations.length) map.fitBounds(LF.latLngBounds(M.stations.map(s => [s.lat, s.lng])).pad(0.12));
+    else map.setView([14.6, 121.0], 10);
+    // Probe one tile: if it cannot load, keep the plain route drawing.
+    const probe = new Image();
+    probe.onload = () => { LF.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map).bringToBack(); };
+    probe.onerror = () => { const n = document.getElementById('mapnote'); if (n) n.hidden = false; addLabels(LF); };
+    probe.src = TILE_URL.replace('{z}', '10').replace('{x}', '855').replace('{y}', '472');
+  }
+  drawMap();
+
+  // /nscr/#balagtas opens that station's panel. The dashboard links here this way.
+  function fromHash() {
+    let slug = '';
+    try { slug = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { /* a broken address opens nothing */ }
+    if (slug && rowFor(slug)) { if (slug !== showing) openStation(slug, null); }
+    else if (showing) closeDrawers();
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>

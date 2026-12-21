@@ -1,0 +1,13 @@
+---
+// A list of sources. `lines` (optional) maps a source id to the lines that cite it,
+// which the sources page uses for its filter.
+import { D } from '../lib/data.js';
+import { fmtDate } from '../lib/format.js';
+const { ids, lines = {}, empty = 'No public source found yet for this station.' } = Astro.props;
+const known = ids.filter(id => D.references[id]);
+---
+{known.length === 0
+  ? <p class="unrep">{empty}</p>
+  : <ul class="reflist">{known.map(id => { const r = D.references[id]; return (
+      <li data-ref={id} data-lines={(lines[id] || []).join(' ')}><div class="rc">{r.claim}</div><div class="rm"><span>{r.source}</span><span>{fmtDate(r.date) || 'Date unreported'}</span><span class="vt">{r.type}</span></div><a href={r.url} target="_blank" rel="noopener">{r.url}</a></li>
+    ); })}</ul>}
