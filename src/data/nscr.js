@@ -3,6 +3,7 @@ const WIKI = ['nscr-1', 'nscr-2'];
 const P1 = 'nscr-p1', P2 = 'nscr-p2', SC = 'nscr-south';
 const TM = 'Taisei / DMCI', SMC = 'Sumitomo Mitsui Construction', HD = 'Hyundai E&C / Dong-ah Geological';
 const LFB = 'Leighton Contractors (Asia) / First Balfour';
+const { ftiStarted } = require('./shared.js');
 
 function st(id, name, city, segmentId, structure, packageId, contractor, interchanges, lat, lng, extra) {
   return Object.assign({
@@ -15,8 +16,8 @@ const track = { trackwork: { ongoing: true, note: 'Track installation underway o
 const grp = { range: [65, 70], basis: 'group', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
   note: 'Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%.' };
 // Started, no percent: the source names the section or the station, never a station figure.
-const p2go = { text: 'Construction of the Malolos to Clark section is under way.', basis: 'section', asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] };
-const s03b = { text: 'Construction of contract package S-03B, which includes this station, began on Mar 15, 2024.', basis: 'section', sourceIds: ['nscr-17'] };
+const malolosClarkStarted = { text: 'Construction of the Malolos to Clark section is under way.', basis: 'section', asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] };
+const s03bStarted = { text: 'Construction of contract package S-03B, which includes this station, began on Mar 15, 2024.', basis: 'section', sourceIds: ['nscr-17'] };
 const near93 = { value: 93, approx: true, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
   note: 'About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range.' };
 
@@ -66,11 +67,11 @@ module.exports = {
         completion: { value: 73.29, basis: 'station', asOf: '2026-09', sourceIds: ['nscr-24', 'nscr-25'] },
         components: { civil: { ongoing: true, note: 'First main support girder on the Clark segment installed under package N-04 (reported Feb 2026)', sourceIds: ['nscr-18'] } },
         note: 'The whole N-04 package was 87.34% as of Aug 2026.', sourceIds: WIKI.concat(['nscr-25']) }),
-      st('clark', 'Clark', 'Mabalacat, Pampanga', P2, 'Elevated', 'N-03 or N-04 (package boundary)', 'Italian-Thai Development (N-03) / EEI-Acciona (N-04)', [], 15.1758, 120.5816, { started: p2go }),
-      st('angeles', 'Angeles', 'Angeles City, Pampanga', P2, 'Elevated', 'N-03', 'Italian-Thai Development', [], 15.14489, 120.59097, { started: p2go }),
-      st('san-fernando', 'San Fernando', 'San Fernando, Pampanga', P2, 'Elevated', 'N-02', 'Acciona / DL E&C', [], 15.02683, 120.68671, { started: p2go }),
-      st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935, { started: p2go }),
-      st('calumpit', 'Calumpit', 'Calumpit, Bulacan', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.91628, 120.76593, { started: p2go }),
+      st('clark', 'Clark', 'Mabalacat, Pampanga', P2, 'Elevated', 'N-03 or N-04 (package boundary)', 'Italian-Thai Development (N-03) / EEI-Acciona (N-04)', [], 15.1758, 120.5816, { started: malolosClarkStarted }),
+      st('angeles', 'Angeles', 'Angeles City, Pampanga', P2, 'Elevated', 'N-03', 'Italian-Thai Development', [], 15.14489, 120.59097, { started: malolosClarkStarted }),
+      st('san-fernando', 'San Fernando', 'San Fernando, Pampanga', P2, 'Elevated', 'N-02', 'Acciona / DL E&C', [], 15.02683, 120.68671, { started: malolosClarkStarted }),
+      st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935, { started: malolosClarkStarted }),
+      st('calumpit', 'Calumpit', 'Calumpit, Bulacan', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.91628, 120.76593, { started: malolosClarkStarted }),
       st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.8553, 120.8133, { completion: near93, components: track }),
       st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.82997, 120.88395, { completion: near93, components: track }),
       st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.82521, 120.90603, {
@@ -86,10 +87,10 @@ module.exports = {
       st('espana', 'España', 'Manila', SC, null, 'S-02', 'Acciona / DMCI', [], 14.61221, 120.99689),
       st('santa-mesa', 'Santa Mesa', 'Manila', SC, null, 'S-02', 'Acciona / DMCI', ['LRT-2 Pureza', 'Pasig River Ferry'], 14.60076, 121.01035),
       st('paco', 'Paco', 'Manila', SC, null, 'S-02 or S-03a (package boundary)', 'Acciona-DMCI / Leighton-First Balfour', [], 14.57917, 120.99917),
-      st('buendia', 'Buendia', 'Makati', SC, 'Elevated', 'S-03a or S-03b (sources differ)', LFB, [], 14.55735, 121.0081, { started: s03b }),
-      st('edsa', 'EDSA', 'Makati', SC, null, 'S-03b', LFB, ['MRT-3 Magallanes'], 14.54176, 121.0165, { started: s03b, status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
-      st('senate-deped', 'Senate-DepEd', 'Taguig', SC, 'Elevated', 'S-03b', LFB, ['Metro Manila Subway'], 14.5239, 121.02614, { started: s03b, note: 'Formerly Nichols.' }),
-      st('fti', 'FTI', 'Taguig', SC, null, 'S-03b or S-03c (package boundary)', 'Leighton-First Balfour / Adhi Karya-PP', ['Metro Manila Subway'], 14.5068, 121.03536, { started: { text: 'Work on the diaphragm wall for the underground FTI station has started.', basis: 'station', asOf: '2025-10-24', asOfBasis: 'reported', sourceIds: ['mmsp-15'] } }),
+      st('buendia', 'Buendia', 'Makati', SC, 'Elevated', 'S-03a or S-03b (sources differ)', LFB, [], 14.55735, 121.0081, { started: s03bStarted }),
+      st('edsa', 'EDSA', 'Makati', SC, null, 'S-03b', LFB, ['MRT-3 Magallanes'], 14.54176, 121.0165, { started: s03bStarted, status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
+      st('senate-deped', 'Senate-DepEd', 'Taguig', SC, 'Elevated', 'S-03b', LFB, ['Metro Manila Subway'], 14.5239, 121.02614, { started: s03bStarted, note: 'Formerly Nichols.' }),
+      st('fti', 'FTI', 'Taguig', SC, null, 'S-03b or S-03c (package boundary)', 'Leighton-First Balfour / Adhi Karya-PP', ['Metro Manila Subway'], 14.5068, 121.03536, { started: ftiStarted }),
       st('bicutan', 'Bicutan', 'Parañaque', SC, null, 'S-03c', 'PT Adhi Karya / PT PP', ['Metro Manila Subway'], 14.48748, 121.04571),
       st('sucat', 'Sucat', 'Muntinlupa', SC, 'Elevated', 'S-03c or S-04 (package boundary)', 'Adhi Karya-PP / Hyundai E&C-Dong-ah', [], 14.45214, 121.05093),
       st('alabang', 'Alabang', 'Muntinlupa', SC, null, 'S-04', HD, [], 14.41957, 121.04768),

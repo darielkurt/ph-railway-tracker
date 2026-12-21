@@ -2,6 +2,7 @@
 const W = ['mmsp-18'];
 const A = 'mmsp-cp101', B = 'mmsp-main', C = 'mmsp-naia';
 const SHIMIZU = 'Shimizu / Fujita / Takenaka / EEI', ND = 'Nishimatsu / DMCI', SMCC = 'Sumitomo Mitsui Construction';
+const { ftiStarted } = require('./shared.js');
 const TTM = 'Tokyu / Tobishima / Megawide', LFB = 'Leighton Contractors (Asia) / First Balfour';
 
 function st(id, name, city, segmentId, structure, packageId, contractor, interchanges, lat, lng, extra) {
@@ -64,7 +65,7 @@ module.exports = {
       st('bgc', 'Bonifacio Global City', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.549355, 121.05483, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']) }),
       st('lawton', 'Lawton', 'Taguig', B, null, 'CP108', 'Not yet awarded', [], 14.5354, 121.0393, { status: 'Contract not yet awarded', sourceIds: ['mmsp-18', 'mmsp-8'] }),
       st('senate-deped', 'Senate-DepEd', 'Taguig', B, null, 'CP108', 'Not yet awarded', ['NSCR'], 14.5235, 121.0263, { status: 'Contract not yet awarded', sourceIds: ['mmsp-18', 'mmsp-8'] }),
-      st('fti', 'FTI', 'Taguig', B, 'Underground', 'S-03b (NSCR package)', LFB, ['NSCR'], 14.5064, 121.0355, { started: begun('Work on the diaphragm wall for the underground FTI station has started.', '2025-10-24', ['mmsp-15']), components: going('Diaphragm wall works started (reported Oct 24, 2025)', ['mmsp-15']) }),
+      st('fti', 'FTI', 'Taguig', B, 'Underground', 'S-03b (NSCR package)', LFB, ['NSCR'], 14.5064, 121.0355, { started: ftiStarted, components: going('Diaphragm wall works started (reported Oct 24, 2025)', ['mmsp-15']) }),
       st('bicutan', 'Bicutan', 'Parañaque', B, null, 'S-03b (NSCR package)', LFB, ['NSCR'], 14.4879, 121.0454),
       st('naia-t3', 'NAIA Terminal 3', 'Pasay', C, 'Underground', 'CP109', 'Taisei / DMCI', ['NAIA Terminal 3'], 14.5207, 121.0148, { started: begun('Construction began with a groundbreaking ceremony at NAIA Terminal 3.', '2026-09-17', ['mmsp-3']), components: going('Groundbreaking Sep 2026', ['mmsp-3']), sourceIds: ['mmsp-18', 'mmsp-8'] }),
     ],
