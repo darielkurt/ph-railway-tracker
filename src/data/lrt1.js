@@ -11,8 +11,8 @@ function st(id, name, city, segmentId, structure, packageId, contractor, interch
     amenities: [], lat, lng, coordApprox: true, sourceIds: ['lrt1-w5'],
   }, extra || {});
 }
-const open = (id, name, inter, lat, lng) => st(id, name, 'Parañaque', A, 'Elevated', 'Package 1', 'Bouygues (civil works) / Alstom (signalling)', inter, lat, lng, {
-  status: 'Operational', completion: p1, sourceIds: ['lrt1-w5', 'lrt1-w7', 'lrt1-4'],
+const open = (id, name, inter, lat, lng, more) => st(id, name, 'Parañaque', A, 'Elevated', 'Package 1', 'Bouygues (civil works) / Alstom (signalling)', inter, lat, lng, {
+  status: 'Operational', completion: p1, sourceIds: ['lrt1-w5', 'lrt1-w7', 'lrt1-4'].concat(more || []),
   components: { civil: done, roofing: done, elevators: done, platformDoors: done, trackwork: done },
 });
 
@@ -23,6 +23,7 @@ module.exports = {
     'lrt1-4': { claim: 'LRTA committed to finish the whole extension before the Marcos administration ends its term in 2028; five Phase 1 stations operating; Las Piñas, Zapote and Niog pending', source: 'GMA News', date: '2026-09-10', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/' },
     'lrt1-7': { claim: 'DOTr to Congress: Phase 2 construction to start before the end of 2026', source: 'Manila Bulletin', date: '2026-09-03', type: 'News article', url: 'https://mb.com.ph/2026/09/03/cavite-leg-of-lrt-1-extension-to-break-ground-before-years-end-lopez-assures-solons' },
     'lrt1-8': { claim: 'Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%', source: 'The Manila Times via Newswav', date: '2026-02-26', type: 'News article', url: 'https://newswav.com/article/lrt-line-1-cavite-extension-right-of-way-almost-complete-A2602_rvWszr' },
+    'lrt1-9': { claim: 'LRMC reopened the ground-floor gates at LRT-1 PITX Station (Northbound), giving direct access for commuters transferring from the PITX bus terminal', source: 'Light Rail Manila Corporation', date: '2026-11-12', type: 'Official report', url: 'https://lrmc.ph/2026/11/12/lrmc-reopens-ground-floor-access-gates-of-lrt-1-pitx-station-for-added-passenger-convenience/' },
     'lrt1-w5': { claim: 'Extension station order; Talaba station announced Jun 16, 2025; contractors; 2031 listed for Phases 2 and 3', source: 'Wikipedia: LRT Line 1 (Metro Manila)', date: '2026-12-12', type: 'Reference', url: 'https://en.wikipedia.org/wiki/LRT_Line_1_(Metro_Manila)' },
     'lrt1-w7': { claim: 'Phase 1 stations: elevated, opened Nov 16, 2024, map positions', source: 'Wikipedia: station articles', date: '2026-11-10', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Dr._Santos_station' },
     'lrt1-w9': { claim: 'Zapote station: at-grade, in Bacoor, at the satellite depot; map position', source: 'Wikipedia: Zapote station', date: '2026-08-23', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Zapote_station' },
@@ -48,7 +49,7 @@ module.exports = {
     stations: [
       open('redemptorist', 'Redemptorist-Aseana', [], 14.53028, 120.99294),
       open('mia-road', 'MIA Road', [], 14.51843, 120.99299),
-      open('pitx', 'PITX', ['PITX bus terminal'], 14.50848, 120.99128),
+      open('pitx', 'PITX', ['PITX bus terminal'], 14.50848, 120.99128, ['lrt1-9']),
       open('ninoy-aquino', 'Ninoy Aquino Avenue', [], 14.49864, 120.99436),
       open('dr-santos', 'Dr. Santos', [], 14.4853, 120.98956),
       st('las-pinas', 'Las Piñas', 'Las Piñas', B, null, 'Package 2', 'None appointed', [], null, null, { status: 'Pre-construction', completion: p2, note: 'Land donation agreement for the station site signed Sep 2026.', sourceIds: ['lrt1-w5', 'lrt1-2'] }),

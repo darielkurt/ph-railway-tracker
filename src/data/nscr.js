@@ -1,7 +1,7 @@
 // NSCR data fragment. Researched 2026-12-15. Every figure carries sourceIds.
 const WIKI = ['nscr-1', 'nscr-2'];
 const P1 = 'nscr-p1', P2 = 'nscr-p2', SC = 'nscr-south';
-const TM = 'Taisei / DMCI', SMC = 'Sumitomo Mitsui Construction', HD = 'Hyundai E&C / Dong-ah Geological';
+const TM = 'Taisei / DMCI', CP02 = 'Arsocia Construction', HD = 'Hyundai E&C / Dong-ah Geological';
 const LFB = 'Leighton Contractors (Asia) / First Balfour';
 const { ftiStarted } = require('./shared.js');
 
@@ -17,7 +17,8 @@ const grp = { range: [65, 70], basis: 'group', asOf: '2026-12-07', asOfBasis: 'r
   note: 'Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%.' };
 // Started, no percent: the source names the section or the station, never a station figure.
 const malolosClarkStarted = { text: 'Construction of the Malolos to Clark section is under way.', basis: 'section', asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] };
-const s03bStarted = { text: 'Construction of contract package S-03B, which includes this station, began on Mar 15, 2024.', basis: 'section', sourceIds: ['nscr-17'] };
+// Daily Tribune names Buendia, EDSA and Senate-DepEd as S-03B stations.
+const s03bStarted = { text: 'Daily Tribune reports that contract package S-03B covers this station, and that construction under it began on Mar 15, 2024.', basis: 'section', sourceIds: ['nscr-17'] };
 const near93 = { value: 93, approx: true, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
   note: 'About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range.' };
 
@@ -72,11 +73,11 @@ module.exports = {
       st('san-fernando', 'San Fernando', 'San Fernando, Pampanga', P2, 'Elevated', 'N-02', 'Acciona / DL E&C', [], 15.02683, 120.68671, { started: malolosClarkStarted }),
       st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935, { started: malolosClarkStarted }),
       st('calumpit', 'Calumpit', 'Calumpit, Bulacan', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.91628, 120.76593, { started: malolosClarkStarted }),
-      st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.8553, 120.8133, { completion: near93, components: track }),
-      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.82997, 120.88395, { completion: near93, components: track }),
-      st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', SMC, [], 14.82521, 120.90603, {
+      st('malolos', 'Malolos', 'Malolos, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.8553, 120.8133, { completion: near93, components: track }),
+      st('guiguinto', 'Guiguinto', 'Guiguinto, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82997, 120.88395, { completion: near93, components: track }),
+      st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82521, 120.90603, {
         completion: { value: 98, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'] }, components: track }),
-      st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + SMC + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track }),
+      st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + CP02 + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track }),
       st('marilao', 'Marilao', 'Marilao, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.76373, 120.94968, { completion: grp, components: track }),
       st('meycauayan', 'Meycauayan', 'Meycauayan, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.73861, 120.96056, { completion: grp, components: track }),
       st('valenzuela', 'Valenzuela (Malanday)', 'Valenzuela', P1, 'Elevated', 'CP01', TM, [], 14.70859, 120.96028, { completion: grp, components: track, note: 'The Malanday main depot is beside this station.' }),

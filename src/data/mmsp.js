@@ -1,7 +1,7 @@
 // Metro Manila Subway data fragment. Researched 2026-12-15.
 const W = ['mmsp-18'];
 const A = 'mmsp-cp101', B = 'mmsp-main', C = 'mmsp-naia';
-const SHIMIZU = 'Shimizu / Fujita / Takenaka / EEI', ND = 'Nishimatsu / DMCI', SMCC = 'Sumitomo Mitsui Construction';
+const SHIMIZU = 'Shimizu / Fujita / Takenaka / EEI', ND = 'Nishimatsu / DMCI', CP103 = 'Arsocia Construction';
 const { ftiStarted } = require('./shared.js');
 const TTM = 'Tokyu / Tobishima / Megawide', LFB = 'Leighton Contractors (Asia) / First Balfour';
 
@@ -14,6 +14,8 @@ function st(id, name, city, segmentId, structure, packageId, contractor, interch
 const cp101 = { value: 52, approx: true, basis: 'package', asOf: '2026-03-26', asOfBasis: 'reported', sourceIds: ['mmsp-19'] };
 // Started, no percent: a source says work at the station has begun, with no station figure.
 const begun = (text, asOf, ids) => ({ text, basis: 'station', asOf, asOfBasis: 'reported', sourceIds: ids });
+// JICA reports construction of the CP102 stations, without naming each one.
+const cp102Started = { text: 'Construction of the stations under package CP102 is under way.', basis: 'section', asOf: '2026-09-23', asOfBasis: 'reported', sourceIds: ['mmsp-4'] };
 const going = (note, ids) => ({ civil: { ongoing: true, note, sourceIds: ids } });
 
 module.exports = {
@@ -55,11 +57,11 @@ module.exports = {
       st('quirino-highway', 'Quirino Highway', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, [], 14.68951, 121.02834, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1'] }),
       st('tandang-sora', 'Tandang Sora', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, [], 14.6751, 121.0322, { completion: cp101, note: 'Tunnels to North Avenue are complete.', sourceIds: ['mmsp-18', 'mmsp-1', 'mmsp-2'] }),
       st('north-avenue', 'North Avenue', 'Quezon City', A, 'Underground', 'CP101', SHIMIZU, ['LRT-1', 'MRT-3', 'MRT-7'], 14.657, 121.0362, { completion: cp101, sourceIds: ['mmsp-18', 'mmsp-1'] }),
-      st('quezon-avenue', 'Quezon Avenue', 'Quezon City', B, null, 'CP102', ND, ['MRT-3 Quezon Avenue'], 14.6454, 121.0377, { started: begun('A tunnel boring machine reached Quezon Avenue station, and construction of the package CP102 stations is under way.', '2026-09-23', ['mmsp-4']), note: 'A tunnel boring machine from North Avenue reached this station (reported Sep 23, 2026).', sourceIds: ['mmsp-18', 'mmsp-4'] }),
-      st('east-avenue', 'East Avenue', 'Quezon City', B, null, 'CP102', ND, [], 14.6365, 121.0514),
-      st('anonas', 'Anonas', 'Quezon City', B, null, 'CP103', SMCC, ['LRT-2 Anonas'], 14.6274, 121.0639),
-      st('camp-aguinaldo', 'Camp Aguinaldo', 'Quezon City', B, null, 'CP103', SMCC, [], 14.612, 121.0698),
-      st('ortigas', 'Ortigas', 'Pasig', B, 'Underground', 'CP104', TTM, ['MRT-4 (planned)'], 14.58742, 121.06426, { started: begun('Demolition works at the Ortigas Avenue station site are under way.', '2026-02-14', ['mmsp-9']), components: going('Site demolition 88.15% (reported Feb 14, 2026)', ['mmsp-9']) }),
+      st('quezon-avenue', 'Quezon Avenue', 'Quezon City', B, null, 'CP102', ND, ['MRT-3 Quezon Avenue'], 14.6454, 121.0377, { started: cp102Started, note: 'A tunnel boring machine from North Avenue reached this station (reported Sep 23, 2026).', sourceIds: ['mmsp-18', 'mmsp-4'] }),
+      st('east-avenue', 'East Avenue', 'Quezon City', B, null, 'CP102', ND, [], 14.6365, 121.0514, { started: cp102Started }),
+      st('anonas', 'Anonas', 'Quezon City', B, null, 'CP103', CP103, ['LRT-2 Anonas'], 14.6274, 121.0639),
+      st('camp-aguinaldo', 'Camp Aguinaldo', 'Quezon City', B, null, 'CP103', CP103, [], 14.612, 121.0698),
+      st('ortigas', 'Ortigas', 'Pasig', B, 'Underground', 'CP104', TTM, ['MRT-4 (planned)'], 14.58742, 121.06426, { components: going('Site demolition 88.15% (reported Feb 14, 2026)', ['mmsp-9']) }),
       st('shaw', 'Shaw Boulevard', 'Pasig', B, 'Underground', 'CP104', TTM, [], 14.5765, 121.0621, { started: begun('Construction of the Shaw Boulevard station is ongoing.', '2026-02-14', ['mmsp-9']), components: going('Excavation 40.77% (reported Feb 14, 2026)', ['mmsp-9']) }),
       st('kalayaan', 'Kalayaan Avenue', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.558436, 121.056018, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']) }),
       st('bgc', 'Bonifacio Global City', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.549355, 121.05483, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']) }),
