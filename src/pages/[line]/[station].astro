@@ -18,7 +18,6 @@ export function getStaticPaths() {
 const { L, s, prev, next } = Astro.props;
 const seg = segName(L, s.segmentId);
 const rest = ', ' + L.shortName + (seg ? ', ' + seg : '');
-const sub = (s.city || 'City unreported') + rest;
 const v = pct(s.completion);
 const desc = s.name + ' station on the ' + L.name + (s.city ? ' in ' + s.city : '') + '. ' +
   (v != null ? 'Completion: ' + ptxt(s.completion) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') + '.' : started(s) ? STARTED + '.' : 'No public completion figure yet.');
@@ -30,8 +29,8 @@ const og = img && Astro.site ? (await getImage({ src: img, format: 'jpg' })).src
 <Base title={s.name + ' station, ' + L.shortName + (v != null ? ': ' + ptxt(s.completion) : '')} description={desc} image={og}>
   <main><div class="wrap">
     <nav class="tabs" aria-label="Where this station is"><a class="tab" href="/">Back to dashboard</a><a class="tab" href={lineHref(L)}>{L.shortName}: all stations</a><a class="tab" href={panelHref(L, s)}>Show on the map</a></nav>
-    <article class="st-page" id="station" data-name={s.name} data-sub={sub}>
-      <div class="d-head"><div><h1>{s.name}</h1><p>{s.city || 'City unreported'}{s.city && <FactMark id={claimId.detail(L, s, 'city')} />}{rest}</p></div></div>
+    <article class="st-page" id="station">
+      <div class="d-head"><div><h1>{s.name}<FactMark id={claimId.detail(L, s, 'name')} /></h1><p>{s.city || 'City unreported'}{s.city && <FactMark id={claimId.detail(L, s, 'city')} />}{rest}</p></div></div>
       <StationDetail line={L} station={s} />
       <nav class="st-nav" aria-label="Next and previous station">
         {prev ? <a class="btn" href={stationHref(L, prev)}>Previous: {prev.name}</a> : <span></span>}

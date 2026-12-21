@@ -115,7 +115,11 @@ const desc = L.name + ': ' + (H.na ? 'no public completion figure yet' : H.txt +
       const full = document.createElement('a');
       full.className = 'd-full'; full.href = row.href; full.textContent = 'Open this station\u2019s own page';
       body.append(full);
-      openDrawer('inspector', { ...base, title: st.getAttribute('data-name'), sub: st.getAttribute('data-sub'), body });
+      // The panel's title and line under it come from the station page's head, with their
+      // fact-check icons, so the panel matches the page.
+      const head = document.importNode(st.querySelector('.d-head'), true);
+      const kids = n => { const f = document.createDocumentFragment(); f.append(...n.childNodes); return f; };
+      openDrawer('inspector', { ...base, title: kids(head.querySelector('h1')), sub: kids(head.querySelector('p')), body });
     } catch (e) {
       // The page could not be read here, so go to it, unless the reader has moved on.
       if (showing === slug) location.href = row.href;

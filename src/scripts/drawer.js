@@ -23,7 +23,7 @@ function el(tag, attrs, kids) {
   return n;
 }
 
-// o: { title, titleId, sub, closeLabel, body (a node), from (where focus returns), closed (callback) }
+// o: { title, titleId, sub (each text or a node), closeLabel, body (a node), from (where focus returns), closed (callback) }
 export function openDrawer(id, o) {
   closeFactPop();
   IDS.forEach(d => { if (d !== id) $(d).classList.remove('on'); });
