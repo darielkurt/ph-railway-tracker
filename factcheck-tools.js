@@ -37,8 +37,8 @@ const news = require('./news-tools.js');
 const LINE_FILES = ['nscr', 'mmsp', 'mrt7', 'lrt1'];
 const VERDICTS = ['verified', 'speculation', 'unverified-source'];
 const STATES = ['blocked', 'unreadable', 'not-approved'];
-// The words readers see. The ledger keeps the keys above; these are the labels for them.
-const LABELS = { verified: 'Confirmed', speculation: 'Our reading', 'unverified-source': 'Unconfirmed' };
+// Claim ids and the words readers see for each verdict (shared with the site).
+const { claimId, LABELS } = require('./src/lib/claim-ids.js');
 // Under "Unconfirmed", a short reason for the reader.
 const REASONS = {
   blocked: 'The source site blocks automatic checks',
@@ -77,7 +77,7 @@ function claims() {
 
   Object.keys(refs).forEach(id => {
     const r = refs[id];
-    out.push({ id: 'ref:' + id, type: 'ref', text: r, sources: [{ id, url: r.url, source: r.source, date: r.date, type: r.type }] });
+    out.push({ id: claimId.ref(id), type: 'ref', text: r, sources: [{ id, url: r.url, source: r.source, date: r.date, type: r.type }] });
   });
 
   parts.forEach(p => {
@@ -103,7 +103,7 @@ function claims() {
         // segment the station is listed under, like the line's station list.
         Object.keys(t).forEach(k => {
           if (k === 'segmentId') return;
-          out.push({ id: id + '/' + k, type: 'line', about: about + ' > ' + k, text: { [k]: t[k] }, sourceIds: ids, sources: ids.map(src) });
+          out.push({ id: claimId.sub(id, k), type: 'line', about: about + ' > ' + k, text: { [k]: t[k] }, sourceIds: ids, sources: ids.map(src) });
         });
       } else if (Object.keys(t).length) {
         // The line's own summary and note cite no ids; any of the line's sources may back them.
@@ -113,26 +113,26 @@ function claims() {
       Object.keys(o).forEach(k => {
         if (SKIP.has(k)) return;
         const v = o[k];
-        if (isObj(v) && 'sourceIds' in v) visit(v, id + '/' + k, about + ' > ' + k);
-        else if (isObj(v)) Object.keys(v).forEach(k2 => { if (isObj(v[k2]) && 'sourceIds' in v[k2]) visit(v[k2], id + '/' + k + '/' + k2, about + ' > ' + k + ' > ' + k2); });
+        if (isObj(v) && 'sourceIds' in v) visit(v, claimId.sub(id, k), about + ' > ' + k);
+        else if (isObj(v)) Object.keys(v).forEach(k2 => { if (isObj(v[k2]) && 'sourceIds' in v[k2]) visit(v[k2], claimId.sub(id, k, k2), about + ' > ' + k + ' > ' + k2); });
       });
     };
-    visit(L, 'line:' + L.id, L.name);
-    (L.segments || []).forEach(S => visit(S, 'line:' + L.id + '/segment/' + S.id, L.name + ' > segment ' + S.name));
-    (L.stations || []).forEach(S => visit(S, 'line:' + L.id + '/station/' + S.id, L.name + ' > station ' + S.name, true));
+    visit(L, claimId.line(L), L.name);
+    (L.segments || []).forEach(S => visit(S, claimId.segment(L, S), L.name + ' > segment ' + S.name));
+    (L.stations || []).forEach(S => visit(S, claimId.station(L, S), L.name + ' > station ' + S.name, true));
   });
 
   newsCfg.items.forEach(it => {
     const t = {};
     ['title', 'date', 'category', 'lines', 'summary', 'quote', 'source', 'unchecked'].forEach(k => { if (!empty(it[k])) t[k] = it[k]; });
-    out.push({ id: 'news:' + news.urlKey(it.url), type: 'news', text: t, unchecked: it.unchecked === true, sources: [{ url: it.url, source: it.source, date: it.date }] });
+    out.push({ id: claimId.news(news.urlKey(it.url)), type: 'news', text: t, unchecked: it.unchecked === true, sources: [{ url: it.url, source: it.source, date: it.date }] });
   });
 
   const photos = require('./src/data/photos.js').photos;
   Object.keys(photos).forEach(st => photos[st].forEach(ph => {
     const t = {};
     ['caption', 'takenOn', 'author', 'licence', 'licenceUrl', 'kind', 'shows'].forEach(k => { if (!empty(ph[k])) t[k] = ph[k]; });
-    out.push({ id: 'photo:' + st + '/' + ph.file, type: 'photo', about: st, text: t, sources: [{ url: ph.sourceUrl }] });
+    out.push({ id: claimId.photo(st, ph.file), type: 'photo', about: st, text: t, sources: [{ url: ph.sourceUrl }] });
   }));
 
   // The hash covers the text and where it is said to come from.
@@ -246,7 +246,7 @@ async function checkVerdict(v, c, led) {
   return probs;
 }
 
-module.exports = { claims, readLedger, state, sort, LABELS, REASONS };
+module.exports = { claims, readLedger, state, sort, claimId, LABELS, REASONS };
 
 if (require.main === module) (async () => {
   const args = process.argv.slice(2), cmd = args[0];
