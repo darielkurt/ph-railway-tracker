@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Each of the eight claims (first part and whole line, for NSCR, Metro Manila Subway, MRT-7 and LRT-1 Cavite Extension) has a verdict
 - [x] The date, note and label of each claim say nothing its cited sources do not say. In particular, "Demo run by" for the Metro Manila Subway and "First part opened" for LRT-1 match the sources
 - [x] The fact-check status shows no claims "new or changed, no verdict"
 - [x] A commit that includes the data files passes the commit hook
+
+## Comments
+
+Resolved in b0c3336. All eight claims verified; LRT-1 whole-line label changed to "Project timeline ends" to match the LRTA timeline.
