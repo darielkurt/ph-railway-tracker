@@ -83,6 +83,8 @@ The site is hosted on Cloudflare (Workers, static files only). Every push to `ma
 
 Set `SITE_URL` to the site's address (for example `https://example.ph`) in the Cloudflare build settings. Link previews on Facebook and Messenger need it to show each page's address and photo.
 
+Set `CF_ANALYTICS_TOKEN` in the same place to turn on Cloudflare Web Analytics (visits and page speed). The token is in the snippet Cloudflare shows under Web Analytics > Manage site. It ends up in every page, so it is not a secret. Without it the site builds with no analytics. In Manage site, leave automatic setup off, or a page could load the script twice.
+
 ## How it is put together
 
 It is a static site built with [Astro](https://astro.build). Every page is made ahead of time, and the browser only runs small scripts for the map, the station panel and the filters.

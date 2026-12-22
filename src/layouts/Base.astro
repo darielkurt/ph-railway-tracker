@@ -10,6 +10,8 @@ const desc = description || 'A public tracker of Philippine railway construction
 // Link previews need full addresses, so these appear once SITE_URL is set.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 const ogImage = image && Astro.site ? new URL(image, Astro.site).href : null;
+// Cloudflare Web Analytics (visits and page speed). Set only in the Cloudflare build, so local builds are not counted.
+const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -57,5 +59,6 @@ const ogImage = image && Astro.site ? new URL(image, Astro.site).href : null;
   initDrawers();
   initFactPop();
 </script>
+{analyticsToken && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>}
 </body>
 </html>
