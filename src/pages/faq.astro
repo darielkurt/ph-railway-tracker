@@ -1,0 +1,35 @@
+---
+// Questions about how a subway gets built. The answers, claims and sources come from
+// src/data/faq.json; every sentence is a claim with its own fact-check verdict.
+import Base from '../layouts/Base.astro';
+import FaqClaim from '../components/FaqClaim.astro';
+import FaqMachine from '../components/FaqMachine.astro';
+import FaqPercent from '../components/FaqPercent.astro';
+import { D } from '../lib/data.js';
+import { faqSource } from '../lib/format.js';
+
+const { questions, claims, sources } = D.faq;
+// The sources of one question, in the order its sentences cite them.
+const sourcesOf = q => [...new Set([...q.short, ...q.sections.flatMap(s => s.items.flatMap(it => it.claims))].flatMap(id => claims[id].sourceIds))];
+---
+<Base title="How a subway gets built" description="Plain answers about the Metro Manila Subway: how a project starts, what a tunnel boring machine is, how it works, and what the percentages mean. Every fact links to its source.">
+  <section class="intro"><div class="wrap"><h1>How a subway gets built</h1>
+    <p>Common questions, answered with the Metro Manila Subway as the example. The small numbers open the source. A ? marks a fact we could not confirm or our own reading. <a href="/how-we-check/">How we check</a></p></div></section>
+  <main><div class="wrap"><div class="faq">
+    <nav aria-label="Questions"><ul class="faq-toc">{questions.map(q => <li><a href={'#' + q.slug}>{q.question}</a></li>)}</ul></nav>
+    {questions.map(q => { const order = sourcesOf(q); return (
+      <section class="faq-q" id={q.slug} aria-labelledby={q.slug + '-h'}>
+        <h2 id={q.slug + '-h'}><a href={'#' + q.slug}>{q.question}</a></h2>
+        <p class="faq-short">{q.short.map(id => <FaqClaim id={id} order={order} />)}</p>
+        {q.drawing === 'machine' && <FaqMachine />}
+        {q.drawing === 'percent' && <FaqPercent />}
+        {q.sections.map(s => { const List = s.kind === 'steps' ? 'ol' : 'ul'; return (<>
+          {s.heading && <h3>{s.heading}</h3>}
+          <List class={'faq-list ' + s.kind}>{s.items.map(it => <li><div><b>{it.label}</b><p>{it.claims.map(id => <FaqClaim id={id} order={order} />)}</p></div></li>)}</List>
+        </>); })}
+        <details class="faq-src"><summary>{order.length} sources</summary>
+          <ol>{order.map(s => <li><a href={sources[s].url} target="_blank" rel="noopener">{faqSource(sources[s])}</a></li>)}</ol></details>
+      </section>
+    ); })}
+  </div></div></main>
+</Base>

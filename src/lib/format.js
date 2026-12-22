@@ -18,6 +18,8 @@ export function fmtDate(d) {
   const mon = MONTHS[+m[2] - 1];
   return m[3] ? mon + ' ' + (+m[3]) + ', ' + m[1] : mon + ' ' + m[1];
 }
+// An FAQ source by name and date. A page that gives no date shows the day we read it instead.
+export function faqSource(s) { return s.source + ', ' + (s.date ? fmtDate(s.date) + (s.dateNote ? ' (' + s.dateNote + ')' : '') : 'no date given, read ' + fmtDate(s.read)); }
 export function hasSrc(o) { return !!(o && o.sourceIds && o.sourceIds.length); }
 // A figure counts only if it carries a number AND a source. Otherwise it is Unreported.
 // For a range, the lower bound sets the shade of green; the text shows the range as published.

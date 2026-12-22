@@ -385,3 +385,51 @@ a.srcbtn{display:inline-block}
 .hwc-pubs li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .hwc-pubs span{color:var(--ink-3);font-size:13px}
 footer a{color:#fff;text-underline-offset:3px}
+
+/* FAQ page. Small source numbers and the ? sit inside the sentence they belong to. */
+.faq{max-width:760px}
+.faq-toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.faq-toc li{border-bottom:1px solid var(--line)}
+.faq-toc a{display:block;padding:12px 0;font-weight:600}
+.faq-q{margin-top:64px;scroll-margin-top:24px}
+.faq-q h2{font-size:26px;font-weight:800}
+.faq-q h2 a{text-decoration:none}
+.faq-q h2 a:hover{text-decoration:underline}
+.faq-q h3{font-size:18px;margin-top:32px}
+.faq-short{margin-top:12px;font-size:18px;max-width:62ch}
+.faq-n{position:relative;display:inline-block;min-width:16px;margin-left:3px;padding:0 3px;font-size:11px;font-weight:700;line-height:16px;text-align:center;text-decoration:none;color:var(--ink-2);background:var(--surface-2);border-radius:4px;vertical-align:3px}
+.faq-n::after{content:"";position:absolute;inset:-8px -2px}
+.faq-n:hover{background:var(--ink);color:var(--surface)}
+.faq-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:faq}
+.faq-list>li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.faq-list.steps>li{counter-increment:faq}
+.faq-list.steps>li::before{content:counter(faq);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;font-weight:700;line-height:28px;text-align:center}
+.faq-list p{color:var(--ink-2);max-width:65ch}
+.faq-src{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.faq-src summary{cursor:pointer;padding:8px 0;font-weight:600}
+.faq-src ol{margin:4px 0 0;padding-left:24px}
+.faq-src li{padding:4px 0}
+.faq-fig{margin:24px 0 0}
+.faq-fig figcaption{margin-top:8px;font-size:13px;color:var(--ink-3)}
+.faq-fig svg{display:block;width:100%;height:auto;border-radius:8px}
+.faq-fig .soil{fill:color-mix(in srgb,var(--b-early) 26%,var(--surface))}
+.faq-fig .hole{fill:var(--surface)}
+.faq-fig .ringp rect{fill:var(--g-na)}
+.faq-fig .chamber{fill:color-mix(in srgb,var(--b-early) 60%,var(--surface))}
+.faq-fig path{fill:none;stroke:var(--ink);stroke-width:4}
+.faq-fig .wheel{stroke-width:12}
+.faq-fig .teeth{stroke-width:5}
+.faq-fig .screw{stroke-width:20;stroke:var(--ink-3)}
+.faq-fig .thread{stroke-width:20;stroke:var(--surface);stroke-dasharray:3 9}
+.faq-fig .belt{stroke-width:6}
+.faq-fig .cyl path{stroke-width:14;stroke:var(--ink-3)}
+.faq-fig .cyl .rod{stroke-width:7;stroke:var(--ink)}
+.faq-fig .lead path{stroke-width:1.5}
+.faq-fig .dir{stroke-width:3}
+.faq-fig .no circle{fill:var(--ink)}
+.faq-fig .no text{fill:var(--surface);font:700 15px var(--font);text-anchor:middle}
+.faq-bars{display:grid;gap:14px}
+.faq-bars figcaption{margin-top:0}
+.faq-bars>div>i{display:block;height:14px;margin-top:4px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.faq-bars>div>i>i{display:block;height:100%;background:var(--g)}
+@media (max-width:600px){.faq-q{margin-top:48px}.faq-q h2{font-size:22px}.faq-short{font-size:17px}}

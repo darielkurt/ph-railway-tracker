@@ -9,6 +9,7 @@ const claimId = {
   ref: refId => 'ref:' + refId,
   news: urlKey => 'news:' + urlKey,
   photo: (stationId, file) => 'photo:' + stationId + '/' + file,
+  faq: id => 'faq:' + id,
   line: L => 'line:' + L.id,
   segment: (L, S) => claimId.line(L) + '/segment/' + S.id,
   station: (L, s) => claimId.line(L) + '/station/' + s.id,

@@ -37,6 +37,7 @@ Each station has its own page under its line, for example `/nscr/balagtas/`.
 - **Line pages**: a map, a station list and a panel for each station
 - **Station pages**: one page per station with its photo, figures and sources, so a station can be linked and shared
 - **Sources page** (`/sources/`): every source the tracker cites
+- **FAQ page** (`/faq/`): how a subway gets built, in four questions, each with its own address, such as `/faq/#how-a-tunnel-boring-machine-works`. Every sentence has its own source and verdict
 - **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. Stations without one read "No photo yet". The station list shows a small copy and the dashboard shows one photo per line
 - **News page** (`/news/`): links to railway articles, sorted into progress, schedule, funding, planning and news
 - **Checked links**: a news link is added only after the page opens and matches the headline, date and quote. Links that could not be checked are marked "Not checked"
@@ -91,13 +92,15 @@ It is a static site built with [Astro](https://astro.build). Every page is made 
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | One file per kind of page: dashboard, line, station, news, sources |
+| `src/pages/` | One file per kind of page: dashboard, line, station, news, sources, FAQ |
 | `src/layouts/`, `src/components/` | The shared page frame and the parts pages reuse, such as the station details |
 | `src/scripts/`, `src/styles/` | The panel script and the site's styles |
 | `src/lib/` | How figures are worded, the green dot scale (fuller dot, higher percent; grey dashed when no source gives a number), the fact-check labels, and how photos are found |
 | `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures and sources |
 | `src/data/news.json` | The links on the news page |
 | `src/data/news.js` | News categories and the list of approved news sites |
+| `src/data/faq.json` | The FAQ answers, one claim per sentence, with their sources |
+| `src/data/faq.js` | Checks the FAQ, and lists the extra sites that can confirm only its general "how it works" claims |
 | `src/data/index.js` | Puts the data together and checks it. The build fails if a figure cites a source that does not exist |
 | `photos/` | Station photos. The build makes the sizes each page needs |
 | `news-tools.js` | Checks and adds news links |
@@ -136,13 +139,15 @@ Some sites block automated reading. We do not use web archives to get around a b
 
 ## Fact check
 
-Every claim the site shows (a reference, a sourced statement, a news link, a photo credit) has a verdict in `src/data/factcheck.json`:
+Every claim the site shows (a reference, a sourced statement, a news link, a photo credit, a sentence of an FAQ answer) has a verdict in `src/data/factcheck.json`:
 
 | Label | Ledger key | Meaning |
 | --- | --- | --- |
 | Confirmed | `verified` | Every fact in the claim is in the cited source. The tool found the quoted sentence on the page |
 | Our reading | `speculation` | The tracker's own conclusion: the claim says more than its sources do |
 | Unconfirmed | `unverified-source` | The check could not be done: the source blocks the tool, cannot be read, or its site is not on the approved list. Not a sign the claim is wrong |
+
+FAQ claims have a `scope`. A `general` claim (how things work) can also be confirmed by the sites in `generalPublishers` in `src/data/faq.js`. An `mmsp` claim (about the subway) cannot.
 
 Each Our reading and Unconfirmed verdict also carries `readerReason`: one or two plain sentences that the site shows when a reader taps the label's ?, saying what the fact is based on and why it isn't confirmed. The ledger's `reason` is the checker's note and is not shown. `node factcheck-tools.js record` refuses a flagged verdict without one. Unchecked news links share one standard reason instead.
 

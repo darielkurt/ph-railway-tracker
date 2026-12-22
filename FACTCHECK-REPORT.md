@@ -1,14 +1,14 @@
-# Fact-check report, 2026-12-21
+# Fact-check report, 2026-12-22
 
-All 1152 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1213 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 686 | An approved source states every fact |
-| Our reading | 51 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 415 | The check could not be done. Not a sign the claim is wrong |
+| Confirmed | 735 | An approved source states every fact |
+| Our reading | 58 | The tracker's own conclusion; no source says it in those words |
+| Unconfirmed | 420 | The check could not be done. Not a sign the claim is wrong |
 
-## Our reading (51)
+## Our reading (58)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
 - **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing. The quoted figure seems to come from Context.ph, which is not on the publishers list. Approved later reports give lower figures: Daily Tribune Dec 7 says more than 80% on average, and Philippine Star Dec 8 says 70 to 90%.
@@ -61,15 +61,22 @@ All 1152 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **LRT-1 Cavite Extension > station Dr. Santos > components > elevators** (`line:lrt1-cavite/station/lrt1-dr-santos/components/elevators`): Status 'Completed' for this station's elevators is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no elevators work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station Dr. Santos > components > platformDoors** (`line:lrt1-cavite/station/lrt1-dr-santos/components/platformDoors`): Status 'Completed' for this station's platformDoors is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no platformDoors work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
 - **LRT-1 Cavite Extension > station Dr. Santos > components > trackwork** (`line:lrt1-cavite/station/lrt1-dr-santos/components/trackwork`): Status 'Completed' for this station's trackwork is the tracker's own reading of the phase-wide figure. The LRTA report gives only 'Cavite Extension - Phase 1 100.00%'; it names no station and no trackwork work, and this component claim has no group/phase basis, so the phase figure cannot verify it. The note (after the change) is backed, but the status is not.
+- **FAQ > start-short** (`faq:start-short`): The order is put together from the dates of separate reports. No one source lists the steps.
+- **FAQ > maker-others** (`faq:maker-others`): The tracker's own statement about its search on 2026-12-22.
+- **FAQ > count-gap** (`faq:count-gap`): The tracker's own statement about its search on 2026-12-22.
+- **FAQ > others-supply** (`faq:others-supply`): The tracker's own statement about its search on 2026-12-22.
+- **FAQ > steps-short** (`faq:steps-short`): No single source lists the whole order. It is arranged from several sources.
+- **FAQ > land-gap** (`faq:land-gap`): The tracker's own statement about its search on 2026-12-22.
+- **FAQ > method-unknown** (`faq:method-unknown`): The tracker's own statement about its search on 2026-12-22.
 
-## Unconfirmed (415)
+## Unconfirmed (420)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (297)
+### From a source that is not on the approved list, such as Wikipedia (302)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
@@ -368,6 +375,11 @@ All 1152 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **LRT-1 Cavite Extension > station Niog > interchanges** (`line:lrt1-cavite/station/lrt1-niog/interchanges`): Rests only on Wikipedia and Newswav, which are not on the approved list.
 - **LRT-1 Cavite Extension > station Niog > status** (`line:lrt1-cavite/station/lrt1-niog/status`): Rests only on Wikipedia and Newswav, which are not on the approved list.
 - **LRT-1 Cavite Extension > station Niog > note** (`line:lrt1-cavite/station/lrt1-niog/note`): Rests only on Wikipedia and Newswav, which are not on the approved list.
+- **FAQ > maker-cp101** (`faq:maker-cp101`): tunnellingjournal.com states this, but it is not on the publishers list and the claim is about the subway itself, so the FAQ list cannot confirm it.
+- **FAQ > type-cp101** (`faq:type-cp101`): tunnellingjournal.com states this, but it is not on the publishers list and the claim is about the subway itself, so the FAQ list cannot confirm it.
+- **FAQ > width-cp101** (`faq:width-cp101`): tunnellingjournal.com states this, but it is not on the publishers list and the claim is about the subway itself, so the FAQ list cannot confirm it.
+- **FAQ > tracks** (`faq:tracks`): The DOTr slides on ps-philgeps.gov.ph state this, but the site is not on the publishers list and the claim is about the subway itself.
+- **FAQ > cp101-progress** (`faq:cp101-progress`): tunnellingjournal.com states this, but it is not on the publishers list and the claim is about the subway itself, so the FAQ list cannot confirm it.
 
 ### News links marked "Not checked" in the data (116)
 

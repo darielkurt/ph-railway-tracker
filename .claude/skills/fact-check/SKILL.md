@@ -5,13 +5,13 @@ description: Check every claim the tracker shows against the source it cites, an
 
 # Fact check
 
-A **claim** is one piece of content the site shows: a reference, a sourced statement in a line file, a news link, or a photo credit. Every claim gets one verdict in the ledger, `src/data/factcheck.json`. The ledger is written only by `node factcheck-tools.js record`, which opens each source again and refuses a verdict it cannot confirm.
+A **claim** is one piece of content the site shows: a reference, a sourced statement in a line file, a news link, a photo credit, or a sentence of an FAQ answer. Every claim gets one verdict in the ledger, `src/data/factcheck.json`. The ledger is written only by `node factcheck-tools.js record`, which opens each source again and refuses a verdict it cannot confirm.
 
 You are the checker, and the source page is the only witness. What you remember about a railway, what a search result says, and what the claim itself says all count for nothing. A fact is in the source when you can copy the sentence that states it.
 
 ## Steps
 
-1. **List the work.** Run `node factcheck-tools.js status`, then `node factcheck-tools.js todo` for the new and changed claims. Add `--all` when the user asks for a full run, which includes the backlog marked "not checked yet". `--type ref|line|news|photo` and `--limit n` cut the list into batches. Each item gives the claim's text and the only sources that may back it.
+1. **List the work.** Run `node factcheck-tools.js status`, then `node factcheck-tools.js todo` for the new and changed claims. Add `--all` when the user asks for a full run, which includes the backlog marked "not checked yet". `--type ref|line|news|photo|faq` and `--limit n` cut the list into batches. Each item gives the claim's text and the only sources that may back it.
 
 2. **Read each source.** Run `node factcheck-tools.js read <url>` once per source. It prints the page as the tool sees it, so a sentence copied from its output will pass the check later. If it does not open, or prints a page without the article text, the source is unread. Stay with this one route: the project does not use web archives, search snippets or other copies to get around a site's block.
 
@@ -57,7 +57,7 @@ The ledger keys stay as below. Readers and reports use the labels in `LABELS` in
 - `unverified-source`, with `sourceState`:
   - `blocked`: the page did not open.
   - `unreadable`: it opened, but the tool cannot read the article in it (a PDF made of scanned images with no text, or text drawn by scripts). A PDF with text is read with pdftotext, so `read` prints it like any page.
-  - `not-approved`: the fact rests on a site missing from `node news-tools.js publishers`. Wikipedia is one. Say in `reason` whether the page's text matches the claim.
+  - `not-approved`: the fact rests on a site missing from `node news-tools.js publishers` (for a general FAQ claim, also missing from `generalPublishers` in `src/data/faq.js`). Wikipedia is one. Say in `reason` whether the page's text matches the claim.
 - `speculation`: a fact in the claim is stated by no source. This covers an estimate, a sum or average the tracker worked out, a conclusion drawn from two sources, a forecast worded as fact, and the tracker's own statements about what sources do or do not say.
 - `verified`: every fact has a copied sentence from an approved source read in this run. A promise in the source ("will be 90% by June") verifies a claim worded as a promise, never one worded as done.
 
@@ -67,6 +67,7 @@ The ledger keys stay as below. Readers and reports use the labels in `LABELS` in
 - `line`: the statement about a line, segment or station. `about` says which one. Each station detail (name, city, status, structure, package, contractor, transfers, note) is a claim of its own, with an id ending in that field. A figure for a group or package verifies a station's claim only when the claim's `basis` says group or package. Map positions are outside the check.
 - `news`: `summary` says only what the article says, with every number in it found in the article, and `category` fits the rules in `src/data/news.js`. Links marked `unchecked` are already tagged by the data and never appear in the list.
 - `photo`: `author`, `licence` and `takenOn` match the Commons page, and `caption` describes only what that page says the photo shows.
+- `faq`: one sentence of an answer in `src/data/faq.json`, shown word for word. `scope` is `general` (how things work anywhere) or `mmsp` (about the subway). Only a `general` claim may rest on `generalPublishers` in `src/data/faq.js`. Never change a scope to get a claim confirmed. A sentence about our own search ("We found no source") is `speculation`.
 
 ## Large runs
 

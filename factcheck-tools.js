@@ -1,6 +1,6 @@
 // Fact-check ledger, used by the fact-check skill and the commit hook.
 //   node factcheck-tools.js status            counts per tag, and what blocks a commit
-//   node factcheck-tools.js todo [--all] [--type ref|line|news|photo] [--limit n]
+//   node factcheck-tools.js todo [--all] [--type ref|line|news|photo|faq] [--limit n]
 //                                             claims waiting for a check, with their sources, as JSON.
 //                                             Default: new and changed claims. --all adds the backlog.
 //   node factcheck-tools.js read <url>        the text of a source page, as the check will see it
@@ -9,7 +9,7 @@
 //   node factcheck-tools.js report            rewrite FACTCHECK-REPORT.md from the ledger
 //
 // A CLAIM is one piece of content the site shows: a reference, a sourced statement in a line
-// file, a news link, or a photo credit. The ledger (src/data/factcheck.json) keeps one verdict
+// file, a news link, a photo credit, or a sentence of an FAQ answer. The ledger (src/data/factcheck.json) keeps one verdict
 // per claim, with a hash of the claim's text. Edit the claim and the hash no longer matches,
 // so the claim needs a new check.
 //
@@ -22,6 +22,8 @@
 //                      fact. Needs sourceState "blocked" | "unreadable" | "not-approved" and
 //                      reason. "blocked" is refused if the page opens. A site can stand
 //                      behind a fact only if it is on the publishers list in src/data/news.js.
+//                      One exception: a general FAQ claim (how things work, not about our
+//                      lines) may also rest on generalPublishers in src/data/faq.js.
 //   pending            in the ledger from before the first full run. Never accepted by record.
 //
 // speculation and unverified-source also need readerReason: one or two plain sentences the
@@ -135,6 +137,13 @@ function claims() {
     out.push({ id: claimId.photo(st, ph.file), type: 'photo', about: st, text: t, sources: [{ url: ph.sourceUrl }] });
   }));
 
+  // Every sentence of the FAQ. The scope is part of the text, so changing it needs a new check.
+  const faq = require('./src/data/faq.js');
+  Object.keys(faq.claims).forEach(id => {
+    const f = faq.claims[id];
+    out.push({ id: claimId.faq(id), type: 'faq', about: 'FAQ > ' + id, text: { text: f.text, scope: f.scope }, sourceIds: f.sourceIds, sources: f.sourceIds.map(s => Object.assign({ id: s }, faq.sources[s])) });
+  });
+
   // The hash covers the text and where it is said to come from.
   out.forEach(c => { c.hash = hash([c.text, c.sourceIds || [], c.sources.map(s => s.url)]); });
   return out;
@@ -221,7 +230,9 @@ async function checkVerdict(v, c, led) {
   // A source can stand behind a fact only if its site is on the publishers list in
   // src/data/news.js. A photo's own Wikimedia Commons page is the source for its credit.
   const pubs = require('./src/data/news.js').publishers;
-  const approved = u => !!news.publisherOf(u, pubs) || (c.type === 'photo' && /^https:\/\/commons\.wikimedia\.org\//.test(u));
+  // A general FAQ claim may also rest on the FAQ's own list; a claim about our lines may not.
+  const general = c.type === 'faq' && c.text.scope === 'general' ? require('./src/data/faq.js').generalPublishers : {};
+  const approved = u => !!news.publisherOf(u, pubs) || !!news.publisherOf(u, general) || (c.type === 'photo' && /^https:\/\/commons\.wikimedia\.org\//.test(u));
   if (v.verdict === 'verified') {
     if (!Array.isArray(v.evidence) || !v.evidence.length) return ['verified needs evidence: [{ url, quote }]'];
     for (const ev of v.evidence) {
@@ -326,7 +337,7 @@ if (require.main === module) (async () => {
     fs.writeFileSync(file, out.join('\n') + (tail ? '\n' + tail : ''));
     console.log('Wrote FACTCHECK-REPORT.md: ' + all.length + ' claims.');
   } else {
-    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo] [--limit n] | read <url> | record <file.json> | gate | report');
+    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo|faq] [--limit n] | read <url> | record <file.json> | gate | report');
     process.exit(1);
   }
 })();

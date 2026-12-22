@@ -10,6 +10,8 @@ export const D = require('./src/data/index.js').load();
 export const LEDGER = require('./src/data/factcheck.json');
 // The approved publishers, the same list factcheck-tools.js checks sources against.
 export const { publishers } = require('./src/data/news.js');
+// Sites that can confirm only the FAQ's general "how it works" claims.
+export const { generalPublishers } = require('./src/data/faq.js');
 // Claim ids and the labels readers see, shared with factcheck-tools.js.
 export const { claimId, LABELS } = require('./src/lib/claim-ids.js');
 

@@ -1,0 +1,12 @@
+---
+// Two bars for the two July 2026 figures. The numbers are read from the claim itself, so the
+// drawing cannot drift from the checked text; the build stops if the wording no longer fits.
+import { D } from '../lib/data.js';
+const m = /^.* In (\w+ \d{4}) .*about (\d+)% complete overall, but construction was at (\d+)%\.$/.exec(D.faq.claims['percent-short'].text);
+if (!m) throw new Error('FaqPercent.astro cannot read the figures in FAQ claim percent-short');
+const bars = [{ label: 'Overall', txt: 'about ' + m[2] + '%', v: m[2] }, { label: 'Construction only', txt: m[3] + '%', v: m[3] }];
+---
+<figure class="faq-fig faq-bars">
+  {bars.map(b => <div><p><b>{b.label}</b> <span class="num">{b.txt}</span></p><i aria-hidden="true"><i style={'width:' + b.v + '%'}></i></i></div>)}
+  <figcaption>Drawing of the two figures reported in {m[1]}.</figcaption>
+</figure>

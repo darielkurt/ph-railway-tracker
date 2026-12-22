@@ -53,6 +53,7 @@
 //                      optional), summary, source, date, category, lines[], cited,
 //                      unchecked (not confirmed against the live page),
 //                      ref (a cited source's id: its label comes from the ledger) } }
+// faq                { sources{}, claims{}, questions[] } from faq.json; the shape is in faq.js
 // alignments[]       lists of station ids to join with a route line; use more
 //                    than one list for a branch. Default: all stations in order.
 //
@@ -166,6 +167,12 @@ function load() {
     categories: Object.keys(newsCfg.categories).map(id => ({ id, label: newsCfg.categories[id].label })),
     items: [...byUrl.values()].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))),
   };
+
+  // The FAQ: answers built from claims, each with its sources (see faq.js).
+  const faq = require('./faq.js');
+  const faqErrs = faq.check();
+  if (faqErrs.length) throw new Error(faqErrs.join('\n'));
+  data.faq = { sources: faq.sources, claims: faq.claims, questions: faq.questions };
   return data;
 }
 
@@ -175,5 +182,5 @@ module.exports = { load };
 if (require.main === module) {
   const d = load();
   const n = d.lines.reduce((a, l) => a + l.stations.length, 0);
-  console.log('Data OK:', d.lines.length, 'lines,', n, 'stations,', Object.keys(d.references).length, 'references,', d.news.items.length, 'news links');
+  console.log('Data OK:', d.lines.length, 'lines,', n, 'stations,', Object.keys(d.references).length, 'references,', d.news.items.length, 'news links,', Object.keys(d.faq.claims).length, 'FAQ claims');
 }

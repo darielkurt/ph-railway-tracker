@@ -2,8 +2,9 @@
 // Explains the fact check to readers. Every fact-check pop-up links here (src/scripts/factpop.js).
 // The publishers come from src/data/news.js, the same list factcheck-tools.js checks sources against.
 import Base from '../layouts/Base.astro';
-import { LABELS, publishers } from '../lib/data.js';
+import { LABELS, publishers, generalPublishers } from '../lib/data.js';
 const pubs = Object.entries(publishers).map(([site, name]) => ({ site, name }));
+const general = Object.entries(generalPublishers).map(([site, name]) => ({ site, name }));
 ---
 <Base title="How we check" description={'How the tracker checks each date, figure and name against the source behind it, and what the ' + LABELS.speculation + ' and ' + LABELS['unverified-source'] + ' icons mean.'}>
   <section class="intro"><div class="wrap"><h1>How we check</h1>
@@ -20,9 +21,15 @@ const pubs = Object.entries(publishers).map(([site, name]) => ({ site, name }));
     <p class="hwc-tip">Hover over or tap the ? beside a fact to see which outcome it has and why.</p>
 
     <h2 id="approved">Our approved list</h2>
-    <p>A source counts only if it comes from one of these {pubs.length} publishers. Links to other sites can appear, but they cannot confirm a fact. Photos are the one exception: a photo page on Wikimedia Commons can confirm a photo.</p>
+    <p>For facts about the railways, a source counts only if it comes from one of these {pubs.length} publishers. Links to other sites can appear, but they cannot confirm a fact. Photos are the one exception: a photo page on Wikimedia Commons can confirm a photo.</p>
     <ul class="hwc-pubs">
       {pubs.map(p => <li><b>{p.name}</b><span>{p.site}</span></li>)}
+    </ul>
+
+    <h2 id="how-it-works-sources">Extra sources for how things work</h2>
+    <p>The page on <a href="/faq/">how a subway gets built</a> also explains things that are true anywhere, such as how a tunnel boring machine works. For those general facts only, we also accept these {general.length} sites: machine makers, trade groups and government sites. They cannot confirm a fact about a railway we track. If one is the only source for such a fact, we mark it {LABELS['unverified-source']}.</p>
+    <ul class="hwc-pubs">
+      {general.map(p => <li><b>{p.name}</b><span>{p.site}</span></li>)}
     </ul>
   </div></div></main>
 </Base>

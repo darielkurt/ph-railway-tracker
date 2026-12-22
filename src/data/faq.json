@@ -1,0 +1,400 @@
+{
+ "sources": {
+  "jica-2022": {"url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2021/220216_01.html", "source": "JICA", "date": "2022-02-16"},
+  "study-2017": {"url": "https://www.jica.go.jp/english/our_work/social_environmental/id/asia/southeast/philippines/c8h0vm00009pabyg-att/c8h0vm0000boxc4z.pdf", "source": "JICA, environmental report by the DOTr", "date": "2017-09"},
+  "star-2017": {"url": "https://www.philstar.com/business/2017/09/13/1738745/neda-board-approves-metro-manila-subway-new-projects", "source": "The Philippine Star", "date": "2017-09-13"},
+  "jica-loan-paper": {"url": "https://www.jica.go.jp/english/our_work/evaluation/oda_loan/economic_cooperation/c8h0vm000001rdjt-att/philippines_180316_01.pdf", "source": "JICA, loan paper", "date": "2018-11-08", "dateNote": "document date"},
+  "jica-loan-2018": {"url": "https://www2.jica.go.jp/yen_loan/pdf/en/6921/20180316_02.pdf", "source": "JICA", "date": "2018-03-16"},
+  "jica-loan-2026": {"url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2025/LAMMSPCMH.html", "source": "JICA", "date": "2026-03-27"},
+  "jica-terms": {"url": "https://www.jica.go.jp/english/information/press/2021/20220210_10e.html", "source": "JICA", "date": "2022-02-10"},
+  "star-2019": {"url": "https://philstar.com/business/2019/02/25/1896439/japan-filipino-consortium-bags-metro-manila-subway-project", "source": "The Philippine Star", "date": "2019-02-25"},
+  "gma-2026": {"url": "https://www.gmanetwork.com/news/topstories/metro/974000/dotr-eyes-metro-manila-subway-demo-run-in-q1-2028/story/", "source": "GMA News", "date": "2026-01-24"},
+  "rappler-2024": {"url": "https://www.rappler.com/?p=2617478", "source": "Rappler", "date": "2024-03-07"},
+  "star-apr-2026": {"url": "https://www.philstar.com/business/2026/04/06/2518877/dmci-bags-p16-billion-contract-build-naia-subway-line", "source": "The Philippine Star", "date": "2026-04-06"},
+  "abs-2022": {"url": "https://abs-cbn.com/business/07/26/22/heres-the-status-of-the-metro-manila-subway-according-to-dotr", "source": "ABS-CBN News", "date": "2022-07-26"},
+  "mb-jun-2026": {"url": "https://mb.com.ph/2026/06/22/dotr-set-to-tender-179-billion-subway-contract-to-private-operators", "source": "Manila Bulletin", "date": "2026-06-22"},
+  "star-sep-2026": {"url": "https://www.philstar.com/nation/2026/09/17/2556754/marcos-breaks-ground-subways-naia-station", "source": "The Philippine Star", "date": "2026-09-17"},
+  "ita": {"url": "https://tunnel.ita-aites.org/en/how-to-go-underground/construction-methods/mechanized-tunnelling", "source": "International Tunnelling Association", "read": "2026-12-22"},
+  "ita-epb": {"url": "https://tunnel.ita-aites.org/en/how-to-go-underground/construction-methods/mechanized-tunnelling/epbs-shield", "source": "International Tunnelling Association", "read": "2026-12-22"},
+  "rappler-2022": {"url": "https://www.rappler.com/newsbreak/fact-check/video-metro-manila-subway-boring-tunnel-machine-2022/", "source": "Rappler", "date": "2022-06-22"},
+  "abs-2020": {"url": "https://abs-cbn.com/business/09/05/20/tunnel-boring-machines-for-phs-first-subway-unveiled-in-japan-factory", "source": "ABS-CBN News", "date": "2020-09-05"},
+  "tj": {"url": "https://tunnellingjournal.com/final-tbm-launched-for-metro-manila-cp101/", "source": "The Tunnelling Journal", "date": "2026-11-16"},
+  "jimt": {"url": "https://jimt.co.jp/eng/", "source": "JIM Technology Corporation", "read": "2026-12-22"},
+  "mb-2022": {"url": "https://mb.com.ph/2022/3/8/dotr-metro-manila-subway-project-hits-over-30-completion-rate", "source": "Manila Bulletin", "date": "2022-03-08"},
+  "star-2022": {"url": "https://www.philstar.com/headlines/2022/06/13/2188088/metro-manila-subway-project-lowers-first-tunnel-boring-machine", "source": "The Philippine Star", "date": "2022-06-13"},
+  "herrenknecht": {"url": "https://www.herrenknecht.com/en/company/", "source": "Herrenknecht, company page", "read": "2026-12-22"},
+  "herrenknecht-epb": {"url": "https://www.herrenknecht.com/en/products/productdetail/epb-shield/", "source": "Herrenknecht, machine page", "read": "2026-12-22"},
+  "kawasaki-2020": {"url": "https://global.kawasaki.com/en/stories/articles/vol95/", "source": "Kawasaki Heavy Industries", "date": "2020-04-30"},
+  "kawasaki": {"url": "https://global.kawasaki.com/en/industrial_equipment/construction", "source": "Kawasaki Heavy Industries", "read": "2026-12-22"},
+  "henan": {"url": "https://english.henan.gov.cn/2024/07-09/3019554.html", "source": "Henan provincial government, China", "date": "2024-07-09"},
+  "mb-2024": {"url": "https://mb.com.ph/2024/7/5/dotr-6-tunnel-boring-machines-seen-operating-for-metro-manila-underground-railway-project-by-yearend", "source": "Manila Bulletin", "date": "2024-07-05"},
+  "gma-2024": {"url": "https://www.gmanetwork.com/news/topstories/specialreports/921862/metro-manila-subway-when-right-of-way-gets-in-the-way/story/", "source": "GMA News", "date": "2024-09-30"},
+  "inquirer-2021": {"url": "https://newsinfo.inquirer.net/1392450/dotr-unveils-first-tunnel-boring-machine-for-metro-manila-subway-project", "source": "Philippine Daily Inquirer", "date": "2021-02-05"},
+  "jica-sep-2026": {"url": "https://www.jica.go.jp/english/overseas/philippine/information/press/2026/JICA_MMSP_TunnelBreakthroughCP102.html", "source": "JICA", "date": "2026-09-23"},
+  "sunstar-2026": {"url": "https://www.sunstar.com.ph/manila/metro-subways-right-of-way-on-track-for-100-completion-by-june", "source": "Philippine News Agency via SunStar", "date": "2026-02-14"},
+  "philgeps": {"url": "https://ps-philgeps.gov.ph/home/images/BAC/ForeignAssitedProjects/2019/PH-P267/CP106/24012020_%20CP106%20pre-Bidding%20Conference.pdf", "source": "DOTr bidding slides, PhilGEPS", "date": "2020-01-24"},
+  "nsw-2025": {"url": "https://www.nsw.gov.au/ministerial-releases/historic-first-metro-train-takes-to-southwest-metro-tracks-as-testing-begins", "source": "New South Wales Government", "date": "2025-04-03"},
+  "nsw-2026": {"url": "https://www.nsw.gov.au/ministerial-releases/end-of-trial-running-as-southwest-metro-opening-nears", "source": "New South Wales Government", "date": "2026-09-01"},
+  "times-2026": {"url": "https://www.manilatimes.net/2026/07/27/news/national/metro-subway-demo-run-set-for-2028-dotr/2391680", "source": "The Manila Times", "date": "2026-07-27"},
+  "jica-mar-2026": {"url": "https://www.jica.go.jp/english/information/press/2025/20260326_11.html", "source": "JICA", "date": "2026-03-26"},
+  "gma-2023": {"url": "https://www.gmanetwork.com/news/topstories/metro/876575/metro-manila-subway-construction-progress-at-5-6-right-of-way-a-challenge-dotr/story", "source": "GMA News", "date": "2023-07-22"},
+  "abs-2023": {"url": "https://abs-cbn.com/business/07/22/23/33-percent-of-metro-manila-subway-project-completed-dotr", "source": "ABS-CBN News", "date": "2023-07-22"}
+ },
+ "claims": {
+  "start-short": {"text": "It starts years before any digging: first a plan, then studies, government approval, a loan and bidding.", "scope": "mmsp", "sourceIds": ["jica-2022", "star-2017", "jica-loan-2018", "star-2019", "rappler-2024"]},
+  "start-dates": {"text": "The Metro Manila Subway was named in a 2014 plan. Tunnelling began in January 2023.", "scope": "mmsp", "sourceIds": ["jica-2022", "rappler-2024"]},
+  "plan": {"text": "A 2014 transport plan made with JICA, Japan's aid agency, named the subway.", "scope": "mmsp", "sourceIds": ["jica-2022"]},
+  "studies": {"text": "JICA gave a grant for an early survey and the detailed design.", "scope": "mmsp", "sourceIds": ["jica-2022"]},
+  "study-cost": {"text": "A September 2017 study put the cost at P218.3 billion.", "scope": "mmsp", "sourceIds": ["study-2017"]},
+  "approval": {"text": "The NEDA Board approved it in September 2017, at P355.588 billion.", "scope": "mmsp", "sourceIds": ["star-2017"]},
+  "permit": {"text": "The environmental permit came in October 2017.", "scope": "mmsp", "sourceIds": ["jica-loan-paper"]},
+  "loan-first": {"text": "JICA signed the first part of the loan, up to 104.53 billion yen, in March 2018.", "scope": "mmsp", "sourceIds": ["jica-loan-2018"]},
+  "loan-fourth": {"text": "The fourth part, 220 billion yen, was signed in March 2026.", "scope": "mmsp", "sourceIds": ["jica-loan-2026"]},
+  "contractor-rule": {"text": "Under JICA's terms, the main contractor must generally be Japanese, or a joint venture led by a Japanese company.", "scope": "mmsp", "sourceIds": ["jica-terms"]},
+  "first-contract": {"text": "The contract for the first three stations was announced in February 2019.", "scope": "mmsp", "sourceIds": ["star-2019"]},
+  "groundbreaking": {"text": "The project broke ground in 2019.", "scope": "mmsp", "sourceIds": ["gma-2026"]},
+  "cp108": {"text": "As of April 2026, one contract (CP 108, for Lawton and Senate-DepEd) had not been awarded, although tunnelling began in January 2023.", "scope": "mmsp", "sourceIds": ["star-apr-2026", "rappler-2024"]},
+  "cost-approved": {"text": "The cost was raised to P488.48 billion in 2021, and a September 2026 report still gave that figure.", "scope": "mmsp", "sourceIds": ["abs-2022", "star-sep-2026"]},
+  "cost-higher": {"text": "A June 2026 report gave P528.87 billion.", "scope": "mmsp", "sourceIds": ["mb-jun-2026"]},
+  "what-it-is": {"text": "It is a machine that digs a tunnel and builds the concrete wall as it goes.", "scope": "general", "sourceIds": ["ita"]},
+  "maker": {"text": "In 2022, Rappler reported that the subway's machines are made by JIM Technology of Japan.", "scope": "mmsp", "sourceIds": ["rappler-2022"]},
+  "size": {"text": "The subway's first machines were reported as 6.99 metres across and 95 metres long.", "scope": "mmsp", "sourceIds": ["abs-2020"]},
+  "why": {"text": "A 2017 study recommended this method between stations. It noted that land along the way does not have to be bought.", "scope": "mmsp", "sourceIds": ["study-2017"]},
+  "owners-paid": {"text": "Owners above the tunnel are still paid, because their rights reach 50 metres down.", "scope": "mmsp", "sourceIds": ["gma-2024"]},
+  "maker-cp101": {"text": "JIM supplied all six machines for the subway's CP101 contract.", "scope": "mmsp", "sourceIds": ["tj"]},
+  "jim-history": {"text": "JIM Technology was formed from the tunnel machine businesses of IHI, JFE and Mitsubishi Heavy Industries.", "scope": "general", "sourceIds": ["jimt"]},
+  "maker-others": {"text": "We found no source that names the maker for any other single contract.", "scope": "mmsp", "sourceIds": []},
+  "arrival": {"text": "The first two machines came in February 2021.", "scope": "mmsp", "sourceIds": ["mb-2022"]},
+  "lowered": {"text": "In June 2022, the first was reported lowered into place at the Valenzuela depot.", "scope": "mmsp", "sourceIds": ["star-2022"]},
+  "count": {"text": "A 2021 report said 25 machines. In July 2024, the Department of Transportation (DOTr) expected at least 19 to be working in the following years.", "scope": "mmsp", "sourceIds": ["inquirer-2021", "mb-2024"]},
+  "count-gap": {"text": "We found no source that explains the difference.", "scope": "mmsp", "sourceIds": []},
+  "herrenknecht": {"text": "Herrenknecht is a German company.", "scope": "general", "sourceIds": ["herrenknecht"]},
+  "creg": {"text": "CREG is described as China's largest maker.", "scope": "general", "sourceIds": ["henan"]},
+  "kawasaki": {"text": "Kawasaki said in 2020 that it had delivered 1,400 shield machines, a type of tunnel boring machine.", "scope": "general", "sourceIds": ["kawasaki-2020"]},
+  "kawasaki-move": {"text": "It moved its civil engineering machine business to another company in 2021.", "scope": "general", "sourceIds": ["kawasaki"]},
+  "others-supply": {"text": "We found nothing saying these three supply the subway.", "scope": "mmsp", "sourceIds": []},
+  "works-short": {"text": "A turning wheel cuts the soil while the machine pushes itself forward from the last concrete ring it built. New rings are built behind it as it moves.", "scope": "general", "sourceIds": ["herrenknecht-epb", "kawasaki-2020"]},
+  "cut": {"text": "A turning wheel presses on the ground and loosens the soil.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "chamber": {"text": "The soil goes into a chamber behind the wheel.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "balance": {"text": "Its pressure should match the earth and water outside, to stop the street above from rising or sinking.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "screw": {"text": "A screw moves the soil onto a belt.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "control": {"text": "The speeds of the screw and the machine control the pressure.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "push": {"text": "Hydraulic cylinders push off the last finished ring.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "ring": {"text": "An arm joins concrete pieces into a new ring.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "grout": {"text": "Grout, a kind of cement mix, fills the gap around it.", "scope": "general", "sourceIds": ["herrenknecht-epb"]},
+  "type": {"text": "This type is called \"earth pressure balance\", because the soil it digs holds up the ground in front.", "scope": "general", "sourceIds": ["ita-epb"]},
+  "type-cp101": {"text": "The machines on the subway's CP101 contract are this type.", "scope": "mmsp", "sourceIds": ["tj"]},
+  "width-cp101": {"text": "The finished CP101 tunnels are 6.1 metres wide inside.", "scope": "mmsp", "sourceIds": ["tj"]},
+  "speed": {"text": "In 2020, each machine was reported able to line up to 12 metres of tunnel a day.", "scope": "mmsp", "sourceIds": ["abs-2020"]},
+  "rings-made": {"text": "In 2022, concrete rings were being made in Norzagaray, Bulacan.", "scope": "mmsp", "sourceIds": ["mb-2022"]},
+  "quezon-avenue": {"text": "In September 2026, JICA reported that a machine from North Avenue had reached Quezon Avenue.", "scope": "mmsp", "sourceIds": ["jica-sep-2026"]},
+  "steps-short": {"text": "Design, contracts and land come first, then stations and tunnels, then tracks, power and trains, then testing.", "scope": "mmsp", "sourceIds": ["gma-2023", "jica-loan-2026", "nsw-2025"]},
+  "percent-short": {"text": "Check what a percentage counts. In July 2026 the subway was about 60% complete overall, but construction was at 32%.", "scope": "mmsp", "sourceIds": ["times-2026"]},
+  "land": {"text": "Land (right of way) was reported at 90.92% in February 2026, but at 82.37% in an April 2026 report.", "scope": "mmsp", "sourceIds": ["sunstar-2026", "star-apr-2026"]},
+  "land-gap": {"text": "We found no source that explains the gap.", "scope": "mmsp", "sourceIds": []},
+  "stations": {"text": "The 2017 study planned to dig the stations down from the surface.", "scope": "mmsp", "sourceIds": ["study-2017"]},
+  "tracks": {"text": "The 2020 design lays them on a track bed over a concrete slab.", "scope": "mmsp", "sourceIds": ["philgeps"]},
+  "systems": {"text": "The JICA loans cover trains and electrical and mechanical systems too.", "scope": "mmsp", "sourceIds": ["jica-loan-2026"]},
+  "sydney-first": {"text": "On Sydney's new Southwest Metro line, test trains first ran at under 25 km/h.", "scope": "general", "sourceIds": ["nsw-2025"]},
+  "sydney-later": {"text": "Later, more than 130 situations were rehearsed over five weeks, before a regulator's check.", "scope": "general", "sourceIds": ["nsw-2026"]},
+  "opening": {"text": "Dates given in 2026 are the third quarter of 2031, October 2031, and late 2031 or 2032.", "scope": "mmsp", "sourceIds": ["star-sep-2026", "jica-mar-2026", "gma-2026"]},
+  "demo-run": {"text": "The demonstration run planned before that is not passenger service.", "scope": "mmsp", "sourceIds": ["times-2026"]},
+  "overall-parts": {"text": "In 2023, the Department of Transportation (DOTr) said the overall figure counted contracts, design, land and construction. It was 33.3% then, while construction was only 5.6%.", "scope": "mmsp", "sourceIds": ["gma-2023", "abs-2023"]},
+  "method-unknown": {"text": "We found no source that explains how either figure is worked out.", "scope": "mmsp", "sourceIds": []},
+  "cp101-progress": {"text": "In November 2026, the CP101 contract was reported 62% done, with tunnelling at 71% and depot buildings at 27%.", "scope": "mmsp", "sourceIds": ["tj"]}
+ },
+ "questions": [
+  {
+   "slug": "how-a-subway-project-starts",
+   "question": "How does a subway project start?",
+   "short": [
+    "start-short",
+    "start-dates"
+   ],
+   "sections": [
+    {
+     "kind": "steps",
+     "items": [
+      {
+       "label": "Plan",
+       "claims": [
+        "plan"
+       ]
+      },
+      {
+       "label": "Studies",
+       "claims": [
+        "studies",
+        "study-cost"
+       ]
+      },
+      {
+       "label": "Approval",
+       "claims": [
+        "approval",
+        "permit"
+       ]
+      },
+      {
+       "label": "Loan",
+       "claims": [
+        "loan-first",
+        "loan-fourth"
+       ]
+      },
+      {
+       "label": "Bidding",
+       "claims": [
+        "contractor-rule",
+        "first-contract"
+       ]
+      },
+      {
+       "label": "Construction",
+       "claims": [
+        "groundbreaking"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "points",
+     "items": [
+      {
+       "label": "Steps overlap",
+       "claims": [
+        "cp108"
+       ]
+      },
+      {
+       "label": "The cost has two figures",
+       "claims": [
+        "cost-approved",
+        "cost-higher"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "what-a-tunnel-boring-machine-is",
+   "question": "What is a tunnel boring machine, and where do they come from?",
+   "short": [
+    "what-it-is",
+    "maker"
+   ],
+   "sections": [
+    {
+     "kind": "points",
+     "items": [
+      {
+       "label": "Size",
+       "claims": [
+        "size"
+       ]
+      },
+      {
+       "label": "Why use one",
+       "claims": [
+        "why",
+        "owners-paid"
+       ]
+      },
+      {
+       "label": "Who made them",
+       "claims": [
+        "maker-cp101",
+        "jim-history",
+        "maker-others"
+       ]
+      },
+      {
+       "label": "Arrival",
+       "claims": [
+        "arrival",
+        "lowered"
+       ]
+      },
+      {
+       "label": "How many",
+       "claims": [
+        "count",
+        "count-gap"
+       ]
+      },
+      {
+       "label": "Other makers",
+       "claims": [
+        "herrenknecht",
+        "creg",
+        "kawasaki",
+        "kawasaki-move",
+        "others-supply"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "how-a-tunnel-boring-machine-works",
+   "question": "How does a tunnel boring machine work?",
+   "short": [
+    "works-short"
+   ],
+   "drawing": "machine",
+   "sections": [
+    {
+     "kind": "steps",
+     "items": [
+      {
+       "label": "Cut",
+       "claims": [
+        "cut"
+       ]
+      },
+      {
+       "label": "Hold the ground",
+       "claims": [
+        "chamber",
+        "balance"
+       ]
+      },
+      {
+       "label": "Take the soil out",
+       "claims": [
+        "screw",
+        "control"
+       ]
+      },
+      {
+       "label": "Push",
+       "claims": [
+        "push"
+       ]
+      },
+      {
+       "label": "Build the wall",
+       "claims": [
+        "ring",
+        "grout"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "On the Metro Manila Subway",
+     "kind": "points",
+     "items": [
+      {
+       "label": "Type",
+       "claims": [
+        "type",
+        "type-cp101"
+       ]
+      },
+      {
+       "label": "Width",
+       "claims": [
+        "width-cp101"
+       ]
+      },
+      {
+       "label": "Speed",
+       "claims": [
+        "speed"
+       ]
+      },
+      {
+       "label": "Concrete rings",
+       "claims": [
+        "rings-made"
+       ]
+      },
+      {
+       "label": "Progress",
+       "claims": [
+        "quezon-avenue"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "steps-from-0-to-100-percent",
+   "question": "What are the steps from 0% to 100% complete?",
+   "short": [
+    "steps-short",
+    "percent-short"
+   ],
+   "drawing": "percent",
+   "sections": [
+    {
+     "kind": "steps",
+     "items": [
+      {
+       "label": "Design, contracts and land",
+       "claims": [
+        "land",
+        "land-gap"
+       ]
+      },
+      {
+       "label": "Stations and tunnels",
+       "claims": [
+        "stations"
+       ]
+      },
+      {
+       "label": "Tracks",
+       "claims": [
+        "tracks"
+       ]
+      },
+      {
+       "label": "Power, systems and trains",
+       "claims": [
+        "systems"
+       ]
+      },
+      {
+       "label": "Testing",
+       "claims": [
+        "sydney-first",
+        "sydney-later"
+       ]
+      },
+      {
+       "label": "Opening",
+       "claims": [
+        "opening",
+        "demo-run"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "What the percentage means",
+     "kind": "points",
+     "items": [
+      {
+       "label": "60% is not 60% built",
+       "claims": [
+        "overall-parts",
+        "method-unknown"
+       ]
+      },
+      {
+       "label": "Parts move at different speeds",
+       "claims": [
+        "cp101-progress"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

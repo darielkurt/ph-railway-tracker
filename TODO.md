@@ -23,10 +23,10 @@ Tick items off as they ship. Added 2026-12-21.
 
 ## 4. FAQ: how a subway gets built
 
-- [ ] How a subway project starts (studies, funding, bidding)
-- [ ] What a tunnel boring machine is and where they come from
-- [ ] How a tunnel boring machine works
-- [ ] The steps from 0% to 100% complete
+- [x] How a subway project starts (studies, funding, bidding)
+- [x] What a tunnel boring machine is and where they come from
+- [x] How a tunnel boring machine works
+- [x] The steps from 0% to 100% complete
 - [ ] Add illustrations or verified videos to each answer
 
 ## 5. Line and station pages (added 2026-12-21)
