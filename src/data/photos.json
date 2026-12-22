@@ -106,12 +106,12 @@
  "mrt7-regalado": [
   {
    "file": "mrt7/regalado.jpg",
-   "caption": "The station under construction, seen from the northbound side of Commonwealth Avenue",
-   "takenOn": "2025-11-30",
-   "author": "RFNirmala",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Regalado_Avenue_station_30Nov2025_01.jpg",
+   "caption": "The station under construction above Commonwealth Avenue",
+   "takenOn": "2026-05-01",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S09_Regalado_Avenue_station_May_1,_2026_under-construction_05.jpg",
    "kind": "photo",
    "thumb": "mrt7/regalado-small.jpg"
   }
@@ -171,12 +171,12 @@
  "nscr-clark": [
   {
    "file": "nscr/clark.jpg",
-   "caption": "Station construction, with the SM City Clark skyline in the background",
-   "takenOn": "2023-03-02",
-   "author": "Ayamano2021",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSCR_Clark_2_near_sm.jpg",
+   "caption": "NSCR viaduct crossing the SCTEX in Clark",
+   "takenOn": "2026-02-04",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSCR_viaduct_construction_Clark_4Feb2026_01.jpg",
    "kind": "photo",
    "thumb": "nscr/clark-small.jpg"
   }
@@ -249,12 +249,12 @@
  "nscr-bocaue": [
   {
    "file": "nscr/bocaue.jpg",
-   "caption": "Completed viaducts in the Bocaue section along Fortunato Halili Avenue",
+   "caption": "The elevated station and viaduct under construction",
    "takenOn": "2026-07-30",
    "author": "P1898",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newly_Completed_Bocaue_railway_fabricated_viaducts_July_30_2026_Barangay_Tur%C3%B4_2nd_Fortunato_Halili_Avenue_01.jpg",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Bocaue_railway_station_construction_July_30_2026_Barangay_Tur%C3%B4_Bi%C3%B1ang_2nd_Fortunato_Halili_Avenue_05.jpg",
    "kind": "photo",
    "thumb": "nscr/bocaue-small.jpg"
   }
@@ -262,12 +262,12 @@
  "nscr-marilao": [
   {
    "file": "nscr/marilao.jpg",
-   "caption": "Construction of the station",
-   "takenOn": "2023-04-30",
-   "author": "JDipterocarpus",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Marilao_station_654.jpg",
+   "caption": "The station under construction",
+   "takenOn": "2026-11-13",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marilao_station_November_13_2026_ongoing_construction_05.jpg",
    "kind": "photo",
    "thumb": "nscr/marilao-small.jpg"
   }
@@ -275,12 +275,12 @@
  "nscr-meycauayan": [
   {
    "file": "nscr/meycauayan.jpg",
-   "caption": "A launching gantry used in building the station",
-   "takenOn": "2021-12-25",
-   "author": "FBenjr123",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Meycauayan_station_gantry_cranes_15.jpg",
+   "caption": "The station under construction",
+   "takenOn": "2026-11-13",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Meycauayan_station_November_13_2026_Barangay_Malhacan_04.jpg",
    "kind": "photo",
    "thumb": "nscr/meycauayan-small.jpg"
   }
@@ -288,14 +288,13 @@
  "nscr-valenzuela": [
   {
    "file": "nscr/valenzuela.jpg",
-   "caption": "Construction at the site of the old Polo station",
-   "takenOn": "2022-03-24",
-   "author": "Obandoeño12345",
+   "caption": "The NSCR viaduct through Malanday, Valenzuela, seen from the air",
+   "takenOn": "2026",
+   "author": "Patrickroque01",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Valenzuela_railway_station_Dalandanan_02.jpg",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MacArthur_Highway-Malanday_NB,_PNR_NSCR_drone_(Valenzuela_City;_07-04-2026).jpg",
    "kind": "photo",
-   "shows": "old-station",
    "thumb": "nscr/valenzuela-small.jpg"
   }
  ],
@@ -344,12 +343,12 @@
  "nscr-blumentritt": [
   {
    "file": "nscr/blumentritt.jpg",
-   "caption": "PNR Blumentritt Station",
-   "takenOn": "2024",
-   "author": "Patrickroque01",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Blumentritt_Station_(Rizal_Avenue,_Santa_Cruz,_Manila;_03-27-2024).jpg",
+   "caption": "The PNR Blumentritt station area in April 2025",
+   "takenOn": "2025-04-09",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Blumentritt_station_9Apr2025_01.jpg",
    "kind": "photo",
    "shows": "old-station",
    "thumb": "nscr/blumentritt-small.jpg"
@@ -372,14 +371,13 @@
  "nscr-santa-mesa": [
   {
    "file": "nscr/santa-mesa.jpg",
-   "caption": "An INKA 8104 train at the PNR Santa Mesa Station platform",
-   "takenOn": "2024",
-   "author": "Patrickroque01",
+   "caption": "The PNR railway and a flyover in Santa Mesa",
+   "takenOn": "2026-07-02",
+   "author": "Ralff Nestor Nacor",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Santa_Mesa_Station_platform,_INKA_8104_train_(Anonas_Street,_Santa_Mesa,_Manila;_03-27-2024).jpg",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Railway_%26_Flyover,_Santa_Mesa,_Manila,_Jul_2026.jpg",
    "kind": "photo",
-   "shows": "old-station",
    "thumb": "nscr/santa-mesa-small.jpg"
   }
  ],
@@ -414,14 +412,13 @@
  "nscr-edsa": [
   {
    "file": "nscr/edsa.jpg",
-   "caption": "Platform of PNR EDSA Magallanes Station",
-   "takenOn": "2024",
-   "author": "Patrickroque01",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_EDSA_Magallanes_Station_NB_platform_unloading_(Makati;_03-25-2024).jpg",
+   "caption": "Works at Pio del Pilar, Makati, listed on Wikimedia Commons as EDSA station",
+   "takenOn": "2026-05-24",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:EDSA_station_2026-05-24_Pio_del_Pilar_06.jpg",
    "kind": "photo",
-   "shows": "old-station",
    "thumb": "nscr/edsa-small.jpg"
   }
  ],
@@ -484,14 +481,13 @@
  "nscr-muntinlupa": [
   {
    "file": "nscr/muntinlupa.jpg",
-   "caption": "PNR Muntinlupa Station",
-   "takenOn": "2023",
-   "author": "Patrickroque01",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Muntinlupa_Station_(Rizal_Street,_Muntinlupa;_06-28-2023).jpg",
+   "caption": "An elevated column being built in Tunasan, Muntinlupa",
+   "takenOn": "2025-10-24",
+   "author": "ROBLOXGamingDavid",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSCR_Construction_Tunasan.jpg",
    "kind": "photo",
-   "shows": "old-station",
    "thumb": "nscr/muntinlupa-small.jpg"
   }
  ],
@@ -581,12 +577,12 @@
  "mmsp-ortigas": [
   {
    "file": "mmsp/ortigas.jpg",
-   "caption": "Station construction site at Ortigas",
-   "takenOn": "2025-12-30",
-   "author": "Markus Golez",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_Ortigas_station_construction_30Dec2025_02.jpg",
+   "caption": "Meralco Avenue, with part of the Ortigas station site in view",
+   "takenOn": "2026-05-29",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ortigas_station_(Metro_Manila_Subway)_construction_and_Meralco_Avenue_29May2026_01.jpg",
    "kind": "photo",
    "thumb": "mmsp/ortigas-small.jpg"
   }
@@ -693,6 +689,125 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_of_Angeles_station_04.jpg",
    "kind": "photo",
    "thumb": "nscr/angeles-small.jpg"
+  }
+ ],
+ "nscr-senate-deped": [
+  {
+   "file": "nscr/senate-deped.jpg",
+   "caption": "Nichols station in Taguig, under elevated Skyway roads",
+   "takenOn": "2010-04-05",
+   "author": "Barrera marquez",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nichols_railway_Station.jpg",
+   "kind": "photo",
+   "shows": "old-station",
+   "thumb": "nscr/senate-deped-small.jpg"
+  }
+ ],
+ "nscr-cabuyao": [
+  {
+   "file": "nscr/cabuyao.jpg",
+   "caption": "Platform of the PNR Cabuyao station",
+   "takenOn": "2014-08-18",
+   "author": "Philippinerailways",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Cabuyao_Station.jpg",
+   "kind": "photo",
+   "shows": "old-station",
+   "thumb": "nscr/cabuyao-small.jpg"
+  }
+ ],
+ "mmsp-east-valenzuela": [
+  {
+   "file": "mmsp/east-valenzuela.jpg",
+   "caption": "Construction in the East Valenzuela station and depot area",
+   "takenOn": "2023-01-03",
+   "author": "SwarmCheng",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Construction_machines_and_vehicles_10.jpg",
+   "kind": "photo",
+   "thumb": "mmsp/east-valenzuela-small.jpg"
+  }
+ ],
+ "mmsp-tandang-sora": [
+  {
+   "file": "mmsp/tandang-sora.jpg",
+   "caption": "Subway works on Mindanao Avenue, south of Tandang Sora Avenue",
+   "takenOn": "2026-01-06",
+   "author": "JWilz12345",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MMSubway_Mindanao_Ave_Tandang_Sora_20260106jwilz.jpg",
+   "kind": "photo",
+   "thumb": "mmsp/tandang-sora-small.jpg"
+  }
+ ],
+ "mmsp-north-avenue": [
+  {
+   "file": "mmsp/north-avenue.jpg",
+   "caption": "The North Avenue station project, seen from the air",
+   "takenOn": "2026",
+   "author": "Patrickroque01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mindanao_Avenue-VMMC_NB,_MM_Subway_North_Avenue_Station_project_drone_(Quezon_City;_02-08-2026).jpg",
+   "kind": "photo",
+   "thumb": "mmsp/north-avenue-small.jpg"
+  }
+ ],
+ "mmsp-quezon-avenue": [
+  {
+   "file": "mmsp/quezon-avenue.jpg",
+   "caption": "Quezon Avenue station under construction",
+   "takenOn": "2026-01-18",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_Quezon_Avenue_station_construction_18Jan2026_01.jpg",
+   "kind": "photo",
+   "thumb": "mmsp/quezon-avenue-small.jpg"
+  }
+ ],
+ "mmsp-east-avenue": [
+  {
+   "file": "mmsp/east-avenue.jpg",
+   "caption": "The East Avenue station site",
+   "takenOn": "2026-05-10",
+   "author": "P1898",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_East_Avenue_station_May_10_2026_construction_09.jpg",
+   "kind": "photo",
+   "thumb": "mmsp/east-avenue-small.jpg"
+  }
+ ],
+ "mmsp-anonas": [
+  {
+   "file": "mmsp/anonas.jpg",
+   "caption": "The Anonas station site",
+   "takenOn": "2026-11-13",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_Anonas_station_Nov2026_01.jpg",
+   "kind": "photo",
+   "thumb": "mmsp/anonas-small.jpg"
+  }
+ ],
+ "mmsp-shaw": [
+  {
+   "file": "mmsp/shaw.jpg",
+   "caption": "The Shaw Boulevard station site",
+   "takenOn": "2025-12-10",
+   "author": "RFNirmala",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metro_Manila_Subway_Shaw_Boulevard_station_10Dec2025_01.jpg",
+   "kind": "photo",
+   "thumb": "mmsp/shaw-small.jpg"
   }
  ]
 }

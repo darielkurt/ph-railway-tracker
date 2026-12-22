@@ -32,10 +32,10 @@
 //           gives each photo's date so the two are not mixed up.
 module.exports = {
   photos: require('./photos.json'),
-  lead: { 'nscr': 'nscr-malolos', 'mmsp': 'mmsp-quirino-highway', 'mrt7': 'mrt7-tandang-sora', 'lrt1-cavite': 'lrt1-pitx' },
+  lead: { 'nscr': 'nscr-malolos', 'mmsp': 'mmsp-anonas', 'mrt7': 'mrt7-tandang-sora', 'lrt1-cavite': 'lrt1-pitx' },
   header: {
-    'nscr': ['nscr-malolos', 'nscr-clark', 'nscr-apalit', 'nscr-bocaue'],
-    'mmsp': ['mmsp-ortigas', 'mmsp-quirino-highway'],
+    'nscr': ['nscr-malolos', 'nscr-apalit', 'nscr-bocaue', 'nscr-meycauayan'],
+    'mmsp': ['mmsp-anonas', 'mmsp-north-avenue', 'mmsp-quezon-avenue', 'mmsp-shaw'],
     'mrt7': ['mrt7-tandang-sora', 'mrt7-north-avenue', 'mrt7-batasan', 'mrt7-tala'],
     'lrt1-cavite': ['lrt1-pitx', 'lrt1-redemptorist', 'lrt1-dr-santos', 'lrt1-zapote'],
   },

@@ -1,0 +1,47 @@
+---
+// Who made the photos, maps and tools the site uses. The photo list is built from
+// src/data/photos.json, so it always matches the photos shown.
+import Base from '../layouts/Base.astro';
+import { D } from '../lib/data.js';
+import { shownPhoto } from '../lib/format.js';
+
+const REPO = 'https://github.com/darielkurt/ph-railway-tracker';
+const EMAIL = 'rilespilipinas@gmail.com';
+const shots = D.lines.flatMap(L => L.stations.map(s => ({ L, s, p: shownPhoto(s) })).filter(x => x.p));
+const old = shots.filter(x => x.p.shows === 'old-station').length;
+const groups = {};
+shots.forEach(x => { (groups[x.p.author + '|' + x.p.licence] ||= []).push(x); });
+const people = Object.values(groups).sort((a, b) => b.length - a.length || a[0].p.author.localeCompare(b[0].p.author));
+const authors = new Set(shots.map(x => x.p.author)).size;
+---
+<Base title="Credits" description="Who took the station photos on the tracker, the licence each one is under, and who made the maps, software and type.">
+  <section class="intro"><div class="wrap"><h1>Credits</h1>
+    <p>The photos, maps and tools below belong to the people who made them. The reports and articles behind our figures are on the <a href="/sources/">Sources</a> page.</p></div></section>
+  <main><div class="wrap"><div class="hwc">
+    <h2>Photos</h2>
+    <p>The tracker shows {shots.length} station photos by {authors} photographers. All of them come from Wikimedia Commons, under licences that allow reuse. Each station name opens the original photo page.</p>
+    <ul class="cr-list">
+      {people.map(g => <li><div class="cr-who"><b>{g[0].p.author}</b><span>{g.length} {g.length === 1 ? 'photo' : 'photos'}, {g[0].p.licenceUrl ? <a href={g[0].p.licenceUrl} target="_blank" rel="noopener">{g[0].p.licence}</a> : g[0].p.licence}</span></div>
+        <ul>{g.map(x => <li><a href={x.p.sourceUrl} target="_blank" rel="noopener">{x.s.name}</a> <span>{x.L.shortName}</span></li>)}</ul></li>)}
+    </ul>
+    <p class="cr-after"><b>Changes we made:</b> we resized the photos, and some are cropped to fit the page. To reuse a photo, go to its original page and follow that photo's own licence. Our licence does not cover it.</p>
+    <p>{old} of the {shots.length} photos show an older station on the same site, not the new one. The station page says so on the photo. A photo here does not mean its photographer endorses this site.</p>
+
+    <h2>Maps</h2>
+    <p>Map data and map images are © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. The data is under the Open Database License. The route lines are drawn straight between stations and do not follow the real tracks.</p>
+
+    <h2>Software and type</h2>
+    <ul class="cr-list">
+      <li><div class="cr-who"><b><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a></b><span>Interactive maps, <a href="https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE" target="_blank" rel="noopener">BSD 2-Clause</a></span></div></li>
+      <li><div class="cr-who"><b><a href="https://astro.build/" target="_blank" rel="noopener">Astro</a></b><span>Builds the pages, <a href="https://github.com/withastro/astro/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></span></div></li>
+      <li><div class="cr-who"><b><a href="https://github.com/erikdkennedy/figtree" target="_blank" rel="noopener">Figtree</a></b><span>The typeface, by the Figtree Project Authors, served by Google Fonts, <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License 1.1</a></span></div></li>
+    </ul>
+
+    <h2>Reusing our work</h2>
+    <p>Our code is under the MIT License. Our data and text are under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: credit the Philippine Railway Progress Tracker and link to <a href={REPO} target="_blank" rel="noopener">the repository</a>. This does not cover photos, map data, linked articles, headlines or quotes, which stay with their owners.</p>
+
+    <h2 id="corrections">Corrections and removal</h2>
+    <p>Is a credit wrong or missing, or do you want your work changed or taken down? Email <a href={'mailto:' + EMAIL}>{EMAIL}</a>. Tell us which page or station it is on, where the original is, and what you want changed. We will correct the credit or remove the work.</p>
+    <p>You can also <a href={REPO + '/issues'} target="_blank" rel="noopener">open an issue on GitHub</a>. Issues are public, so leave out private details.</p>
+  </div></div></main>
+</Base>

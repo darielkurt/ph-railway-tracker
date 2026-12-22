@@ -37,6 +37,7 @@ Each station has its own page under its line, for example `/nscr/balagtas/`.
 - **Line pages**: a map, a station list and a panel for each station
 - **Station pages**: one page per station with its photo, figures and sources, so a station can be linked and shared
 - **Sources page** (`/sources/`): every source the tracker cites
+- **Credits page** (`/credits/`): who took each photo and its licence, built from `photos.json`, plus maps, software and how to ask for a correction
 - **FAQ page** (`/faq/`): how a subway gets built, in four questions, each with its own address, such as `/faq/#how-a-tunnel-boring-machine-works`. Every sentence has its own source and verdict
 - **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. Stations without one read "No photo yet". The station list shows a small copy and the dashboard shows one photo per line
 - **News page** (`/news/`): links to railway articles, sorted into progress, schedule, funding, planning and news
@@ -92,7 +93,7 @@ It is a static site built with [Astro](https://astro.build). Every page is made 
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | One file per kind of page: dashboard, line, station, news, sources, FAQ |
+| `src/pages/` | One file per kind of page: dashboard, line, station, news, sources, credits, FAQ |
 | `src/layouts/`, `src/components/` | The shared page frame and the parts pages reuse, such as the station details |
 | `src/scripts/`, `src/styles/` | The panel script and the site's styles |
 | `src/lib/` | How figures are worded, the green dot scale (fuller dot, higher percent; grey dashed when no source gives a number), the fact-check labels, and how photos are found |
