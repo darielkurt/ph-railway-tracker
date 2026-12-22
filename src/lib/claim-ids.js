@@ -27,7 +27,7 @@ const claimId = {
   lineField: (L, key) => claimId.sub(claimId.line(L), key),
   // A segment's nested facts, such as completion or targetOpening.
   segmentField: (L, S, key) => claimId.sub(claimId.segment(L, S), key),
-  // The figure headline(L) in format.js shows: the line's completion, or the segment's it falls back to.
+  // One figure from headlines(L) in format.js: the line's completion, or a segment's.
   headline: (L, H) => H.na ? null : H.seg ? claimId.segmentField(L, H.seg, 'completion') : claimId.lineField(L, 'completion'),
 };
 

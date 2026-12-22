@@ -70,7 +70,7 @@ module.exports = {
       st('lawton', 'Lawton', 'Taguig', B, null, 'CP108', 'Not yet awarded (as of Apr 2026)', [], 14.5354, 121.0393, { status: 'Contract not yet awarded (as of Apr 2026)', sourceIds: ['mmsp-18', 'mmsp-8'] }),
       st('senate-deped', 'Senate-DepEd', 'Taguig', B, null, 'CP108', 'Not yet awarded (as of Apr 2026)', ['NSCR'], 14.5235, 121.0263, { status: 'Contract not yet awarded (as of Apr 2026)', sourceIds: ['mmsp-18', 'mmsp-8'] }),
       st('fti', 'FTI', 'Taguig', B, 'Underground', 'S-03b (NSCR package)', LFB, ['NSCR'], 14.5064, 121.0355, { started: ftiStarted, components: going('Diaphragm wall works started (reported Oct 24, 2025)', ['mmsp-15']) }),
-      st('bicutan', 'Bicutan', 'Parañaque', B, null, 'S-03b (NSCR package)', LFB, ['NSCR'], 14.4879, 121.0454),
+      st('bicutan', 'Bicutan', 'Parañaque', B, null, 'S-03c (NSCR package)', 'PT Adhi Karya / PT PP', ['NSCR'], 14.4879, 121.0454, { sourceIds: ['mmsp-18', 'nscr-29'] }),
       st('naia-t3', 'NAIA Terminal 3', 'Pasay', C, 'Underground', 'CP109', 'Taisei / DMCI', ['NAIA Terminal 3'], 14.5207, 121.0148, { started: begun('Construction began with a groundbreaking ceremony at NAIA Terminal 3.', '2026-09-17', ['mmsp-3']), components: going('Groundbreaking Sep 2026', ['mmsp-3']), sourceIds: ['mmsp-18', 'mmsp-8'] }),
     ],
     alignments: [

@@ -77,13 +77,13 @@ export function collectIds(o, out = {}) {
   return out;
 }
 // One answer for "how far along is this line", used by the dashboard and the line page.
-// With no whole-line figure, lead with the newest segment figure and say so.
-export function headline(L) {
-  if (pct(L.completion) != null) return { txt: ptxt(L.completion), sub: 'whole line, ' + asOfTxt(L.completion), o: L.completion, note: L.completion.note, seg: null };
-  let best = null;
-  (L.segments || []).forEach(S => { if (pct(S.completion) != null && (!best || String(S.completion.asOf || '') > String(best.completion.asOf || ''))) best = S; });
-  if (!best) return { txt: 'Unreported', sub: 'whole line', o: null, na: true };
-  return { txt: ptxt(best.completion), sub: best.name + ' only' + (best.completion.asOf ? ', ' + asOfTxt(best.completion) : ''), o: best.completion, part: true, seg: best };
+// A list: the whole-line figure alone, or, when there is none, every segment's figure in route
+// order, each saying which part it covers. One figure alone would stand in for the whole line.
+export function headlines(L) {
+  if (pct(L.completion) != null) return [{ txt: ptxt(L.completion), sub: 'whole line, ' + asOfTxt(L.completion), o: L.completion, note: L.completion.note, seg: null }];
+  const own = (L.segments || []).filter(S => pct(S.completion) != null);
+  if (!own.length) return [{ txt: 'Unreported', sub: 'whole line', o: null, na: true }];
+  return own.map(S => ({ txt: ptxt(S.completion), sub: S.name + ' only' + (S.completion.asOf ? ', ' + asOfTxt(S.completion) : ''), o: S.completion, part: true, seg: S }));
 }
 export function compValue(c) {
   if (c && hasSrc(c)) {

@@ -120,6 +120,7 @@ main{padding:28px 0 96px}
 .dg-facts dd{margin:0;font-size:13px;color:var(--ink-2)}
 .dg-facts dd b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
 .dg-facts dd.s{grid-column:2}
+.dg-facts dd.s+dd{grid-column:2;margin-top:8px}
 .dg-facts .srcbtn{padding:2px 0}
 /* The strip: one stop per station, the name and figure under each dot.
    It scrolls sideways when the stations do not fit, and each stop is a snap point so none is left cut at the left edge.
@@ -317,7 +318,7 @@ footer p{max-width:60ch}
   .updated{order:3;width:100%}
   .dg-head{grid-template-columns:minmax(0,1fr);gap:18px}
   .dg-facts>div{grid-template-columns:minmax(0,1fr)}
-  .dg-facts dd.s{grid-column:1}
+  .dg-facts dd.s,.dg-facts dd.s+dd{grid-column:1}
   .dg-foot .go{margin-left:0}
   .seg{grid-template-columns:1fr auto;row-gap:10px}
   .seg .p,.seg .t{grid-column:1/-1}

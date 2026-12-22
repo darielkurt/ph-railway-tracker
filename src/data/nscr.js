@@ -17,8 +17,10 @@ const grp = { range: [65, 70], basis: 'group', asOf: '2026-12-07', asOfBasis: 'r
   note: 'Daily Tribune gives 65 to 70% for this group of stations; Philippine Star gives 70 to 90%.' };
 // Started, no percent: the source names the section or the station, never a station figure.
 const malolosClarkStarted = { text: 'Construction of the Malolos to Clark section is under way.', basis: 'section', asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] };
-// Daily Tribune names Buendia, EDSA and Senate-DepEd as S-03B stations.
-const s03bStarted = { text: 'Daily Tribune reports that contract package S-03B covers this station, and that construction under it began on Mar 15, 2024.', basis: 'section', sourceIds: ['nscr-17'] };
+// ADB, BusinessWorld and The Philippine Star put these three stations in S-03a; Daily Tribune puts them in S-03B.
+const s03 = 'The Asian Development Bank puts this station in package S-03a; Daily Tribune puts it in S-03B.';
+// South Commuter: the report gives one figure per contract package, never one per station.
+const pkg = value => ({ value, basis: 'package', asOf: '2026-06-30', sourceIds: ['nscr-29'] });
 const near93 = { value: 93, approx: true, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
   note: 'About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range.' };
 
@@ -42,6 +44,7 @@ module.exports = {
     'nscr-18': { claim: 'First girder installed under package N-04; first rail welding at Mabalacat depot', source: 'Daily Tribune', date: '2026-02-02', type: 'News article', url: 'https://tribune.net.ph/2026/02/02/nscr-extension-advances-as-girders-rise-rail-welding-begins' },
     'nscr-27': { claim: 'Arsocia Construction Co., Ltd., formerly Sumitomo Mitsui Construction Co., Ltd.', source: 'BusinessWorld', date: '2026-12-14', type: 'News article', url: 'https://bworldonline.com/corporate/2026/12/14/801046/megawide-consunji-firms-eye-another-nscr-contract/' },
     'nscr-28': { claim: 'Contract Package 02 covers elevated structures and the Balagtas, Guiguinto and Malolos stations', source: 'Manila Bulletin', date: '2019-02-16', type: 'News article', url: 'https://mb.com.ph/2019/02/16/construction-of-tutuban-malolos-railway-begins/' },
+    'nscr-29': { claim: 'South Commuter progress by contract package at the end of June 2026, with the stations in each package', source: 'Asian Development Bank', date: '2026-12', type: 'Official report', url: 'https://www.adb.org/sites/default/files/project-documents/52220/52220-002-emr-1194366-en.pdf' },
     'nscr-26': { claim: 'DOTr awarded Contract Package S-03b of the South Commuter Railway to the joint venture of Leighton Contractors (Asia) Ltd. and First Balfour, Inc.', source: 'BusinessWorld', date: '2023-02-21', type: 'News article', url: 'https://bworldonline.com/economy/2023/02/21/506161/segment-of-south-commuter-railway-line-awarded-to-leighton-joint-venture/' },
     'nscr-23': { claim: 'South Commuter: 54.6 km Blumentritt to Calamba, 18 stations', source: 'Asian Development Bank', date: '', type: 'Official report', url: 'https://www.adb.org/where-we-work/philippines/south-commuter-railway-project' },
   },
@@ -61,8 +64,8 @@ module.exports = {
       { id: P1, name: 'Tutuban to Malolos', note: 'PNR Clark Phase 1. 38 km. Depot and seven Valenzuela to Malolos stations "nearly 90 percent" (Nov 2026)', status: 'Under construction',
         completion: { value: null, sourceIds: [] },
         targetOpening: { text: 'Valenzuela to Malolos: Dec 2027 to Apr 2028. Clark to Solis: Oct to Dec 2031', sourceIds: ['nscr-8', 'nscr-3', 'nscr-6'] } },
-      { id: SC, name: 'Manila to Calamba', note: 'South Commuter. 4 of 19 station sites cleared as of Mar 2026', status: 'Under construction (package S-03B)', sourceIds: ['nscr-17'],
-        completion: { value: null, sourceIds: [] },
+      { id: SC, name: 'Manila to Calamba', note: 'South Commuter. 4 of 19 station sites cleared as of Mar 2026', status: 'Under construction', sourceIds: ['nscr-17'],
+        completion: { value: 21.87, basis: 'phase', asOf: '2026-06-30', sourceIds: ['nscr-29'] },
         targetOpening: { text: 'Alabang to Calamba: Oct to Dec 2031', sourceIds: ['nscr-8', 'nscr-17'] } },
     ],
     stations: [
@@ -88,24 +91,24 @@ module.exports = {
       st('solis', 'Solis', 'Manila', P1, 'Elevated', 'CP06', 'Not yet awarded (bidding)', ['LRT-1 Abad Santos'], 14.62715, 120.97558, { status: 'Construction pending', sourceIds: ['nscr-1', 'nscr-2', 'nscr-7'] }),
       st('tutuban', 'Tutuban', 'Manila', P1, null, 'CP05 or CP06 (sources differ)', 'Not yet awarded (bidding)', ['LRT-2 Tutuban (planned)'], 14.6114, 120.9732, { status: 'Construction pending', sourceIds: ['nscr-1', 'nscr-2', 'nscr-7'] }),
       st('blumentritt', 'Blumentritt', 'Manila', SC, 'Elevated', 'S-01', 'PT Adhi Karya / PT PP', ['LRT-1 Blumentritt'], 14.62259, 120.98478),
-      st('espana', 'España', 'Manila', SC, null, 'S-02', 'Acciona / DMCI', [], 14.61221, 120.99689),
-      st('santa-mesa', 'Santa Mesa', 'Manila', SC, null, 'S-02', 'Acciona / DMCI', ['LRT-2 Pureza', 'Pasig River Ferry'], 14.60076, 121.01035),
-      st('paco', 'Paco', 'Manila', SC, null, 'S-02 or S-03a (package boundary)', 'Acciona-DMCI / Leighton-First Balfour', [], 14.57917, 120.99917),
-      st('buendia', 'Buendia', 'Makati', SC, 'Elevated', 'S-03a or S-03b (sources differ)', LFB, [], 14.55735, 121.0081, { started: s03bStarted, sourceIds: [...WIKI, 'nscr-17', 'nscr-26'] }),
-      st('edsa', 'EDSA', 'Makati', SC, null, 'S-03b', LFB, ['MRT-3 Magallanes'], 14.54176, 121.0165, { started: s03bStarted, status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-26'] }),
-      st('senate-deped', 'Senate-DepEd', 'Taguig', SC, 'At grade', 'S-03a or S-03b (sources differ)', LFB, ['Metro Manila Subway'], 14.5239, 121.02614, { started: s03bStarted, note: 'Formerly Nichols.', sourceIds: [...WIKI, 'nscr-17', 'nscr-26'] }),
-      st('fti', 'FTI', 'Taguig', SC, null, 'S-03b or S-03c (package boundary)', 'Leighton-First Balfour / Adhi Karya-PP', ['Metro Manila Subway'], 14.5068, 121.03536, { started: ftiStarted }),
-      st('bicutan', 'Bicutan', 'Parañaque', SC, null, 'S-03c', 'PT Adhi Karya / PT PP', ['Metro Manila Subway'], 14.48748, 121.04571),
-      st('sucat', 'Sucat', 'Muntinlupa', SC, 'Elevated', 'S-03c or S-04 (package boundary)', 'Adhi Karya-PP / Hyundai E&C-Dong-ah', [], 14.45214, 121.05093),
-      st('alabang', 'Alabang', 'Muntinlupa', SC, null, 'S-04', HD, [], 14.41957, 121.04768),
-      st('muntinlupa', 'Muntinlupa', 'Muntinlupa', SC, null, 'S-04', HD, [], 14.38951, 121.0475),
-      st('san-pedro', 'San Pedro', 'San Pedro, Laguna', SC, null, 'S-04 or S-05 (package boundary)', HD, [], 14.36167, 121.05528),
-      st('pacita', 'Pacita', 'San Pedro, Laguna', SC, null, 'S-05', HD, [], 14.34694, 121.06361),
-      st('binan', 'Biñan', 'Biñan, Laguna', SC, null, 'S-05', HD, [], 14.3314, 121.08118),
-      st('santa-rosa', 'Santa Rosa', 'Santa Rosa, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3061, 121.1098, { status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
-      st('cabuyao', 'Cabuyao', 'Cabuyao', SC, null, 'S-05 or S-06 (package boundary)', HD, [], 14.28, 121.1262, { status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
-      st('banlic', 'Banlic', 'Calamba, Laguna', SC, 'Elevated', 'S-06', HD, [], 14.22389, 121.14889, { note: 'The Banlic depot (package S-07) is nearby; its site was cleared as of March 2026.', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17'] }),
-      st('calamba', 'Calamba', 'Calamba, Laguna', SC, null, 'S-06', HD, [], 14.20695, 121.15808),
+      st('espana', 'España', 'Manila', SC, 'Elevated', 'S-02', 'Acciona / DMCI', [], 14.61221, 120.99689, { completion: pkg(27.97), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('santa-mesa', 'Santa Mesa', 'Manila', SC, 'Elevated', 'S-02', 'Acciona / DMCI', ['LRT-2 Pureza', 'Pasig River Ferry'], 14.60076, 121.01035, { completion: pkg(27.97), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('paco', 'Paco', 'Manila', SC, 'Elevated', 'S-02', 'Acciona / DMCI', [], 14.57917, 120.99917, { completion: pkg(27.97), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('buendia', 'Buendia', 'Makati', SC, 'Elevated', 'S-03a', LFB, [], 14.55735, 121.0081, { completion: pkg(13.52), note: s03, sourceIds: [...WIKI, 'nscr-17', 'nscr-29', 'nscr-26'] }),
+      st('edsa', 'EDSA', 'Makati', SC, 'At grade', 'S-03a', LFB, ['MRT-3 Magallanes'], 14.54176, 121.0165, { completion: pkg(13.52), status: 'Station site cleared (as of Mar 2026)', note: s03, sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29', 'nscr-26'] }),
+      st('senate-deped', 'Senate-DepEd', 'Taguig', SC, 'At grade', 'S-03a', LFB, ['Metro Manila Subway'], 14.5239, 121.02614, { completion: pkg(13.52), note: 'Formerly Nichols. ' + s03, sourceIds: [...WIKI, 'nscr-17', 'nscr-29', 'nscr-26'] }),
+      st('fti', 'FTI', 'Taguig', SC, null, 'S-03b', LFB, ['Metro Manila Subway'], 14.5068, 121.03536, { completion: pkg(14.93), started: ftiStarted, sourceIds: [...WIKI, 'nscr-29', 'nscr-26'] }),
+      st('bicutan', 'Bicutan', 'Parañaque', SC, 'Elevated', 'S-03c', 'PT Adhi Karya / PT PP', ['Metro Manila Subway'], 14.48748, 121.04571, { completion: pkg(7.62), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('sucat', 'Sucat', 'Muntinlupa', SC, 'Elevated', 'S-03c', 'PT Adhi Karya / PT PP', [], 14.45214, 121.05093, { completion: pkg(7.62), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('alabang', 'Alabang', 'Muntinlupa', SC, 'Elevated', 'S-04', HD, [], 14.41957, 121.04768, { completion: pkg(24.55), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('muntinlupa', 'Muntinlupa', 'Muntinlupa', SC, 'Elevated', 'S-04', HD, [], 14.38951, 121.0475, { completion: pkg(24.55), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('san-pedro', 'San Pedro', 'San Pedro, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.36167, 121.05528, { completion: pkg(31.49), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('pacita', 'Pacita', 'San Pedro, Laguna', SC, null, 'S-05', HD, [], 14.34694, 121.06361, { completion: pkg(31.49), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('binan', 'Biñan', 'Biñan, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3314, 121.08118, { completion: pkg(31.49), sourceIds: [...WIKI, 'nscr-29'] }),
+      st('santa-rosa', 'Santa Rosa', 'Santa Rosa, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3061, 121.1098, { completion: pkg(31.49), status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'] }),
+      st('cabuyao', 'Cabuyao', 'Cabuyao', SC, 'Elevated', 'S-06', HD, [], 14.28, 121.1262, { completion: pkg(33.15), status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'] }),
+      st('banlic', 'Banlic', 'Calamba, Laguna', SC, 'Elevated', 'S-06', HD, [], 14.22389, 121.14889, { completion: pkg(33.15), note: 'The Banlic depot (package S-07) is nearby; its site was cleared as of March 2026.', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'] }),
+      st('calamba', 'Calamba', 'Calamba, Laguna', SC, 'Elevated', 'S-06', HD, [], 14.20695, 121.15808, { completion: pkg(33.15), sourceIds: [...WIKI, 'nscr-29'] }),
     ],
     // Route lines by station id. Tutuban is a short branch from Solis.
     alignments: [
