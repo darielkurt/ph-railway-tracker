@@ -6,6 +6,7 @@ import RefList from './RefList.astro';
 import SrcLinks from './SrcLinks.astro';
 import FactMark from './FactMark.astro';
 import VideoList from './VideoList.astro';
+import PhotoOpen from './PhotoOpen.astro';
 import { claimId } from '../lib/factcheck.js';
 import { photoFile } from '../lib/photos.js';
 import { BASIS, COMPONENTS, asOfTxt, collectIds, compValue, dotScale, fmtDate, hasSrc, pct, shared, shownPhoto, started, stationTxt, statusClass } from '../lib/format.js';
@@ -32,7 +33,7 @@ const miniPaths = pos(s) ? (L.alignments && L.alignments.length ? L.alignments :
 <div class="d-body">
   <div class="d-top">
   {p
-    ? <figure class="photo"><div class="ph-img"><Image src={img} alt={p.caption} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 480px" loading="lazy" />{tag && <span class="ph-tag">{tag}</span>}</div>
+    ? <figure class="photo"><div class="ph-img"><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + (p.kind === 'render' ? 'image' : 'photo') + ' larger'}><Image src={img} alt={p.caption} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 480px" loading="lazy" /></PhotoOpen>{tag && <span class="ph-tag">{tag}</span>}</div>
         <figcaption>{p.caption}<span class="src">{p.kind === 'render' ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}. {p.kind === 'render' ? 'Image' : 'Photo'}: {p.author}, {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener">{p.licence}</a> : p.licence}, <a href={p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>
     : <p class="src">No photo yet.</p>}
   {pos(s) && <div class="mini" hidden data-lat={s.lat} data-lng={s.lng} data-approx={s.coordApprox !== false ? '1' : undefined} data-paths={JSON.stringify(miniPaths)}>

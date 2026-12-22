@@ -2,6 +2,13 @@
 
 Tick items off as they ship. Added 2026-12-21.
 
+## Up next (added 2026-12-22)
+
+- [x] **First thing, morning of 2026-12-22:** add observability (see errors, traffic and page speed on the live site)
+  - Done 2026-12-22 with Cloudflare Web Analytics, which covers traffic and page speed. It does not report errors
+- [ ] Then: improve the icons and the naming so the site looks more professional
+- [ ] Finalize what the difference is between "News" and "View all sources"
+
 ## 1. Speed
 
 - [ ] Shrink and convert station photos (WebP/AVIF, right sizes per screen)
@@ -39,6 +46,7 @@ Tick items off as they ship. Added 2026-12-21.
   - Built 2026-12-22. The hover caption and the tap-twice step on phones are gone, since names now always show
 - [x] Brainstorm ways to make the station strip shorter (mockups in `mockups/`: `station-strip.html`, `strip-arrows.html`, `strip-arrows-cd.html`, `strip-arrows-d2.html`, `strip-arrows-d2e.html`)
 - [ ] Change what clicking a station does: show the station's photo and a map zoomed in on where it is
+  - Four options (A to D) mocked up 2026-12-22 in `mockups/station-click.html`, with real NSCR data. Not decided yet
 - [ ] Redesign the line page and the station page (what to change is still to be decided)
 
 ## Where the content lives

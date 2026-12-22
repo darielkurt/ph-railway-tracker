@@ -1,0 +1,11 @@
+---
+// A photo that opens in the large view (PhotoView). It wraps the picture given in the slot.
+// file: the photo file from photoFile(). label: what the button says to a screen reader.
+// goHref and goLabel: an optional link shown in the large view, such as the way to the station.
+import { getImage } from 'astro:assets';
+const { file, label, goHref, goLabel } = Astro.props;
+// The large copy is never wider than the file itself, so it is not stretched.
+const w = Math.min(file.width, 1920);
+const big = await getImage({ src: file, width: w });
+---
+<button type="button" class="ph-open" data-photo={big.src} data-w={w} data-go-href={goHref} data-go-label={goLabel} aria-label={label}><slot /><span class="ph-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button>

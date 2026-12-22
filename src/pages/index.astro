@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SrcLinks from '../components/SrcLinks.astro';
 import Bar from '../components/Bar.astro';
+import PhotoOpen from '../components/PhotoOpen.astro';
 import FactMark from '../components/FactMark.astro';
 import { claimId } from '../lib/factcheck.js';
 import { D } from '../lib/data.js';
@@ -45,9 +46,9 @@ const lines = D.lines.map(L => {
       {lines.map(({ L, facts, shots, first, last, segs }) => (
         <article class="dg">
           <header class="dg-head">
-            {shots.length > 0 && <div class="dg-view">
-              {shots.map((x, i) => <figure class="dg-ph" hidden={i !== 0} data-shot={i}><a href={panelHref(L, x.s)} aria-label={'Open ' + x.s.name + ' station'}><Image src={x.img} alt={x.p.caption} width={720} loading={i ? 'lazy' : 'eager'} /></a>
-                <figcaption><b>{x.s.name} station, {fmtDate(x.p.takenOn)}</b>Photo: {x.p.author}, {x.p.licenceUrl ? <a href={x.p.licenceUrl} target="_blank" rel="noopener">{x.p.licence}</a> : x.p.licence}, <a href={x.p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>)}
+            {shots.length > 0 && <div class="dg-view" data-photo-group>
+              {shots.map((x, i) => <figure class="dg-ph" hidden={i !== 0} data-shot={i}><PhotoOpen file={x.img} label={'View the ' + x.s.name + ' station photo larger'} goHref={panelHref(L, x.s)} goLabel={'Open ' + x.s.name + ' station'}><Image src={x.img} alt={x.p.caption} width={720} loading={i ? 'lazy' : 'eager'} /></PhotoOpen>
+                <figcaption><b><a href={panelHref(L, x.s)}>{x.s.name} station</a>, {fmtDate(x.p.takenOn)}</b>Photo: {x.p.author}, {x.p.licenceUrl ? <a href={x.p.licenceUrl} target="_blank" rel="noopener">{x.p.licence}</a> : x.p.licence}, <a href={x.p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>)}
               {shots.length > 1 && <div class="dg-thumbs">{shots.map((x, i) => <button type="button" data-thumb={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={'Show the ' + x.s.name + ' station photo'}><Image src={x.img} alt="" width={200} loading="lazy" /></button>)}</div>}
             </div>}
             <div class="dg-id"><h2><a href={lineHref(L)}>{L.name}</a> <span class="abbr">{L.shortName}</span></h2>
@@ -90,12 +91,15 @@ const lines = D.lines.map(L => {
   </div></main>
 </Base>
 <script>
-  // A small photo swaps the large one and its caption.
-  document.querySelectorAll('[data-thumb]').forEach(t => t.addEventListener('click', () => {
-    const view = t.closest('.dg-view'), n = t.getAttribute('data-thumb');
-    view.querySelectorAll('[data-shot]').forEach(f => { f.hidden = f.getAttribute('data-shot') !== n; });
-    view.querySelectorAll('[data-thumb]').forEach(b => b.setAttribute('aria-pressed', b === t ? 'true' : 'false'));
-  }));
+  // A small photo swaps the large one and its caption. The large photo view does the same as it moves.
+  const showShot = (view, n) => {
+    view.querySelectorAll('[data-shot]').forEach(f => { f.hidden = f.getAttribute('data-shot') !== String(n); });
+    view.querySelectorAll('[data-thumb]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-thumb') === String(n) ? 'true' : 'false'));
+  };
+  document.querySelectorAll('.dg-view').forEach(view => {
+    view.querySelectorAll('[data-thumb]').forEach(t => t.addEventListener('click', () => showShot(view, t.getAttribute('data-thumb'))));
+    view.addEventListener('photo:show', e => showShot(view, e.detail));
+  });
   // The strip: show the end caps only when the stations do not fit, move one screenful per press,
   // and open on the first station that has anything reported (with one stop before it for context).
   const calm = window.matchMedia('(prefers-reduced-motion:reduce)');

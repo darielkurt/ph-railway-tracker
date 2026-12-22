@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: view a photo larger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mockup only. Tokens and the photo block styles are copied from src/styles/site.css. Photos and credits are the real NSCR ones. */
+:root{
+  --navy:#08286e;--bg:#f3f6fb;--surface:#ffffff;--surface-2:#eef2f9;--line:#d5dceb;
+  --ink:#0c1b33;--ink-2:#44526b;--ink-3:#5a6780;--g:#178048;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --navy:#061a47;--bg:#0b1220;--surface:#121b2e;--surface-2:#192540;--line:#2a3757;
+  --ink:#eaf0fb;--ink-2:#b3bfd6;--ink-3:#8593ad;--g:#44c080}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.bar{background:var(--navy);color:#fff;font-size:13px}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.head{padding:28px 0 8px}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.015em}
+.head p{font-size:14px;color:var(--ink-2);max-width:72ch;margin-top:6px}
+.opt{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:44px}
+.opt>h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt>p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;max-width:75ch}
+.opt>p b{color:var(--ink)}
+
+/* The line header, as on the home page. */
+.dg-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.dg-head h3{font-size:26px;font-weight:700;letter-spacing:-.015em}
+.dg-head .abbr{color:var(--ink-3);font-weight:500}
+.dg-sum{margin-top:8px;font-size:14px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);margin-right:12px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.dg-facts{margin-top:18px;border-top:1px solid var(--line)}
+.dg-facts>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.dg-facts dt{font-size:13px;font-weight:500;color:var(--ink-3)}
+.dg-facts dd{font-size:13px;color:var(--ink-2)}
+.dg-facts dd b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+
+.dg-view{display:flex;flex-direction:column}
+.dg-ph{position:relative;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.dg-ph>button.main,.dg-ph>a.main{display:block;width:100%;height:100%;padding:0;border:0;background:none}
+.dg-ph img,.dg-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.zoomable{cursor:zoom-in}
+.dg-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.dg-thumbs button{padding:0;border:0;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden;transition:transform 160ms var(--ease)}
+.dg-thumbs button:active{transform:scale(.97)}
+.dg-thumbs button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.dg-cap{margin-top:8px;min-height:38px;font-size:12px;color:var(--ink-3)}
+.dg-cap b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.dg-cap a{color:inherit}
+.dg-cap b a{text-underline-offset:3px}
+
+/* Proposal 2: the photo grows where it is. */
+.dg-head.big{grid-template-columns:minmax(0,1fr)}
+.dg-head.big .dg-ph{aspect-ratio:auto;background:var(--ink)}
+.dg-head.big .dg-ph img{height:auto;max-height:78vh;object-fit:contain}
+.dg-head.big .zoomable{cursor:zoom-out}
+.dg-head.big .dg-thumbs{grid-template-columns:repeat(8,minmax(0,1fr))}
+
+/* Proposal 3: a button on the photo. */
+.grow{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:4px;background:rgba(12,27,51,.82);color:#fff;font-size:12px;font-weight:600;padding:6px 10px}
+.hint{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:rgba(12,27,51,.82);color:#fff;pointer-events:none}
+.grow svg,.hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* The large view, shared by proposals 1 and 3. */
+html{scrollbar-gutter:stable}
+html:has(dialog.lb[open]){overflow:hidden}
+dialog.lb{border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#060b16;color:#fff;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  opacity:0;transition:opacity 150ms var(--ease),display 150ms allow-discrete,overlay 150ms allow-discrete}
+dialog.lb::backdrop{background:transparent}
+dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:1;transition-duration:200ms}
+@starting-style{dialog.lb[open]{opacity:0}}
+/* The photo grows a little as the view fades in. Closing is the same, faster. */
+.lb-strip{transform:scale(.97);transition:transform 150ms var(--ease)}
+dialog.lb[open] .lb-strip{transform:none;transition-duration:200ms}
+@starting-style{dialog.lb[open] .lb-strip{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.lb-strip,dialog.lb[open] .lb-strip{transform:none;transition:none}}
+.lb :focus-visible{outline-color:#fff}
+.lb-top{display:flex;justify-content:flex-end;padding:12px 16px}
+.lb-x,.lb-arrow{border:0;background:rgba(255,255,255,.1);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background 160ms,transform 160ms var(--ease)}
+.lb-x:active,.lb-arrow:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.lb-x:hover,.lb-arrow:hover{background:rgba(255,255,255,.22)}}
+.lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lb-stage{position:relative;min-height:0}
+/* One slide per photo. The strip scrolls sideways and stops on each photo, so a swipe follows the finger. */
+.lb-strip{height:100%;display:flex;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb-strip::-webkit-scrollbar{display:none}
+.lb-strip figure{flex:0 0 100%;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;padding:0 76px;scroll-snap-align:center;scroll-snap-stop:always}
+/* Never wider than the file, so the photo is not stretched. */
+.lb-strip img{display:block;max-width:min(100%,960px);max-height:100%;object-fit:contain;border-radius:4px}
+.lb-arrow{position:absolute;top:50%;margin-top:-22px}
+.lb-arrow[data-step="-1"]{left:16px}
+.lb-arrow[data-step="1"]{right:16px}
+.lb-arrow[disabled]{visibility:hidden}
+.lb-foot{padding:14px 16px 18px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;max-width:1180px;width:100%;margin:0 auto}
+.lb-cap{font-size:13px;color:#c5cee0}
+.lb-cap b{display:block;font-size:16px;font-weight:600;color:#fff}
+.lb-cap a{color:inherit}
+.lb-go{display:inline-block;margin-top:8px;color:#fff !important;font-weight:600;text-underline-offset:3px}
+.lb-thumbs{display:flex;gap:8px}
+.lb-thumbs button{padding:0;border:0;width:72px;aspect-ratio:3/2;overflow:hidden;background:#1a2438;opacity:.55;transition:opacity 160ms,transform 160ms var(--ease)}
+.lb-thumbs button:active{transform:scale(.97)}
+.lb-thumbs button[aria-pressed="true"]{opacity:1;outline:2px solid #fff;outline-offset:2px}
+.lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .dg-head{grid-template-columns:minmax(0,1fr);gap:20px}
+  .dg-head.big .dg-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lb-arrow{display:none}
+  .lb-strip figure{padding:0}
+  .lb-strip img{border-radius:0}
+  .lb-thumbs button{width:56px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>MOCKUP</b> View a photo larger, three ways. Each block below works.</div></div>
+<div class="wrap">
+  <div class="head">
+    <h1>View a photo larger</h1>
+    <p>Today a click on the large photo opens the station. These three proposals change that. The small photos keep working as they do now.</p>
+  </div>
+
+  <section class="opt" data-mode="lightbox">
+    <h2>1. Click the photo to open it large</h2>
+    <p><b>Click the large photo.</b> It opens over the page, uncropped. Move with the arrows, the arrow keys, the small photos or a swipe. Close with Esc, the X, or a click on the dark area. The way to the station moves to the caption and into the large view. The icon in the photo corner shows that it opens.</p>
+  </section>
+
+  <section class="opt" data-mode="inplace">
+    <h2>2. Click the photo to grow it in place</h2>
+    <p><b>Click the large photo.</b> It widens to the full page and shows uncropped. The dates move below it. Click again to shrink it back. Nothing covers the page.</p>
+  </section>
+
+  <section class="opt" data-mode="button">
+    <h2>3. Keep the station link, add a button</h2>
+    <p><b>Click "View larger" on the photo.</b> It opens the same large view as proposal 1. A click anywhere else on the photo still opens the station, as it does now.</p>
+  </section>
+
+  <p style="height:80px"></p>
+</div>
+
+<dialog class="lb" aria-label="Photo">
+  <div class="lb-top"><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lb-stage">
+    <div class="lb-strip"></div>
+    <button class="lb-arrow" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lb-arrow" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="lb-foot"><div class="lb-cap"></div><div class="lb-thumbs"></div></div>
+</dialog>
+
+<script>
+const BY = 'https://creativecommons.org/licenses/by/4.0';
+const SHOTS = [
+  { st: 'Malolos', id: 'malolos', date: 'Sep 15, 2026', alt: 'The station under construction', author: 'P1898', lic: 'CC BY 4.0', licUrl: BY, src: 'https://commons.wikimedia.org/wiki/File:Malolos_Railway_Station_2026-09-15_construction_installations_Bulacan_kapitolyo_05.jpg' },
+  { st: 'Guiguinto', id: 'guiguinto', date: 'May 31, 2026', alt: 'The station under construction', author: 'P1898', lic: 'CC BY 4.0', licUrl: BY, src: 'https://commons.wikimedia.org/wiki/File:Guiguinto_station_May_31_2026_construction_Barangay_Tabang_01.jpg' },
+  { st: 'Calumpit', id: 'calumpit', date: 'Jun 18, 2026', alt: "Double track under construction at Iba O'Este, Calumpit", author: 'P1898', lic: 'CC BY 4.0', licUrl: BY, src: 'https://commons.wikimedia.org/wiki/File:Calumpit_railway_station_June_18_2026_construction_08.jpg' },
+  { st: 'Clark', id: 'clark', date: 'Feb 4, 2026', alt: 'NSCR viaduct crossing the SCTEX in Clark', author: 'RFNirmala', lic: 'CC0', licUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', src: 'https://commons.wikimedia.org/wiki/File:NSCR_viaduct_construction_Clark_4Feb2026_01.jpg' },
+];
+const img = s => 'photos/nscr/' + s.id + '.jpg';
+const small = s => 'photos/nscr/' + s.id + '-small.jpg';
+const credit = s => `Photo: ${s.author}, <a href="${s.licUrl}" target="_blank" rel="noopener">${s.lic}</a>, <a href="${s.src}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+const stationHref = s => '#station-' + s.id; // stands in for the real station link
+const GROW = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+const FACTS = `<div class="dg-id"><h3>North-South Commuter Railway <span class="abbr">NSCR</span></h3>
+  <p class="dg-sum"><span class="pill">Under construction</span>147 km from Clark, Pampanga to Calamba, Laguna.</p>
+  <dl class="dg-facts">
+    <div><dt>First part opens</dt><dd><b>Dec 2027 to Apr 2028</b>Valenzuela to Malolos (sources differ)</dd></div>
+    <div><dt>Whole line opens</dt><dd><b>Jul to Sep 2033</b></dd></div>
+    <div><dt>Built so far</dt><dd><b>70.06%</b>Malolos to Clark only, reported May 27, 2026</dd></div>
+  </dl></div>`;
+
+// One working header per proposal.
+const blocks = [];
+document.querySelectorAll('.opt').forEach(opt => {
+  const mode = opt.dataset.mode, head = document.createElement('div');
+  head.className = 'dg-head';
+  head.innerHTML = `<div class="dg-view"><figure class="dg-ph"></figure>
+    <div class="dg-thumbs">${SHOTS.map((s, i) => `<button type="button" data-thumb="${i}" aria-label="Show the ${s.st} station photo"><img src="${small(s)}" alt=""></button>`).join('')}</div>
+    <p class="dg-cap"></p></div>${FACTS}`;
+  opt.append(head);
+  const b = { mode, head, n: 0 };
+  b.show = n => {
+    b.n = n;
+    const s = SHOTS[n], ph = head.querySelector('.dg-ph');
+    const pic = `<img src="${img(s)}" alt="${s.alt}">`;
+    ph.innerHTML = mode === 'button'
+      ? `<a class="main" href="${stationHref(s)}" aria-label="Open ${s.st} station">${pic}</a><button class="grow" type="button" data-open>${GROW}View larger</button>`
+      : `<button class="main zoomable" type="button" data-open aria-label="View the ${s.st} station photo larger">${pic}${mode === 'lightbox' ? `<span class="hint" aria-hidden="true">${GROW}</span>` : ''}</button>`;
+    const name = mode === 'button' ? `${s.st} station` : `<a href="${stationHref(s)}">${s.st} station</a>`;
+    head.querySelector('.dg-cap').innerHTML = `<b>${name}, ${s.date}</b>${credit(s)}`;
+    head.querySelectorAll('[data-thumb]').forEach((t, i) => t.setAttribute('aria-pressed', i === n ? 'true' : 'false'));
+  };
+  head.addEventListener('click', e => {
+    const t = e.target.closest('[data-thumb]');
+    if (t) return b.show(+t.dataset.thumb);
+    if (!e.target.closest('[data-open]')) return;
+    if (mode === 'inplace') {
+      head.classList.toggle('big');
+      head.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } else openLb(b);
+  });
+  b.show(0);
+  blocks.push(b);
+});
+
+// The large view. One for the whole page.
+const lb = document.querySelector('dialog.lb'), strip = lb.querySelector('.lb-strip');
+let cur = null;
+lb.querySelector('.lb-thumbs').innerHTML = SHOTS.map((s, i) => `<button type="button" data-lt="${i}" aria-label="Show the ${s.st} station photo"><img src="${small(s)}" alt=""></button>`).join('');
+function paint() {
+  const s = SHOTS[cur.n];
+  lb.querySelector('.lb-cap').innerHTML = `<b>${s.st} station, ${s.date}</b>${credit(s)}<br><a class="lb-go" href="${stationHref(s)}">Open ${s.st} station</a>`;
+  lb.querySelectorAll('[data-lt]').forEach((t, i) => t.setAttribute('aria-pressed', i === cur.n ? 'true' : 'false'));
+  lb.querySelector('[data-step="-1"]').disabled = cur.n === 0;
+  lb.querySelector('[data-step="1"]').disabled = cur.n === SHOTS.length - 1;
+}
+// Every move goes through the strip. The scroll listener below then updates the caption and the page.
+function go(n, how) {
+  n = Math.max(0, Math.min(SHOTS.length - 1, n));
+  strip.scrollTo({ left: n * strip.clientWidth, behavior: how });
+  // A jump with no motion updates the caption at once, without waiting for the scroll event.
+  if (how === 'instant' && n !== cur.n) { cur.show(n); paint(); }
+}
+function openLb(b) {
+  cur = b;
+  // The large files load on the first open, all four, so the next photo is ready.
+  if (!strip.children.length) strip.innerHTML = SHOTS.map(s => `<figure><img src="${img(s)}" alt="${s.alt}"></figure>`).join('');
+  paint();
+  lb.showModal();
+  go(b.n, 'instant');
+}
+strip.addEventListener('scroll', () => {
+  const n = Math.round(strip.scrollLeft / strip.clientWidth);
+  if (!cur || n === cur.n || !SHOTS[n]) return;
+  cur.show(n);
+  paint();
+});
+lb.addEventListener('click', e => {
+  const a = e.target.closest('[data-step]'), t = e.target.closest('[data-lt]');
+  if (a) return go(cur.n + +a.dataset.step, 'smooth');
+  if (t) return go(+t.dataset.lt, 'smooth');
+  if (e.target.closest('.lb-x') || e.target.closest('.lb-go')) return lb.close();
+  // A click on the dark area closes. A click on the photo or the caption does not.
+  if (!e.target.closest('img, .lb-foot, .lb-top')) lb.close();
+});
+// Arrow keys jump with no motion.
+lb.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault();
+  go(cur.n + (e.key === 'ArrowRight' ? 1 : -1), 'instant');
+});
+// The page photo was redrawn while the view was open, so put focus on the new one.
+lb.addEventListener('close', () => cur.head.querySelector('[data-open]').focus({ preventScroll: true }));
+</script>
+</body>
+</html>

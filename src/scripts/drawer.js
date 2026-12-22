@@ -74,6 +74,8 @@ async function openSources(link) {
 export function initDrawers() {
   $('scrim').addEventListener('click', closeDrawers);
   document.addEventListener('keydown', e => {
+    // The large photo view can sit on top of a drawer. Its keys are its own.
+    if (document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape') return closeDrawers();
     if (e.key !== 'Tab') return;
     // Keep Tab inside the open drawer.

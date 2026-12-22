@@ -253,7 +253,7 @@ body.locked{overflow:hidden}
 .dg-view{display:flex;flex-direction:column}
 .dg-ph{display:contents}
 .dg-ph[hidden]{display:none}
-.dg-ph>a{order:1;display:block;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden}
+.dg-ph>.ph-open{order:1;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden}
 .dg-ph img,.dg-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 .dg-thumbs{order:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 .dg-thumbs button{padding:0;border:0;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
@@ -337,7 +337,7 @@ footer p{max-width:60ch}
 a.srow{text-decoration:none;color:inherit}
 a.rt-st{text-decoration:none;color:inherit}
 a.srcbtn{display:inline-block}
-.dg-ph>a{display:block;width:100%;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.dg-ph>.ph-open{background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
 .dg-ph img,.photo img,.srow .th img{height:100%}
 
 /* Station page: the same content as the station panel, laid out on a page */
@@ -450,3 +450,54 @@ footer a{color:#fff;text-underline-offset:3px}
 .faq-bars>div>i{display:block;height:14px;margin-top:4px;background:var(--surface-2);border-radius:4px;overflow:hidden}
 .faq-bars>div>i>i{display:block;height:100%;background:var(--g)}
 @media (max-width:600px){.faq-q{margin-top:48px}.faq-q h2{font-size:22px}.faq-short{font-size:17px}}
+
+/* A photo that opens in the large view. The icon in the corner shows that it opens. */
+.ph-open{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;cursor:zoom-in}
+.ph-hint{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:rgba(12,27,51,.82);color:#fff;pointer-events:none}
+.ph-hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* The large photo view. It covers the page, shows the photo uncropped, and keeps the caption and credit under it. */
+html:has(dialog.pv[open]){overflow:hidden}
+dialog.pv{border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#060b16;color:#fff;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  opacity:0;transition:opacity 150ms cubic-bezier(.23,1,.32,1),display 150ms allow-discrete,overlay 150ms allow-discrete}
+dialog.pv::backdrop{background:transparent}
+dialog.pv[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:1;transition-duration:200ms}
+@starting-style{dialog.pv[open]{opacity:0}}
+.pv :focus-visible{outline-color:#fff}
+.pv-top{display:flex;justify-content:flex-end;padding:12px 16px}
+.pv-x,.pv-arrow{border:0;background:rgba(255,255,255,.1);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background 160ms,transform 160ms cubic-bezier(.23,1,.32,1)}
+.pv-x:active,.pv-arrow:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.pv-x:hover,.pv-arrow:hover{background:rgba(255,255,255,.22)}}
+.pv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-stage{position:relative;min-height:0}
+/* One slide per photo. The strip scrolls sideways and stops on each photo, so a swipe follows the finger.
+   The photo grows a little as the view fades in. */
+.pv-strip{height:100%;display:flex;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none;transform:scale(.97);transition:transform 150ms cubic-bezier(.23,1,.32,1)}
+.pv-strip::-webkit-scrollbar{display:none}
+dialog.pv[open] .pv-strip{transform:none;transition-duration:200ms}
+@starting-style{dialog.pv[open] .pv-strip{transform:scale(.97)}}
+.pv-strip figure{flex:0 0 100%;min-width:0;height:100%;margin:0;display:flex;align-items:center;justify-content:center;padding:0 76px;scroll-snap-align:center;scroll-snap-stop:always}
+.pv-strip img{display:block;max-height:100%;object-fit:contain;border-radius:4px}
+.pv-arrow{position:absolute;top:50%;margin-top:-22px}
+.pv-arrow[data-step="-1"]{left:16px}
+.pv-arrow[data-step="1"]{right:16px}
+.pv-arrow[disabled],.pv.one .pv-arrow{visibility:hidden}
+.pv-foot{padding:14px 16px 18px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;max-width:1180px;width:100%;margin:0 auto}
+.pv-cap{font-size:14px;color:#dfe5f1;max-width:70ch}
+.pv-cap b{display:block;font-size:16px;font-weight:600;color:#fff}
+.pv-cap .src{display:block;margin-top:4px;font-size:13px;color:#c5cee0}
+.pv-cap a{color:inherit}
+.pv-cap .pv-go{display:block;width:fit-content;margin-top:8px;color:#fff;font-weight:600;text-underline-offset:3px}
+.pv-thumbs{display:flex;gap:8px}
+.pv-thumbs button{padding:0;border:0;width:72px;aspect-ratio:3/2;overflow:hidden;background:#1a2438;opacity:.55;cursor:pointer;transition:opacity 160ms,transform 160ms cubic-bezier(.23,1,.32,1)}
+.pv-thumbs button:active{transform:scale(.97)}
+.pv-thumbs button[aria-pressed="true"]{opacity:1;outline:2px solid #fff;outline-offset:2px}
+.pv-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){
+  .pv-arrow{display:none}
+  .pv-strip figure{padding:0}
+  .pv-strip img{border-radius:0}
+  .pv-thumbs button{width:56px}
+}
+@media (prefers-reduced-motion:reduce){.pv-strip,dialog.pv[open] .pv-strip{transform:none;transition:none}.pv-x,.pv-arrow,.pv-thumbs button{transition:none}}
