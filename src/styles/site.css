@@ -390,6 +390,14 @@ a.srcbtn{display:inline-block}
 .cr-list ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
 .cr-after{margin-top:20px}
 footer a{color:#fff;text-underline-offset:3px}
+/* Video links, on station pages and /videos/ */
+.vids{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.vids li{padding:14px 0;border-bottom:1px solid var(--line)}
+.vids .v-t{font-weight:600;overflow-wrap:anywhere}
+.vids p{margin:4px 0 0;font-size:15px;color:var(--ink-2);max-width:65ch}
+.vids .src{font-size:13px;color:var(--ink-3)}
+.vids-more summary{cursor:pointer;padding:12px 0;font-weight:600}
+.vids-more .vids{margin-top:0}
 
 /* FAQ page. Small source numbers and the ? sit inside the sentence they belong to. */
 .faq{max-width:760px}

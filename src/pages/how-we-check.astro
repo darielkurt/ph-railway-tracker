@@ -2,9 +2,10 @@
 // Explains the fact check to readers. Every fact-check pop-up links here (src/scripts/factpop.js).
 // The publishers come from src/data/news.js, the same list factcheck-tools.js checks sources against.
 import Base from '../layouts/Base.astro';
-import { LABELS, publishers, generalPublishers } from '../lib/data.js';
+import { LABELS, publishers, generalPublishers, channels } from '../lib/data.js';
 const pubs = Object.entries(publishers).map(([site, name]) => ({ site, name }));
 const general = Object.entries(generalPublishers).map(([site, name]) => ({ site, name }));
+const tv = Object.entries(channels).filter(([, c]) => c.kind === 'approved').map(([at, c]) => ({ at, name: c.name }));
 ---
 <Base title="How we check" description={'How the tracker checks each date, figure and name against the source behind it, and what the ' + LABELS.speculation + ' and ' + LABELS['unverified-source'] + ' icons mean.'}>
   <section class="intro"><div class="wrap"><h1>How we check</h1>
@@ -30,6 +31,13 @@ const general = Object.entries(generalPublishers).map(([site, name]) => ({ site,
     <p>The page on <a href="/faq/">how a subway gets built</a> also explains things that are true anywhere, such as how a tunnel boring machine works. For those general facts only, we also accept these {general.length} sites: machine makers, trade groups and government sites. They cannot confirm a fact about a railway we track. If one is the only source for such a fact, we mark it {LABELS['unverified-source']}.</p>
     <ul class="hwc-pubs">
       {general.map(p => <li><b>{p.name}</b><span>{p.site}</span></li>)}
+    </ul>
+
+    <h2 id="videos">Videos</h2>
+    <p>For each <a href="/videos/">video</a>, we check the title, channel, date and length on YouTube, and that its title or description backs our short summary and the stations we list. That is a check of the video's page. It does not mean we checked everything said in the video.</p>
+    <p>Only videos from these {tv.length} channels can be {LABELS.verified}. They belong to news outlets, government agencies, lenders, contractors and rail companies. A video from any other channel is marked {LABELS['unverified-source']}.</p>
+    <ul class="hwc-pubs">
+      {tv.map(c => <li><b>{c.name}</b><span>{c.at}</span></li>)}
     </ul>
   </div></div></main>
 </Base>

@@ -1,0 +1,22 @@
+---
+// Every video the tracker links to, by topic. Videos that name a station are also on its page.
+import Base from '../layouts/Base.astro';
+import VideoList from '../components/VideoList.astro';
+import { D } from '../lib/data.js';
+
+const { items, topics } = D.videos;
+const of = topic => items.filter(v => v.topic === topic);
+// Station videos are split by line, because there are many. FTI and Bicutan videos can sit under two lines.
+const groups = [
+  ...['line', 'tunnelling', 'built', 'trains'].map(id => ({ id, name: topics[id], list: of(id) })),
+  ...D.lines.map(L => ({ id: 'station-' + L.id, name: L.shortName + ' stations', list: of('station').filter(v => v.lines.includes(L.id)) }))
+].filter(g => g.list.length);
+---
+<Base title="Videos" description="YouTube videos about the four railway lines, from news outlets, government agencies, contractors and independent channels, sorted by topic.">
+  <section class="intro"><div class="wrap"><h1>Videos</h1>
+    <p>{items.length} videos about the four lines and how they are built, newest first. They open on YouTube. Older videos show what was true on their date, and plans may have changed since. <a href="/how-we-check/#videos">How we check videos</a></p></div></section>
+  <main><div class="wrap"><div class="faq">
+    <nav aria-label="Topics"><ul class="faq-toc">{groups.map(g => <li><a href={'#' + g.id}>{g.name} ({g.list.length})</a></li>)}</ul></nav>
+    {groups.map(g => <section class="faq-q" id={g.id} aria-labelledby={g.id + '-h'}><h2 id={g.id + '-h'}>{g.name}</h2><VideoList items={g.list} stations /></section>)}
+  </div></div></main>
+</Base>

@@ -1,6 +1,6 @@
 // Fact-check ledger, used by the fact-check skill and the commit hook.
 //   node factcheck-tools.js status            counts per tag, and what blocks a commit
-//   node factcheck-tools.js todo [--all] [--type ref|line|news|photo|faq] [--limit n]
+//   node factcheck-tools.js todo [--all] [--type ref|line|news|photo|faq|video] [--limit n]
 //                                             claims waiting for a check, with their sources, as JSON.
 //                                             Default: new and changed claims. --all adds the backlog.
 //   node factcheck-tools.js read <url>        the text of a source page, as the check will see it
@@ -9,8 +9,8 @@
 //   node factcheck-tools.js report            rewrite FACTCHECK-REPORT.md from the ledger
 //
 // A CLAIM is one piece of content the site shows: a reference, a sourced statement in a line
-// file, a news link, a photo credit, or a sentence of an FAQ answer. The ledger (src/data/factcheck.json) keeps one verdict
-// per claim, with a hash of the claim's text. Edit the claim and the hash no longer matches,
+// file, a news link, a photo credit, a sentence of an FAQ answer, or a video link. The ledger
+// (src/data/factcheck.json) keeps one verdict per claim, with a hash of the claim's text. Edit the claim and the hash no longer matches,
 // so the claim needs a new check.
 //
 // Verdicts:
@@ -24,6 +24,9 @@
 //                      behind a fact only if it is on the publishers list in src/data/news.js.
 //                      One exception: a general FAQ claim (how things work, not about our
 //                      lines) may also rest on generalPublishers in src/data/faq.js.
+//                      A video is confirmed only from a channel marked approved in
+//                      src/data/videos.js. Whatever its verdict, its title, channel, date and
+//                      length must match the YouTube page.
 //   pending            in the ledger from before the first full run. Never accepted by record.
 //
 // speculation and unverified-source also need readerReason: one or two plain sentences the
@@ -144,6 +147,13 @@ function claims() {
     out.push({ id: claimId.faq(id), type: 'faq', about: 'FAQ > ' + id, text: { text: f.text, scope: f.scope }, sourceIds: f.sourceIds, sources: f.sourceIds.map(s => Object.assign({ id: s }, faq.sources[s])) });
   });
 
+  // Each video link: what the site says about it, which only its own YouTube page may back.
+  const vid = require('./src/data/videos.js');
+  vid.items.forEach(v => {
+    const { id, ...text } = v;
+    out.push({ id: claimId.video(id), type: 'video', about: 'Video > ' + v.title, text, sources: [{ url: vid.videoUrl(id), source: (vid.channels[v.channel] || {}).name, date: v.date }] });
+  });
+
   // The hash covers the text and where it is said to come from.
   out.forEach(c => { c.hash = hash([c.text, c.sourceIds || [], c.sources.map(s => s.url)]); });
   return out;
@@ -213,6 +223,20 @@ async function page(url, tries) {
   return res;
 }
 
+// A video's title, channel, date (Philippine time) and length, against its YouTube page.
+function videoProblems(t, p, url) {
+  if (!p.ok) return ['YouTube page did not open (HTTP ' + p.code + '): ' + url];
+  const get = k => { const m = p.html.match(new RegExp('"' + k + '":("(?:[^"\\\\]|\\\\.)*")')); return m ? JSON.parse(m[1]) : ''; };
+  const when = new Date(get('publishDate')), probs = [];
+  const day = isNaN(when) ? 'nothing' : new Date(+when + 8 * 3600e3).toISOString().slice(0, 10);
+  const handle = decodeURIComponent(get('ownerProfileUrl').split('/').pop());
+  if (!news.norm(p.html).includes(news.norm(t.title))) probs.push('title is not on the YouTube page');
+  if (handle.toLowerCase() !== t.channel.toLowerCase()) probs.push('YouTube gives the channel as ' + (handle || 'nothing'));
+  if (day !== t.date) probs.push('YouTube gives the date as ' + day);
+  if (!(Math.abs(+get('lengthSeconds') - t.seconds) <= 2)) probs.push('YouTube gives the length as ' + get('lengthSeconds') + ' seconds');
+  return probs;
+}
+
 // Returns a list of problems with one verdict. An empty list means it can be recorded.
 async function checkVerdict(v, c, led) {
   const probs = [];
@@ -232,7 +256,9 @@ async function checkVerdict(v, c, led) {
   const pubs = require('./src/data/news.js').publishers;
   // A general FAQ claim may also rest on the FAQ's own list; a claim about our lines may not.
   const general = c.type === 'faq' && c.text.scope === 'general' ? require('./src/data/faq.js').generalPublishers : {};
-  const approved = u => !!news.publisherOf(u, pubs) || !!news.publisherOf(u, general) || (c.type === 'photo' && /^https:\/\/commons\.wikimedia\.org\//.test(u));
+  const approved = u => !!news.publisherOf(u, pubs) || !!news.publisherOf(u, general) || (c.type === 'photo' && /^https:\/\/commons\.wikimedia\.org\//.test(u))
+    || (c.type === 'video' && (require('./src/data/videos.js').channels[c.text.channel] || {}).kind === 'approved');
+  if (c.type === 'video') probs.push(...videoProblems(c.text, await page(c.sources[0].url), c.sources[0].url));
   if (v.verdict === 'verified') {
     if (!Array.isArray(v.evidence) || !v.evidence.length) return ['verified needs evidence: [{ url, quote }]'];
     for (const ev of v.evidence) {
@@ -337,7 +363,7 @@ if (require.main === module) (async () => {
     fs.writeFileSync(file, out.join('\n') + (tail ? '\n' + tail : ''));
     console.log('Wrote FACTCHECK-REPORT.md: ' + all.length + ' claims.');
   } else {
-    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo|faq] [--limit n] | read <url> | record <file.json> | gate | report');
+    console.error('Usage: node factcheck-tools.js status | todo [--all] [--type ref|line|news|photo|faq|video] [--limit n] | read <url> | record <file.json> | gate | report');
     process.exit(1);
   }
 })();

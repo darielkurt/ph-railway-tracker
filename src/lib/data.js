@@ -12,6 +12,8 @@ export const LEDGER = require('./src/data/factcheck.json');
 export const { publishers } = require('./src/data/news.js');
 // Sites that can confirm only the FAQ's general "how it works" claims.
 export const { generalPublishers } = require('./src/data/faq.js');
+// YouTube addresses for the videos, and the channels they may come from.
+export const { videoUrl, channels } = require('./src/data/videos.js');
 // Claim ids and the labels readers see, shared with factcheck-tools.js.
 export const { claimId, LABELS } = require('./src/lib/claim-ids.js');
 

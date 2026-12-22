@@ -54,6 +54,8 @@
 //                      unchecked (not confirmed against the live page),
 //                      ref (a cited source's id: its label comes from the ledger) } }
 // faq                { sources{}, claims{}, questions[] } from faq.json; the shape is in faq.js
+// videos             { items[], topics{}, channels{} }; the shape is in videos.js. Each station also
+//                    gets videos[], the ones that name it
 // alignments[]       lists of station ids to join with a route line; use more
 //                    than one list for a branch. Default: all stations in order.
 //
@@ -173,6 +175,16 @@ function load() {
   const faqErrs = faq.check();
   if (faqErrs.length) throw new Error(faqErrs.join('\n'));
   data.faq = { sources: faq.sources, claims: faq.claims, questions: faq.questions };
+
+  // Videos: joined to each station they name (see videos.js).
+  const vid = require('./videos.js');
+  const vidErrs = vid.check(data.lines);
+  if (vidErrs.length) throw new Error(vidErrs.join('\n'));
+  data.videos = { items: vid.items, topics: vid.topics, channels: vid.channels };
+  data.lines.forEach(l => l.stations.forEach(s => {
+    const own = vid.items.filter(v => v.stations.includes(s.id));
+    if (own.length) s.videos = own;
+  }));
   return data;
 }
 
@@ -182,5 +194,5 @@ module.exports = { load };
 if (require.main === module) {
   const d = load();
   const n = d.lines.reduce((a, l) => a + l.stations.length, 0);
-  console.log('Data OK:', d.lines.length, 'lines,', n, 'stations,', Object.keys(d.references).length, 'references,', d.news.items.length, 'news links,', Object.keys(d.faq.claims).length, 'FAQ claims');
+  console.log('Data OK:', d.lines.length, 'lines,', n, 'stations,', Object.keys(d.references).length, 'references,', d.news.items.length, 'news links,', Object.keys(d.faq.claims).length, 'FAQ claims,', d.videos.items.length, 'videos');
 }
