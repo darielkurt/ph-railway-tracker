@@ -28,6 +28,8 @@ module.exports = {
     'pna.gov.ph': 'Philippine News Agency',
     'dotr.gov.ph': 'Department of Transportation',
     'pco.gov.ph': 'Presidential Communications Office',
+    'rtvm.gov.ph': 'Presidential Communications Office (RTVM)',
+    'ptvnews.ph': 'PTV',
     // PCO articles from the government news feed are linked as bettergov.ph/news/<id>.
     // news-tools.js accepts those links and checks them against the feed (see `feed`).
     'ppp.gov.ph': 'PPP Center',
