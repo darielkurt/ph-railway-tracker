@@ -111,4 +111,4 @@ export function headerPhotos(L) {
 export function lineHref(L) { return '/' + L.id + '/'; }
 export function stationHref(L, s) { return '/' + L.id + '/' + s.slug + '/'; }
 // The line page with this station's panel open.
-export function panelHref(L, s) { return '/' + L.id + '/#' + s.slug; }
+export function panelHref(L, s) { return '/' + L.id + '/?station=' + s.slug; }

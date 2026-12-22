@@ -74,7 +74,7 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </Base>
 <script>
-  import { openDrawer, closeDrawers, fetchDoc } from '../../scripts/drawer.js';
+  import { openDrawer, fetchDoc } from '../../scripts/drawer.js';
   import { TILE_URL, TILE_ATTR, miniMap, tilesLoad } from '../../scripts/minimap.js';
 
   const M = JSON.parse(document.getElementById('mapdata').textContent);
@@ -86,16 +86,23 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
 
   /* ---------- Station panel: the station page's content, shown beside the map ---------- */
   let showing = null;
+  // Keep the open station in the address, so a reload or a shared link opens it again.
+  function setAddress(slug) {
+    const q = new URLSearchParams(location.search);
+    if (slug) q.set('station', slug); else q.delete('station');
+    const s = q.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  }
   function cleared() {
     showing = null;
     rows.forEach(r => r.classList.remove('on'));
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    setAddress(null);
   }
   async function openStation(slug, from) {
     const row = rowFor(slug); if (!row) return;
     showing = slug;
     rows.forEach(r => r.classList.toggle('on', r === row));
-    history.replaceState(null, '', '#' + slug);
+    setAddress(slug);
     if (map && markers[slug]) map.panTo(markers[slug].getLatLng());
     // Bring the station's row into view inside the list.
     const sl = row.closest('.slist');
@@ -178,13 +185,15 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
   }
   drawMap();
 
-  // /nscr/#balagtas opens that station's panel. The dashboard links here this way.
+  // /nscr/?station=balagtas opens that station's panel. The home page links here this way.
+  // Older links use /nscr/#balagtas. They still open the panel, and the address is updated.
   function fromHash() {
     let slug = '';
-    try { slug = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { /* a broken address opens nothing */ }
-    if (slug && rowFor(slug)) { if (slug !== showing) openStation(slug, null); }
-    else if (showing) closeDrawers();
+    try { slug = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken address opens nothing */ }
+    if (!slug || !rowFor(slug)) return false;
+    if (slug === showing) setAddress(slug); else openStation(slug, null);
+    return true;
   }
   window.addEventListener('hashchange', fromHash);
-  fromHash();
+  if (!fromHash()) openStation(new URLSearchParams(location.search).get('station'), null);
 </script>
