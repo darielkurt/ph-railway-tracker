@@ -1,5 +1,5 @@
 ---
-// Dashboard: one strip map per line, a stop per station, grouped by segment. No boxes.
+// Dashboard: one strip map per line, a stop per station. No boxes.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SrcLinks from '../components/SrcLinks.astro';
@@ -10,6 +10,8 @@ import { D } from '../lib/data.js';
 import { photoFile } from '../lib/photos.js';
 import { asOfTxt, dotScale, fmtDate, groupTxt, headline, lineHref, panelHref, pct, shared, headerPhotos, started, stationShort, stationTxt, statusClass, text } from '../lib/format.js';
 
+// Whether the track runs straight from one station to the next. False where a branch leaves from an earlier station.
+const joined = (L, a, b) => !L.alignments || L.alignments.some(ids => ids.includes(a.id) && ids[ids.indexOf(a.id) + 1] === b.id);
 const lines = D.lines.map(L => {
   const first = L.stations[0], last = L.stations[L.stations.length - 1];
   const H = headline(L), tp = L.targetPartial, tf = L.targetFull;
@@ -21,7 +23,8 @@ const lines = D.lines.map(L => {
     // Up to four photos, the first one large. See headerPhotos.
     shots: headerPhotos(L).map(x => ({ ...x, img: photoFile(x.p) })),
     first, last,
-    segs: (L.segments || []).map(S => ({ S, sts: L.stations.filter(s => s.segmentId === S.id) })).filter(x => x.sts.length),
+    segs: (L.segments || []).map(S => ({ S, sts: L.stations.filter(s => s.segmentId === S.id) })).filter(x => x.sts.length)
+      .map((x, i, all) => ({ ...x, branch: i > 0 && !joined(L, all[i - 1].sts.at(-1), x.sts[0]) })),
   };
 });
 ---
@@ -56,12 +59,12 @@ const lines = D.lines.map(L => {
           <div class="dg-strip">
             <button type="button" class="dg-end" data-dir="-1" aria-disabled="true"><span class="dg-arw"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="dg-to">To <b>{first.name}</b></span><span class="dg-fin">Start of <b>the line</b></span></button>
             <div class="dg-scroll"><div class="dg-map">
-              {segs.map(({ S, sts }) => (
-                <div class="dg-seg" style={'flex:' + sts.length + ' 0 ' + sts.length * 104 + 'px'}><div class="dg-stops">
+              {segs.map(({ sts, branch }) => (
+                <div class:list={['dg-seg', branch && 'branch']} style={'flex:' + sts.length + ' 0 ' + sts.length * 104 + 'px'}>
                   {sts.map((s, i) => { const d = dotScale(pct(s.completion), started(s)), sh = shared(s), t = stationShort(s); return (
                     <a class:list={['rt-st', d.cls, sh && 'shared', sh && !shared(sts[i - 1]) && 'sf', sh && !shared(sts[i + 1]) && 'sl']} href={panelHref(L, s)} aria-label={s.name + ', ' + stationTxt(s)}><i></i><span class="dg-nm">{s.name}</span>{t && <span class="dg-pc">{t}</span>}</a>
                   ); })}
-                </div><div class="dg-lab" title={S.name}><b>{S.name}</b> {groupTxt(S, sts)}</div></div>
+                </div>
               ))}
             </div></div>
             <button type="button" class="dg-end" data-dir="1"><span class="dg-arw"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="dg-to">To <b>{last.name}</b></span><span class="dg-fin">End of <b>the line</b></span></button>

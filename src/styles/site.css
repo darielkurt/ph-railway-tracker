@@ -121,16 +121,17 @@ main{padding:28px 0 96px}
 .dg-facts dd b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
 .dg-facts dd.s{grid-column:2}
 .dg-facts .srcbtn{padding:2px 0}
-/* The strip: one stop per station, grouped by segment, the name and figure under each dot.
+/* The strip: one stop per station, the name and figure under each dot.
    It scrolls sideways when the stations do not fit, and each stop is a snap point so none is left cut at the left edge.
    The dot centre and the track both sit 20px from the top. */
 .dg-strip{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin-top:20px}
 .dg-scroll{position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
 .dg-scroll::-webkit-scrollbar{display:none}
-.dg-map{display:flex;gap:28px;min-width:100%}
-/* Each segment is 104px per station (set inline) and grows only when the whole line fits. */
-.dg-seg{min-width:0;display:flex;flex-direction:column;gap:6px}
-.dg-stops{flex:1 0 auto;display:flex;background:linear-gradient(var(--ink),var(--ink)) 0 18.5px/100% 3px no-repeat}
+.dg-map{display:flex;min-width:100%}
+/* Each segment is 104px per station (set inline) and grows only when the whole line fits.
+   The track runs on from one segment to the next, and breaks only before a branch. */
+.dg-seg{min-width:0;display:flex;background:linear-gradient(var(--ink),var(--ink)) 0 18.5px/100% 3px no-repeat}
+.dg-seg.branch{margin-left:28px}
 .rt-st{position:relative;flex:1 0 0;min-width:0;scroll-snap-align:start;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .rt-st i{position:relative;flex:none;width:16px;height:16px;margin-bottom:12px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 /* Three looks only. Solid green = a source gives a percent (the number is in the text under the name).
@@ -149,9 +150,6 @@ main{padding:28px 0 96px}
 .rt-st.pg .dg-nm{color:var(--ink);font-weight:600}
 .dg-pc{margin-top:2px;font-size:12px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
 .rt-st.st .dg-pc{font-weight:500}
-/* The segment label stays in view while its stations scroll past. */
-.dg-lab{position:sticky;left:0;align-self:flex-start;max-width:100%;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px 0 2px}
-.dg-lab b{color:var(--ink);font-weight:600}
 /* A cap at each end of the track says where that direction leads and scrolls the strip that way.
    They show only when the stations do not fit (data-over, set by the script on the home page).
    At the real end of the line the cap turns into a buffer stop. */
