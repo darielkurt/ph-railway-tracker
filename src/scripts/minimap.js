@@ -3,6 +3,13 @@
 export const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 export const TILE_ATTR = '&copy; OpenStreetMap contributors';
 
+// The map library and its styles, fetched from this site the first time a map is drawn.
+let lib = null;
+export function leaflet() {
+  if (!lib) lib = Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([m]) => m.default || m);
+  return lib;
+}
+
 // Load one tile to learn whether the street map is reachable. Asked once per page.
 let probe = null;
 export function tilesLoad() {
@@ -23,8 +30,10 @@ let shown = null;
 // in this far says nothing without streets, so it stays hidden when the tiles cannot load.
 export async function miniMap(root) {
   if (shown) { shown.remove(); shown = null; }
-  const box = root.querySelector('.mini'), LF = window.L;
-  if (!box || !LF || !(await tilesLoad()) || !document.contains(box)) return;
+  const box = root.querySelector('.mini');
+  if (!box) return;
+  const LF = await leaflet().catch(() => null);
+  if (!LF || !(await tilesLoad()) || !document.contains(box)) return;
   const at = [+box.dataset.lat, +box.dataset.lng];
   box.hidden = false;
   // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.

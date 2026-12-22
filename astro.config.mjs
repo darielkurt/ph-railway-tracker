@@ -6,5 +6,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: process.env.SITE_URL || undefined,
   outDir: './dist',
+  // Fetch a page of this site when the reader points at or touches its link, so it opens at once.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
 });

@@ -11,9 +11,13 @@ Tick items off as they ship. Added 2026-12-21.
 
 ## 1. Speed
 
-- [ ] Shrink and convert station photos (WebP/AVIF, right sizes per screen)
-- [ ] Lazy-load images below the fold
+- [x] Shrink and convert station photos (WebP/AVIF, right sizes per screen)
+  - Done 2026-12-22. The build makes WebP copies of every photo. The home page header photos are AVIF with a phone size
+- [x] Lazy-load images below the fold
+  - Done 2026-12-22. Only the first line's header photo on the home page loads at once
 - [ ] Measure load time before and after, then grab other quick wins (fonts, unused CSS/JS, caching on Cloudflare)
+  - Done 2026-12-22: the font and the map library come from our own site, built files are cached for a year (`public/_headers`), links are fetched ahead, and the News and Videos lists lay out only what is near the screen
+  - Still to do: read the load times in Cloudflare Web Analytics, check the caching on the live site, trim unused CSS, shrink the large photo view, and move the map tiles off the free OpenStreetMap server
 
 ## 2. Videos
 

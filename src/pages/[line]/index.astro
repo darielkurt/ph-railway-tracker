@@ -35,7 +35,6 @@ const rows = L.stations.map(s => {
 const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.map(H => H.txt + ' complete (' + H.sub + ')').join(', ')) + '. ' + L.stations.length + ' stations, each with its sources.';
 ---
 <Base title={L.name} description={desc}>
-  <link slot="head" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <main><div class="wrap">
     <nav class="tabs" aria-label="Railway lines"><a class="tab" href="/">Back to dashboard</a>
       {D.lines.map(x => <a class="tab" href={lineHref(x)} aria-current={x.id === L.id ? 'page' : undefined}>{x.shortName}</a>)}</nav>
@@ -64,18 +63,17 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
         {rows.map(({ s, group, sv, img, dot }) => (
           <Fragment>
             {group && <div class="sgroup">{group}</div>}
-            <a class="srow" href={stationHref(L, s)} data-slug={s.slug}><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', dot.cls, shared(s) && 'shared']} style={dot.style}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">{stationTxt(s)}</span> : <span class:list={['badge', 'num', dot.cls, shared(s) && 'shared']} style={dot.style}>{ptxt(s.completion)}</span>}</a>
+            <a class="srow" href={stationHref(L, s)} data-slug={s.slug} data-astro-prefetch="false"><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', dot.cls, shared(s) && 'shared']} style={dot.style}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">{stationTxt(s)}</span> : <span class:list={['badge', 'num', dot.cls, shared(s) && 'shared']} style={dot.style}>{ptxt(s.completion)}</span>}</a>
           </Fragment>
         ))}
       </div></section>
     </div>
   </div></main>
   <script type="application/json" id="mapdata" set:html={JSON.stringify(mapData).replace(/</g, '\\u003c')}></script>
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </Base>
 <script>
   import { openDrawer, fetchDoc } from '../../scripts/drawer.js';
-  import { TILE_URL, TILE_ATTR, miniMap, tilesLoad } from '../../scripts/minimap.js';
+  import { TILE_URL, TILE_ATTR, leaflet, miniMap, tilesLoad } from '../../scripts/minimap.js';
 
   const M = JSON.parse(document.getElementById('mapdata').textContent);
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -150,8 +148,8 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
       }
     });
   }
-  function drawMap() {
-    const LF = window.L;
+  async function drawMap() {
+    const LF = await leaflet().catch(() => null);
     if (!LF) { document.getElementById('map').innerHTML = '<p style="padding:16px">The map could not load. Use the station list.</p>'; return; }
     // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
     map = LF.map('map', { scrollWheelZoom: false, attributionControl: true, dragging: !LF.Browser.mobile });
@@ -183,7 +181,8 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
       const n = document.getElementById('mapnote'); if (n) n.hidden = false; addLabels(LF);
     });
   }
-  drawMap();
+  // The station panel can pan the map, so the map is drawn before a station from the address opens.
+  await drawMap();
 
   // /nscr/?station=balagtas opens that station's panel. The home page links here this way.
   // Older links use /nscr/#balagtas. They still open the panel, and the address is updated.

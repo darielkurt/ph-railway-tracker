@@ -1,5 +1,7 @@
 ---
+import '@fontsource-variable/figtree/wght.css';
 import '../styles/site.css';
+import fontFile from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { D } from '../lib/data.js';
 import { fmtDate } from '../lib/format.js';
 import PhotoView from '../components/PhotoView.astro';
@@ -18,7 +20,9 @@ const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#08286e">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061a47">
 <title>{full}</title>
 <meta name="description" content={desc}>
 <meta property="og:site_name" content={SITE}>
@@ -28,8 +32,7 @@ const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
 {canonical && <link rel="canonical" href={canonical}>}
 {canonical && <meta property="og:url" content={canonical}>}
 {ogImage && <meta property="og:image" content={ogImage}>}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin>
 <slot name="head" />
 </head>
 <body>

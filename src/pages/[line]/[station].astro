@@ -27,7 +27,6 @@ const p = shownPhoto(s), img = photoFile(p);
 const og = img && Astro.site ? (await getImage({ src: img, format: 'jpg' })).src : undefined;
 ---
 <Base title={s.name + ' station, ' + L.shortName + (v != null ? ': ' + ptxt(s.completion) : '')} description={desc} image={og}>
-  <link slot="head" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <main><div class="wrap">
     <nav class="tabs" aria-label="Where this station is"><a class="tab" href="/">Back to dashboard</a><a class="tab" href={lineHref(L)}>{L.shortName}: all stations</a><a class="tab" href={panelHref(L, s)}>Show on the map</a></nav>
     <article class="st-page" id="station">
@@ -39,7 +38,6 @@ const og = img && Astro.site ? (await getImage({ src: img, format: 'jpg' })).src
       </nav>
     </article>
   </div></main>
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </Base>
 <script>
   import { miniMap } from '../../scripts/minimap.js';

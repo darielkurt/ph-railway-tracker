@@ -1,6 +1,6 @@
 ---
 // Dashboard: one strip map per line, a stop per station. No boxes.
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SrcLinks from '../components/SrcLinks.astro';
 import Bar from '../components/Bar.astro';
@@ -28,6 +28,8 @@ const lines = D.lines.map(L => {
       .map((x, i, all) => ({ ...x, branch: i > 0 && !joined(L, all[i - 1].sts.at(-1), x.sts[0]) })),
   };
 });
+// Only the first line's first photo is on screen when the page opens, so only it loads at once.
+const top = (n, i) => n === 0 && i === 0;
 ---
 <Base>
   <!-- Old addresses such as /#nscr and /#news/nscr move to the new pages. -->
@@ -43,11 +45,11 @@ const lines = D.lines.map(L => {
     <p>These are target dates, and they can still change. We update this page when a new date is reported. Every date and percentage has a link to its source.</p></div></section>
   <main><div class="wrap">
     <div class="dgs">
-      {lines.map(({ L, facts, shots, first, last, segs }) => (
+      {lines.map(({ L, facts, shots, first, last, segs }, n) => (
         <article class="dg">
           <header class="dg-head">
             {shots.length > 0 && <div class="dg-view" data-photo-group>
-              {shots.map((x, i) => <figure class="dg-ph" hidden={i !== 0} data-shot={i}><PhotoOpen file={x.img} label={'View the ' + x.s.name + ' station photo larger'} goHref={panelHref(L, x.s)} goLabel={'Open ' + x.s.name + ' station'}><Image src={x.img} alt={x.p.caption} width={720} loading={i ? 'lazy' : 'eager'} /></PhotoOpen>
+              {shots.map((x, i) => <figure class="dg-ph" hidden={i !== 0} data-shot={i}><PhotoOpen file={x.img} label={'View the ' + x.s.name + ' station photo larger'} goHref={panelHref(L, x.s)} goLabel={'Open ' + x.s.name + ' station'}><Picture src={x.img} alt={x.p.caption} formats={['avif']} fallbackFormat="webp" widths={[480, 720]} sizes="(max-width: 860px) calc(100vw - 40px), 460px" loading={top(n, i) ? 'eager' : 'lazy'} fetchpriority={top(n, i) ? 'high' : undefined} /></PhotoOpen>
                 <figcaption><b><a href={panelHref(L, x.s)}>{x.s.name} station</a>, {fmtDate(x.p.takenOn)}</b>Photo: {x.p.author}, {x.p.licenceUrl ? <a href={x.p.licenceUrl} target="_blank" rel="noopener">{x.p.licence}</a> : x.p.licence}, <a href={x.p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>)}
               {shots.length > 1 && <div class="dg-thumbs">{shots.map((x, i) => <button type="button" data-thumb={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={'Show the ' + x.s.name + ' station photo'}><Image src={x.img} alt="" width={200} loading="lazy" /></button>)}</div>}
             </div>}
