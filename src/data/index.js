@@ -29,6 +29,8 @@
 //                      packageId, contractor, interchanges[], amenities[],
 //                      lat, lng (null = not on the map), coordApprox,
 //                      status, note, completion, started, components{}, sourceIds[],
+//                      landmarks { places[], sourceIds[] } (optional: places the
+//                      station's own Wikipedia article names as near it),
 //                      photos[] (optional, from photos.js),
 //                      slug (added here: the id without its line prefix, used in
 //                      the page address, e.g. /nscr/balagtas/) }

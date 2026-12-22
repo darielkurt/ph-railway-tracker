@@ -14,6 +14,9 @@ function st(id, name, city, segmentId, structure, interchanges, lat, lng, extra)
   }, extra || {});
 }
 
+// Landmarks near a station, named as the station's own Wikipedia article names them.
+const near = (refId, ...places) => ({ landmarks: { places, sourceIds: [refId] } });
+
 module.exports = {
   refs: {
     'mrt7-1': { claim: 'MRT-7 86.5% complete as of March 2026; 12 stations in Q2 2027; last two by 2028', source: 'Gulf News', date: '2026-08-04', type: 'News article', url: 'https://gulfnews.com/business/energy/manila-mrt-7-nears-finish-line-as-government-approves-changes-35-minute-commute-in-sight-instead-of-3-hrs-1.500630676' },
@@ -32,6 +35,13 @@ module.exports = {
     'mrt7-21': { claim: 'San Miguel has completed 82.1% of MRT-7; rolling stock 89.91%, civil works 80.84%', source: 'The Philippine Star', date: '2026-03-06', type: 'News article', url: 'https://www.philstar.com/business/2026/03/06/2512268/mrt-7-pins-location-bus-terminal-link' },
     'mrt7-w1': { claim: 'MRT-7 station list, structure types, cities; 35 trainsets delivered as of Mar 4, 2025', source: 'Wikipedia: MRT Line 7 (Metro Manila)', date: '2026-12-11', type: 'Reference', url: 'https://en.wikipedia.org/wiki/MRT_Line_7_(Metro_Manila)' },
     'mrt7-w4': { claim: 'MRT-7 station map positions (individual station articles)', source: 'Wikipedia: station articles', date: '2026-12-15', type: 'Reference', url: 'https://en.wikipedia.org/wiki/List_of_Manila_LRT_and_MRT_stations' },
+    'mrt7-w5': { claim: 'Batasan station: near the Sandiganbayan Centennial Building, the Commission on Audit Complex and the Batasan Pambansa Complex', source: 'Wikipedia: Batasan station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Batasan_station' },
+    'mrt7-w6': { claim: 'Manggahan station: closest landmarks include the Commonwealth and Litex Public Markets and the Commonwealth Elementary and High School', source: 'Wikipedia: Manggahan station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Manggahan_station' },
+    'mrt7-w7': { claim: 'Doña Carmen station: when completed, the station will be close to Doña Carmen Subdivision', source: 'Wikipedia: Doña Carmen station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Do%C3%B1a_Carmen_station' },
+    'mrt7-w8': { claim: 'Regalado Avenue station: near the Fairview Center Mall, National College of Business and Arts and the Far Eastern University - Nicanor Reyes Medical Foundation', source: 'Wikipedia: Regalado Avenue station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Regalado_Avenue_station' },
+    'mrt7-w9': { claim: 'Mindanao Avenue station: next to SM City Fairview, Fairview Terraces and Robinsons Novaliches', source: 'Wikipedia: Mindanao Avenue station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Mindanao_Avenue_station' },
+    'mrt7-w10': { claim: 'Quirino station: adjacent landmarks include Trees Residences, School of Saint Anthony Quezon City and Our Lady of Fatima University Quezon City', source: 'Wikipedia: Quirino station (MRT)', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Quirino_station_(MRT)' },
+    'mrt7-w11': { claim: 'Sacred Heart station: built adjacent to the MRT-7 Depot', source: 'Wikipedia: Sacred Heart station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Sacred_Heart_station' },
   },
   line: {
     id: 'mrt7', name: 'MRT Line 7', shortName: 'MRT-7',
@@ -56,13 +66,13 @@ module.exports = {
       st('university-avenue', 'University Avenue', 'Quezon City', A, 'Below ground level (depressed)', [], 14.65503, 121.05491, { completion: grp }),
       st('tandang-sora', 'Tandang Sora', 'Quezon City', A, 'Elevated', [], 14.66342, 121.06742, { completion: grp }),
       st('don-antonio', 'Don Antonio', 'Quezon City', A, 'Elevated', [], 14.67699, 121.08263, { completion: grp }),
-      st('batasan', 'Batasan', 'Quezon City', A, 'Elevated', [], 14.68508, 121.08625, { completion: grp, status: 'Almost complete (Jun 2025)', note: 'At a DOTr inspection in June 2025 the gates, ticket counters and platforms were ready for use.', sourceIds: W.concat(['mrt7-16']) }),
-      st('manggahan', 'Manggahan', 'Quezon City', A, 'At grade', [], 14.6975, 121.08722222, { completion: grp }),
-      st('dona-carmen', 'Doña Carmen', 'Quezon City', A, 'Elevated', [], 14.7051, 121.07827, { completion: grp }),
-      st('regalado', 'Regalado Avenue', 'Quezon City', A, 'Elevated', [], 14.70649, 121.06811, { completion: grp }),
-      st('mindanao-avenue', 'Mindanao Avenue', 'Quezon City', A, 'Elevated', [], 14.73278, 121.06111, { completion: grp }),
-      st('quirino', 'Quirino', 'Quezon City', A, 'Elevated', [], 14.73546, 121.06692, { completion: grp }),
-      st('sacred-heart', 'Sacred Heart', 'Caloocan', A, 'Elevated', [], 14.75388889, 121.08502778, { completion: grp, note: 'Temporary end of the line until Tala and San Jose del Monte open. Still under construction on Jul 28, 2026.', sourceIds: W.concat(['mrt7-19']) }),
+      st('batasan', 'Batasan', 'Quezon City', A, 'Elevated', [], 14.68508, 121.08625, { completion: grp, status: 'Almost complete (Jun 2025)', note: 'At a DOTr inspection in June 2025 the gates, ticket counters and platforms were ready for use.', sourceIds: W.concat(['mrt7-16']), ...near('mrt7-w5', 'Sandiganbayan Centennial Building', 'Commission on Audit Complex', 'Batasan Pambansa Complex') }),
+      st('manggahan', 'Manggahan', 'Quezon City', A, 'At grade', [], 14.6975, 121.08722222, { completion: grp, ...near('mrt7-w6', 'Commonwealth and Litex Public Markets', 'Commonwealth Elementary and High School') }),
+      st('dona-carmen', 'Doña Carmen', 'Quezon City', A, 'Elevated', [], 14.7051, 121.07827, { completion: grp, ...near('mrt7-w7', 'Doña Carmen Subdivision') }),
+      st('regalado', 'Regalado Avenue', 'Quezon City', A, 'Elevated', [], 14.70649, 121.06811, { completion: grp, ...near('mrt7-w8', 'Fairview Center Mall', 'National College of Business and Arts', 'Far Eastern University - Nicanor Reyes Medical Foundation') }),
+      st('mindanao-avenue', 'Mindanao Avenue', 'Quezon City', A, 'Elevated', [], 14.73278, 121.06111, { completion: grp, ...near('mrt7-w9', 'SM City Fairview', 'Fairview Terraces', 'Robinsons Novaliches') }),
+      st('quirino', 'Quirino', 'Quezon City', A, 'Elevated', [], 14.73546, 121.06692, { completion: grp, ...near('mrt7-w10', 'Trees Residences', 'School of Saint Anthony Quezon City', 'Our Lady of Fatima University Quezon City') }),
+      st('sacred-heart', 'Sacred Heart', 'Caloocan', A, 'Elevated', [], 14.75388889, 121.08502778, { completion: grp, note: 'Temporary end of the line until Tala and San Jose del Monte open. Still under construction on Jul 28, 2026.', sourceIds: W.concat(['mrt7-19']), ...near('mrt7-w11', 'MRT-7 Depot') }),
       st('tala', 'Tala', 'Caloocan', B, 'Elevated', ['Tala Intermodal Transportation Terminal'], null, null, { started: last2, note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
       st('sjdm', 'San Jose del Monte', 'San Jose del Monte, Bulacan', B, 'Elevated', [], null, null, { started: last2, status: 'Under construction', note: 'The DOTr said in August 2025 that civil works would start in 2026 and finish by October to December 2028.', sourceIds: ['mrt7-w1', 'mrt7-8', 'mrt7-20'] }),
     ],

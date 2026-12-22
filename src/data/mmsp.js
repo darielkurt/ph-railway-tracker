@@ -18,6 +18,9 @@ const begun = (text, asOf, ids) => ({ text, basis: 'station', asOf, asOfBasis: '
 const cp102Started = { text: 'Construction of the stations under package CP102 is under way.', basis: 'section', asOf: '2026-09-23', asOfBasis: 'reported', sourceIds: ['mmsp-4', 'mmsp-8'] };
 const going = (note, ids) => ({ civil: { ongoing: true, note, sourceIds: ids } });
 
+// Landmarks near a station, named as the station's own Wikipedia article names them.
+const near = (refId, ...places) => ({ landmarks: { places, sourceIds: [refId] } });
+
 module.exports = {
   refs: {
     'mmsp-1': { claim: 'About 60% overall project progress, 32% construction progress; Valenzuela to Quirino Avenue and North Avenue to Tandang Sora tunnels complete; demo run targeted by 2028', source: 'The Manila Times', date: '2026-07-27', type: 'News article', url: 'https://www.manilatimes.net/2026/07/27/news/national/metro-subway-demo-run-set-for-2028-dotr/2391680' },
@@ -35,6 +38,8 @@ module.exports = {
     'mmsp-14': { claim: 'Package CP105 (Kalayaan Avenue and BGC stations) awarded to Nishimatsu-DMCI', source: 'The Philippine Star', date: '2025-11-21', type: 'News article', url: 'https://www.philstar.com/nation/2025/11/21/2488884/taguig-subway-deal-awarded-dmci-partner' },
     'mmsp-15': { claim: 'Diaphragm wall works started for the underground FTI station', source: 'The Philippine Star', date: '2025-10-24', type: 'News article', url: 'https://www.philstar.com/business/2025/10/24/2482005/first-balfour-leighton-asia-start-crucial-part-philippines-largest-railway-project' },
     'mmsp-18': { claim: 'Subway station list, cities, transfers, map positions, contract packages and contractors', source: 'Wikipedia: Metro Manila Subway', date: '2026-12-09', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Metro_Manila_Subway' },
+    'mmsp-w1': { claim: 'Bonifacio Global City station: nearest landmarks are Serendra and Market! Market!; SM Aura and Bonifacio High Street are a few meters away', source: 'Wikipedia: Bonifacio Global City station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Bonifacio_Global_City_station' },
+    'mmsp-w2': { claim: 'Kalayaan Avenue station: nearest landmarks are the Uptown Bonifacio developments, JPMorgan Chase Center and The Palace', source: 'Wikipedia: Kalayaan Avenue station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Kalayaan_Avenue_station' },
   },
   line: {
     id: 'mmsp', name: 'Metro Manila Subway', shortName: 'MMSP',
@@ -65,8 +70,8 @@ module.exports = {
       st('camp-aguinaldo', 'Camp Aguinaldo', 'Quezon City', B, null, 'CP103', CP103, [], 14.612, 121.0698, { sourceIds: [...W, 'mmsp-24', 'mmsp-25'] }),
       st('ortigas', 'Ortigas', 'Pasig', B, 'Underground', 'CP104', TTM, ['MRT-4 (planned)'], 14.58742, 121.06426, { components: going('Site demolition 88.15% (reported Feb 14, 2026)', ['mmsp-9']) }),
       st('shaw', 'Shaw Boulevard', 'Pasig', B, 'Underground', 'CP104', TTM, [], 14.5765, 121.0621, { started: begun('Construction of the Shaw Boulevard station is ongoing.', '2026-02-14', ['mmsp-9']), components: going('Excavation 40.77% (reported Feb 14, 2026)', ['mmsp-9']) }),
-      st('kalayaan', 'Kalayaan Avenue', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.558436, 121.056018, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'] }),
-      st('bgc', 'Bonifacio Global City', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.549355, 121.05483, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'] }),
+      st('kalayaan', 'Kalayaan Avenue', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.558436, 121.056018, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'], ...near('mmsp-w2', 'Uptown Bonifacio', 'JPMorgan Chase Center', 'The Palace') }),
+      st('bgc', 'Bonifacio Global City', 'Taguig', B, 'Underground', 'CP105', ND, [], 14.549355, 121.05483, { started: begun('Construction began with the groundbreaking of the Kalayaan Avenue and BGC stations.', '2026-02-14', ['mmsp-9']), components: going('Groundbreaking held (reported Feb 14, 2026)', ['mmsp-9', 'mmsp-14']), sourceIds: ['mmsp-18', 'mmsp-14'], ...near('mmsp-w1', 'Serendra', 'Market! Market!', 'SM Aura', 'Bonifacio High Street') }),
       st('lawton', 'Lawton', 'Taguig', B, null, 'CP108', 'Not yet awarded (as of Apr 2026)', [], 14.5354, 121.0393, { status: 'Contract not yet awarded (as of Apr 2026)', sourceIds: ['mmsp-18', 'mmsp-8'] }),
       st('senate-deped', 'Senate-DepEd', 'Taguig', B, null, 'CP108', 'Not yet awarded (as of Apr 2026)', ['NSCR'], 14.5235, 121.0263, { status: 'Contract not yet awarded (as of Apr 2026)', sourceIds: ['mmsp-18', 'mmsp-8'] }),
       st('fti', 'FTI', 'Taguig', B, 'Underground', 'S-03b (NSCR package)', LFB, ['NSCR'], 14.5064, 121.0355, { started: ftiStarted, components: going('Diaphragm wall works started (reported Oct 24, 2025)', ['mmsp-15']) }),

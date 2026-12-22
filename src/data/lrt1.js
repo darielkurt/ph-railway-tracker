@@ -11,10 +11,14 @@ function st(id, name, city, segmentId, structure, packageId, contractor, interch
     amenities: [], lat, lng, coordApprox: true, sourceIds: ['lrt1-w5'],
   }, extra || {});
 }
-const open = (id, name, inter, lat, lng, more) => st(id, name, 'Parañaque', A, 'Elevated', 'Package 1', 'Bouygues (civil works) / Alstom (signalling)', inter, lat, lng, {
+const open = (id, name, inter, lat, lng, more, lm) => st(id, name, 'Parañaque', A, 'Elevated', 'Package 1', 'Bouygues (civil works) / Alstom (signalling)', inter, lat, lng, {
   status: 'Operational', completion: p1, sourceIds: ['lrt1-w5', 'lrt1-w7', 'lrt1-4'].concat(more || []),
   components: { civil: done, roofing: done, elevators: done, platformDoors: done, trackwork: done },
+  ...lm,
 });
+
+// Landmarks near a station, named as the station's own Wikipedia article names them.
+const near = (refId, ...places) => ({ landmarks: { places, sourceIds: [refId] } });
 
 module.exports = {
   refs: {
@@ -28,6 +32,11 @@ module.exports = {
     'lrt1-w7': { claim: 'Phase 1 stations: elevated, opened Nov 16, 2024, map positions', source: 'Wikipedia: station articles', date: '2026-11-10', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Dr._Santos_station' },
     'lrt1-w9': { claim: 'Zapote station: at-grade, in Bacoor, at the satellite depot; map position', source: 'Wikipedia: Zapote station', date: '2026-08-23', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Zapote_station' },
     'lrt1-w10': { claim: 'Niog station: elevated, Aguinaldo Highway at Niog Road; LRT-6 transfer proposed', source: 'Wikipedia: Niog station', date: '2026-08-23', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Niog_station' },
+    'lrt1-w11': { claim: 'Redemptorist-Aseana station: close to Baclaran Church by a pedestrian footbridge; Seaside Market Baclaran and S&R Membership Shopping - Aseana are near', source: 'Wikipedia: Redemptorist–Aseana station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Redemptorist%E2%80%93Aseana_station' },
+    'lrt1-w12': { claim: 'PITX station: named after the adjacent Parañaque Integrated Terminal Exchange', source: 'Wikipedia: PITX station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/PITX_station' },
+    'lrt1-w13': { claim: 'Ninoy Aquino Avenue station: near Terminal 1 of Ninoy Aquino International Airport, Parañaque Cathedral and the S&R Membership Shopping Parañaque branch', source: 'Wikipedia: Ninoy Aquino Avenue station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Ninoy_Aquino_Avenue_station' },
+    'lrt1-w14': { claim: 'Dr. Santos station: adjacent to SM City Sucat; near San Dionisio Barangay Hall and Olivarez College', source: 'Wikipedia: Dr. Santos station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Dr._Santos_station' },
+    'lrt1-w15': { claim: 'Niog station: the closest immediate landmarks are Hotel Sogo and St. Dominic College of Asia', source: 'Wikipedia: Niog station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Niog_station' },
   },
   line: {
     id: 'lrt1-cavite', name: 'LRT-1 Cavite Extension', shortName: 'LRT-1 Cavite',
@@ -47,15 +56,15 @@ module.exports = {
         completion: { value: null, sourceIds: [] }, targetOpening: { text: null, sourceIds: [] } },
     ],
     stations: [
-      open('redemptorist', 'Redemptorist-Aseana', [], 14.53028, 120.99294),
+      open('redemptorist', 'Redemptorist-Aseana', [], 14.53028, 120.99294, null, near('lrt1-w11', 'Baclaran Church', 'Seaside Market Baclaran', 'S&R Membership Shopping - Aseana')),
       open('mia-road', 'MIA Road', [], 14.51843, 120.99299),
-      open('pitx', 'PITX', ['PITX bus terminal'], 14.50848, 120.99128, ['lrt1-9']),
-      open('ninoy-aquino', 'Ninoy Aquino Avenue', [], 14.49864, 120.99436),
-      open('dr-santos', 'Dr. Santos', [], 14.4853, 120.98956),
+      open('pitx', 'PITX', ['PITX bus terminal'], 14.50848, 120.99128, ['lrt1-9'], near('lrt1-w12', 'Parañaque Integrated Terminal Exchange')),
+      open('ninoy-aquino', 'Ninoy Aquino Avenue', [], 14.49864, 120.99436, null, near('lrt1-w13', 'Ninoy Aquino International Airport Terminal 1', 'Parañaque Cathedral', 'S&R Membership Shopping Parañaque')),
+      open('dr-santos', 'Dr. Santos', [], 14.4853, 120.98956, null, near('lrt1-w14', 'SM City Sucat', 'San Dionisio Barangay Hall', 'Olivarez College')),
       st('las-pinas', 'Las Piñas', 'Las Piñas', B, null, 'Package 2', 'None appointed (as of Aug 2026)', [], null, null, { status: 'Pre-construction', completion: p2, note: 'Land donation agreement for the station site signed Sep 2026.', sourceIds: ['lrt1-w5', 'lrt1-2', 'lrt1-1', 'lrt1-8'] }),
       st('zapote', 'Zapote', 'Bacoor, Cavite', B, 'At grade', 'Package 2', 'None appointed (as of Aug 2026)', [], 14.472026, 120.96748, { status: 'Pre-construction', completion: p2, sourceIds: ['lrt1-w5', 'lrt1-w9', 'lrt1-1', 'lrt1-8'] }),
       st('talaba', 'Talaba', 'Bacoor, Cavite', C, null, null, null, [], null, null, { status: 'Planned', note: 'A ninth station announced Jun 16, 2025.' }),
-      st('niog', 'Niog', 'Bacoor, Cavite', C, 'Elevated', 'Package 3', 'None appointed (as of Aug 2026)', ['LRT-6 (proposed)'], null, null, { status: 'Pre-construction', note: 'The Manila Times reported the right-of-way 100% acquired (Feb 2026).', sourceIds: ['lrt1-w5', 'lrt1-w10', 'lrt1-8', 'lrt1-1'] }),
+      st('niog', 'Niog', 'Bacoor, Cavite', C, 'Elevated', 'Package 3', 'None appointed (as of Aug 2026)', ['LRT-6 (proposed)'], null, null, { status: 'Pre-construction', note: 'The Manila Times reported the right-of-way 100% acquired (Feb 2026).', sourceIds: ['lrt1-w5', 'lrt1-w10', 'lrt1-8', 'lrt1-1'], ...near('lrt1-w15', 'Hotel Sogo', 'St. Dominic College of Asia') }),
     ],
   },
 };

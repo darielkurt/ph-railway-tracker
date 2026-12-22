@@ -21,12 +21,25 @@ const r = L.rollingStock, trains = r && hasSrc(r);
 const did = key => claimId.detail(L, s, key);
 const inter = s.interchanges || [];
 const dot = dotScale(v, started(s));
+// The small map: where the station is, with the route to the stations next to it.
+const pos = x => x && typeof x.lat === 'number' && typeof x.lng === 'number';
+const byId = Object.fromEntries(L.stations.map(x => [x.id, x]));
+const miniPaths = pos(s) ? (L.alignments && L.alignments.length ? L.alignments : [L.stations.map(x => x.id)])
+  .map(ids => ids.map(id => byId[id]).filter(pos))
+  .map(list => { const i = list.indexOf(s); return i < 0 ? [] : list.slice(Math.max(0, i - 1), i + 2).map(x => [x.lat, x.lng]); })
+  .filter(pts => pts.length > 1) : [];
 ---
 <div class="d-body">
+  <div class="d-top">
   {p
     ? <figure class="photo"><div class="ph-img"><Image src={img} alt={p.caption} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 480px" loading="lazy" />{tag && <span class="ph-tag">{tag}</span>}</div>
         <figcaption>{p.caption}<span class="src">{p.kind === 'render' ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}. {p.kind === 'render' ? 'Image' : 'Photo'}: {p.author}, {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener">{p.licence}</a> : p.licence}, <a href={p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>
     : <p class="src">No photo yet.</p>}
+  {pos(s) && <div class="mini" hidden data-lat={s.lat} data-lng={s.lng} data-approx={s.coordApprox !== false ? '1' : undefined} data-paths={JSON.stringify(miniPaths)}>
+    <div class="mini-map" role="application" aria-label={'Street map around ' + s.name + ' station'}></div>
+    {s.coordApprox !== false && <p class="src">The dashed circle is a rough area, not the exact spot.</p>}
+  </div>}
+  </div>
   <div>
     <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class:list={['badge', 'num', dot.cls, shared(s) && 'shared']} style={[dot.style, 'font-size:20px;padding:4px 12px'].filter(Boolean).join(';')}>{stationTxt(s)}</span>{v != null && <FactMark id={claimId.completion(L, s)} />}
       <span class="kv">{v != null ? (BASIS[basis] || BASIS.station) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') : 'No public completion figure for this station'}</span></div>
@@ -39,6 +52,7 @@ const dot = dotScale(v, started(s));
     <div class="kv"><b>Contract package</b>{s.packageId ? <strong>{s.packageId}<FactMark id={did('packageId')} /></strong> : <span class="unrep">Unreported</span>}</div>
     <div class="kv"><b>Contractor</b>{s.contractor ? <strong>{s.contractor}<FactMark id={did('contractor')} /></strong> : <span class="unrep">Unreported</span>}</div>
   </div>
+  {s.landmarks && <div class="kv"><b>Near</b><strong>{s.landmarks.places.join(', ')}<FactMark id={did('landmarks')} /></strong></div>}
   <div><h4>Planned station features</h4><div class="tags">
     <span class="tag">{s.structure || 'Structure type unreported'}{s.structure && <FactMark id={did('structure')} />}</span>
     {inter.map((x, i) => <span class="tag x-int">Transfer: {x}{i === inter.length - 1 && <FactMark id={did('interchanges')} />}</span>)}

@@ -75,10 +75,8 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
 </Base>
 <script>
   import { openDrawer, closeDrawers, fetchDoc } from '../../scripts/drawer.js';
+  import { TILE_URL, TILE_ATTR, miniMap, tilesLoad } from '../../scripts/minimap.js';
 
-  // Street-map background. For heavy public traffic, swap this for a tile provider with a usage plan.
-  const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-  const TILE_ATTR = '&copy; OpenStreetMap contributors';
   const M = JSON.parse(document.getElementById('mapdata').textContent);
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const rows = [...document.querySelectorAll('.srow')];
@@ -120,6 +118,7 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
       const head = document.importNode(st.querySelector('.d-head'), true);
       const kids = n => { const f = document.createDocumentFragment(); f.append(...n.childNodes); return f; };
       openDrawer('inspector', { ...base, title: kids(head.querySelector('h1')), sub: kids(head.querySelector('p')), body });
+      miniMap(body);
     } catch (e) {
       // The page could not be read here, so go to it, unless the reader has moved on.
       if (showing === slug) location.href = row.href;
@@ -172,10 +171,10 @@ const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.
     if (M.stations.length) map.fitBounds(LF.latLngBounds(M.stations.map(s => [s.lat, s.lng])).pad(0.12));
     else map.setView([14.6, 121.0], 10);
     // Probe one tile: if it cannot load, keep the plain route drawing.
-    const probe = new Image();
-    probe.onload = () => { LF.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map).bringToBack(); };
-    probe.onerror = () => { const n = document.getElementById('mapnote'); if (n) n.hidden = false; addLabels(LF); };
-    probe.src = TILE_URL.replace('{z}', '10').replace('{x}', '855').replace('{y}', '472');
+    tilesLoad().then(ok => {
+      if (ok) return LF.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map).bringToBack();
+      const n = document.getElementById('mapnote'); if (n) n.hidden = false; addLabels(LF);
+    });
   }
   drawMap();
 

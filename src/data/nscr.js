@@ -24,6 +24,9 @@ const pkg = value => ({ value, basis: 'package', asOf: '2026-06-30', sourceIds: 
 const near93 = { value: 93, approx: true, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'],
   note: 'About 93% per Daily Tribune; Philippine Star gives a 70 to 90% range.' };
 
+// Landmarks near a station, named as the station's own Wikipedia article names them.
+const near = (refId, ...places) => ({ landmarks: { places, sourceIds: [refId] } });
+
 module.exports = {
   refs: {
     'nscr-1': { claim: 'NSCR station list, contract packages, contractors, line structure', source: 'Wikipedia: North-South Commuter Railway', date: '2026-12-09', type: 'Reference', url: 'https://en.wikipedia.org/wiki/North%E2%80%93South_Commuter_Railway' },
@@ -47,6 +50,9 @@ module.exports = {
     'nscr-29': { claim: 'South Commuter progress by contract package at the end of June 2026, with the stations in each package', source: 'Asian Development Bank', date: '2026-12', type: 'Official report', url: 'https://www.adb.org/sites/default/files/project-documents/52220/52220-002-emr-1194366-en.pdf' },
     'nscr-26': { claim: 'DOTr awarded Contract Package S-03b of the South Commuter Railway to the joint venture of Leighton Contractors (Asia) Ltd. and First Balfour, Inc.', source: 'BusinessWorld', date: '2023-02-21', type: 'News article', url: 'https://bworldonline.com/economy/2023/02/21/506161/segment-of-south-commuter-railway-line-awarded-to-leighton-joint-venture/' },
     'nscr-23': { claim: 'South Commuter: 54.6 km Blumentritt to Calamba, 18 stations', source: 'Asian Development Bank', date: '', type: 'Official report', url: 'https://www.adb.org/where-we-work/philippines/south-commuter-railway-project' },
+    'nscr-w1': { claim: 'Clark station: SM City Clark is adjacent to the station', source: 'Wikipedia: Clark station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Clark_station' },
+    'nscr-w2': { claim: 'Marilao station: the new station is near SM City Marilao', source: 'Wikipedia: Marilao station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Marilao_station' },
+    'nscr-w3': { claim: 'Santa Rosa station: the NSCR station will be built in Barangay Tagapo, near Manila South Road and SM City Santa Rosa', source: 'Wikipedia: Santa Rosa station (PNR)', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Santa_Rosa_station_(PNR)' },
   },
   line: {
     id: 'nscr', name: 'North-South Commuter Railway', shortName: 'NSCR',
@@ -74,7 +80,7 @@ module.exports = {
         completion: { value: 73.29, basis: 'station', asOf: '2026-09', sourceIds: ['nscr-24', 'nscr-25'] },
         components: { civil: { ongoing: true, note: 'First main support girder on the Clark segment installed under package N-04 (reported Feb 2026)', sourceIds: ['nscr-18'] } },
         note: 'The whole N-04 package was 87.34% as of Aug 2026.', sourceIds: WIKI.concat(['nscr-25']) }),
-      st('clark', 'Clark', 'Mabalacat, Pampanga', P2, 'Elevated', 'N-03 or N-04 (package boundary)', 'Italian-Thai Development (N-03) / EEI-Acciona (N-04)', [], 15.1758, 120.5816, { started: malolosClarkStarted }),
+      st('clark', 'Clark', 'Mabalacat, Pampanga', P2, 'Elevated', 'N-03 or N-04 (package boundary)', 'Italian-Thai Development (N-03) / EEI-Acciona (N-04)', [], 15.1758, 120.5816, { started: malolosClarkStarted, ...near('nscr-w1', 'SM City Clark') }),
       st('angeles', 'Angeles', 'Angeles City, Pampanga', P2, 'Elevated', 'N-03', 'Italian-Thai Development', [], 15.14489, 120.59097, { started: malolosClarkStarted }),
       st('san-fernando', 'San Fernando', 'San Fernando, Pampanga', P2, 'Elevated', 'N-02', 'Acciona / DL E&C', [], 15.02683, 120.68671, { started: malolosClarkStarted }),
       st('apalit', 'Apalit', 'Apalit, Pampanga', P2, 'Elevated', 'N-01', 'Megawide / Hyundai E&C / Dong-ah Geological', [], 14.9448, 120.74935, { started: malolosClarkStarted }),
@@ -84,7 +90,7 @@ module.exports = {
       st('balagtas', 'Balagtas', 'Balagtas, Bulacan', P1, 'Elevated', 'CP02', CP02, [], 14.82521, 120.90603, {
         completion: { value: 98, basis: 'station', asOf: '2026-12-07', asOfBasis: 'reported', sourceIds: ['nscr-3', 'nscr-4'] }, components: track, sourceIds: [...WIKI, 'nscr-27', 'nscr-28'] }),
       st('bocaue', 'Bocaue', 'Bocaue, Bulacan', P1, 'Elevated', 'CP01 or CP02 (package boundary)', TM + ' (CP01) / ' + CP02 + ' (CP02)', [], 14.80034, 120.93155, { completion: grp, components: track, sourceIds: [...WIKI, 'nscr-27'] }),
-      st('marilao', 'Marilao', 'Marilao, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.76373, 120.94968, { completion: grp, components: track }),
+      st('marilao', 'Marilao', 'Marilao, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.76373, 120.94968, { completion: grp, components: track, ...near('nscr-w2', 'SM City Marilao') }),
       st('meycauayan', 'Meycauayan', 'Meycauayan, Bulacan', P1, 'Elevated', 'CP01', TM, [], 14.73861, 120.96056, { completion: grp, components: track }),
       st('valenzuela', 'Valenzuela (Malanday)', 'Valenzuela', P1, 'Elevated', 'CP01', TM, [], 14.70859, 120.96028, { completion: grp, components: track, note: 'The Malanday main depot is beside this station.' }),
       st('caloocan', 'Caloocan', 'Caloocan', P1, 'Elevated', 'CP06', 'Not yet awarded (bidding)', [], 14.65694, 120.97361, { status: 'Construction pending', sourceIds: ['nscr-1', 'nscr-2', 'nscr-7'] }),
@@ -105,7 +111,7 @@ module.exports = {
       st('san-pedro', 'San Pedro', 'San Pedro, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.36167, 121.05528, { completion: pkg(31.49), sourceIds: [...WIKI, 'nscr-29'] }),
       st('pacita', 'Pacita', 'San Pedro, Laguna', SC, null, 'S-05', HD, [], 14.34694, 121.06361, { completion: pkg(31.49), sourceIds: [...WIKI, 'nscr-29'] }),
       st('binan', 'Biñan', 'Biñan, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3314, 121.08118, { completion: pkg(31.49), sourceIds: [...WIKI, 'nscr-29'] }),
-      st('santa-rosa', 'Santa Rosa', 'Santa Rosa, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3061, 121.1098, { completion: pkg(31.49), status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'] }),
+      st('santa-rosa', 'Santa Rosa', 'Santa Rosa, Laguna', SC, 'Elevated', 'S-05', HD, [], 14.3061, 121.1098, { completion: pkg(31.49), status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'], ...near('nscr-w3', 'SM City Santa Rosa', 'Manila South Road') }),
       st('cabuyao', 'Cabuyao', 'Cabuyao', SC, 'Elevated', 'S-06', HD, [], 14.28, 121.1262, { completion: pkg(33.15), status: 'Station site cleared (as of Mar 2026)', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'] }),
       st('banlic', 'Banlic', 'Calamba, Laguna', SC, 'Elevated', 'S-06', HD, [], 14.22389, 121.14889, { completion: pkg(33.15), note: 'The Banlic depot (package S-07) is nearby; its site was cleared as of March 2026.', sourceIds: ['nscr-1', 'nscr-2', 'nscr-17', 'nscr-29'] }),
       st('calamba', 'Calamba', 'Calamba, Laguna', SC, 'Elevated', 'S-06', HD, [], 14.20695, 121.15808, { completion: pkg(33.15), sourceIds: [...WIKI, 'nscr-29'] }),
