@@ -1,17 +1,17 @@
 # Fact-check report, 2026-12-26
 
-All 1521 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1523 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 914 | An approved source states every fact |
+| Confirmed | 924 | An approved source states every fact |
 | Our reading | 62 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 545 | The check could not be done. Not a sign the claim is wrong |
+| Unconfirmed | 537 | The check could not be done. Not a sign the claim is wrong |
 
 ## Our reading (62)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
-- **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing. The quoted figure seems to come from Context.ph, which is not on the publishers list. Approved later reports give lower figures: Daily Tribune Dec 7 says more than 80% on average, and Philippine Star Dec 8 says 70 to 90%.
+- **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing linked. The quoted figure matches Context.ph (Nov 29, 2026), now on the publishers list, but that reference is not attached to this claim. The Daily Tribune report of Dec 7, 2026 gives the seven stations an average of more than 80%.
 - **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): The note is backed by Daily Tribune (Mar 7, 2026): four of 19 station sites cleared, as of March 2026, and construction under way. The segment name Manila to Calamba and the label South Commuter are the tracker's own names; the article calls it the southern section.
 - **North-South Commuter Railway > station Clark International Airport > components > civil** (`line:nscr/station/nscr-clark-airport/components/civil`): Daily Tribune (Feb 2) puts the first girder 'on the Clark Segment' under Contract Package N-04, along the alignment 'near Clark International Airport'. It does not say civil work is ongoing at the airport station itself. Tying the N-04 girder to this station needs Wikipedia's package list (not approved), so the station-level 'ongoing' flag is a conclusion drawn from two sources, and the claim has no package basis. The proposed note change is kept because it now matches the source.
 - **North-South Commuter Railway > station Malolos > components > trackwork** (`line:nscr/station/nscr-malolos/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Malolos station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
@@ -73,20 +73,17 @@ All 1521 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Video > #UlatOnTheSpot | DOTr Sec. Vince Dizon, ininspeksyon ang West Valenzuela Station ng NSCR project** (`video:yHo1GW6gH2c`): The video says West Valenzuela station. That it is the station we list as Valenzuela (Malanday) is our own match.
 - **Video > Paghuhukay gamit ang tunnel boring machine sa North-Edsa Station ng Metro Manila Subway,... | BT** (`video:wKOmM_k68Rs`): The video says North-Edsa station. That it is North Avenue station is our own match.
 
-## Unconfirmed (545)
+## Unconfirmed (537)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (426)
+### From a source that is not on the approved list, such as Wikipedia (418)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
-- **ref:nscr-6** (`ref:nscr-6`): Context.ph is not on the publishers list. The page text matches the claim: it says construction on the Malanday depot and the seven Valenzuela to Malolos stations 'has reached nearly 90 percent completion', dated November 29, 2026.
-- **ref:nscr-7** (`ref:nscr-7`): Context.ph is not on the publishers list. The page text matches the claim: Package CP06 covers 8.063 km of elevated structures and stations in Solis and Tutuban, bids due on or before February 24, 2027, dated November 26, 2026.
-- **ref:nscr-10** (`ref:nscr-10`): Context.ph is not on the publishers list. The page text matches the claim: 'As of August this year, Contract Package N-04' reached 87.34 percent overall progress, with the Clark station 73.29 percent complete, dated September 30, 2026.
 - **ref:nscr-w1** (`ref:nscr-w1`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:nscr-w2** (`ref:nscr-w2`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:nscr-w3** (`ref:nscr-w3`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
@@ -175,25 +172,20 @@ All 1521 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **North-South Commuter Railway > station Valenzuela (Malanday) > packageId** (`line:nscr/station/nscr-valenzuela/packageId`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Valenzuela (Malanday) > contractor** (`line:nscr/station/nscr-valenzuela/contractor`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Valenzuela (Malanday) > note** (`line:nscr/station/nscr-valenzuela/note`): Rests only on Wikipedia, which is not on the approved list.
-- **North-South Commuter Railway > station Caloocan > name** (`line:nscr/station/nscr-caloocan/name`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Caloocan > city** (`line:nscr/station/nscr-caloocan/city`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Caloocan > structure** (`line:nscr/station/nscr-caloocan/structure`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Caloocan > packageId** (`line:nscr/station/nscr-caloocan/packageId`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Caloocan > contractor** (`line:nscr/station/nscr-caloocan/contractor`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
-- **North-South Commuter Railway > station Caloocan > status** (`line:nscr/station/nscr-caloocan/status`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Solis > name** (`line:nscr/station/nscr-solis/name`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Solis > city** (`line:nscr/station/nscr-solis/city`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Solis > structure** (`line:nscr/station/nscr-solis/structure`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Solis > packageId** (`line:nscr/station/nscr-solis/packageId`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Solis > contractor** (`line:nscr/station/nscr-solis/contractor`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
-- **North-South Commuter Railway > station Solis > interchanges** (`line:nscr/station/nscr-solis/interchanges`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
-- **North-South Commuter Railway > station Solis > status** (`line:nscr/station/nscr-solis/status`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Tutuban > name** (`line:nscr/station/nscr-tutuban/name`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Tutuban > city** (`line:nscr/station/nscr-tutuban/city`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
-- **North-South Commuter Railway > station Tutuban > packageId** (`line:nscr/station/nscr-tutuban/packageId`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
-- **North-South Commuter Railway > station Tutuban > contractor** (`line:nscr/station/nscr-tutuban/contractor`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
-- **North-South Commuter Railway > station Tutuban > interchanges** (`line:nscr/station/nscr-tutuban/interchanges`): Rests only on Wikipedia and Context.ph, which are not on the approved list.
-- **North-South Commuter Railway > station Tutuban > status** (`line:nscr/station/nscr-tutuban/status`): Rests only on Wikipedia and Context.ph, which are not on the approved list. The page text matches.
+- **North-South Commuter Railway > station Caloocan > name** (`line:nscr/station/nscr-caloocan/name`): Context.ph is now on the publishers list, but its CP06 report does not state this. Context.ph does not mention Caloocan station, so this rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Caloocan > city** (`line:nscr/station/nscr-caloocan/city`): Context.ph is now on the publishers list, but its CP06 report does not state this. Context.ph does not mention Caloocan station, so this rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Caloocan > structure** (`line:nscr/station/nscr-caloocan/structure`): Context.ph is now on the publishers list, but its CP06 report does not state this. Context.ph does not mention Caloocan station, so this rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Caloocan > packageId** (`line:nscr/station/nscr-caloocan/packageId`): Context.ph is now on the publishers list, but its CP06 report does not state this. Context.ph does not mention Caloocan station, so this rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Caloocan > contractor** (`line:nscr/station/nscr-caloocan/contractor`): Context.ph is now on the publishers list, but its CP06 report does not state this. Context.ph does not mention Caloocan station, so this rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Caloocan > status** (`line:nscr/station/nscr-caloocan/status`): Context.ph is now on the publishers list, but its CP06 report does not state this. Context.ph does not mention Caloocan station, so this rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Solis > city** (`line:nscr/station/nscr-solis/city`): Context.ph is now on the publishers list, but its CP06 report does not state this. That Solis station is in Manila rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Solis > structure** (`line:nscr/station/nscr-solis/structure`): Context.ph is now on the publishers list, but its CP06 report does not state this. That the station itself is elevated rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Solis > interchanges** (`line:nscr/station/nscr-solis/interchanges`): Context.ph is now on the publishers list, but its CP06 report does not state this. The transfer to LRT-1 Abad Santos rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Solis > status** (`line:nscr/station/nscr-solis/status`): Context.ph is now on the publishers list, but its CP06 report does not state this. The status 'Construction pending' rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Tutuban > city** (`line:nscr/station/nscr-tutuban/city`): Context.ph is now on the publishers list, but its CP06 report does not state this. That Tutuban station is in Manila rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Tutuban > packageId** (`line:nscr/station/nscr-tutuban/packageId`): Context.ph, now on the publishers list, puts a Tutuban station in Package CP06. The CP05 half of 'CP05 or CP06 (sources differ)' rests on Wikipedia, which lists CP 05 as the Tutuban to Solis section and is not on the list.
+- **North-South Commuter Railway > station Tutuban > interchanges** (`line:nscr/station/nscr-tutuban/interchanges`): Context.ph is now on the publishers list, but its CP06 report does not state this. The planned transfer to LRT-2 at Tutuban rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
+- **North-South Commuter Railway > station Tutuban > status** (`line:nscr/station/nscr-tutuban/status`): Context.ph is now on the publishers list, but its CP06 report does not state this. The status 'Construction pending' rests on Wikipedia, which is not on the list. The Wikipedia page text matches.
 - **North-South Commuter Railway > station Blumentritt > name** (`line:nscr/station/nscr-blumentritt/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Blumentritt > city** (`line:nscr/station/nscr-blumentritt/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station Blumentritt > structure** (`line:nscr/station/nscr-blumentritt/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
@@ -276,7 +268,7 @@ All 1521 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Metro Manila Subway > station Bicutan > interchanges** (`line:mmsp/station/mmsp-bicutan/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **Metro Manila Subway > station NAIA Terminal 3 > city** (`line:mmsp/station/mmsp-naia-t3/city`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. Philstar does not name the city of the NAIA station.
 - **Metro Manila Subway > station NAIA Terminal 3 > structure** (`line:mmsp/station/mmsp-naia-t3/structure`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. Philstar says CP 109 covers tunnels and a station in NAIA, but does not say the station is underground.
-- **MRT Line 7 > rollingStock** (`line:mrt7/rollingStock`): '35 of 36 trainsets delivered' as of Mar 4, 2025 rests only on Wikipedia, which is not on the publishers list. Its page says '35 trainsets (105 cars) delivered as of March 2025' (month only, no day 4). The other facts are backed: 36 trainsets (SMC Infrastructure), the Apr 27, 2026 test run on Commonwealth Avenue (Daily Tribune), and 89.91% rolling stock progress (Philippine Star, Mar 6, 2026).
+- **MRT Line 7 > rollingStock** (`line:mrt7/rollingStock`): '35 of 36 trainsets delivered' as of Mar 4, 2025 rests only on Wikipedia, which is not on the publishers list. Its page says '35 trainsets (105 cars) delivered as of March 2025' (month only, no day 4). The other facts are backed: 36 trainsets (SMC Infrastructure), the Apr 27, 2026 test run on Commonwealth Avenue (Daily Tribune), the sightings of trains on test runs reported on Dec 22, 2026 with footage of trains running on Dec 21 (Interaksyon), and 89.91% rolling stock progress (Philippine Star, Mar 6, 2026).
 - **MRT Line 7 > station North Avenue > city** (`line:mrt7/station/mrt7-north-avenue/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches. Manila Bulletin places the common station along North Avenue in Quezon City but does not say where the MRT-7 station itself is.
 - **MRT Line 7 > station North Avenue > structure** (`line:mrt7/station/mrt7-north-avenue/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches. Manila Bulletin does not state it.
 - **MRT Line 7 > station North Avenue > status** (`line:mrt7/station/mrt7-north-avenue/status`): Rests only on Wikipedia, which is not on the approved list. Manila Bulletin speaks of the station being operational in future, but does not say it is under construction.
@@ -1488,3 +1480,11 @@ All 1521 claims. Every verdict was recorded by `node factcheck-tools.js record`,
   - old: "The acting PNR general manager warned that cutting the NSCR's proposed allocation from P123.8 billion to P108.8 billion could delay construction and lead to contractor claims and extra loan costs."
   - new: "Asked about a reported cut in the NSCR's proposed allocation from P123.8 billion to P108.8 billion, the acting PNR general manager warned that a funding shortfall could delay construction and lead to contractor claims and added obligations to lenders."
   - source: "Prolonged implementation could increase government expenses through contractor claims and additional obligations associated with development financing, he said." https://tribune.net.ph/2026/11/18/pnr-warns-nscr-budget-cut-could-delay-construction-raise-costs
+- `line:mrt7/rollingStock` (src/data/mrt7.js), new reference mrt7-22
+  - old: "A test run took place on Commonwealth Avenue on Apr 27, 2026. The Philippine Star reported rolling stock progress at 89.91% in March 2026."
+  - new: "A test run took place on Commonwealth Avenue on Apr 27, 2026. Interaksyon reported sightings of trains on test runs on Dec 22, 2026, with footage of trains running on Dec 21. The Philippine Star reported rolling stock progress at 89.91% in March 2026."
+  - source: "Facebook page Maximus Life shared footage of several South Korean-made Hyundai Rotem trains running during the day and night on Monday, December 21." https://interaksyon.philstar.com/politics-issues/2026/12/22/323858/mrt7-trains-test-run-long-delayed-opening/
+- `line:nscr` note (src/data/nscr.js), new reference nscr-30
+  - added: "Bids to operate and maintain the line are due in January 2027, moved from May 2026 (Philippine Star, Nov 23, 2026)."
+  - source: "Dizon said the Department of Transportation (DOTr) has granted the request, and has pushed the submission deadline to January 2027, from an original schedule of May 2026." https://www.philstar.com/business/2026/11/23/2571918/japanese-bidders-line-philippines-longest-railway
+- Publishers added (src/data/news.js): Context.ph and Malaya Business Insight. References nscr-6, nscr-7 and nscr-10 and five Solis and Tutuban station details moved from Unconfirmed to Confirmed.

@@ -24,6 +24,8 @@ module.exports = {
     'manilastandard.net': 'Manila Standard',
     'dzrh.com.ph': 'DZRH',
     'topgear.com.ph': 'Top Gear Philippines',
+    'context.ph': 'Context.ph',
+    'malaya.com.ph': 'Malaya Business Insight',
     // Official sources
     'pna.gov.ph': 'Philippine News Agency',
     'dotr.gov.ph': 'Department of Transportation',

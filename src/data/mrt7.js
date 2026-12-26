@@ -33,6 +33,7 @@ module.exports = {
     'mrt7-19': { claim: 'Sacred Heart station still under construction on Jul 28, 2026 (photo report)', source: 'Daily Tribune', date: '2026-07-28', type: 'News article', url: 'https://tribune.net.ph/2026/07/28/mrt-7-sacred-heart-station' },
     'mrt7-20': { claim: 'DOTr: civil works for Tala and San Jose del Monte stations to start in 2026 and finish by Q4 2028', source: 'Daily Tribune', date: '2025-08-26', type: 'News article', url: 'https://tribune.net.ph/2025/08/25/final-mrt-7-stops-set' },
     'mrt7-21': { claim: 'San Miguel has completed 82.1% of MRT-7; rolling stock 89.91%, civil works 80.84%', source: 'The Philippine Star', date: '2026-03-06', type: 'News article', url: 'https://www.philstar.com/business/2026/03/06/2512268/mrt-7-pins-location-bus-terminal-link' },
+    'mrt7-22': { claim: 'Sightings of MRT-7 trains on test runs; footage shared of trains running on Dec 21, 2026', source: 'Interaksyon', date: '2026-12-22', type: 'News article', url: 'https://interaksyon.philstar.com/politics-issues/2026/12/22/323858/mrt7-trains-test-run-long-delayed-opening/' },
     'mrt7-w1': { claim: 'MRT-7 station list, structure types, cities; 35 trainsets delivered as of Mar 4, 2025', source: 'Wikipedia: MRT Line 7 (Metro Manila)', date: '2026-12-11', type: 'Reference', url: 'https://en.wikipedia.org/wiki/MRT_Line_7_(Metro_Manila)' },
     'mrt7-w4': { claim: 'MRT-7 station map positions (individual station articles)', source: 'Wikipedia: station articles', date: '2026-12-15', type: 'Reference', url: 'https://en.wikipedia.org/wiki/List_of_Manila_LRT_and_MRT_stations' },
     'mrt7-w5': { claim: 'Batasan station: near the Sandiganbayan Centennial Building, the Commission on Audit Complex and the Batasan Pambansa Complex', source: 'Wikipedia: Batasan station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Batasan_station' },
@@ -51,7 +52,7 @@ module.exports = {
     completion: { value: 89, asOf: '2026-07-28', asOfBasis: 'reported', sourceIds: ['mrt7-14'], note: 'DOTr: 89% (Jul 28, 2026).' },
     targetPartial: { text: 'Apr to Jun 2027, North Avenue to Sacred Heart (12 stations)', date: 'Apr to Jun 2027', note: 'North Avenue to Sacred Heart (12 stations)', sourceIds: ['mrt7-6', 'mrt7-8'] },
     targetFull: { text: '2028', date: '2028', sourceIds: ['mrt7-6', 'mrt7-8', 'mrt7-5'] },
-    rollingStock: { status: '35 of 36 trainsets delivered', detail: 'As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. The Philippine Star reported rolling stock progress at 89.91% in March 2026.', sourceIds: ['mrt7-w1', 'mrt7-13', 'mrt7-12', 'mrt7-21'] },
+    rollingStock: { status: '35 of 36 trainsets delivered', detail: 'As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. Interaksyon reported sightings of trains on test runs on Dec 22, 2026, with footage of trains running on Dec 21. The Philippine Star reported rolling stock progress at 89.91% in March 2026.', sourceIds: ['mrt7-w1', 'mrt7-13', 'mrt7-12', 'mrt7-22', 'mrt7-21'] },
     segments: [
       { id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction', sourceIds: ['mrt7-5'],
         completion: { value: 87, approx: true, asOf: '2026-05-31', asOfBasis: 'reported', sourceIds: ['mrt7-5'] },
