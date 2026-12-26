@@ -1,9 +1,35 @@
 ---
-// The Sources block at the bottom of the home page and a line page: one titled group per line or section.
+// The Sources block at the bottom of the home page and a line page: one titled group per line or section, newest source first.
 // groups: from src/lib/page-sources.js.
+// bySection: on a line page, the first group is the whole line. It takes the full width, and on a phone a button opens the others.
 import SourceList from './SourceList.astro';
-const { groups } = Astro.props;
+const { bySection } = Astro.props;
+const groups = Astro.props.groups.map(g => ({ ...g, sources: [...g.sources].sort((a, b) => b.on.localeCompare(a.on)) }));
 ---
 {groups.length > 0 && <section class="sl-page"><h2>Sources</h2>
-  <div class="sl-groups">{groups.map(g => <div><h3>{g.title}</h3><SourceList group={g} /></div>)}</div>
+  <div class:list={['sl-groups', bySection && 'by-section shut']}>{groups.map((g, i) => <Fragment>
+    <div class={bySection && i === 0 ? 'whole' : undefined}><h3>{g.title}</h3><SourceList group={g} cap={3} /></div>
+    {bySection && i === 0 && groups.length > 1 && <button type="button" class="btn sl-sections">Show sources for each section</button>}
+  </Fragment>)}</div>
 </section>}
+<script>
+  import { holdClicks } from '../scripts/hold-clicks.js';
+  // Each button goes away once pressed, so focus moves to the first thing it showed.
+  document.querySelector('.sl-page')?.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('.sl-all, .sl-sections');
+    if (!b) return;
+    let to: HTMLElement;
+    if (b.matches('.sl-all')) {
+      const rest = [...b.previousElementSibling!.querySelectorAll<HTMLElement>('li[hidden]')];
+      rest.forEach(li => { li.hidden = false; });
+      to = rest[0].querySelector('a')!;
+    } else {
+      b.parentElement!.classList.remove('shut');
+      to = b.nextElementSibling!.querySelector('h3')!;
+      to.tabIndex = -1;
+    }
+    to.focus({ preventScroll: true });
+    b.remove();
+    holdClicks();
+  });
+</script>

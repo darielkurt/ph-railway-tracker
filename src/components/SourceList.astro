@@ -1,15 +1,18 @@
 ---
 // One group of sources (src/lib/page-sources.js): its notes, one row per source, then the facts
 // that carry a ?, under the name of their label. A ? sits only on a source the check could not open.
+// cap: how many sources show before the button for the rest (src/components/Sources.astro). A list only a little longer shows whole.
 import FactMark from './FactMark.astro';
-const { group } = Astro.props;
+const { group, cap } = Astro.props;
 const labels = [...new Set(group.marked.map(f => f.mark.label))];
+const capped = cap && group.sources.length > cap + 1;
 ---
 {group.notes.map(n => <p class="sl-note">{n}</p>)}
-{group.sources.length > 0 && <ul class="sl">{group.sources.map(r => <li>
+{group.sources.length > 0 && <ul class="sl">{group.sources.map((r, i) => <li hidden={capped && i >= cap}>
   <a href={r.href} target="_blank" rel="noopener" title={r.tip}>{r.text}</a><FactMark label={r.mark} />
   {r.date && <p>{r.date}</p>}
 </li>)}</ul>}
+{capped && <button type="button" class="btn sl-all">Show all {group.sources.length} sources</button>}
 {labels.map(label => <div class="sl-marked"><p>{label}</p>
   <ul>{group.marked.filter(f => f.mark.label === label).map(f => <li>{f.text}<FactMark label={f.mark} /></li>)}</ul>
 </div>)}

@@ -1,6 +1,6 @@
 // The Sources block at the bottom of the home, line and station pages: the sources behind what
 // the page shows, and the facts on it that carry a ?. The page body has no ? and no source links.
-// A group is { title, notes: [text], sources: [{ href, text, tip, date, mark }], marked: [{ text, mark }] }.
+// A group is { title, notes: [text], sources: [{ href, text, tip, date, on (the date as the data has it), mark }], marked: [{ text, mark }] }.
 // A fact is { name, value, ids: its source ids, mark: its ? or null }.
 import { D } from './data.js';
 import { claimId, factLabel } from './factcheck.js';
@@ -14,7 +14,7 @@ export const fact = (name, value, id, ids = []) => ({ name, value, ids, mark: fa
 function source(id) {
   const r = D.references[id], date = fmtDate(r.date);
   // A source name that already carries the date does not need it again.
-  return { href: r.url, text: r.source, tip: r.claim, date: r.source.includes(date) ? '' : date, mark: factLabel(claimId.ref(id), r) };
+  return { href: r.url, text: r.source, tip: r.claim, date: r.source.includes(date) ? '' : date, on: r.date || '', mark: factLabel(claimId.ref(id), r) };
 }
 
 // Facts that share one value and one reason, such as five works all "Completed", read as one line.

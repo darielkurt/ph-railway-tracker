@@ -33,7 +33,7 @@ const desc = L.name + ': ' + (Hs.length ? Hs.map(H => H.txt + ' complete (' + H.
       </div>
     </div>
     <Photos L={L} />
-    <Sources groups={lineSources(L)} />
+    <Sources groups={lineSources(L)} bySection />
   </div></main>
   {L.stations.map((s, i) => <template data-station={s.slug}><Station L={L} s={s} prev={L.stations[i - 1]} next={L.stations[i + 1]} /></template>)}
   <script type="application/json" id="mapdata" set:html={JSON.stringify(mapData(L)).replace(/</g, '\\u003c')}></script>

@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 /* With scripts off nothing can show the rest of a list, so all of it shows. */
-@media (scripting:none){main li[hidden]{display:revert!important}[data-more],.st-all{display:none}}
+@media (scripting:none){main li[hidden]{display:revert!important}main .sl li[hidden]{display:flex!important}main :is([data-more],.st-all,.sl-all){display:none}}
 html,body{margin:0}
 body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2}
@@ -110,13 +110,13 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 .fq.demo{cursor:default}
 .fq.demo::after{content:none}
 
-/* The sources at the bottom of a page: one row per source, then the facts that carry a ?.
+/* The sources at the bottom of a page: one row per source with its date beside it, then the facts that carry a ?.
    The link covers its whole row, and the ? sits above it. */
 .sl{list-style:none;margin:8px 0 0;padding:0}
-.sl li{position:relative;padding:9px 0}
+.sl li{position:relative;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;padding:6px 0}
 .sl a{font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
 .sl a::after{content:"";position:absolute;inset:0}
-.sl .fq{z-index:1}
+.sl .fq{z-index:1;align-self:center;margin-left:-6px}
 .sl p{font-size:14px;color:var(--ink-3)}
 .sl-note{margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .sl-marked{margin-top:20px}
@@ -126,7 +126,23 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 /* On the home page and a line page: one group per line or section, side by side when there is room. */
 .sl-page{margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
 .sl-page h3{font-size:16px;font-weight:600}
-.sl-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 48px;margin-top:20px}
+.sl-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 32px;margin-top:20px}
+.sl-all{margin-top:10px}
+/* On a line page the whole line comes first, across the page, and its sections share the row under it. */
+.sl-groups.by-section,.whole .sl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.whole{grid-column:1/-1}
+.whole .sl{display:grid;gap:0 32px}
+.sl-groups h3:focus{outline:none}
+.sl-sections{display:none}
+@media (max-width:860px){
+  .sl li{padding:9px 0}
+  .sl-groups,.sl-groups.by-section,.whole .sl{grid-template-columns:minmax(0,1fr)}
+}
+/* On a phone the sections wait behind a button. With scripts off they all show. */
+@media (max-width:860px) and (scripting:enabled){
+  .shut>:not(.whole,.sl-sections){display:none}
+  .shut .sl-sections{display:inline-flex;justify-self:start}
+}
 
 /* A photo that opens in the large view. The icon in the corner shows that it opens. */
 .ph-open{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;cursor:zoom-in}
