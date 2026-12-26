@@ -1,5 +1,47 @@
 [
  {
+  "url": "https://tribune.net.ph/2026/12/24/dotr-secures-record-p1913-b-rail-funding",
+  "title": "DoTr secures record P191.3-B rail funding",
+  "date": "2026-12-24",
+  "category": "funding",
+  "lines": [
+   "nscr",
+   "mmsp"
+  ],
+  "summary": "The DOTr said it secured a record P191.3 billion for the NSCR and the subway in 2027. It expects the Malolos to Valenzuela segment to open, and the subway's Valenzuela and Quirino stations to be finished, before the President's term ends in 2028.",
+  "source": "Daily Tribune",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
+  "url": "https://www.pna.gov.ph/article/record-high-p191-b-budget-to-fast-track-nscr-subway-construction",
+  "title": "Record-high P191-B budget to fast-track NSCR, subway construction",
+  "date": "2026-12-23",
+  "category": "funding",
+  "lines": [
+   "nscr",
+   "mmsp"
+  ],
+  "summary": "The DOTr said the 2027 budget approved by the bicameral committee gives the NSCR P123.84 billion and the subway P67.44 billion, the largest amount yet for the two projects. It expects the Malolos to Valenzuela segment to open before the President's term ends in 2028.",
+  "source": "Philippine News Agency",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
+  "url": "https://interaksyon.philstar.com/politics-issues/2026/12/22/323858/mrt7-trains-test-run-long-delayed-opening/",
+  "title": "MRT-7 trains spotted running ahead of long-delayed opening",
+  "date": "2026-12-22",
+  "category": "progress",
+  "lines": [
+   "mrt7"
+  ],
+  "summary": "MRT-7 trains were seen on test runs. A Facebook page shared footage of trains running on December 21, and another reported six trainsets reversing direction in North Caloocan. The government's target is to open 12 of the 14 stations in June 2027.",
+  "quote": "Recent sightings of Metro Rail Transit Line 7 (MRT-7) trains undergoing test runs have stirred excitement, impatience and a fresh round of jokes online, more than a decade after the railway project's groundbreaking.",
+  "source": "The Philippine Star",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
   "url": "https://www.manilatimes.net/2026/12/20/news/national/senate-secures-p19128b-for-2-major-rail-projects/2494800",
   "title": "Senate secures P191.28B for 2 major rail projects",
   "date": "2026-12-20",
@@ -95,6 +137,19 @@
   "verified": "2026-12-20"
  },
  {
+  "url": "https://www.gmanetwork.com/news/topstories/nation/1012306/dotr-reported-rumbling-sounds-not-linked-to-metro-manila-subway-project/story/",
+  "title": "DOTr: Reported rumbling sounds not linked to Metro Manila Subway project",
+  "date": "2026-12-11",
+  "category": "news",
+  "lines": [
+   "mmsp"
+  ],
+  "summary": "The DOTr said the rumbling sounds reported in various areas have no connection to the Metro Manila Subway project.",
+  "source": "GMA News",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
   "url": "https://www.philstar.com/business/2026/12/10/2575733/dotr-taps-p12-billion-adb-loan-training-rail-managers",
   "title": "DOTr taps P1.2 billion ADB loan for training of rail managers",
   "date": "2026-12-10",
@@ -135,6 +190,20 @@
   "verified": "2026-12-20"
  },
  {
+  "url": "https://tribune.net.ph/2026/12/03/senate-restores-billions-for-subway-commuter-rail",
+  "title": "Senate restores billions for subway, commuter rail",
+  "date": "2026-12-03",
+  "category": "funding",
+  "lines": [
+   "nscr",
+   "mmsp"
+  ],
+  "summary": "The Senate put back P19.7 billion for the subway and P15 billion for the NSCR in its version of the 2027 budget, returning them to P67.44 billion and P123.84 billion.",
+  "source": "Daily Tribune",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
   "url": "https://mb.com.ph/2026/12/02/dotr-seeks-18-million-malolos-clark-railway-consultant-amid-nscr-delays",
   "title": "DOTr seeks $18-million Malolos-Clark railway consultant amid NSCR delays",
   "date": "2026-12-02",
@@ -146,6 +215,19 @@
   "source": "Manila Bulletin",
   "added": "2026-12-20",
   "verified": "2026-12-20"
+ },
+ {
+  "url": "https://manilastandard.net/business/transport-tourism/314834155/north-south-railsubway-to-get-p191-3-billion-funding-in-2027-says-dotr.html",
+  "title": "Report on the DOTr statement about 2027 funding for the NSCR and the subway",
+  "date": "2026-12",
+  "category": "funding",
+  "lines": [
+   "nscr",
+   "mmsp"
+  ],
+  "unchecked": true,
+  "source": "Manila Standard",
+  "added": "2026-12-26"
  },
  {
   "url": "https://bworldonline.com/corporate/2026/11/24/796415/meralco-to-relocate-power-facilities-for-lrt-1-cavite-extension/",
@@ -174,6 +256,32 @@
   "verified": "2026-12-20"
  },
  {
+  "url": "https://www.philstar.com/business/2026/11/23/2571918/japanese-bidders-line-philippines-longest-railway",
+  "title": "Japanese bidders line up for Philippines longest railway",
+  "date": "2026-11-23",
+  "category": "funding",
+  "lines": [
+   "nscr"
+  ],
+  "summary": "Two Japanese bidders asked for more time to bid for the contract to operate the NSCR, and the DOTr moved the deadline to January 2027 from May 2026.",
+  "source": "The Philippine Star",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
+  "url": "https://bworldonline.com/economy/2026/11/22/795763/bid-submission-for-nscr-om-delayed-at-bidders-request/",
+  "title": "Bid submission for NSCR O&M delayed at bidders’ request",
+  "date": "2026-11-22",
+  "category": "funding",
+  "lines": [
+   "nscr"
+  ],
+  "summary": "The deadline to submit bids for the NSCR operations and maintenance contract was delayed to next year after two Japanese bidders asked for an extension until Jan. 14.",
+  "source": "BusinessWorld",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
   "url": "https://www.philstar.com/nation/2026/11/19/2571175/nscr-valenzuela-malolos-segment-operational-2028",
   "title": "NSCR Valenzuela-Malolos segment operational by 2028",
   "date": "2026-11-19",
@@ -186,6 +294,32 @@
   "source": "The Philippine Star",
   "added": "2026-12-20",
   "verified": "2026-12-20"
+ },
+ {
+  "url": "https://tribune.net.ph/2026/11/18/pnr-warns-nscr-budget-cut-could-delay-construction-raise-costs",
+  "title": "PNR warns NSCR budget cut could delay construction, raise costs",
+  "date": "2026-11-18",
+  "category": "funding",
+  "lines": [
+   "nscr"
+  ],
+  "summary": "Asked about a reported cut in the NSCR's proposed allocation from P123.8 billion to P108.8 billion, the acting PNR general manager warned that a funding shortfall could delay construction and lead to contractor claims and added obligations to lenders.",
+  "source": "Daily Tribune",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
+ },
+ {
+  "url": "https://www.gmanetwork.com/news/topstories/metro/1009081/unified-grand-central-station-construction-resumes-completion-eyed-in-march-2028-dotr/story/",
+  "title": "Unified Grand Central Station construction resumes, completion eyed in March 2028 —DOTr",
+  "date": "2026-11-11",
+  "category": "schedule",
+  "lines": [
+   "mrt7"
+  ],
+  "summary": "Work on the common station in Quezon City restarted after stopping in 2024, and the DOTr aims to have it running by March 2028. The DOTr also said MRT-7 is expected to start carrying passengers in June 2027.",
+  "source": "GMA News",
+  "added": "2026-12-26",
+  "verified": "2026-12-26"
  },
  {
   "url": "https://www.gmanetwork.com/news/serbisyopubliko/transportation/1008062/traffic-advisory-traffic-slowdown-expected-in-metro-manila-due-to-tunnel-boring-machines/story/",

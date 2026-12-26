@@ -1,12 +1,12 @@
-# Fact-check report, 2026-12-22
+# Fact-check report, 2026-12-26
 
-All 1511 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1521 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 905 | An approved source states every fact |
+| Confirmed | 914 | An approved source states every fact |
 | Our reading | 62 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 544 | The check could not be done. Not a sign the claim is wrong |
+| Unconfirmed | 545 | The check could not be done. Not a sign the claim is wrong |
 
 ## Our reading (62)
 
@@ -73,7 +73,7 @@ All 1511 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Video > #UlatOnTheSpot | DOTr Sec. Vince Dizon, ininspeksyon ang West Valenzuela Station ng NSCR project** (`video:yHo1GW6gH2c`): The video says West Valenzuela station. That it is the station we list as Valenzuela (Malanday) is our own match.
 - **Video > Paghuhukay gamit ang tunnel boring machine sa North-Edsa Station ng Metro Manila Subway,... | BT** (`video:wKOmM_k68Rs`): The video says North-Edsa station. That it is North Avenue station is our own match.
 
-## Unconfirmed (544)
+## Unconfirmed (545)
 
 ### The source site blocks automatic checks (2)
 
@@ -509,8 +509,9 @@ All 1511 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Video > MMSP CP 108 - Lawton Station Overview - Metro Manila Subway Project** (`video:2ioVCzYw8bU`): Channel cleared by the owner to be shown, but not an approved source. Stations and caption come from the title and description. Footage not watched.
 - **Video > NSCR Muntinlupa Station ROW** (`video:2MApk6ugERQ`): Channel cleared by the owner to be shown, but not an approved source. Stations and caption come from the title and description. Footage not watched.
 
-### News links marked "Not checked" in the data (116)
+### News links marked "Not checked" in the data (117)
 
+- Report on the DOTr statement about 2027 funding for the NSCR and the subway (Manila Standard, 2026-12)
 - Extension gets an allocation in the proposed 2027 budget (BusinessMirror, 2026-09-08)
 - Court of Appeals stops an order for DOTr to deposit payment for MRT-7 depot land (BusinessMirror, 2026-07-15)
 - LRTA status of LRT projects as of July 31, 2026 (PDF) (Light Rail Transit Authority, 2026-07)
@@ -1475,3 +1476,15 @@ All 1511 claims. Every verdict was recorded by `node factcheck-tools.js record`,
   - new: status "'Under construction (package S-03B)'", note "'South Commuter. 4 of 19 station sites cleared as of Mar 2026'" (nscr-17 now cited)
   - source: "Construction began on 15 March 2024 under the Leighton-First Balfour Joint Venture, with a 54-month completion schedule." https://tribune.net.ph/2026/03/07/beyond-the-pnr-tracks-long-wait-for-tomorrows-railway
 - Sources added: nscr-27 and mmsp-25 (BusinessWorld, Dec 14, 2026), nscr-28 (Manila Bulletin, Feb 16, 2019), mmsp-24 (Philippine Star, Sep 30, 2022).
+- `news:interaksyon.philstar.com/.../mrt7-trains-test-run-long-delayed-opening` summary (src/data/news.json)
+  - old: "MRT-7 trains were filmed on test runs on December 21, and six trainsets were seen reversing direction in North Caloocan. The DOTr's target is to open 12 of the 14 stations in June 2027."
+  - new: "MRT-7 trains were seen on test runs. A Facebook page shared footage of trains running on December 21, and another reported six trainsets reversing direction in North Caloocan. The government's target is to open 12 of the 14 stations in June 2027."
+  - source: "Facebook page Maximus Life shared footage of several South Korean-made Hyundai Rotem trains running during the day and night on Monday, December 21." https://interaksyon.philstar.com/politics-issues/2026/12/22/323858/mrt7-trains-test-run-long-delayed-opening/
+- `news:bworldonline.com/.../bid-submission-for-nscr-om-delayed-at-bidders-request` summary (src/data/news.json)
+  - old: "The deadline to submit bids for the NSCR operations and maintenance contract was moved to Jan. 14 after two Japanese bidders asked for more time."
+  - new: "The deadline to submit bids for the NSCR operations and maintenance contract was delayed to next year after two Japanese bidders asked for an extension until Jan. 14."
+  - source: "“Two Japanese bidders requested an extension until Jan. 14,” Transportation Secretary Vivencio B. Dizon told reporters on the sidelines of an event last week." https://bworldonline.com/economy/2026/11/22/795763/bid-submission-for-nscr-om-delayed-at-bidders-request/
+- `news:tribune.net.ph/2026/11/18/pnr-warns-nscr-budget-cut-could-delay-construction-raise-costs` summary (src/data/news.json)
+  - old: "The acting PNR general manager warned that cutting the NSCR's proposed allocation from P123.8 billion to P108.8 billion could delay construction and lead to contractor claims and extra loan costs."
+  - new: "Asked about a reported cut in the NSCR's proposed allocation from P123.8 billion to P108.8 billion, the acting PNR general manager warned that a funding shortfall could delay construction and lead to contractor claims and added obligations to lenders."
+  - source: "Prolonged implementation could increase government expenses through contractor claims and additional obligations associated with development financing, he said." https://tribune.net.ph/2026/11/18/pnr-warns-nscr-budget-cut-could-delay-construction-raise-costs
