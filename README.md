@@ -18,7 +18,7 @@ Our goals:
 
 The idea and the approach are modelled on [BetterGov.ph](https://bettergov.ph), the volunteer-run portal for Philippine government information. This project is not part of BetterGov.ph. Government press releases on the news page link to BetterGov.ph's copy of the government news feed.
 
-The map uses [Leaflet](https://leafletjs.com) with [CARTO](https://carto.com/attribution/) map tiles, drawn from [OpenStreetMap](https://www.openstreetmap.org/copyright) data. The tiles need a free CARTO key, set in `src/scripts/map.js`. Station positions come from Wikipedia and are approximate.
+The map uses [Leaflet](https://leafletjs.com) with [CARTO](https://carto.com/attribution/) map tiles, drawn from [OpenStreetMap](https://www.openstreetmap.org/copyright) data. The tiles need free CARTO keys, set in `src/scripts/map.js`: one locked to the live site's address and one to `localhost`. If the site's address changes, add the new one to the key in CARTO's dashboard, or the maps lose their streets. Station positions come from Wikipedia and are approximate.
 
 ## Lines covered
 

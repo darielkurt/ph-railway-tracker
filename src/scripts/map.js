@@ -1,8 +1,10 @@
 // What the line page's route map and the station page's small map share.
 // The street map: CARTO Voyager, drawn from OpenStreetMap data. Free for a non-commercial site up to 5 million tiles a month.
 // CARTO needs a key on every tile, or it sends a blank one marked "API key required". The key is free at carto.com/basemaps/apikey.
-// Anyone can read it here, so limit it to this site's addresses on CARTO's side.
-const TILE_KEY = 'cb1_5vjl_1_ac809a220391496b8c4206b8';
+// Anyone can read the keys here, so each is locked to its addresses on CARTO's side (dashboard.basemaps.carto.com):
+// one to the live site, one to localhost. CARTO does not let one key list both. A new address for the site must be added there.
+const LOCAL = !!globalThis.location && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const TILE_KEY = LOCAL ? 'cb1_5vjl_2_e8cbaf5f4c0905b0c6a6b01b' : 'cb1_5vjl_1_ac809a220391496b8c4206b8';
 // One server name, so every tile shares one connection. The line page opens it early, with the link in its head.
 export const TILE_HOST = 'https://basemaps.cartocdn.com';
 const TILE_URL = `${TILE_HOST}/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${TILE_KEY}`;
