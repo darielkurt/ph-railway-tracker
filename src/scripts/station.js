@@ -1,16 +1,16 @@
 // The station page: the small map, and the buttons that show the rest of a list.
 import { holdClicks } from './hold-clicks.js';
-import { TILE_ATTR, TILE_URL, css, leaflet, tilesLoad } from './map.js';
+import { css, leaflet, streets, tilesLoad } from './map.js';
 
 // Draws the small map. False when the street map cannot load: this far in, a map says nothing without streets.
 async function draw({ lat, lng, approx, paths }, box) {
-  const LF = await leaflet().catch(() => null);
-  if (!LF || !(await tilesLoad())) return false;
+  const [LF, ok] = await Promise.all([leaflet().catch(() => null), tilesLoad()]);
+  if (!LF || !ok) return false;
   const at = [+lat, +lng];
   // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
   const map = LF.map(box, { scrollWheelZoom: false, dragging: !LF.Browser.mobile }).setView(at, 15);
   map.attributionControl.setPrefix(false);
-  LF.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map);
+  streets(LF, map);
   const G = css('--g'), INK = css('--ink-2'), SURF = css('--surface');
   JSON.parse(paths).forEach(pts => {
     LF.polyline(pts, { color: SURF, weight: 9, opacity: 1, interactive: false }).addTo(map);
@@ -23,12 +23,17 @@ async function draw({ lat, lng, approx, paths }, box) {
 }
 
 // The map's space is held from the start, so nothing moves when it loads. It goes away only if the map cannot load.
+// It is drawn when it comes near the screen. On a phone it sits far down the page, and a reader who never gets there downloads no map.
 const map = document.querySelector('.st-map');
-if (map) draw(map.dataset, map.querySelector('.st-map-box')).then(ok => {
-  if (ok) return;
-  map.hidden = true;
-  document.querySelector('.st-main').classList.add('no-map');
-});
+if (map) new IntersectionObserver((seen, watch) => {
+  if (!seen.some(e => e.isIntersecting)) return;
+  watch.disconnect();
+  draw(map.dataset, map.querySelector('.st-map-box')).then(ok => {
+    if (ok) return;
+    map.hidden = true;
+    document.querySelector('.st-main').classList.add('no-map');
+  });
+}, { rootMargin: '200px 0px' }).observe(map);
 
 document.querySelectorAll('.st-all').forEach(b => {
   const extra = [...document.getElementById(b.getAttribute('aria-controls')).children].filter(x => x.hidden);

@@ -1,11 +1,13 @@
 // The route map on the line page.
-import { TILE_ATTR, TILE_URL, css, leaflet, tilesLoad } from './map.js';
+import { css, leaflet, streets, tilesLoad } from './map.js';
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
 // Draws the map in `box` from mapData() in src/lib/line.js. pick(slug) runs when a station is chosen on it.
 // Gives back mark(slug), which moves to that station, or to the whole route when there is none.
 export async function routeMap(box, { paths, stations }, pick) {
+  // Asked now, so the answer is in by the time the map library has loaded.
+  const tiles = tilesLoad();
   const LF = await leaflet().catch(() => null);
   if (!LF) { box.textContent = 'The map could not load. Use the station list.'; return null; }
   // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
@@ -30,8 +32,8 @@ export async function routeMap(box, { paths, stations }, pick) {
   const all = LF.latLngBounds(stations.map(s => s.at)).pad(.06);
   const fit = () => map.fitBounds(all, { animate: false });
   fit();
-  tilesLoad().then(ok => {
-    if (ok) return LF.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map).bringToBack();
+  tiles.then(ok => {
+    if (ok) return streets(LF, map).bringToBack();
     // Without a street map, label a spread of stations so the route is still readable.
     const step = Math.max(1, Math.ceil(stations.length / 9));
     stations.forEach((s, i) => {

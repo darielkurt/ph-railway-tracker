@@ -10,6 +10,7 @@ import Sources from '../../components/Sources.astro';
 import { D } from '../../lib/data.js';
 import { headlines } from '../../lib/format.js';
 import { mapData, sections } from '../../lib/line.js';
+import { TILE_HOST } from '../../scripts/map.js';
 import { lineSources } from '../../lib/page-sources.js';
 
 export function getStaticPaths() {
@@ -20,6 +21,8 @@ const Hs = headlines(L);
 const desc = L.name + ': ' + (Hs.length ? Hs.map(H => H.txt + ' complete (' + H.sub + ')').join(', ') : 'no public completion figure yet') + '. ' + L.stations.length + ' stations, each with its sources.';
 ---
 <Base title={L.name} description={desc} line={L.id}>
+  <!-- The map is on the first screen, so the connection to the street map's server opens while the scripts load. -->
+  <link slot="head" rel="preconnect" href={TILE_HOST} crossorigin>
   <main><div class="wrap">
     <Head L={L} />
     <div class="ln-cols" id="cols">
