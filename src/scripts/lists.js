@@ -29,6 +29,9 @@ function draw() {
   if (form.q.value.trimStart() !== state.q) form.q.value = state.q;
   form.line.value = state.line; form.topic.value = state.topic; form.confirmed.checked = !!state.confirmed;
   $('clear').classList.toggle('on', KEYS.some(k => state[k]));
+  // What is on, in words, for a phone, where the filters are closed at first.
+  const on = [...['line', 'topic'].filter(k => state[k]).map(k => form[k].selectedOptions[0].text), state.confirmed && 'Hide unconfirmed'].filter(Boolean);
+  $('on').hidden = !on.length; $('on').querySelector('span').textContent = on.join(', ');
 }
 
 function set(changes) {
@@ -40,7 +43,8 @@ function set(changes) {
 
 form.addEventListener('submit', e => e.preventDefault());
 form.addEventListener('input', () => set({ q: form.q.value.trimStart(), line: form.line.value, topic: form.topic.value, confirmed: form.confirmed.checked ? '1' : '' }));
-$('clear').addEventListener('click', () => { set({ q: '', line: '', topic: '', confirmed: '' }); form.q.focus({ preventScroll: true }); });
+form.querySelectorAll('.lf-clear').forEach(b => b.addEventListener('click', () => { set({ q: '', line: '', topic: '', confirmed: '' }); form.q.focus({ preventScroll: true }); }));
+$('open').addEventListener('click', e => { const b = e.currentTarget; b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); });
 more.addEventListener('click', () => {
   const before = new Set(rows.filter(r => !r.li.hidden));
   extra += STEP; draw(); holdClicks();
