@@ -1,0 +1,8 @@
+---
+// The numbered source list under an FAQ answer.
+import { D } from '../../lib/data.js';
+import { faqSource } from '../../lib/format.js';
+import Chev from './Chev.astro';
+const list = Astro.props.order.map(id => D.faq.sources[id]);
+---
+<details class="rd-src"><summary>Sources <Chev /></summary><ol>{list.map(s => <li><a href={s.url} target="_blank" rel="noopener">{faqSource(s)}</a></li>)}</ol></details>

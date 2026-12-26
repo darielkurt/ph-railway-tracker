@@ -1,0 +1,35 @@
+---
+// One station beside the map, in place of the list, with its sources under it. The full record is on the station's own page.
+import { Image } from 'astro:assets';
+import PhotoCredit from '../PhotoCredit.astro';
+import PhotoOpen from '../PhotoOpen.astro';
+import SourceList from '../SourceList.astro';
+import { panelSources } from '../../lib/page-sources.js';
+import { photoFile } from '../../lib/photos.js';
+import { SCOPE, asOfTxt, fmtDate, look, pct, photoSays, ptxt, shownPhoto, started, stationHref } from '../../lib/format.js';
+import { located } from '../../lib/route.js';
+const { L, s, prev, next } = Astro.props;
+const c = s.completion, p = shownPhoto(s), img = photoFile(p);
+const cap = x => x.replace(/^./, y => y.toUpperCase()), sources = panelSources(L, s);
+const inter = s.interchanges || [], word = p && p.kind === 'render' ? 'image' : 'photo';
+const taken = p && (p.kind === 'render' ? "Artist's impression, published " : p.shows === 'old-station' ? 'Old station on this site, taken ' : 'Taken ') + fmtDate(p.takenOn);
+---
+<div class="ln-nav"><button type="button" class="btn" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All stations</button>
+  {[[prev, 'Previous'], [next, 'Next']].map(([to, word]) => <button type="button" class="btn" data-to={to && to.slug} disabled={!to} title={to && to.name} aria-label={word + ' station' + (to ? ': ' + to.name : '')}>{word}</button>)}</div>
+<div class="ln-id"><h2 tabindex="-1">{s.name}</h2>{s.city && <p>{s.city}</p>}</div>
+{p && <figure class="ln-photo"><div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + word + ' larger'}><Image src={img} alt={p.caption} widths={[480, 960]} sizes="(max-width: 860px) 100vw, 480px" loading="lazy" /></PhotoOpen></div>
+  <figcaption hidden><b>{p.caption}</b><span class="src">{taken}. <PhotoCredit photo={p} /></span></figcaption>
+  <p>{taken}{photoSays(p) && <span class="ln-says">{p.caption}</span>}</p></figure>}
+<dl class="ln-kv">
+  <div class="lead"><dt>Built</dt><dd>{pct(c) != null
+    ? <Fragment><b class:list={['num', look(s) === 'na' && 'none']}>{ptxt(c)}</b><span class="ln-sub">{SCOPE[c.basis] ? SCOPE[c.basis] + ', ' + asOfTxt(c) : cap(asOfTxt(c))}</span>{c.note && <span class="ln-sub">{c.note}</span>}</Fragment>
+    : started(s) ? <Fragment><b>Work started</b><span class="ln-sub">{s.started.text + (s.started.asOf ? ' ' + cap(asOfTxt(s.started)) + '.' : '')}</span></Fragment>
+    : <span class="none">No figure reported</span>}</dd></div>
+  {s.status && <div><dt>Status</dt><dd>{s.status}</dd></div>}
+  {s.structure && <div><dt>Structure</dt><dd>{s.structure}</dd></div>}
+  {inter.length > 0 && <div><dt>Transfers</dt><dd>{inter.join(', ')}</dd></div>}
+  {s.landmarks && <div><dt>Near</dt><dd>{s.landmarks.places.join(', ')}</dd></div>}
+  {!located(s) && <div><dt>Map</dt><dd><span class="none">No position published</span></dd></div>}
+</dl>
+<a class="btn ln-open" href={stationHref(L, s)}>Open station page</a>
+{(sources.sources.length > 0 || sources.marked.length > 0) && <div class="ln-srcs"><h3>Sources</h3><SourceList group={sources} /></div>}

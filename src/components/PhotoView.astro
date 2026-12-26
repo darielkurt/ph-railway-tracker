@@ -9,14 +9,17 @@
     <button class="pv-arrow" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="pv-arrow" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <div class="pv-foot"><div class="pv-cap"></div><div class="pv-thumbs"></div></div>
+  <div class="pv-foot"><div class="pv-cap"></div></div>
 </dialog>
 <script>
   const pv = document.getElementById('photoview') as HTMLDialogElement;
-  const strip = pv.querySelector('.pv-strip') as HTMLElement, cap = pv.querySelector('.pv-cap') as HTMLElement, thumbs = pv.querySelector('.pv-thumbs') as HTMLElement;
+  const strip = pv.querySelector('.pv-strip') as HTMLElement, cap = pv.querySelector('.pv-cap') as HTMLElement;
   const prev = pv.querySelector('[data-step="-1"]') as HTMLButtonElement, next = pv.querySelector('[data-step="1"]') as HTMLButtonElement;
   // The buttons of the set on show, and which one is in view.
-  let items: HTMLElement[] = [], n = 0;
+  let items: HTMLElement[] = [], n = 0, aim = 0;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // Only the photo in view and its neighbours are loaded.
+  const near = () => strip.querySelectorAll('img').forEach((i, k) => { if (!i.getAttribute('src') && Math.abs(k - n) < 2) i.src = items[k].dataset.photo || ''; });
   const el = (tag: string, attrs: Record<string, string> = {}) => { const x = document.createElement(tag); Object.keys(attrs).forEach(k => x.setAttribute(k, attrs[k])); return x; };
 
   // The caption and credit are copied from the page, so they are written in one place only.
@@ -24,55 +27,51 @@
     const b = items[n], from = b.closest('figure')?.querySelector('figcaption');
     cap.replaceChildren(...(from ? [...from.cloneNode(true).childNodes] : []));
     if (b.dataset.goHref) { const a = el('a', { class: 'pv-go', href: b.dataset.goHref }); a.textContent = b.dataset.goLabel || ''; cap.append(a); }
-    thumbs.querySelectorAll('button').forEach((t, i) => t.setAttribute('aria-pressed', i === n ? 'true' : 'false'));
     prev.disabled = n === 0; next.disabled = n === items.length - 1;
   }
   // Moving to a photo also tells the page, so the page shows the same one after closing.
   function set(i: number) {
-    n = i; paint();
+    n = i; paint(); near();
     items[n].closest('[data-photo-group]')?.dispatchEvent(new CustomEvent('photo:show', { detail: n }));
   }
   // Every move goes through the strip. The scroll listener then updates the caption.
   // A jump with no motion updates it at once.
   function go(i: number, how: ScrollBehavior) {
-    i = Math.max(0, Math.min(items.length - 1, i));
+    i = aim = Math.max(0, Math.min(items.length - 1, i));
+    if (calm.matches) how = 'instant';
     strip.scrollTo({ left: i * strip.clientWidth, behavior: how });
     if (how === 'instant' && i !== n) set(i);
   }
   function open(b: HTMLElement) {
     const g = b.closest('[data-photo-group]');
     items = g ? [...g.querySelectorAll<HTMLElement>('[data-photo]')] : [b];
-    n = items.indexOf(b);
+    n = aim = items.indexOf(b);
     strip.replaceChildren(...items.map(x => {
-      const f = el('figure'), i = el('img', { src: x.dataset.photo || '', alt: x.querySelector('img')?.alt || '' });
+      const f = el('figure'), i = el('img', { alt: x.querySelector('img')?.alt || '' });
       i.style.maxWidth = 'min(100%,' + x.dataset.w + 'px)';
       f.append(i); return f;
     }));
-    // The small photos are the ones already on the page.
-    const small = g ? [...g.querySelectorAll<HTMLImageElement>('[data-thumb] img')] : [];
-    thumbs.replaceChildren(...(small.length === items.length ? small : []).map((s, i) => {
-      const t = el('button', { type: 'button', 'data-to': String(i), 'aria-label': 'Show photo ' + (i + 1) });
-      t.append(el('img', { src: s.currentSrc || s.src, alt: '' })); return t;
-    }));
     pv.classList.toggle('one', items.length < 2);
-    paint();
+    paint(); near();
     pv.showModal();
     strip.scrollTo({ left: n * strip.clientWidth, behavior: 'instant' });
   }
 
-  // Photos can arrive later (the station panel is loaded on demand), so listen on the whole page.
+  // Photos can arrive later (a station opened on the line page), so listen on the whole page.
   document.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-photo]');
     if (b) open(b);
   });
   strip.addEventListener('scroll', () => {
+    // Closing moves the strip too, which is not a move to another photo.
+    if (!pv.open) return;
     const i = Math.round(strip.scrollLeft / strip.clientWidth);
     if (i !== n && items[i]) set(i);
   });
+  strip.addEventListener('scrollend', () => { aim = n; });
   pv.addEventListener('click', e => {
-    const t = e.target as HTMLElement, a = t.closest<HTMLElement>('[data-step]'), to = t.closest<HTMLElement>('[data-to]');
-    if (a) return go(n + Number(a.dataset.step), 'smooth');
-    if (to) return go(Number(to.dataset.to), 'smooth');
+    const t = e.target as HTMLElement, a = t.closest<HTMLElement>('[data-step]');
+    if (a) return go(aim + Number(a.dataset.step), 'smooth');
     if (t.closest('.pv-x') || t.closest('.pv-go')) return pv.close();
     // A click on the dark area closes. A click on the photo or the caption does not.
     if (!t.closest('img, .pv-foot, .pv-top')) pv.close();
@@ -84,5 +83,5 @@
     go(n + (e.key === 'ArrowRight' ? 1 : -1), 'instant');
   });
   // The page may now show a different photo than the one that was clicked, so focus goes to the one in view.
-  pv.addEventListener('close', () => items[n]?.focus({ preventScroll: true }));
+  pv.addEventListener('close', () => { items[n]?.focus({ preventScroll: true }); items[n]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); });
 </script>

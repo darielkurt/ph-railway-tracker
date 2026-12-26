@@ -1,0 +1,15 @@
+---
+// One group of sources (src/lib/page-sources.js): its notes, one row per source, then the facts
+// that carry a ?, under the name of their label. A ? sits only on a source the check could not open.
+import FactMark from './FactMark.astro';
+const { group } = Astro.props;
+const labels = [...new Set(group.marked.map(f => f.mark.label))];
+---
+{group.notes.map(n => <p class="sl-note">{n}</p>)}
+{group.sources.length > 0 && <ul class="sl">{group.sources.map(r => <li>
+  <a href={r.href} target="_blank" rel="noopener" title={r.tip}>{r.text}</a><FactMark label={r.mark} />
+  {r.date && <p>{r.date}</p>}
+</li>)}</ul>}
+{labels.map(label => <div class="sl-marked"><p>{label}</p>
+  <ul>{group.marked.filter(f => f.mark.label === label).map(f => <li>{f.text}<FactMark label={f.mark} /></li>)}</ul>
+</div>)}

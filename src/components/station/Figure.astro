@@ -1,0 +1,19 @@
+---
+// The station's percent, or that work started, or that no figure is reported.
+import { asOfTxt, figureOf, pct, ptxt, segName, started } from '../../lib/format.js';
+
+const { line: L, station: s } = Astro.props;
+const c = s.completion, has = pct(c) != null, begun = started(s), fig = figureOf(s);
+// A percent can be for more than this station.
+const covers = has && { package: 'For the whole contract package', group: 'For this group of stations', phase: 'For all of ' + segName(L, s.segmentId) }[c.basis];
+---
+<section class="st-fig" aria-label="Progress">
+  {has ? <p class="st-big num"><strong>{ptxt(c)}</strong> built</p>
+    : begun ? <p class="st-big st-word"><strong>Work started</strong></p>
+    : <p class="st-big">No figure reported</p>}
+  {covers && <p>{covers}</p>}
+  {begun && <p>{s.started.text}</p>}
+  {fig && <p>{asOfTxt(fig).replace(/^./, x => x.toUpperCase())}</p>}
+  {has && c.note && <p>{c.note}</p>}
+  {s.note && <p class="st-note">{s.note}</p>}
+</section>

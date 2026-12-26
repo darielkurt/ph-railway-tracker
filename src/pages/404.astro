@@ -1,8 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import { D } from '../lib/data.js';
+import { lineHref } from '../lib/format.js';
 ---
 <Base title="Page not found">
-  <section class="intro"><div class="wrap"><h1>Page not found</h1>
-    <p>That address is not part of the tracker. <a href="/">Go to the dashboard</a> to pick a line or a station.</p></div></section>
-  <main></main>
+  <main><div class="wrap">
+    <h1>Page not found</h1>
+    <a class="btn primary" href="/">Go to Home</a>
+    <ul>{D.lines.map(L => <li><a href={lineHref(L)}>{L.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>)}</ul>
+  </div></main>
 </Base>
+<style>
+  .btn{margin-top:24px}
+  ul{list-style:none;margin:28px 0 0;padding:0}
+  li a{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 0;font-size:18px;font-weight:600;line-height:1.3;text-decoration:none}
+  svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ink-3);stroke-width:2.5}
+  @media (hover:hover) and (pointer:fine){li a:hover{text-decoration:underline;text-underline-offset:4px}}
+  @media (max-width:760px){li a{min-height:52px}}
+</style>

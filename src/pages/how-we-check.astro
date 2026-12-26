@@ -2,42 +2,35 @@
 // Explains the fact check to readers. Every fact-check pop-up links here (src/scripts/factpop.js).
 // The publishers come from src/data/news.js, the same list factcheck-tools.js checks sources against.
 import Base from '../layouts/Base.astro';
+import '../styles/reading.css';
+import Rows from '../components/reading/Rows.astro';
+import Row from '../components/reading/Row.astro';
+import Names from '../components/reading/Names.astro';
 import { LABELS, publishers, generalPublishers, channels } from '../lib/data.js';
-const pubs = Object.entries(publishers).map(([site, name]) => ({ site, name }));
-const general = Object.entries(generalPublishers).map(([site, name]) => ({ site, name }));
-const tv = Object.entries(channels).filter(([, c]) => c.kind === 'approved').map(([at, c]) => ({ at, name: c.name }));
+const approved = Object.entries(channels).filter(([, c]) => c.kind === 'approved').map(([at, c]) => [at, c.name]);
 ---
 <Base title="How we check" description={'How the tracker checks each date, figure and name against the source behind it, and what the ' + LABELS.speculation + ' and ' + LABELS['unverified-source'] + ' icons mean.'}>
-  <section class="intro"><div class="wrap"><h1>How we check</h1>
-    <p>Every date, figure and name on the tracker has a source linked beside it. To check a fact, we open that source and look for the sentence that says it. Each fact then has one of three outcomes.</p></div></section>
-  <main><div class="wrap"><div class="hwc">
-    <ul class="hwc-out">
-      <li><span class="hwc-ic none" aria-hidden="true"></span><div><h2>{LABELS.verified} <span class="hwc-note">No icon</span></h2>
-        <p>We found the sentence that says it, in a source on our approved list.</p></div></li>
-      <li><span class="hwc-ic"><span class="fq our demo" aria-hidden="true">?</span></span><div><h2>{LABELS.speculation}</h2>
-        <p>Based on what our sources report, but not stated in these exact terms. For example, a station marked complete because the LRTA reports its whole phase 100% complete.</p></div></li>
-      <li><span class="hwc-ic"><span class="fq unc demo" aria-hidden="true">?</span></span><div><h2>{LABELS['unverified-source']}</h2>
-        <p>Not yet backed by a source on our approved list. The source may block automated reading, or be one we do not count, such as Wikipedia. It does not mean the fact is wrong.</p></div></li>
+  <main class="rd"><div class="wrap"><h1>How we check</h1>
+    <p class="rd-intro">We open the source of each fact and look for the sentence that says it.</p>
+    <ul class="rd-marks">
+      <li><b>{LABELS.verified}</b><p>No mark. An approved publisher says it.</p></li>
+      <li><b>{LABELS.speculation}<span class="fq our demo" aria-hidden="true">?</span></b><p>Based on our sources, but not stated in these exact terms.</p></li>
+      <li><b>{LABELS['unverified-source']}<span class="fq unc demo" aria-hidden="true">?</span></b><p>We could not open the source to check it, or have not checked the link yet. It may still be right.</p></li>
+      <li><b>Other sources</b><p>No mark. The fact comes from a source that is not on the approved list, such as Wikipedia. The sources at the bottom of the page name it.</p></li>
     </ul>
-    <p class="hwc-tip">Hover over or tap the ? beside a fact to see which outcome it has and why.</p>
-
-    <h2 id="approved">Our approved list</h2>
-    <p>For facts about the railways, a source counts only if it comes from one of these {pubs.length} publishers. Links to other sites can appear, but they cannot confirm a fact. Photos are the one exception: a photo page on Wikimedia Commons can confirm a photo.</p>
-    <ul class="hwc-pubs">
-      {pubs.map(p => <li><b>{p.name}</b><span>{p.site}</span></li>)}
-    </ul>
-
-    <h2 id="how-it-works-sources">Extra sources for how things work</h2>
-    <p>The page on <a href="/faq/">how a subway gets built</a> also explains things that are true anywhere, such as how a tunnel boring machine works. For those general facts only, we also accept these {general.length} sites: machine makers, trade groups and government sites. They cannot confirm a fact about a railway we track. If one is the only source for such a fact, we mark it {LABELS['unverified-source']}.</p>
-    <ul class="hwc-pubs">
-      {general.map(p => <li><b>{p.name}</b><span>{p.site}</span></li>)}
-    </ul>
-
-    <h2 id="videos">Videos</h2>
-    <p>For each <a href="/videos/">video</a>, we check the title, channel, date and length on YouTube, and that its title or description backs our short summary and the stations we list. That is a check of the video's page. It does not mean we checked everything said in the video.</p>
-    <p>Only videos from these {tv.length} channels can be {LABELS.verified}. They belong to news outlets, government agencies, lenders, contractors and rail companies. A video from any other channel is marked {LABELS['unverified-source']}.</p>
-    <ul class="hwc-pubs">
-      {tv.map(c => <li><b>{c.name}</b><span>{c.at}</span></li>)}
-    </ul>
-  </div></div></main>
+    <Rows>
+      <Row id="approved" title="Approved publishers">
+        <p slot="short">Only publishers on this list can confirm a fact about the railways. A photo can be confirmed by its Wikimedia Commons page.</p>
+        <Names items={Object.entries(publishers)} noun="publishers" />
+      </Row>
+      <Row id="how-it-works-sources" title="Extra sources for how things work">
+        <p slot="short">Sites on this list can confirm only general facts on <a href="/faq/">How a subway gets built</a>, such as how a tunnel boring machine works.</p>
+        <Names items={Object.entries(generalPublishers)} noun="publishers" />
+      </Row>
+      <Row id="videos" title="Video channels">
+        <p slot="short">Only videos from channels on this list can be {LABELS.verified}. We check the video's details and our summary of it. We do not check everything said in it.</p>
+        <Names items={approved} noun="channels" />
+      </Row>
+    </Rows>
+  </div></main>
 </Base>

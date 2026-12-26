@@ -1,0 +1,64 @@
+/* The station page: the figure and facts on the left, the photo over the map on the right, then the videos, then the sources. */
+.st-nav{display:flex;flex-wrap:wrap;gap:0 28px;font-size:15px}
+.st-nav a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
+.st-back{margin-right:auto}
+.st-back svg{width:18px;height:18px;margin-left:-5px;fill:none;stroke:currentColor;stroke-width:2}
+.st-main{--ph:408px;--mp:220px;margin-top:12px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;gap:28px 48px}
+.st-head p{margin-top:4px;color:var(--ink-2)}
+
+/* The figure */
+.st-fig{font-size:15px;color:var(--ink-2);display:grid;gap:4px;align-content:start}
+.st-big{font-size:24px;line-height:1.1;color:var(--ink);margin-bottom:4px}
+.st-big strong{font-size:64px;font-weight:700;letter-spacing:-.03em}
+.st-big.st-word strong{font-size:36px;letter-spacing:-.02em}
+.st-note{margin-top:8px}
+
+/* The photo and the map. --ph and --mp are their heights. */
+.st-media{grid-column:2;grid-row:1/4;display:grid;gap:16px}
+.st-photo{margin:0;min-width:0}
+.st-photo>div{position:relative;height:var(--ph);border-radius:var(--r);overflow:hidden;background:var(--surface-2)}
+.st-photo .st-more{display:none}
+.st-photo .st-says{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.st-photo .src,.st-map .src{display:block;margin-top:6px;font-size:13px;line-height:1.4}
+.st-tag{position:absolute;left:12px;top:12px;background:var(--ink);color:var(--surface);font-size:13px;font-weight:600;padding:4px 10px;border-radius:4px}
+.st-map-box{height:var(--mp);border-radius:var(--r);overflow:hidden;background:var(--surface-2);isolation:isolate}
+.st-main.no-photo{--mp:408px}
+
+/* The facts */
+.st-facts{margin:0;display:grid;gap:12px;font-size:15px;align-content:start}
+.st-facts>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 16px}
+.st-facts dt{color:var(--ink-3)}
+.st-facts dd{margin:0}
+.st-facts dd>span{display:block}
+
+/* With no photo and no map, the facts take the right side. With few facts too, the name and the figure share one row. */
+.no-photo.no-map:not(.few-facts) .st-facts{grid-column:2;grid-row:1/4;align-self:start;padding-top:8px}
+.no-photo.no-map.few-facts :is(.st-head,.st-fig){align-self:baseline}
+
+/* The videos, then the sources, each across the page. The sources fill columns when there is room. */
+.st-lists{grid-column:1/-1;display:grid;gap:40px;margin-top:28px}
+.st-src .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 48px}
+.st-list{list-style:none;margin:8px 0 0;padding:0}
+.st-list li{position:relative;padding:10px 0;border-radius:4px}
+.st-list a{font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
+.st-list a::after{content:"";position:absolute;inset:0}
+.st-list .fq{z-index:1}
+.st-list p{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;color:var(--ink-3)}
+.st-all{margin-top:8px}
+@media (hover:hover) and (pointer:fine){.st-list li:hover{background:var(--surface-2);box-shadow:0 0 0 6px var(--surface-2)}}
+@media (min-width:861px){.no-photo.no-map.few-facts .st-head p{margin-top:9px}}
+
+/* On a phone everything is one column: the photo, name, figure, facts, map, then the lists. */
+@media (max-width:860px){
+  .st-nav{justify-content:space-between;gap:0 16px;font-size:14px}
+  .st-back{width:100%}
+  .st-next{margin-left:auto}
+  .st-main{--ph:min(60vw,400px);--mp:200px;display:flex;flex-direction:column;gap:24px;margin-top:8px}
+  .st-big strong{font-size:56px}
+  .st-media{display:contents}
+  .st-photo{order:-1}
+  .st-facts{gap:14px}
+  .st-facts>div{grid-template-columns:120px minmax(0,1fr)}
+  .st-map{order:1}
+  .st-lists{order:2;margin-top:16px}
+}

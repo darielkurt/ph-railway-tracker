@@ -1,0 +1,7 @@
+---
+// The steps or points of one section of an FAQ answer. grid: 'two' or 'three' columns on a laptop.
+import Claim from './Claim.astro';
+const { section, order, grid } = Astro.props;
+const Tag = section.kind === 'steps' ? 'ol' : 'ul';
+---
+<Tag class:list={['rd-list', section.kind, grid && 'rd-grid ' + grid]}>{section.items.map(it => <li><b>{it.label}</b><p>{it.claims.map(id => <Claim id={id} order={order} />)}</p></li>)}</Tag>

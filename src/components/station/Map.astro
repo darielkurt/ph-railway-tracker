@@ -1,0 +1,9 @@
+---
+// The small street map. src/scripts/station.js draws it from the data attributes.
+const { station: s, paths } = Astro.props;
+const approx = s.coordApprox !== false;
+---
+<div class="st-map" data-lat={s.lat} data-lng={s.lng} data-approx={approx ? '1' : undefined} data-paths={JSON.stringify(paths)}>
+  <div class="st-map-box" role="application" aria-label={'Street map around ' + s.name + ' station'}></div>
+  {approx && <p class="src">Approximate location</p>}
+</div>

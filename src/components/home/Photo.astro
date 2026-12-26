@@ -1,0 +1,11 @@
+---
+// One photo per line. The large photo view reads the caption and credit out of the hidden caption.
+import { Picture } from 'astro:assets';
+import PhotoCredit from '../PhotoCredit.astro';
+import PhotoOpen from '../PhotoOpen.astro';
+import { fmtDate, panelHref } from '../../lib/format.js';
+// first: the photo on screen when the page opens. It loads at once, the others when they come near.
+const { L, photo: { s, p, file }, first } = Astro.props;
+---
+<figure class="hm-photo"><PhotoOpen file={file} label={'View the ' + s.name + ' station photo larger'} goHref={panelHref(L, s)} goLabel={'Open ' + s.name + ' station'}><Picture src={file} alt={p.caption} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} sizes="(max-width: 860px) 96px, 270px" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} /></PhotoOpen>
+  <figcaption hidden><b>{s.name} station, {fmtDate(p.takenOn)}</b> <PhotoCredit photo={p} /></figcaption></figure>

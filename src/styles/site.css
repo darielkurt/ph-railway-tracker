@@ -1,374 +1,98 @@
-/* Layout idea: a transit diagram. Navy masthead, white page, no boxes on the dashboard. Each line is a
-   strip map with every station named. Green dots mean a source gives a percent, grey means none; buttons and links are ink.
-   The line view is a map and a station list. The station panel slides in from the right (bottom sheet on phones). */
+/* What every page shares: tokens, type, buttons, selects, the header and footer, the ? marks and their
+   pop-up, the lists of sources and the large photo view. Each group of pages has its own file beside this one. */
 :root{
   --navy:#08286e;
-  --bg:#f3f6fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
+  --surface:#ffffff; --surface-2:#eef2f9; --line:#d5dceb;
   --ink:#0c1b33; --ink-2:#44526b; --ink-3:#5a6780;
-  --b-pre:#8a94a6; --b-early:#c97a00; --b-done:#178048;
-  --g:#178048; --g-na:#8a94a6;
+  --g:#178048; --g-na:#8a94a6; --soil:#c97a00;
   --warn-bg:#fff4dc; --warn-ink:#7a4b00;
   --font:"Figtree Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:0px;
+  --r:8px;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
+  :root{
     color-scheme:dark;
     --navy:#061a47;
-    --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
+    --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
     --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
-    --b-pre:#8a94a6; --b-early:#f0a93a; --b-done:#44c080;
-    --g:#44c080; --g-na:#8a94a6;
+    --g:#44c080; --soil:#f0a93a;
     --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
   }
 }
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --navy:#061a47;
-  --bg:#0b1220; --surface:#121b2e; --surface-2:#192540; --line:#2a3757;
-  --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
-  --b-pre:#8a94a6; --b-early:#f0a93a; --b-done:#44c080;
-  --g:#44c080; --g-na:#8a94a6;
-  --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
-}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+/* With scripts off nothing can show the rest of a list, so all of it shows. */
+@media (scripting:none){main li[hidden]{display:revert!important}[data-more],.st-all{display:none}}
 html,body{margin:0}
 body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
-h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.2}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(28px,3.4vw,38px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
 a{color:var(--ink)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+main{padding:32px 0 88px}
 .num{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The side padding grows to clear the notch when a phone is held sideways. */
 .wrap{--pad:28px;max-width:1180px;margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 /* Phones. A tap acts at once, with no wait for a second tap. A long press does not select a button's label.
    The browser's grey tap flash is off only on controls that show their own pressed look. */
 a,button,summary,select,label{touch-action:manipulation}
-button,.btn,.tab,summary{-webkit-user-select:none;user-select:none}
-button,.btn,.tab,a.rt-st,a.srow,a.srcbtn,.faq-n,.faq-toc a{-webkit-tap-highlight-color:transparent}
-.srcbtn:active,.dg-pager button:not([aria-disabled="true"]):active,.faq-toc a:active{opacity:.6}
-.srow:active{background:var(--surface-2)}
-.ph-open:active img{opacity:.85}
-.fq:not(.demo):active{transform:scale(.9)}
-.faq-n:active{background:var(--ink);color:var(--surface)}
+button,.btn,summary{-webkit-user-select:none;user-select:none}
+button,.btn{-webkit-tap-highlight-color:transparent}
 
-/* Masthead */
-.strip{background:var(--navy);color:#fff;font-size:13px}
-.strip .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.strip b{background:#fff;color:#08286e;border-radius:3px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
-.top{background:var(--surface);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
-.brand svg{flex:none}
-.brand svg .a{fill:var(--ink)} .brand svg .b{fill:var(--surface)} .brand svg .c{stroke:var(--ink)}
-.brand strong{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
-.brand span{display:block;font-size:13px;color:var(--ink-3)}
-.updated{font-size:13px;color:var(--ink-2)}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:0;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+/* Buttons and selects */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);min-height:44px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.btn,.tab,.x{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
-.btn:active,.tab:active,.x:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--ink)}.btn.primary:hover{opacity:.88}.dg-head h2 a:hover{text-decoration:underline;text-underline-offset:4px}.srow:hover{background:var(--surface-2)}}
-@media (prefers-reduced-motion:reduce){.btn,.tab,.x{transition:none}}
+.btn{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--ink)}.btn.primary:hover{opacity:.88}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+select{font:inherit;min-height:44px;padding:8px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 
-/* Page intro */
-.intro{padding-top:40px}
-.intro .wrap{display:flex;flex-direction:column;gap:8px}
-.intro h1{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.02em}
-.intro p{max-width:65ch;color:var(--ink-2);font-size:15px}
-main{padding:28px 0 96px}
+/* Header: the site's pages, and a second row with the railway lines */
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:8px 32px;min-height:64px;flex-wrap:wrap}
+.top a{color:inherit;text-decoration:none}
+.top :focus-visible{outline-color:#fff}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;font-weight:700;font-size:17px}
+.brand .a{fill:var(--navy)}.brand .b{fill:currentColor}.brand .s{stroke:currentColor}
+.top nav{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
+.top nav a{padding:10px 0;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent}
+.top nav a[aria-current]{border-color:currentColor}
+@media (hover:hover) and (pointer:fine){.top nav a:hover{border-color:currentColor}}
+.top-lines{background:color-mix(in srgb,var(--navy) 88%,#fff)}
+.top-lines .wrap{min-height:48px}
 
-/* Tabs */
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:32px}
-.tab{border:1px solid var(--line);background:var(--surface);border-radius:0;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink)}
-.tab[aria-current="page"],.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.tab .ct{font-weight:500;opacity:.7;margin-left:4px}
-
-/* Shared small parts */
-.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--g)}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
-.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-/* "Under construction" stays grey: a status is not a percent. */
-.pill.s-op{color:var(--b-done)} .pill.s-uc{color:var(--ink-2)} .pill.s-partial{color:var(--b-done)}
-.pill.s-delay{color:var(--b-early)} .pill.s-pre{color:var(--b-pre)}
-.kv{font-size:13px;color:var(--ink-2)}
-.kv b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:500;font-size:13px}
-.kv strong{color:var(--ink);font-weight:700}
-/* Station dots, three looks only, the same on the home strip, the station list, the legend and the map.
-   Solid green = a source gives a percent. Green outline = started with no percent, or 0%.
-   Small grey dot = no source gives anything. A pale green halo = the figure is shared by a group of
-   stations or a contract package. */
-.dot{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;background:var(--surface);border:2px solid var(--g-na)}
-.dot.na{width:10px;height:10px;margin:0 7px 0 2px;vertical-align:0}
-.dot.pg{background:var(--g);border:2.5px solid var(--g)}
-.dot.st,.dot.p0{background:var(--surface)}
-.dot.shared{box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,var(--surface));margin-left:4px;margin-right:9px}
-/* Badges carry text, so they take a pale tint of the green. */
-.pg{--tint:color-mix(in srgb,var(--g) 14%,var(--surface))}
-.pg.st,.pg.p0{--tint:var(--surface)}
-.src{font-size:12px;color:var(--ink-3)}
-.src a{color:var(--ink-3)}
-.unrep{color:var(--ink-3);font-weight:600}
-.srcbtn{border:0;background:none;padding:6px 0;font-size:12px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-/* Dashboard: one strip map per line. No boxes. */
-.dgs{display:flex;flex-direction:column;gap:56px}
-.dg{border-top:3px solid var(--ink);padding-top:24px}
-.dg-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
-.dg-head>.dg-id:only-child{grid-column:1/-1}
-.dg-head h2{font-size:26px;font-weight:700;letter-spacing:-.015em}
-.dg-head h2 a{color:inherit;text-decoration:none}
-.dg-head .abbr{color:var(--ink-3);font-weight:500}
-.dg-sum{margin-top:8px;font-size:14px;color:var(--ink-2);max-width:65ch}
-.dg-sum .pill{margin-right:12px}
-/* The header's facts: one row each, the label on the left. */
-.dg-facts{margin:18px 0 0;border-top:1px solid var(--line)}
-.dg-facts>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
-.dg-facts dt{font-size:13px;font-weight:500;color:var(--ink-3)}
-.dg-facts dd{margin:0;font-size:13px;color:var(--ink-2)}
-.dg-facts dd b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
-.dg-facts dd.s{grid-column:2}
-.dg-facts dd.s+dd{grid-column:2;margin-top:8px}
-.dg-facts .srcbtn{padding:2px 0}
-/* The strip: one stop per station, the name and figure under each dot.
-   It scrolls sideways when the stations do not fit, and each stop is a snap point so none is left cut at the left edge.
-   The dot centre and the track both sit 20px from the top. */
-.dg-strip{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin-top:20px}
-.dg-scroll{position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
-.dg-scroll::-webkit-scrollbar{display:none}
-.dg-map{display:flex;min-width:100%}
-/* Each segment is 104px per station (set inline) and grows only when the whole line fits.
-   The track runs on from one segment to the next, and breaks only before a branch. */
-.dg-seg{min-width:0;display:flex;background:linear-gradient(var(--ink),var(--ink)) 0 18.5px/100% 3px no-repeat}
-.dg-seg.branch{margin-left:28px}
-.rt-st{position:relative;flex:1 0 0;min-width:0;scroll-snap-align:start;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.rt-st i{position:relative;flex:none;width:16px;height:16px;margin-bottom:12px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
-/* Three looks only. Solid green = a source gives a percent (the number is in the text under the name).
-   Green outline = started, no percent, or 0%. Small grey dot = no source gives anything. */
-.rt-st.pg i{background:var(--g)}
-.rt-st.st i,.rt-st.p0 i{background:var(--surface);border:2.5px solid var(--g)}
-.rt-st.na i{width:10px;height:10px;margin:3px 3px 15px;border:2px solid var(--g-na)}
-/* One pale band behind the stations that share one figure (a group of stations or a contract package). */
-.rt-st.shared::before{content:"";position:absolute;left:0;right:0;top:6px;height:28px;background:color-mix(in srgb,var(--g) 16%,transparent)}
-.rt-st.shared.sf::before{left:calc(50% - 18px)}
-.rt-st.shared.sl::before{right:calc(50% - 18px)}
-.rt-st.shared i{box-shadow:none}
-.rt-st:active i{transform:scale(.9)}
-.rt-st:focus-visible{outline-offset:-3px}
-.dg-nm{overflow-wrap:anywhere;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
-.rt-st.pg .dg-nm{color:var(--ink);font-weight:600}
-.dg-pc{margin-top:2px;font-size:12px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
-.rt-st.st .dg-pc{font-weight:500}
-/* A cap at each end of the track says where that direction leads and scrolls the strip that way.
-   They show only when the stations do not fit (data-over, set by the script on the home page).
-   At the real end of the line the cap turns into a buffer stop. */
-.dg-end,.dg-pager{display:none}
-.dg-strip[data-over]{grid-template-columns:auto minmax(0,1fr) auto}
-.dg-strip[data-over] .dg-end{display:flex}
-.dg-end{flex-direction:column;align-items:center;width:84px;border:0;padding:0 0 6px;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 100% 18.5px/50% 3px no-repeat}
-.dg-end:last-of-type{background-position:0 18.5px}
-.dg-arw{position:relative;display:grid;place-items:center;width:28px;height:28px;margin-top:6px;background:var(--ink);color:var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
-.dg-end:first-child .dg-arw svg{transform:scaleX(-1)}
-.dg-end:active .dg-arw{transform:scale(.97)}
-.dg-to,.dg-fin{margin-top:5px;font-size:12px;line-height:1.25;text-align:center;color:var(--ink-3)}
-.dg-end b{display:block;font-size:12.5px;font-weight:600;color:var(--ink)}
-.dg-fin,[aria-disabled="true"]>.dg-to{display:none}
-[aria-disabled="true"]>.dg-fin{display:inline}
-.dg-end[aria-disabled="true"]{cursor:default}
-.dg-end[aria-disabled="true"] .dg-arw{background:none;transform:none}
-.dg-end[aria-disabled="true"] .dg-arw svg{display:none}
-.dg-end[aria-disabled="true"] .dg-arw::before{content:"";width:5px;height:24px;background:var(--ink)}
-/* On a phone the caps become a row under the strip. */
-.dg-pager{grid-column:1/-1;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
-.dg-pager button{border:0;background:none;padding:0;min-height:44px;font-size:13px;font-weight:600;color:var(--ink);text-align:left}
-.dg-pager button:last-child{text-align:right}
-.dg-pager button[aria-disabled="true"]{color:var(--ink-3);font-weight:500;cursor:default}
-@media (max-width:600px){
-  .dg-strip[data-over]{grid-template-columns:minmax(0,1fr)}
-  .dg-strip[data-over] .dg-end{display:none}
-  .dg-strip[data-over] .dg-pager{display:flex}
-}
-@media (hover:hover) and (pointer:fine){.rt-st:hover i{transform:scale(1.25)}.rt-st:hover .dg-nm{text-decoration:underline;text-underline-offset:3px}}
-@media (prefers-reduced-motion:reduce){.rt-st i,.dg-arw{transition:none}}
-/* Segment rows under the strip */
-.segs{margin:20px 0 0;border-top:1px solid var(--line)}
-.seg{display:grid;grid-template-columns:minmax(0,1.6fr) 110px minmax(110px,.9fr) minmax(0,1.2fr);gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
-.seg:last-child{border-bottom:0}
-.seg .n{font-weight:600}
-.seg .n small{display:block;margin-top:4px;font-weight:400;color:var(--ink-3);font-size:12px}
-.seg .p{display:flex;flex-direction:column;gap:8px}
-.seg .p span{font-weight:700}
-.seg .t{color:var(--ink-2);font-size:13px}
-.seg .t b{display:block;margin-bottom:4px;color:var(--ink-3);font-weight:500;font-size:13px}
-.dg-foot{display:flex;gap:16px 44px;flex-wrap:wrap;align-items:flex-end;border-top:1px solid var(--line);padding-top:16px}
-.dg-foot .go{margin-left:auto;font-weight:600;font-size:14px;text-underline-offset:4px}
-
-/* Line view */
-.summary{display:flex;flex-wrap:wrap;gap:20px 56px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0;margin-bottom:32px}
-.summary>div{max-width:30ch}
-.summary .k{font-size:13px;color:var(--ink-3);font-weight:500}
-.summary .v{font-size:20px;font-weight:700;margin:8px 0 6px}
-.summary .v.sm{font-size:15px;font-weight:600}
-.lv-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
-.lv-head h2{font-size:24px;font-weight:700;margin-right:auto}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:stretch}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-/* The station list takes its height from the map panel beside it. */
-.grid>.panel:last-child{display:flex;flex-direction:column}
-.panel h3{font-size:14px;padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#map{height:560px;background:var(--surface-2)}
-.legend{display:flex;gap:10px 22px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
-.legend>span{display:inline-flex;align-items:center}
-.legend .dot:not(.shared){margin-right:6px}
-.mapnote{padding:12px 22px;font-size:12px;background:var(--warn-bg);color:var(--warn-ink)}
-.mapnote.plain{background:var(--surface-2);color:var(--ink-2);border-bottom:1px solid var(--line)}
-.slist{flex:1 1 auto;height:0;overflow:auto}
-.sgroup{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:16px 22px 10px;background:var(--surface-2);border-bottom:1px solid var(--line);position:sticky;top:0}
-.srow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 22px;font-size:14px}
-.srow.on{background:var(--surface-2)}
-.srow .nm{flex:1;min-width:0}
-.srow .nm small{display:block;color:var(--ink-3);font-size:12px}
-.badge{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;color:var(--ink);background:var(--surface);white-space:nowrap}
-.badge.pg{background:var(--tint);border:1.5px solid var(--g)}
-.badge.na{background:transparent;color:var(--ink-3);border:1.5px solid var(--g-na)}
-.leaflet-container{font-family:var(--font);background:var(--surface-2)}
-.leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;color:#0c1b33}
-.leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;font-weight:600;font-size:12px;color:var(--ink-2);padding:0}
-.leaflet-tooltip.lbl::before{display:none}
-
-/* Drawers */
-.scrim{position:fixed;inset:0;background:rgba(6,18,46,.45);z-index:1500;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
-.scrim.on{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
-body.locked{overflow:hidden}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:1600;padding-right:env(safe-area-inset-right,0px);transform:translateX(102%);transition:transform .2s cubic-bezier(.32,.72,0,1),visibility 0s linear .2s;display:flex;flex-direction:column;visibility:hidden}
-.drawer.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s}
-.drawer.wide{width:min(760px,100%)}
-@media (prefers-reduced-motion:reduce){.drawer,.drawer.on,.scrim,.scrim.on{transition:none}}
-.d-head{padding:28px 28px 24px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
-.d-head>div{flex:1;min-width:0}
-.d-head h3{font-size:20px;font-weight:700}
-.d-head p{color:var(--ink-2);font-size:14px;margin-top:6px}
-.x{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:44px;height:44px;font-size:20px;line-height:1;flex:none}
-.d-body{overflow:auto;overscroll-behavior:contain;padding:28px 28px 48px;display:flex;flex-direction:column;gap:36px}
-.d-body h4{font-size:13px;font-weight:500;color:var(--ink-3);margin-bottom:14px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.tags{display:flex;gap:10px;flex-wrap:wrap}
-.tag{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;background:var(--surface-2)}
-.tag.x-int{background:transparent}
-.srow .th{flex:0 0 54px;height:40px;border-radius:5px;background:var(--surface-2);overflow:hidden}
-.srow .th img{display:block;width:100%;height:100%;object-fit:cover}
-/* Header photos: one large photo, with small ones under it that swap it. The caption follows the large one. */
-.dg-view{display:flex;flex-direction:column}
-.dg-ph{display:contents}
-.dg-ph[hidden]{display:none}
-.dg-ph>.ph-open{order:1;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden}
-.dg-ph img,.dg-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
-.dg-thumbs{order:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
-.dg-thumbs button{padding:0;border:0;background:var(--surface-2);aspect-ratio:3/2;overflow:hidden;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
-.dg-thumbs button:active{transform:scale(.97)}
-.dg-thumbs button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
-.dg-ph figcaption{order:3;margin-top:8px;min-height:38px;font-size:12px;color:var(--ink-3)}
-.dg-ph figcaption b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
-.dg-ph figcaption a{color:inherit}
-@media (prefers-reduced-motion:reduce){.dg-thumbs button{transition:none}}
-.photo{margin:0}
-.photo .ph-img{position:relative;background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
-.photo img{display:block;width:100%;height:100%;object-fit:cover}
-.photo .ph-tag{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--surface);font-size:12px;font-weight:600;padding:4px 10px;border-radius:4px}
-.photo figcaption{margin-top:10px;font-size:14px;color:var(--ink)}
-.photo figcaption .src{display:block;margin-top:4px}
-.d-top{display:flex;flex-direction:column;gap:16px}
-.mini-map{height:200px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
-.mini .src{margin-top:8px}
-.check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.check li{display:flex;gap:14px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14px}
-.check li:last-child{border-bottom:0}
-.check .c-n{flex:1;min-width:0}
-.check .c-n small{display:block;color:var(--ink-3);font-size:12px}
-.check .c-v{font-weight:700;text-align:right;font-size:14px}
-.check .c-v.u{color:var(--ink-3);font-weight:600}
-.reflist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-.reflist li{border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px}
-.reflist .rc{font-weight:600}
-.reflist .rm{color:var(--ink-3);font-size:12px;margin:8px 0;display:flex;gap:4px 14px;flex-wrap:wrap}
-.reflist a{word-break:break-all;font-size:13px}
-.vt{font-weight:700}
-.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-
-/* News page */
-.nfilters{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
-.nfilters .tabs{margin:0;flex:1 1 auto}
-.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.news li{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.news li:last-child{border-bottom:0}
-/* Long lists: the browser lays out an item only when it is near the screen. */
-.news li:not(.yr){content-visibility:auto;contain-intrinsic-size:auto 150px}
-.vids li{content-visibility:auto;contain-intrinsic-size:auto 90px}
-.news li.yr{padding:14px 28px 10px;background:var(--surface-2);font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--ink-2);position:sticky;top:0;z-index:1}
-.news .nm{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink-3)}
-.news .nt{font-weight:700;font-size:16px;line-height:1.35;color:var(--ink);text-decoration:none;text-wrap:pretty}
-.news .nt:hover{text-decoration:underline;text-underline-offset:3px}
-.news p{font-size:14px;color:var(--ink-2);max-width:75ch}
-.news .tag{font-size:12px;padding:1px 8px}
-.news .nm .fq{margin-left:0}
-.pill.n-progress{color:var(--b-done)} .pill.n-schedule{color:var(--b-early)} .pill.n-funding{color:var(--ink-2)} .pill.n-news{color:var(--b-pre)} .pill.n-planning{color:var(--ink-2)}
-.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--ink)}
-.news-empty{padding:40px 28px;color:var(--ink-3);font-weight:600}
-@media (max-width:860px){.news li{padding:20px 22px}}
-.callout{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:18px 22px;font-size:14px}
-
-footer{border-top:1px solid var(--line);background:var(--navy);color:#dbe4f7;font-size:13px}
-footer .wrap{padding-top:48px;padding-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
-footer h5{margin:0 0 12px;font-size:13px;font-weight:600;color:#fff}
-footer p{max-width:60ch}
+/* Footer */
+.foot{color:var(--ink-3);border-top:1px solid var(--line);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;padding-top:28px;padding-bottom:40px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.foot a{text-underline-offset:3px}
 
 @media (max-width:860px){
-  .grid{grid-template-columns:1fr}
-  #map{height:420px}
-  .slist{height:auto}
   .wrap{--pad:20px}
-  .updated{order:3;width:100%}
-  .dg-head{grid-template-columns:minmax(0,1fr);gap:18px}
-  .dg-facts>div{grid-template-columns:minmax(0,1fr)}
-  .dg-facts dd.s,.dg-facts dd.s+dd{grid-column:1}
-  .dg-foot .go{margin-left:0}
-  .seg{grid-template-columns:1fr auto;row-gap:10px}
-  .seg .p,.seg .t{grid-column:1/-1}
-}
-@media (max-width:600px){
-  .dg-ph{flex:1 1 100%}
-  .drawer{top:auto;bottom:0;height:88%;height:88dvh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(102%)}
-  .facts{grid-template-columns:1fr}
-  .d-body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  main{padding-top:24px}
+  .top .wrap{padding-top:4px;gap:0 24px}
+  .top nav{width:100%;gap:4px 16px}
+  .top nav a{padding:12px 0;font-size:14px}
+  .foot nav a{padding:9px 0}
 }
 
-/* Links that take the place of the old buttons */
-a.srow{text-decoration:none;color:inherit}
-a.rt-st{text-decoration:none;color:inherit}
-a.srcbtn{display:inline-block}
-.dg-ph>.ph-open{background:var(--surface-2);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
-.dg-ph img,.photo img,.srow .th img{height:100%}
+/* Small grey text under a photo or a map */
+.src{font-size:12px;color:var(--ink-3)}
+.src a{color:var(--ink-3)}
 
-/* Station page: the same content as the station panel, laid out on a page */
-.st-page{max-width:760px}
-.st-page .d-head{padding:0 0 24px;border-bottom:3px solid var(--ink);margin-bottom:28px}
-.st-page .d-head h1{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.02em}
-.st-page .d-body{overflow:visible;padding:0}
-.st-nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
-.d-full{font-weight:600;font-size:14px;text-underline-offset:4px}
-.d-load{color:var(--ink-3);font-weight:600}
-.src-page .filters{margin-bottom:24px}
-[hidden]{display:none!important}
-.lv-head h1{font-size:24px;font-weight:700;margin-right:auto}
+/* The street maps. The map library's styles can load after these, so `body` makes these win. */
+body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
+
 /* Fact-check ?: after a fact marked Our reading (amber) or Unconfirmed (grey dashed).
    The invisible ::after gives a tap area of about 44px. */
 .fq{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;background:none;color:inherit;font:800 11px/1 var(--font);cursor:pointer;vertical-align:middle;flex:none;text-align:center}
 .fq::after{content:"";position:absolute;inset:-13px}
+.fq:not(.demo):active{transform:scale(.9)}
 .fq:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .fq.our,.fqpop b.our{background:var(--warn-bg);color:var(--warn-ink);border:1px solid color-mix(in srgb,var(--warn-ink) 40%,transparent)}
 .fq.unc,.fqpop b.unc{background:transparent;color:var(--ink-2);border:1px dashed var(--ink-3)}
@@ -382,90 +106,32 @@ a.srcbtn{display:inline-block}
 .fqpop b{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px}
 .fqpop p{margin:10px 0 8px;font-size:14px;line-height:1.5}
 .fqpop a{font-size:13px;color:var(--ink-3)}
-/* How we check page. The icons reuse .fq so they match the site; .demo makes them plain marks. */
-.hwc{max-width:760px}
-.hwc h2{font-size:20px;font-weight:700;margin:0 0 6px}
-.hwc>h2{margin-top:48px}
-.hwc p{max-width:65ch;line-height:1.6;color:var(--ink-2)}
-.hwc-out{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.hwc-out li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
-.hwc-out h2{font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hwc-out p{margin:0}
-.hwc-ic{display:flex;justify-content:center;padding-top:3px}
-.hwc-ic .fq{margin-left:0}
-.hwc-note{font-size:12px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+/* .demo is the same icon as a plain picture, on the How we check page. */
 .fq.demo{cursor:default}
 .fq.demo::after{content:none}
-.hwc-tip{margin-top:16px;font-size:14px}
-.hwc-pubs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
-.hwc-pubs li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hwc-pubs span{color:var(--ink-3);font-size:13px}
-/* Credits page */
-.cr-list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-.cr-list>li{padding:14px 0;border-bottom:1px solid var(--line)}
-.cr-who{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-.cr-who span,.cr-list li li span{color:var(--ink-3);font-size:14px}
-.cr-list ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
-.cr-after{margin-top:20px}
-footer a{color:#fff;text-underline-offset:3px}
-/* Video links, on station pages and /videos/ */
-.vids{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
-.vids li{padding:14px 0;border-bottom:1px solid var(--line)}
-.vids .v-t{font-weight:600;overflow-wrap:anywhere}
-.vids p{margin:4px 0 0;font-size:15px;color:var(--ink-2);max-width:65ch}
-.vids .src{font-size:13px;color:var(--ink-3)}
-.vids-more summary{cursor:pointer;padding:12px 0;font-weight:600}
-.vids-more .vids{margin-top:0}
 
-/* FAQ page. Small source numbers and the ? sit inside the sentence they belong to. */
-.faq{max-width:760px}
-.faq-toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.faq-toc li{border-bottom:1px solid var(--line)}
-.faq-toc a{display:block;padding:12px 0;font-weight:600}
-.faq-q{margin-top:64px;scroll-margin-top:24px}
-.faq-q h2{font-size:26px;font-weight:800}
-.faq-q h2 a{text-decoration:none}
-.faq-q h3{font-size:18px;margin-top:32px}
-.faq-short{margin-top:12px;font-size:18px;max-width:62ch}
-.faq-n{position:relative;display:inline-block;min-width:16px;margin-left:3px;padding:0 3px;font-size:11px;font-weight:700;line-height:16px;text-align:center;text-decoration:none;color:var(--ink-2);background:var(--surface-2);border-radius:4px;vertical-align:3px}
-.faq-n::after{content:"";position:absolute;inset:-8px -2px}
-@media (hover:hover) and (pointer:fine){.faq-q h2 a:hover{text-decoration:underline}.faq-n:hover{background:var(--ink);color:var(--surface)}}
-.faq-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:faq}
-.faq-list>li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.faq-list.steps>li{counter-increment:faq}
-.faq-list.steps>li::before{content:counter(faq);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;font-weight:700;line-height:28px;text-align:center}
-.faq-list p{color:var(--ink-2);max-width:65ch}
-.faq-src{margin-top:16px;font-size:14px;color:var(--ink-2)}
-.faq-src summary{cursor:pointer;padding:8px 0;font-weight:600}
-.faq-src ol{margin:4px 0 0;padding-left:24px}
-.faq-src li{padding:4px 0}
-.faq-fig{margin:24px 0 0}
-.faq-fig figcaption{margin-top:8px;font-size:13px;color:var(--ink-3)}
-.faq-fig svg{display:block;width:100%;height:auto;border-radius:8px}
-.faq-fig .soil{fill:color-mix(in srgb,var(--b-early) 26%,var(--surface))}
-.faq-fig .hole{fill:var(--surface)}
-.faq-fig .ringp rect{fill:var(--g-na)}
-.faq-fig .chamber{fill:color-mix(in srgb,var(--b-early) 60%,var(--surface))}
-.faq-fig path{fill:none;stroke:var(--ink);stroke-width:4}
-.faq-fig .wheel{stroke-width:12}
-.faq-fig .teeth{stroke-width:5}
-.faq-fig .screw{stroke-width:20;stroke:var(--ink-3)}
-.faq-fig .thread{stroke-width:20;stroke:var(--surface);stroke-dasharray:3 9}
-.faq-fig .belt{stroke-width:6}
-.faq-fig .cyl path{stroke-width:14;stroke:var(--ink-3)}
-.faq-fig .cyl .rod{stroke-width:7;stroke:var(--ink)}
-.faq-fig .lead path{stroke-width:1.5}
-.faq-fig .dir{stroke-width:3}
-.faq-fig .no circle{fill:var(--ink)}
-.faq-fig .no text{fill:var(--surface);font:700 15px var(--font);text-anchor:middle}
-.faq-bars{display:grid;gap:14px}
-.faq-bars figcaption{margin-top:0}
-.faq-bars>div>i{display:block;height:14px;margin-top:4px;background:var(--surface-2);border-radius:4px;overflow:hidden}
-.faq-bars>div>i>i{display:block;height:100%;background:var(--g)}
-@media (max-width:600px){.faq-q{margin-top:48px}.faq-q h2{font-size:22px}.faq-short{font-size:17px}}
+/* The sources at the bottom of a page: one row per source, then the facts that carry a ?.
+   The link covers its whole row, and the ? sits above it. */
+.sl{list-style:none;margin:8px 0 0;padding:0}
+.sl li{position:relative;padding:9px 0}
+.sl a{font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
+.sl a::after{content:"";position:absolute;inset:0}
+.sl .fq{z-index:1}
+.sl p{font-size:14px;color:var(--ink-3)}
+.sl-note{margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.sl-marked{margin-top:20px}
+.sl-marked>p{font-size:13px;font-weight:600;color:var(--ink-3)}
+.sl-marked ul{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
+.sl-marked li{padding:5px 0}
+/* On the home page and a line page: one group per line or section, side by side when there is room. */
+.sl-page{margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.sl-page h3{font-size:16px;font-weight:600}
+.sl-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 48px;margin-top:20px}
 
 /* A photo that opens in the large view. The icon in the corner shows that it opens. */
 .ph-open{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;cursor:zoom-in}
+.ph-open :is(picture,img){display:block;width:100%;height:100%;object-fit:cover}
+.ph-open:active img{opacity:.85}
 .ph-hint{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:rgba(12,27,51,.82);color:#fff;pointer-events:none}
 .ph-hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -475,7 +141,7 @@ dialog.pv{border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:non
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   opacity:0;transition:opacity 150ms cubic-bezier(.23,1,.32,1),display 150ms allow-discrete,overlay 150ms allow-discrete}
 dialog.pv::backdrop{background:transparent}
-dialog.pv[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:1;transition-duration:200ms}
+dialog.pv[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;opacity:1;transition-duration:200ms}
 @starting-style{dialog.pv[open]{opacity:0}}
 .pv :focus-visible{outline-color:#fff}
 .pv-top{display:flex;justify-content:flex-end;padding:12px 16px}
@@ -496,21 +162,16 @@ dialog.pv[open] .pv-strip{transform:none;transition-duration:200ms}
 .pv-arrow[data-step="-1"]{left:16px}
 .pv-arrow[data-step="1"]{right:16px}
 .pv-arrow[disabled],.pv.one .pv-arrow{visibility:hidden}
-.pv-foot{padding:14px 16px 18px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;max-width:1180px;width:100%;margin:0 auto}
+.pv-foot{padding:14px 16px 18px;max-width:1180px;width:100%;margin:0 auto}
 .pv-cap{font-size:14px;color:#dfe5f1;max-width:70ch}
 .pv-cap b{display:block;font-size:16px;font-weight:600;color:#fff}
 .pv-cap .src{display:block;margin-top:4px;font-size:13px;color:#c5cee0}
 .pv-cap a{color:inherit}
-.pv-cap .pv-go{display:block;width:fit-content;margin-top:8px;color:#fff;font-weight:600;text-underline-offset:3px}
-.pv-thumbs{display:flex;gap:8px}
-.pv-thumbs button{padding:0;border:0;width:72px;aspect-ratio:3/2;overflow:hidden;background:#1a2438;opacity:.55;cursor:pointer;transition:opacity 160ms,transform 160ms cubic-bezier(.23,1,.32,1)}
-.pv-thumbs button:active{transform:scale(.97)}
-.pv-thumbs button[aria-pressed="true"]{opacity:1;outline:2px solid #fff;outline-offset:2px}
-.pv-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.pv-cap .pv-go{display:block;width:fit-content;padding:11px 0;color:#fff;font-weight:600;text-underline-offset:3px}
 @media (max-width:760px){
   .pv-arrow{display:none}
   .pv-strip figure{padding:0}
   .pv-strip img{border-radius:0}
-  .pv-thumbs button{width:56px}
 }
-@media (prefers-reduced-motion:reduce){.pv-strip,dialog.pv[open] .pv-strip{transform:none;transition:none}.pv-x,.pv-arrow,.pv-thumbs button{transition:none}}
+@media (prefers-reduced-motion:reduce){.pv-strip,dialog.pv[open] .pv-strip{transform:none;transition:none}.pv-x,.pv-arrow{transition:none}}
+@media (max-width:360px){.top nav{flex-wrap:wrap}}

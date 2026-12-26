@@ -2,44 +2,59 @@
 // One page per station, so a station can be linked, shared and found by search.
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import StationDetail from '../../components/StationDetail.astro';
-import FactMark from '../../components/FactMark.astro';
-import { claimId } from '../../lib/factcheck.js';
+import '../../styles/station.css';
+import SourceList from '../../components/SourceList.astro';
+import Facts from '../../components/station/Facts.astro';
+import Figure from '../../components/station/Figure.astro';
+import Links from '../../components/station/Links.astro';
+import Map from '../../components/station/Map.astro';
+import Photo from '../../components/station/Photo.astro';
 import { D } from '../../lib/data.js';
 import { photoFile } from '../../lib/photos.js';
-import { asOfTxt, lineHref, panelHref, pct, ptxt, segName, shownPhoto, started, STARTED, stationHref } from '../../lib/format.js';
+import { asOfTxt, lineHref, pct, ptxt, shownPhoto, started, stationHref } from '../../lib/format.js';
+import { stationSources } from '../../lib/page-sources.js';
+import { facts, mapPaths, videoRows } from '../../lib/station.js';
 
 export function getStaticPaths() {
   return D.lines.flatMap(L => L.stations.map((s, i) => ({
     params: { line: L.id, station: s.slug },
-    props: { L, s, prev: L.stations[i - 1] || null, next: L.stations[i + 1] || null },
+    props: { L, s, prev: L.stations[i - 1], next: L.stations[i + 1] },
   })));
 }
 const { L, s, prev, next } = Astro.props;
-const seg = segName(L, s.segmentId);
-const rest = ', ' + L.shortName + (seg ? ', ' + seg : '');
 const v = pct(s.completion);
 const desc = s.name + ' station on the ' + L.name + (s.city ? ' in ' + s.city : '') + '. ' +
-  (v != null ? 'Completion: ' + ptxt(s.completion) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') + '.' : started(s) ? STARTED + '.' : 'No public completion figure yet.');
-const p = shownPhoto(s), img = photoFile(p);
+  (v != null ? 'Completion: ' + ptxt(s.completion) + (s.completion.asOf ? ', ' + asOfTxt(s.completion) : '') + '.' : started(s) ? 'Work started.' : 'No public completion figure yet.');
+const p = shownPhoto(s), img = photoFile(p), paths = mapPaths(L, s);
 // Link previews read JPEG more reliably than newer formats.
 // They need the site's full address, so the copy is made only once SITE_URL is set.
 const og = img && Astro.site ? (await getImage({ src: img, format: 'jpg' })).src : undefined;
+const rows = facts(s), videos = videoRows(s), sources = stationSources(L, s);
+const few = rows.length < 3;
 ---
-<Base title={s.name + ' station, ' + L.shortName + (v != null ? ': ' + ptxt(s.completion) : '')} description={desc} image={og}>
+<Base title={s.name + ' station, ' + L.shortName + (v != null ? ': ' + ptxt(s.completion) : '')} description={desc} image={og} line={L.id}>
   <main><div class="wrap">
-    <nav class="tabs" aria-label="Where this station is"><a class="tab" href="/">Back to dashboard</a><a class="tab" href={lineHref(L)}>{L.shortName}: all stations</a><a class="tab" href={panelHref(L, s)}>Show on the map</a></nav>
-    <article class="st-page" id="station">
-      <div class="d-head"><div><h1>{s.name}<FactMark id={claimId.detail(L, s, 'name')} /></h1><p>{s.city || 'City unreported'}{s.city && <FactMark id={claimId.detail(L, s, 'city')} />}{rest}</p></div></div>
-      <StationDetail line={L} station={s} />
-      <nav class="st-nav" aria-label="Next and previous station">
-        {prev ? <a class="btn" href={stationHref(L, prev)}>Previous: {prev.name}</a> : <span></span>}
-        {next ? <a class="btn" href={stationHref(L, next)}>Next: {next.name}</a> : <span></span>}
-      </nav>
-    </article>
+    <nav class="st-nav" aria-label="Stations">
+      <a class="st-back" href={lineHref(L)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All {L.shortName} stations</a>
+      {prev && <a href={stationHref(L, prev)}>Previous: {prev.name}</a>}
+      {next && <a class="st-next" href={stationHref(L, next)}>Next: {next.name}</a>}
+    </nav>
+    <div class:list={['st-main', !p && 'no-photo', !paths && 'no-map', few && 'few-facts']}>
+      <header class="st-head">
+        <h1>{s.name}</h1>
+        {s.city && <p>{s.city}</p>}
+      </header>
+      <Figure line={L} station={s} />
+      {(p || paths) && <div class="st-media">
+        {p && <Photo station={s} photo={p} />}
+        {paths && <Map station={s} paths={paths} />}
+      </div>}
+      {rows.length > 0 && <Facts rows={rows} />}
+      <div class="st-lists">
+        {videos.length > 0 && <Links title="Videos" noun="video" rows={videos} />}
+        {(sources.sources.length > 0 || sources.marked.length > 0) && <section class="st-src"><h2>Sources</h2><SourceList group={sources} /></section>}
+      </div>
+    </div>
   </div></main>
 </Base>
-<script>
-  import { miniMap } from '../../scripts/minimap.js';
-  miniMap(document.getElementById('station'));
-</script>
+<script>import '../../scripts/station.js';</script>

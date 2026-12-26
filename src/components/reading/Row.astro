@@ -1,0 +1,12 @@
+---
+// One row of a reading page: a title, a short text and, if there is a default slot, a part that opens under them.
+// The id is the row's address, such as /faq/#<id>.
+import Chev from './Chev.astro';
+const { id, title } = Astro.props;
+const more = Astro.slots.has('default');
+---
+<section class="rd-row" id={id} data-open={more ? 'true' : undefined}>
+  <div class="rd-head"><h2>{more ? <button type="button" aria-expanded="true" aria-controls={id + '-more'}>{title}</button> : title}</h2>
+    <div class="rd-short"><slot name="short" /></div>{more && <Chev />}</div>
+  {more && <div class="rd-body" id={id + '-more'}><slot /></div>}
+</section>

@@ -1,0 +1,19 @@
+---
+// The line's photos of the new railway, below the map and list.
+import { Image } from 'astro:assets';
+import PhotoCredit from '../PhotoCredit.astro';
+import PhotoOpen from '../PhotoOpen.astro';
+import { photoFile } from '../../lib/photos.js';
+import { fmtDate, stationHref } from '../../lib/format.js';
+import { linePhotos } from '../../lib/line.js';
+const { L } = Astro.props;
+const photos = linePhotos(L);
+---
+{photos.length > 0 && <section class="ln-photos"><h2>Photos</h2>
+  <ul data-photo-group>{photos.map(({ s, p, what, late }) => { const img = photoFile(p); return <li hidden={late}><figure>
+    <div><PhotoOpen file={img} label={'View the ' + s.name + ' station photo larger'} goHref={stationHref(L, s)} goLabel={'Open ' + s.name + ' station page'}><Image src={img} alt={p.caption} widths={[320, 480, 960]} sizes="(max-width: 860px) 50vw, 380px" loading="lazy" /></PhotoOpen></div>
+    <p><b>{s.name}</b><span>{fmtDate(p.takenOn)}</span>{what && <span class="ln-what">{what}</span>}</p>
+    <figcaption hidden><b>{s.name} station</b>{p.caption}<span class="src">Taken {fmtDate(p.takenOn)}. <PhotoCredit photo={p} /></span></figcaption>
+  </figure></li>; })}</ul>
+  {photos.some(x => x.late) && <button type="button" class="btn ln-more" data-more>Show all {photos.length} photos</button>}
+</section>}

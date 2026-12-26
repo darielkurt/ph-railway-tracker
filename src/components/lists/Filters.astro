@@ -1,0 +1,13 @@
+---
+// The filters above a list. Props: what ("news"), topics [[id, label]], topicLabel (the name of that filter), topicAll (its first choice).
+// The browser must not put old choices back on a reload, because the address holds them.
+import { D } from '../../lib/data.js';
+const { what, topics, topicLabel = 'Topic', topicAll = 'All topics' } = Astro.props;
+---
+<form class="lf" id="filters" role="search" autocomplete="off">
+  <input type="search" name="q" placeholder={'Search ' + what} aria-label={'Search ' + what}>
+  <select name="line" aria-label="Line"><option value="">All lines</option>{D.lines.map(L => <option value={L.id}>{L.name}</option>)}</select>
+  <select name="topic" aria-label={topicLabel}><option value="">{topicAll}</option>{topics.map(([id, label]) => <option value={id}>{label}</option>)}</select>
+  <label class="lf-chk"><input type="checkbox" name="confirmed" value="1"> Hide unconfirmed</label>
+  <button type="button" class="lf-clear" id="clear">Clear filters</button>
+</form>

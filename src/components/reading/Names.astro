@@ -1,0 +1,6 @@
+---
+// A list of publishers or channels. items: [address, name] pairs. A long list starts short, with a button that shows
+// the rest (src/scripts/reading.js). noun: the word on that button.
+const { items, noun } = Astro.props;
+---
+<ul class="rd-names" data-all={'Show all ' + items.length + ' ' + noun}>{items.map(([at, name]) => <li><b>{name}</b><span>{at}</span></li>)}</ul>

@@ -1,0 +1,5 @@
+---
+// The rows from facts() in src/lib/station.js.
+const { rows } = Astro.props;
+---
+<dl class="st-facts">{rows.map(f => <div><dt>{f.name}</dt><dd>{f.values.map(v => <span>{v}</span>)}</dd></div>)}</dl>

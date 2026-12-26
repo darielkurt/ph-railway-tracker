@@ -1,35 +1,11 @@
 ---
-// Every source the tracker cites, newest first. /sources/?ids=a,b shows only those.
+// Every source the tracker cites, by kind, newest first.
 import Base from '../layouts/Base.astro';
-import RefList from '../components/RefList.astro';
+import '../styles/lists.css';
+import List from '../components/lists/List.astro';
 import { D } from '../lib/data.js';
-import { collectIds } from '../lib/format.js';
-
-const usage = {};
-D.lines.forEach(L => Object.keys(collectIds(L, {})).forEach(id => { (usage[id] = usage[id] || []).push(L.id); }));
-const ids = Object.keys(D.references).sort((a, b) => String(D.references[b].date || '').localeCompare(String(D.references[a].date || '')));
+import { sources } from '../lib/lists.js';
 ---
-<Base title="Sources" description={'The ' + ids.length + ' public reports and news articles behind the tracker\u2019s figures, newest first.'}>
-  <section class="intro"><div class="wrap"><h1>Sources</h1><p>{ids.length} sources. Newest first.</p></div></section>
-  <main><div class="wrap src-page">
-    <div class="filters"><label for="refLine" class="kv"><b>Show</b></label><select id="refLine"><option value="all">All lines</option>{D.lines.map(L => <option value={L.id}>{L.shortName}</option>)}</select>
-      <span class="src" id="refCount">{ids.length} shown</span><a class="srcbtn" id="refAll" href="/sources/" hidden>Show all sources</a></div>
-    <RefList ids={ids} lines={usage} />
-  </div></main>
+<Base title="Sources" description={'The ' + Object.keys(D.references).length + ' public reports and news articles behind the tracker\u2019s figures, newest first.'} nav="sources">
+  <List title="Sources" what="sources" topicLabel="Kind of source" topicAll="All kinds" list={sources} columns="dated" />
 </Base>
-<script>
-  const items = [...document.querySelectorAll('.reflist li[data-ref]')];
-  const sel = document.getElementById('refLine');
-  const only = (new URLSearchParams(location.search).get('ids') || '').split(',').filter(Boolean);
-  function apply() {
-    let n = 0;
-    items.forEach(li => {
-      const ok = only.length ? only.includes(li.getAttribute('data-ref')) : (sel.value === 'all' || li.getAttribute('data-lines').split(' ').includes(sel.value));
-      li.hidden = !ok; if (ok) n++;
-    });
-    document.getElementById('refCount').textContent = n + ' shown';
-  }
-  if (only.length) { sel.hidden = true; document.querySelector('label[for="refLine"]').hidden = true; document.getElementById('refAll').hidden = false; }
-  sel.addEventListener('change', apply);
-  apply();
-</script>

@@ -1,0 +1,60 @@
+---
+// The station strip: one stop per station, in route order. Each stop opens that station on the line page.
+import Cap from './Cap.astro';
+import { SCOPE, look, panelHref, pct, shared, stationShort, stationTxt } from '../../lib/format.js';
+const { L } = Astro.props;
+const first = L.stations[0], last = L.stations.at(-1);
+// Whether the track runs straight from one station to the next. False where a branch leaves from an earlier station.
+const joined = (a, b) => !L.alignments || L.alignments.some(ids => ids.includes(a.id) && ids[ids.indexOf(a.id) + 1] === b.id);
+const segs = (L.segments || []).map(S => L.stations.filter(s => s.segmentId === S.id)).filter(sts => sts.length)
+  .map((sts, i, all) => ({ sts, branch: i > 0 && !joined(all[i - 1].at(-1), sts[0]) }));
+// Whether two neighbours share one figure, so the pale band joins them.
+const same = (a, b) => a && b && shared(a) && shared(b) && JSON.stringify(a.completion) === JSON.stringify(b.completion);
+// Shown on hover. A percent for one station needs no explaining.
+const tip = s => pct(s.completion) == null ? stationTxt(s) : shared(s) ? SCOPE[s.completion.basis] + ', not this station alone' : undefined;
+---
+<!-- The caps and the row under the strip show only when the stations do not fit (see the script below). -->
+<div class="strip">
+  <Cap dir={-1} to={first.name} />
+  <div class="strip-scroll"><div class="strip-map">
+    {segs.map(({ sts, branch }) => <div class:list={['strip-seg', branch && 'branch']} style={'flex:' + sts.length + ' 0 ' + sts.length * 104 + 'px'}>
+      {sts.map((s, i) => { const under = stationShort(s), sh = shared(s); return (
+        <a class:list={['stop', look(s), sh && 'shared', sh && !same(sts[i - 1], s) && 'sf', sh && !same(s, sts[i + 1]) && 'sl']} href={panelHref(L, s)} title={tip(s)} aria-label={s.name + ', ' + stationTxt(s)}><i></i><span class="stop-name">{s.name}</span>{under && <span class="stop-pc">{under}</span>}</a>); })}
+    </div>)}
+  </div></div>
+  <Cap dir={1} to={last.name} />
+  <div class="strip-pager">
+    <button type="button" data-dir="-1" aria-disabled="true"><span class="strip-to">&lsaquo; To {first.name}</span><span class="strip-fin">Start of the line</span></button>
+    <button type="button" data-dir="1"><span class="strip-to">To {last.name} &rsaquo;</span><span class="strip-fin">End of the line</span></button>
+  </div>
+</div>
+<script>
+  // Show the caps only when the stations do not fit, move one screenful per press, and open on the
+  // first station that has anything reported (with one stop before it for context).
+  const calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('.strip').forEach(strip => {
+    const sc = strip.querySelector('.strip-scroll'), btns = strip.querySelectorAll('[data-dir]');
+    // Where a press is heading, until the strip comes to rest. A quick second press adds to it instead of being lost.
+    let goal = null, rest;
+    const up = () => {
+      strip.toggleAttribute('data-over', sc.scrollWidth > strip.clientWidth + 1);
+      const max = sc.scrollWidth - sc.clientWidth;
+      btns.forEach(b => b.setAttribute('aria-disabled', String(b.dataset.dir < 0 ? sc.scrollLeft <= 1 : sc.scrollLeft >= max - 1)));
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      const step = b.dataset.dir * 104 * Math.max(1, Math.floor(sc.clientWidth / 104) - 1);
+      goal = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, (goal ?? sc.scrollLeft) + step));
+      sc.scrollTo({ left: goal, behavior: calm.matches ? 'auto' : 'smooth' });
+    }));
+    sc.addEventListener('scroll', () => {
+      up();
+      clearTimeout(rest);
+      rest = setTimeout(() => { goal = null; }, 150);
+    }, { passive: true });
+    window.addEventListener('resize', up);
+    up();
+    const stops = [...sc.querySelectorAll('.stop')], i = stops.findIndex(s => !s.classList.contains('na'));
+    if (i > 0) sc.scrollLeft = stops[i - 1].offsetLeft;
+    up();
+  });
+</script>

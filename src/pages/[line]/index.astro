@@ -1,198 +1,38 @@
 ---
-// Line page: map, station list, and the station panel.
-import { Image } from 'astro:assets';
+// Line page: the map with the station list beside it, then the photos, then the sources. A chosen station takes the list's place.
 import Base from '../../layouts/Base.astro';
-import SrcLinks from '../../components/SrcLinks.astro';
-import FactMark from '../../components/FactMark.astro';
-import { claimId } from '../../lib/factcheck.js';
+import '../../styles/line.css';
+import Head from '../../components/line/Head.astro';
+import Section from '../../components/line/Section.astro';
+import Station from '../../components/line/Station.astro';
+import Photos from '../../components/line/Photos.astro';
+import Sources from '../../components/Sources.astro';
 import { D } from '../../lib/data.js';
-import { photoFile } from '../../lib/photos.js';
-import { dotScale, hasSrc, headlines, lineHref, pct, ptxt, segName, shared, shownPhoto, started, stationHref, stationTxt, statusClass, text } from '../../lib/format.js';
+import { headlines } from '../../lib/format.js';
+import { mapData, sections } from '../../lib/line.js';
+import { lineSources } from '../../lib/page-sources.js';
 
 export function getStaticPaths() {
   return D.lines.map(L => ({ params: { line: L.id }, props: { L } }));
 }
 const { L } = Astro.props;
 const Hs = headlines(L);
-const located = s => typeof s.lat === 'number' && typeof s.lng === 'number';
-const noPos = L.stations.filter(s => typeof s.lat !== 'number').length;
-const byId = Object.fromEntries(L.stations.map(s => [s.id, s]));
-const paths = (L.alignments && L.alignments.length ? L.alignments : [L.stations.map(s => s.id)])
-  .map(ids => ids.map(id => byId[id]).filter(s => s && typeof s.lat === 'number').map(s => [s.lat, s.lng]));
-// What the map script needs: where each station is and how to colour it.
-const mapData = {
-  paths,
-  stations: L.stations.filter(located).map(s => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, pct: pct(s.completion), started: started(s), shared: shared(s), txt: stationTxt(s) })),
-};
-let lastSeg = null;
-const rows = L.stations.map(s => {
-  const group = s.segmentId !== lastSeg ? segName(L, s.segmentId) : '';
-  lastSeg = s.segmentId;
-  const p = shownPhoto(s);
-  const sv = pct(s.completion);
-  return { s, group, sv, img: photoFile(p), dot: dotScale(sv, started(s)) };
-});
-const desc = L.name + ': ' + (Hs[0].na ? 'no public completion figure yet' : Hs.map(H => H.txt + ' complete (' + H.sub + ')').join(', ')) + '. ' + L.stations.length + ' stations, each with its sources.';
+const desc = L.name + ': ' + (Hs.length ? Hs.map(H => H.txt + ' complete (' + H.sub + ')').join(', ') : 'no public completion figure yet') + '. ' + L.stations.length + ' stations, each with its sources.';
 ---
-<Base title={L.name} description={desc}>
+<Base title={L.name} description={desc} line={L.id}>
   <main><div class="wrap">
-    <nav class="tabs" aria-label="Railway lines"><a class="tab" href="/">Back to dashboard</a>
-      {D.lines.map(x => <a class="tab" href={lineHref(x)} aria-current={x.id === L.id ? 'page' : undefined}>{x.shortName}</a>)}</nav>
-    <div class="lv-head"><h1 class="lv-title">{L.name}</h1><span class:list={['pill', statusClass(L.status)]}>{L.status || 'Unreported'}</span><a class="btn" href={'/news/?line=' + L.id}>News about this line</a></div>
-    <div class="summary">
-      <div><div class="k">Completion</div>{Hs.map((H, i) => <Fragment><div class="v num">{H.txt}{!H.na && <FactMark id={claimId.headline(L, H)} />}</div><div class="src">{H.sub}{H.part && i === Hs.length - 1 ? '. Whole line: Unreported' : ''}{H.note ? '. ' + H.note : ''}</div><SrcLinks o={H.o} /></Fragment>)}</div>
-      <div><div class="k">Partial opening target</div><div class="v sm">{text(L.targetPartial) ? <Fragment>{text(L.targetPartial)}<FactMark id={claimId.lineField(L, 'targetPartial')} /></Fragment> : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetPartial} /></div>
-      <div><div class="k">Full opening target</div><div class="v sm">{text(L.targetFull) ? <Fragment>{text(L.targetFull)}<FactMark id={claimId.lineField(L, 'targetFull')} /></Fragment> : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.targetFull} /></div>
-      <div><div class="k">Trains</div><div class="v sm">{L.rollingStock && hasSrc(L.rollingStock) ? <Fragment>{L.rollingStock.status}<FactMark id={claimId.rollingStock(L)} /></Fragment> : <span class="unrep">Unreported</span>}</div><SrcLinks o={L.rollingStock} /></div>
+    <Head L={L} />
+    <div class="ln-cols" id="cols">
+      <div class="ln-mapcol"><div class="ln-map" id="map" role="application" aria-label={'Route map of ' + L.name}></div></div>
+      <div class="ln-side">
+        <div id="list">{sections(L).map(x => <Section L={L} x={x} />)}</div>
+        <div id="station" hidden></div>
+      </div>
     </div>
-    {L.note && <p class="callout" style="margin-bottom:32px">{L.note}</p>}
-    <div class="grid">
-      <section class="panel"><h3>Route map <span class="src">Select a station for details</span></h3>
-        <div id="mapnote" class="mapnote" hidden>Showing the route only. The street-map background could not load.</div>
-        {noPos > 0 && <div class="mapnote plain">{noPos} station{noPos > 1 ? 's have' : ' has'} no published map position and appear{noPos > 1 ? '' : 's'} in the list only.</div>}
-        <div id="map" role="application" aria-label={'Route map of ' + L.name}></div>
-        <div class="legend">
-          <span><i class="dot pg"></i>Solid green: a source gives a percent</span>
-          <span><i class="dot pg st"></i>Green outline: a source says work has started but gives no percent</span>
-          <span><i class="dot na"></i>Small grey dot: no source gives a number</span>
-          <span><i class="dot pg shared"></i>Pale green around it: the figure is shared by a group of stations or a contract package, not this station alone</span>
-          <span>Route lines are drawn straight between stations.</span>
-        </div>
-      </section>
-      <section class="panel"><h3>Stations <span class="src">{L.stations.length} in route order</span></h3><div class="slist">
-        {rows.map(({ s, group, sv, img, dot }) => (
-          <Fragment>
-            {group && <div class="sgroup">{group}</div>}
-            <a class="srow" href={stationHref(L, s)} data-slug={s.slug} data-astro-prefetch="false"><span class="th">{img && <Image src={img} alt="" width={108} height={80} fit="cover" loading="lazy" />}</span><i class:list={['dot', dot.cls, shared(s) && 'shared']} style={dot.style}></i><span class="nm">{s.name}<small>{s.city || ''}</small></span>{sv == null ? <span class="vh">{stationTxt(s)}</span> : <span class:list={['badge', 'num', dot.cls, shared(s) && 'shared']} style={dot.style}>{ptxt(s.completion)}</span>}</a>
-          </Fragment>
-        ))}
-      </div></section>
-    </div>
+    <Photos L={L} />
+    <Sources groups={lineSources(L)} />
   </div></main>
-  <script type="application/json" id="mapdata" set:html={JSON.stringify(mapData).replace(/</g, '\\u003c')}></script>
+  {L.stations.map((s, i) => <template data-station={s.slug}><Station L={L} s={s} prev={L.stations[i - 1]} next={L.stations[i + 1]} /></template>)}
+  <script type="application/json" id="mapdata" set:html={JSON.stringify(mapData(L)).replace(/</g, '\\u003c')}></script>
 </Base>
-<script>
-  import { openDrawer, fetchDoc } from '../../scripts/drawer.js';
-  import { TILE_URL, TILE_ATTR, leaflet, miniMap, tilesLoad } from '../../scripts/minimap.js';
-
-  const M = JSON.parse(document.getElementById('mapdata').textContent);
-  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const rows = [...document.querySelectorAll('.srow')];
-  const rowFor = slug => rows.find(r => r.getAttribute('data-slug') === slug);
-  let map = null;
-  const markers = {};
-
-  /* ---------- Station panel: the station page's content, shown beside the map ---------- */
-  let showing = null;
-  // Keep the open station in the address, so a reload or a shared link opens it again.
-  function setAddress(slug) {
-    const q = new URLSearchParams(location.search);
-    if (slug) q.set('station', slug); else q.delete('station');
-    const s = q.toString();
-    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
-  }
-  function cleared() {
-    showing = null;
-    rows.forEach(r => r.classList.remove('on'));
-    setAddress(null);
-  }
-  async function openStation(slug, from) {
-    const row = rowFor(slug); if (!row) return;
-    showing = slug;
-    rows.forEach(r => r.classList.toggle('on', r === row));
-    setAddress(slug);
-    if (map && markers[slug]) map.panTo(markers[slug].getLatLng());
-    // Bring the station's row into view inside the list.
-    const sl = row.closest('.slist');
-    if (sl && sl.scrollHeight > sl.clientHeight) sl.scrollTop += row.getBoundingClientRect().top - sl.getBoundingClientRect().top - sl.clientHeight / 2;
-    const name = row.querySelector('.nm').firstChild.textContent;
-    const wait = document.createElement('div'); wait.className = 'd-body';
-    wait.innerHTML = '<p class="d-load">Loading station details</p>';
-    const base = { titleId: 'insName', closeLabel: 'Close station details', closed: cleared };
-    openDrawer('inspector', { ...base, title: name, sub: '', body: wait, from: from === undefined ? document.activeElement : from });
-    try {
-      const doc = await fetchDoc(row.href);
-      if (showing !== slug) return;
-      const st = doc.getElementById('station');
-      const body = document.importNode(st.querySelector('.d-body'), true);
-      const full = document.createElement('a');
-      full.className = 'd-full'; full.href = row.href; full.textContent = 'Open this station\u2019s own page';
-      body.append(full);
-      // The panel's title and line under it come from the station page's head, with their
-      // fact-check icons, so the panel matches the page.
-      const head = document.importNode(st.querySelector('.d-head'), true);
-      const kids = n => { const f = document.createDocumentFragment(); f.append(...n.childNodes); return f; };
-      openDrawer('inspector', { ...base, title: kids(head.querySelector('h1')), sub: kids(head.querySelector('p')), body });
-      miniMap(body);
-    } catch (e) {
-      // The page could not be read here, so go to it, unless the reader has moved on.
-      if (showing === slug) location.href = row.href;
-    }
-  }
-  rows.forEach(r => {
-    r.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      e.preventDefault(); openStation(r.getAttribute('data-slug'), r);
-    });
-    // Fetch ahead on hover so the panel opens without a wait.
-    r.addEventListener('mouseenter', () => { fetchDoc(r.href).catch(() => {}); });
-  });
-
-  /* ---------- Map ---------- */
-  function addLabels(LF) {
-    // Without a street map, label a spread of stations so the route is still readable.
-    const step = Math.max(1, Math.ceil(M.stations.length / 9));
-    M.stations.forEach((s, i) => {
-      if (i % step === 0 || i === M.stations.length - 1) {
-        LF.tooltip({ permanent: true, direction: 'right', offset: [10, 0], className: 'lbl' }).setLatLng([s.lat, s.lng]).setContent(document.createTextNode(s.name)).addTo(map);
-      }
-    });
-  }
-  async function drawMap() {
-    const LF = await leaflet().catch(() => null);
-    if (!LF) { document.getElementById('map').innerHTML = '<p style="padding:16px">The map could not load. Use the station list.</p>'; return; }
-    // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
-    map = LF.map('map', { scrollWheelZoom: false, attributionControl: true, dragging: !LF.Browser.mobile });
-    map.attributionControl.setPrefix(false);
-    M.paths.forEach(pts => {
-      if (pts.length > 1) {
-        LF.polyline(pts, { color: css('--surface'), weight: 9, opacity: 1 }).addTo(map);
-        LF.polyline(pts, { color: css('--ink-2'), weight: 4, opacity: .9 }).addTo(map);
-      }
-    });
-    // The same three looks as the dots in the list (.dot in site.css), drawn here because the map is SVG.
-    const G = css('--g'), GNA = css('--g-na'), SURF = css('--surface');
-    M.stations.forEach(s => {
-      const na = s.pct == null && !s.started;
-      // Shared figure: a pale green halo behind the marker.
-      if (s.shared) LF.circleMarker([s.lat, s.lng], { radius: 14, stroke: false, fillColor: G, fillOpacity: .22, interactive: false }).addTo(map);
-      const m = LF.circleMarker([s.lat, s.lng], na
-        ? { radius: 5, weight: 2, color: GNA, fillColor: SURF, fillOpacity: 1 }
-        : { radius: 8, weight: 3, color: G, fillColor: s.pct > 0 ? G : SURF, fillOpacity: 1 });
-      m.bindTooltip(document.createTextNode(s.name + ': ' + s.txt), { direction: 'top', offset: [0, -8] });
-      m.on('click', () => openStation(s.slug));
-      m.addTo(map); markers[s.slug] = m;
-    });
-    if (M.stations.length) map.fitBounds(LF.latLngBounds(M.stations.map(s => [s.lat, s.lng])).pad(0.12));
-    else map.setView([14.6, 121.0], 10);
-    // Probe one tile: if it cannot load, keep the plain route drawing.
-    tilesLoad().then(ok => {
-      if (ok) return LF.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map).bringToBack();
-      const n = document.getElementById('mapnote'); if (n) n.hidden = false; addLabels(LF);
-    });
-  }
-  // The station panel can pan the map, so the map is drawn before a station from the address opens.
-  await drawMap();
-
-  // /nscr/?station=balagtas opens that station's panel. The home page links here this way.
-  // Older links use /nscr/#balagtas. They still open the panel, and the address is updated.
-  function fromHash() {
-    let slug = '';
-    try { slug = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken address opens nothing */ }
-    if (!slug || !rowFor(slug)) return false;
-    if (slug === showing) setAddress(slug); else openStation(slug, null);
-    return true;
-  }
-  window.addEventListener('hashchange', fromHash);
-  if (!fromHash()) openStation(new URLSearchParams(location.search).get('station'), null);
-</script>
+<script>import '../../scripts/line.js';</script>

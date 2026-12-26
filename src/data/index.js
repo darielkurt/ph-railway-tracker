@@ -2,7 +2,7 @@
 // A failed check throws, which stops the build.
 //
 // RULE: a figure is shown only if it has a value AND at least one sourceId that exists in
-// "references". Anything else renders as "Unreported". Never estimate. If a source gives
+// "references". A fact with no report is left out of the page; a missing built figure reads "No figure reported". Never estimate. If a source gives
 // no number, leave the value out.
 //
 // meta.lastUpdated   "YYYY-MM-DD"
@@ -18,7 +18,7 @@
 //                      asOfBasis: "reported" when the source gives only its
 //                      publication date, basis: "station" | "package" |
 //                      "group" | "phase", note, sourceIds[] }
-// targetPartial/Full { text, sourceIds[], and for the dashboard, each taken word for word
+// targetPartial/Full { text, sourceIds[], and for the home page, each taken word for word
 //                      from text: date (the date alone), note (optional, shown under it),
 //                      label (optional, replaces "First part opens" or "Whole line opens") }
 // rollingStock       { status, detail, sourceIds[] }   (line-level)
@@ -36,20 +36,21 @@
 //                      the page address, e.g. /nscr/balagtas/) }
 // photos[]           best first: { file (under photos/), caption, takenOn, author,
 //                      licence, licenceUrl, sourceUrl, kind "photo" | "render",
-//                      shows "old-station" (optional), thumb (optional small copy) }.
-//                      No photos = "No photo yet". A line's leadStation (optional) names
-//                      the station whose photo shows on the dashboard, and headerStations
+//                      shows "old-station" (optional), notStation (optional),
+//                      thumb (optional small copy) }.
+//                      No photos = none shown. A line's leadStation (optional) names
+//                      the station whose photo shows on the home page, and headerStations
 //                      (optional) lists the station ids for its header photos, in order.
 // started            { text, basis "station" | "section", asOf, asOfBasis, sourceIds[] }
 //                    A source says work has begun on this station or its section (a
 //                    whole line "under construction" is not enough). Counts only when the
-//                    station has no percent: it shows "Started, no percent reported" and the
-//                    lightest green dot. Never store it as a number.
+//                    station has no percent: it shows "Work started" and the
+//                    green outline dot. Never store it as a number.
 // components{}       keys: civil, roofing, elevators, platformDoors, trackwork
 //                    each one of: { value: 70, sourceIds }      -> "70%"
 //                                 { status: "Delivered", sourceIds }
-//                                 { ongoing: true, sourceIds }  -> "Exact % Unreported"
-//                                 (missing)                     -> "Unreported"
+//                                 { ongoing: true, sourceIds }  -> its note, with no percent
+//                                 (missing)                     -> no row
 // news               built from news.json and the cited references:
 //                    { categories[] { id, label }, items[] { url, title (headline,
 //                      optional), summary, source, date, category, lines[], cited,
@@ -118,7 +119,7 @@ function load() {
   const photoErrs = require('../../photo-tools.js').check(photoCfg.photos, data.lines.flatMap(l => l.stations.map(s => s.id)));
   if (photoErrs.length) throw new Error(photoErrs.join('\n'));
   data.lines.forEach(l => l.stations.forEach(s => { if ((photoCfg.photos[s.id] || []).length) s.photos = photoCfg.photos[s.id]; }));
-  // The dashboard's photo for a line must be a real photo of the new works at one of its stations.
+  // The home page's photo for a line must be a real photo of the new works at one of its stations.
   Object.keys(photoCfg.lead || {}).forEach(id => {
     const l = data.lines.find(x => x.id === id), s = l && l.stations.find(x => x.id === photoCfg.lead[id]), p = s && (s.photos || [])[0];
     if (!p || p.shows || p.kind !== 'photo') throw new Error('Lead photo for ' + id + ' must be a station on that line whose first photo shows the new works: ' + photoCfg.lead[id]);

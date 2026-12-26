@@ -1,5 +1,5 @@
 // The pop-up behind each fact-check ? (src/components/FactMark.astro). One pop-up serves the
-// whole page, including icons inside the station panel, so it works on any ? in the page.
+// whole page, so it works on any ? in the page.
 // Computer: opens on hover after a short pause; once one is open, the next opens at once;
 // clicking pins it. Phone: tap opens, tapping again, tapping away or Escape closes.
 const SEL = 'button[data-fq]';
@@ -13,6 +13,7 @@ function make() {
   pop.setAttribute('role', 'dialog');
   pop.innerHTML = '<b></b><p></p><a href="/how-we-check/">How we check</a>';
   pop.addEventListener('pointerover', () => clearTimeout(closeT));
+  document.body.append(pop);
 }
 
 function place(b) {
@@ -28,9 +29,6 @@ function place(b) {
 function open(b, instant) {
   if (!pop) make();
   if (cur && cur !== b) cur.setAttribute('aria-expanded', 'false');
-  // Inside a panel, the pop-up lives in the panel so Tab can reach its link.
-  const home = b.closest('.drawer') || document.body;
-  if (pop.parentNode !== home) { if (isOpen()) pop.hidePopover(); home.append(pop); }
   const tag = pop.querySelector('b');
   tag.className = b.getAttribute('data-fq'); tag.textContent = b.getAttribute('data-label');
   pop.querySelector('p').textContent = b.getAttribute('data-reason');
@@ -41,7 +39,7 @@ function open(b, instant) {
   place(b);
 }
 
-export function closeFactPop() {
+function closeFactPop() {
   clearTimeout(openT); clearTimeout(closeT);
   if (isOpen()) { pop.removeAttribute('data-instant'); pop.hidePopover(); lastClose = Date.now(); }
   if (cur) cur.setAttribute('aria-expanded', 'false');
@@ -70,17 +68,18 @@ export function initFactPop() {
     if (b) {
       e.preventDefault();
       if (cur === b && isOpen() && pinned) { closeFactPop(); return; }
+      // A tap on a touch laptop also sets the hover timers.
+      clearTimeout(openT); clearTimeout(closeT);
       open(b, isOpen()); pinned = true; return;
     }
     if (!e.target.closest('.fqpop')) closeFactPop();
   });
-  // Capture, so Escape closes only the pop-up and not the panel behind it.
+  // Capture, so Escape closes only the pop-up and not the station open behind it on a line page.
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !isOpen()) return;
     e.stopImmediatePropagation();
     const b = cur; closeFactPop(); if (b) b.focus();
   }, true);
-  // The station panel scrolls inside itself, so listen in the capture phase.
-  addEventListener('scroll', () => { if (isOpen() && cur) place(cur); }, { passive: true, capture: true });
+  addEventListener('scroll', () => { if (isOpen() && cur) place(cur); }, { passive: true });
   addEventListener('resize', () => { if (isOpen() && cur) place(cur); });
 }

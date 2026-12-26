@@ -1,0 +1,13 @@
+---
+// A list of links that shows the first three. A button shows the rest (src/scripts/station.js).
+// noun: what one row is, such as 'video'. rows: from videoRows() in src/lib/station.js.
+import FactMark from '../FactMark.astro';
+const { title, noun, rows } = Astro.props;
+const CAP = 3, id = noun + 's', left = rows.length - CAP;
+const more = 'Show ' + left + ' more ' + (left === 1 ? noun : id);
+---
+<section><h2>{title}</h2><ul class="st-list" id={id}>{rows.map((r, i) => <li hidden={i >= CAP}>
+  <a href={r.href} target="_blank" rel="noopener" title={r.tip}>{r.text}</a><FactMark label={r.mark} />
+  {r.info.length > 0 && <p>{r.info.map(x => <span>{x}</span>)}</p>}
+</li>)}</ul>
+{left > 0 && <button class="btn st-all" type="button" aria-expanded="false" aria-controls={id} data-more={more} data-less={'Show fewer ' + id}>{more}</button>}</section>

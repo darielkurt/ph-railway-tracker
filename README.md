@@ -1,6 +1,6 @@
 # Philippine Railway Progress Tracker
 
-This repository holds the source code and data for the Philippine Railway Progress Tracker, a public site that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every figure links to where it came from.
+This repository holds the source code and data for the Philippine Railway Progress Tracker, a public site that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every page lists where its figures came from.
 
 ## About this project
 
@@ -9,9 +9,9 @@ Railway updates in the Philippines are spread across agency reports, press relea
 Our goals:
 
 - **Plain and easy to use**: plain words, works without an account, and every line and station has its own page to share
-- **Sourced figures only**: a number shows only if a source backs it. Everything else reads "Unreported"
+- **Sourced figures only**: a number shows only if a source backs it. A fact with no report is left out, and a missing built figure reads "No figure reported"
 - **Honest about disagreement**: when sources differ, the page shows the range and says who said what
-- **Easy to check**: every figure opens the article or report behind it
+- **Easy to check**: every page lists the articles and reports behind its figures
 - **Open**: the code and the data are in this repository for anyone to read, correct or reuse
 
 ## Origins and attribution
@@ -33,16 +33,17 @@ Each station has its own page under its line, for example `/nscr/balagtas/`.
 
 ## Features
 
-- **Dashboard**: one strip map per line with status, completion, every station, segments and opening targets
-- **Line pages**: a map, a station list and a panel for each station
-- **Station pages**: one page per station with its photo, figures and sources, so a station can be linked and shared
-- **Sources page** (`/sources/`): every source the tracker cites
+- **Home page**: for each line a photo, its target dates, how much is built and a strip of its stations
+- **Line pages**: a map with the station list beside it, details for each station, and photos below
+- **Station pages**: one page per station with its photo, map, figures, videos and sources, so a station can be linked and shared
+- **Sources page** (`/sources/`): every source the tracker cites, by kind, with a search and filters. The home page, each line page and each station page list their own sources at the bottom, so the figures above them carry no links or marks
+- **How we check page** (`/how-we-check/`): what the ? marks mean, and the publishers and video channels that can confirm a fact. A ? shows only beside our own reading and beside a source the check could not open, in the sources at the bottom of a page
 - **Credits page** (`/credits/`): who took each photo and its licence, built from `photos.json`, plus maps, software and how to ask for a correction
 - **FAQ page** (`/faq/`): how a subway gets built, in four questions, each with its own address, such as `/faq/#how-a-tunnel-boring-machine-works`. Every sentence has its own source and verdict
-- **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. Stations without one read "No photo yet". The station list shows a small copy and the dashboard shows one photo per line
-- **Videos** (`/videos/` and each station page): links to YouTube videos from cleared channels, sorted by topic, each with a short summary. Nothing is embedded
-- **News page** (`/news/`): links to railway articles, sorted into progress, schedule, funding, planning and news
-- **Checked links**: a news link is added only after the page opens and matches the headline, date and quote. Links that could not be checked are marked "Not checked"
+- **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. A station without one shows no photo. The home page shows one photo per line, and the line page shows photos of the new works
+- **Videos** (`/videos/` and each station page): links to YouTube videos from cleared channels, newest first, each with a short summary. `/videos/` has a search and filters for line and topic. Nothing is embedded
+- **News page** (`/news/`): links to railway articles, newest first, with a search and filters for line and topic (progress, schedule, funding, planning and news)
+- **Checked links**: a news link is added only after the page opens and matches the headline, date and quote. Links that could not be checked are marked "Unconfirmed"
 
 ## How to run
 
@@ -90,14 +91,14 @@ Set `CF_ANALYTICS_TOKEN` in the same place to turn on Cloudflare Web Analytics (
 
 ## How it is put together
 
-It is a static site built with [Astro](https://astro.build). Every page is made ahead of time, and the browser only runs small scripts for the map, the station panel and the filters.
+It is a static site built with [Astro](https://astro.build). Every page is made ahead of time, and the browser only runs small scripts for the maps, the ? pop-up, the photo view, the filters and the rows that open.
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | One file per kind of page: dashboard, line, station, news, videos, sources, credits, FAQ |
-| `src/layouts/`, `src/components/` | The shared page frame and the parts pages reuse, such as the station details |
-| `src/scripts/`, `src/styles/` | The panel script and the site's styles |
-| `src/lib/` | How figures are worded, the green dot scale (fuller dot, higher percent; grey dashed when no source gives a number), the fact-check labels, and how photos are found |
+| `src/pages/` | One file per kind of page: home, line, station, news, videos, sources, FAQ, how we check, credits, page not found |
+| `src/layouts/`, `src/components/` | The shared page frame, and the parts of the pages. Parts that only one group of pages uses are in a folder: `home/`, `line/`, `station/`, `lists/`, `reading/` |
+| `src/scripts/`, `src/styles/` | The browser scripts and the styles. `site.css` holds what every page shares, and each group of pages has its own file |
+| `src/lib/` | What each group of pages shows, how figures are worded, the station dots (solid green when some or all of it is built, green outline when work has started, small grey for neither), the fact-check labels, and how photos are found |
 | `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures and sources |
 | `src/data/news.json` | The links on the news page |
 | `src/data/news.js` | News categories and the list of approved news sites |
@@ -139,7 +140,7 @@ Other commands:
 | `node news-tools.js feed <since YYYY-MM-DD> [until]` | Lists railway articles from the government news feed |
 | `node news-tools.js article <id or link>` | Prints one article from the feed |
 
-Some sites block automated reading. We do not use web archives to get around a block. Those links are listed as "Not checked" instead.
+Some sites block automated reading. We do not use web archives to get around a block. Those links are marked "Unconfirmed" instead.
 
 ## Fact check
 
@@ -156,6 +157,8 @@ FAQ claims have a `scope`. A `general` claim (how things work) can also be confi
 A video can be Confirmed only when its channel is marked `approved` in `src/data/videos.js`. The tool also matches its title, channel, date and length with YouTube. YouTube limits how fast pages can be read, so record a few videos at a time.
 
 Each Our reading and Unconfirmed verdict also carries `readerReason`: one or two plain sentences that the site shows when a reader taps the label's ?, saying what the fact is based on and why it isn't confirmed. The ledger's `reason` is the checker's note and is not shown. `node factcheck-tools.js record` refuses a flagged verdict without one. Unchecked news links share one standard reason instead.
+
+The site shows a ? for Our reading, and for Unconfirmed only when the source could not be opened or read. An Unconfirmed claim whose source is just not on the approved list, such as Wikipedia, gets no ?: the source is named in the sources at the bottom of the page. The "Hide unconfirmed" filter still hides it.
 
 Turn on the commit check once per copy of the repository:
 

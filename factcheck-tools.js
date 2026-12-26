@@ -101,7 +101,7 @@ function claims() {
     };
     const visit = (o, id, about, split) => {
       const t = own(o), ids = o.sourceIds || [];
-      // A node with no text shows as "Unreported" and claims nothing.
+      // A node with no text is not shown and claims nothing.
       if (split) {
         // A station's details (name, city, status, structure, package, contractor, transfers,
         // note) are one claim each, so each gets its own verdict. segmentId only says which

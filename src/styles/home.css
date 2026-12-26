@@ -1,0 +1,112 @@
+/* The home page. .hm- is a line's block, .strip and .stop are the row of stations under it. */
+main h1{margin-bottom:32px}
+.hm-lines{display:flex;flex-direction:column;gap:56px}
+.hm-head{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
+/* The name's link covers the whole block of dates. The photo sits above it. */
+.hm-info{position:relative}
+.hm-link{color:inherit;text-decoration:none}
+.hm-link::after{content:"";position:absolute;inset:0;z-index:1}
+.hm-link:focus-visible{outline:none}
+.hm-link:focus-visible::after{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+.hm-photo{position:relative;z-index:2}
+.hm-photo{margin:0;border-radius:var(--r);overflow:hidden;background:var(--surface-2);aspect-ratio:3/2}
+.hm-photo .ph-hint{width:24px;height:24px;right:6px;bottom:6px}
+.hm-go{width:14px;height:14px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2}
+.hm-facts{display:grid;grid-template-columns:minmax(0,290fr) minmax(0,300fr) minmax(0,190fr);gap:24px;margin-top:12px}
+.hm-fact,.hm-fig{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hm-label{font-size:14px;color:var(--ink-2)}
+.hm-date{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.hm-note{text-wrap:pretty;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.hm-when::first-letter{text-transform:uppercase}
+.hm-fig b{font-size:18px;line-height:30px}
+.hm-fig+.hm-fig{margin-top:8px}
+.hm-fig+.hm-fig b{line-height:24px}
+@media (hover:hover) and (pointer:fine){.hm-info:hover .hm-link{text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:1100px){
+  .hm-head{grid-template-columns:220px minmax(0,1fr);gap:24px}
+  .hm-date{font-size:19px}
+  .hm-facts{gap:16px}
+}
+/* On a phone the photo sits beside the name, and the dates take the full width under both. */
+@media (max-width:860px){
+  main h1{margin-bottom:20px}
+  .hm-date{font-size:20px;text-wrap:balance}
+  .hm-head{position:relative;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:center}
+  .hm-info{display:contents}
+  .hm-head h2{font-size:20px}
+  .hm-facts{grid-column:1/-1;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+  .hm-built{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+  .hm-built .hm-label{grid-column:1/-1}
+  .hm-fig+.hm-fig{margin-top:0}
+  .hm-fig+.hm-fig b{line-height:30px}
+}
+
+/* The strip: one stop per station, the name and figure under each dot.
+   It scrolls sideways when the stations do not fit, and each stop is a snap point so none is left cut at the left edge.
+   The dot centre and the track both sit 20px from the top. */
+.strip{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin-top:16px}
+.strip-scroll{position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+.strip-scroll::-webkit-scrollbar{display:none}
+.strip-map{display:flex;min-width:100%}
+/* Each segment is 104px per station (set inline) and grows only when the whole line fits.
+   The track runs on from one segment to the next. It breaks only before a branch, inside the branch's first column. */
+.strip-seg{min-width:0;display:flex;background:linear-gradient(var(--ink),var(--ink)) 0 18.5px/100% 3px no-repeat}
+.strip-seg.branch{background-size:calc(100% - 28px) 3px;background-position:28px 18.5px}
+.stop{position:relative;flex:1 0 0;min-width:0;scroll-snap-align:start;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.stop i{position:relative;flex:none;width:16px;height:16px;margin-bottom:12px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+/* Three looks only. Solid green: a source gives a percent (the number is in the text under the name).
+   Green outline: work has started, or 0%. Small grey dot: nothing reported, or 0% before construction. */
+.stop.pg i{background:var(--g)}
+.stop.st i{background:var(--surface);border:2.5px solid var(--g)}
+.stop.na i{width:10px;height:10px;margin:3px 3px 15px;border:2px solid var(--g-na)}
+/* One pale band behind the stations that share one figure (a group of stations or a contract package). */
+.stop.shared::before{content:"";position:absolute;left:0;right:0;top:6px;height:28px;background:color-mix(in srgb,var(--g) 16%,transparent)}
+.stop.shared.sf::before{left:calc(50% - 18px)}
+.stop.shared.sl::before{right:calc(50% - 18px)}
+.stop.shared i{box-shadow:none}
+.stop:active i{transform:scale(.9)}
+.stop:focus-visible{outline-offset:-3px}
+.stop-name{overflow-wrap:anywhere;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop:not(.na) .stop-name{color:var(--ink);font-weight:600}
+.stop-pc{margin-top:2px;font-size:12px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
+.stop.st .stop-pc{font-weight:500}
+.stop.na .stop-pc{color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){.stop:hover i{transform:scale(1.25)}.stop:hover .stop-name{text-decoration:underline;text-underline-offset:3px}}
+/* A cap at each end of the track says where that direction leads and scrolls the strip that way.
+   They show only when the stations do not fit (data-over, set by the script in Strip.astro).
+   At the real end of the line the cap turns into a buffer stop. */
+.strip-cap,.strip-pager{display:none}
+.strip[data-over]{grid-template-columns:auto minmax(0,1fr) auto}
+.strip[data-over] .strip-cap{display:flex}
+.strip-cap{flex-direction:column;align-items:center;width:84px;border:0;padding:0 0 6px;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 100% 18.5px/50% 3px no-repeat}
+.strip-cap:last-of-type{background-position:0 18.5px}
+.strip-arrow{position:relative;display:grid;place-items:center;width:28px;height:28px;margin-top:6px;background:var(--ink);color:var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.strip-cap:first-child .strip-arrow svg{transform:scaleX(-1)}
+.strip-cap:active .strip-arrow{transform:scale(.97)}
+.strip-to,.strip-fin{margin-top:5px;font-size:12px;line-height:1.25;text-align:center;color:var(--ink-3)}
+.strip-cap b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);text-wrap:balance}
+.strip-fin,[aria-disabled="true"]>.strip-to{display:none}
+[aria-disabled="true"]>.strip-fin{display:inline}
+.strip-cap[aria-disabled="true"]{cursor:default}
+.strip-cap[aria-disabled="true"] .strip-arrow{background:none;transform:none}
+.strip-cap[aria-disabled="true"] .strip-arrow svg{display:none}
+.strip-cap[aria-disabled="true"] .strip-arrow::before{content:"";width:5px;height:24px;background:var(--ink)}
+/* Between the caps, only whole stations. Older browsers without round() keep caps of a fixed width. */
+@supports (width:round(down,1px,1px)){
+  @media (min-width:601px){
+    .strip[data-over]{grid-template-columns:1fr round(down,100% - 168px,104px) 1fr}
+    .strip[data-over] .strip-cap{width:auto}
+  }
+}
+/* On a phone the caps become a row under the strip. */
+.strip-pager{grid-column:1/-1;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.strip-pager button{border:0;background:none;padding:0;min-height:44px;font-size:13px;font-weight:600;color:var(--ink);text-align:left}
+.strip-pager button:last-child{text-align:right}
+.strip-pager button[aria-disabled="true"]{color:var(--ink-3);font-weight:500;cursor:default}
+.strip-pager button:not([aria-disabled="true"]):active{opacity:.6}
+@media (max-width:600px){
+  .strip[data-over]{grid-template-columns:minmax(0,1fr)}
+  .strip[data-over] .strip-cap{display:none}
+  .strip[data-over] .strip-pager{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.stop i,.strip-arrow{transition:none}}

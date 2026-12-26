@@ -1,0 +1,7 @@
+---
+// A list of Row parts and the script that opens and closes them. The script goes in the page itself, right after the
+// rows, so it closes them before the first paint and nothing jumps.
+import script from '../../scripts/reading.js?raw';
+---
+<div class="rd-rows"><slot /></div>
+<script is:inline set:html={script} />

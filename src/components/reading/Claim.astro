@@ -1,0 +1,16 @@
+---
+// One sentence of an FAQ answer: its text, a numbered link to each source, and the ? when the
+// fact check marked it Our reading or Unconfirmed. `order` lists the question's source ids, so
+// the numbers match the source list under the answer.
+// The last word and the mark after it stay on one line.
+import { D } from '../../lib/data.js';
+import { claimId } from '../../lib/factcheck.js';
+import { faqSource } from '../../lib/format.js';
+import FactMark from '../FactMark.astro';
+const { id, order } = Astro.props;
+const { claims, sources } = D.faq, { text, sourceIds } = claims[id];
+const cut = text.lastIndexOf(' ') + 1, [first, ...rest] = sourceIds;
+const num = s => order.indexOf(s) + 1;
+const link = s => ({ href: sources[s].url, target: '_blank', rel: 'noopener', title: faqSource(sources[s]), 'aria-label': 'Source ' + num(s) + ': ' + faqSource(sources[s]) });
+---
+<span class="faq-c">{text.slice(0, cut)}<span class="rd-keep">{text.slice(cut)}{first ? <a class="faq-n" {...link(first)}>{num(first)}</a> : <FactMark id={claimId.faq(id)} />}</span>{rest.map(s => <a class="faq-n" {...link(s)}>{num(s)}</a>)}{first && <FactMark id={claimId.faq(id)} />}</span>{' '}

@@ -1,0 +1,5 @@
+---
+// Who took a photo, its licence and the page it came from.
+const { photo: p } = Astro.props;
+---
+{p.kind === 'render' ? 'Image' : 'Photo'}: {p.author}, {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener">{p.licence}</a> : p.licence}, <a href={p.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons</a>

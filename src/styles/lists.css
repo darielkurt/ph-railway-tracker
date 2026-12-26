@@ -1,0 +1,53 @@
+/* News, Sources and Videos. One row, one set of filters, one Show more. */
+.lp-wait .lp{visibility:hidden}
+/* Before the script runs, show only what it will show, so the page does not jump. */
+.lp-js [data-later]{display:none}
+.lp h1{margin-bottom:20px}
+.lp section{margin-top:28px}
+.lp section:not([hidden])~section{margin-top:44px}
+.lp h2{margin-bottom:4px}
+.lp ul{list-style:none;margin:0;padding:0}
+.lp-none{padding:24px 0;color:var(--ink-2)}
+.lp-more{margin-top:20px}
+
+/* Filters */
+.lf{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lf input[type=search]{flex:1 1 260px;min-width:0;height:44px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);-webkit-appearance:none;appearance:none}
+.lf input::placeholder{color:var(--ink-3);opacity:1}
+.lf select{height:44px;width:278px;padding:0 10px}
+.lf-chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;cursor:pointer;white-space:nowrap}
+.lf-chk input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.lf-clear{visibility:hidden;border:0;background:none;padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.lf-clear.on{visibility:visible}
+
+/* The row: date, title, publisher, lines, then a video's length, and the arrow */
+.lrow{position:relative;display:grid;align-items:baseline;grid-template-columns:60px minmax(0,1fr) 160px 210px 16px;column-gap:20px;padding:11px 0}
+.timed .lrow{grid-template-columns:60px minmax(0,1fr) 140px 210px 48px 16px}
+.dated .lrow{grid-template-columns:100px minmax(0,1fr) 170px 210px 16px}
+.lrow:not([hidden])~.lrow{border-top:1px solid var(--line)}
+.l-t{min-width:0;padding-right:12px;overflow-wrap:anywhere}
+.l-t>a{font-weight:600;text-decoration:none}
+.l-t>a::after{content:"";position:absolute;inset:0}
+.l-t>a:focus-visible{outline:none}
+.l-t>a:focus-visible::after{outline:3px solid var(--ink);outline-offset:-1px;border-radius:4px}
+/* The ? takes no width, so it stays beside the last word and hangs in the gap. */
+.l-t>.fq{z-index:1;margin-right:-26px}
+.l-d,.l-b,.l-l,.l-n{font-size:14px;color:var(--ink-3)}
+.l-l>span{display:block}
+.l-n{grid-column:5;text-align:right}
+.l-go{grid-column:-2;grid-row:1;align-self:start;margin-top:5px;color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.lrow:hover .l-t>a{text-decoration:underline;text-underline-offset:3px}.lrow:hover .l-go{color:var(--ink)}}
+
+@media (max-width:1100px){.lf input[type=search]{flex-basis:100%}}
+@media (max-width:860px){
+  .lf{gap:10px 12px}
+  .lf input[type=search]{font-size:16px}
+  .lf select{flex:1 1 100%;width:auto;min-width:0;font-size:16px}
+  .lf-chk{flex:1 1 auto;padding:0}
+  /* Title, then publisher, date and length on one line. */
+  .lrow{display:flex;flex-wrap:wrap;gap:3px 14px;padding:12px 42px 12px 0}
+  .l-t{flex:0 0 100%}
+  .l-b{order:1}.l-d{order:2}.l-n{order:3}
+  .l-go{position:absolute;right:0;top:17px;margin:0}
+  .l-d:empty,.l-l{display:none}
+}

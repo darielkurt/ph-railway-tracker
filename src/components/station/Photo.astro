@@ -1,0 +1,16 @@
+---
+// The station's photo. The date shows under it, and the caption when it adds something. The credit shows in the large view.
+import { Image } from 'astro:assets';
+import PhotoCredit from '../PhotoCredit.astro';
+import PhotoOpen from '../PhotoOpen.astro';
+import { fmtDate, photoSays } from '../../lib/format.js';
+import { photoFile } from '../../lib/photos.js';
+
+const { station: s, photo: p } = Astro.props;
+const img = photoFile(p), render = p.kind === 'render';
+const tag = render ? "Artist's impression" : p.shows === 'old-station' ? 'Old station on this site' : '';
+---
+<figure class="st-photo">
+  <div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + (render ? 'image' : 'photo') + ' larger'}><Image src={img} alt={p.caption} widths={[480, 960, 1280]} sizes="(max-width: 860px) 100vw, 660px" /></PhotoOpen>{tag && <span class="st-tag">{tag}</span>}</div>
+  <figcaption><span class={photoSays(p) ? 'st-says' : 'st-more'}>{p.caption}</span><span class="src">{render ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}<span class="st-more">. <PhotoCredit photo={p} /></span></span></figcaption>
+</figure>

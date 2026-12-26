@@ -1,0 +1,20 @@
+---
+// One row of a list page. The title link covers the whole row, and the ? sits above it.
+// Props: it (an item from src/lib/lists.js), later (not among the first rows shown).
+import FactMark from '../FactMark.astro';
+import { lineById } from '../../lib/data.js';
+const { it, later } = Astro.props;
+const lines = it.lines.map(lineById);
+// The title already names the page, so a Wikipedia row shows only the site.
+const by = it.by.replace(/^Wikipedia: .*/, 'Wikipedia');
+// Words the search finds that the row does not show.
+const find = [by !== it.by && it.by, it.note, ...lines.map(L => L.shortName), ...(it.stations || [])].filter(Boolean).join(' ');
+---
+<li class="lrow" data-lines={it.lines.join(' ')} data-topic={it.topic} data-unconfirmed={it.unconfirmed ? '' : undefined} data-find={find || undefined} data-later={later ? '' : undefined}>
+  <span class="l-d num">{it.when}</span>
+  <div class="l-t"><a href={it.href} target="_blank" rel="noopener" title={it.tip || (by !== it.by ? it.by : undefined)}>{it.title}</a><FactMark label={it.label} /></div>
+  <span class="l-b">{by}</span>
+  {lines.length > 0 && <span class="l-l">{lines.map(L => <span>{L.name}</span>)}</span>}
+  {it.length && <span class="l-n num">{it.length}</span>}
+  <svg class="l-go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+</li>

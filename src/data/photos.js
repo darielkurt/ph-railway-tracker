@@ -1,7 +1,7 @@
 // Station photos. Researched 2026-12-20.
 //
 // RULE: a photo is shown only if it has a file, an author, a licence, a date and a link to
-// where it came from. A station with none shows "No photo yet". Never use a stock image,
+// where it came from. A station with none shows no photo. Never use a stock image,
 // a generated image or a photo whose licence does not allow reuse.
 //
 // photos{}  kept in photos.json and written by `node photo-tools.js add`.
@@ -15,10 +15,12 @@
 //     sourceUrl  the page the photo came from
 //     kind       "photo" | "render" (an artist's impression, labelled as such on the page)
 //     shows      "old-station" when the photo is of an earlier station on the same site,
-//                such as the old PNR stop an NSCR station replaces (optional) }
+//                such as the old PNR stop an NSCR station replaces (optional)
 //     thumb      a small copy for the station list, written by the tool (optional)
+//     notStation true when the photo is of something near the station, such as a flyover or a
+//                depot. The caption says so. The line page leaves it out of its photos (optional) }
 //
-// lead{}    line id -> the station whose photo stands for the line on the dashboard.
+// lead{}    line id -> the station whose photo stands for the line on the home page.
 //           Picked by hand: a recent photo that shows the new works, never an old station.
 //
 // header{}  line id -> the stations whose photos show in the line's header on the home page,

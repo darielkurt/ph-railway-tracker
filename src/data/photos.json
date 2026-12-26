@@ -378,6 +378,7 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Railway_%26_Flyover,_Santa_Mesa,_Manila,_Jul_2026.jpg",
    "kind": "photo",
+   "notStation": true,
    "thumb": "nscr/santa-mesa-small.jpg"
   }
  ],
@@ -662,6 +663,7 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LRT-1_Zapote_Satellite_Depot_2024-07-07.jpg",
    "kind": "photo",
+   "notStation": true,
    "thumb": "lrt1/zapote-small.jpg"
   }
  ],
