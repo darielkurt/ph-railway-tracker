@@ -1,17 +1,16 @@
 # Fact-check report, 2026-12-26
 
-All 1523 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 924 | An approved source states every fact |
-| Our reading | 62 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 537 | The check could not be done. Not a sign the claim is wrong |
+| Confirmed | 925 | An approved source states every fact |
+| Our reading | 61 | The tracker's own conclusion; no source says it in those words |
+| Unconfirmed | 538 | The check could not be done. Not a sign the claim is wrong |
 
-## Our reading (62)
+## Our reading (61)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
-- **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): This segment claim cites no source, so 'PNR Clark Phase 1', '38 km' and the depot plus seven stations at "nearly 90 percent" (Nov 2026) rest on nothing linked. The quoted figure matches Context.ph (Nov 29, 2026), now on the publishers list, but that reference is not attached to this claim. The Daily Tribune report of Dec 7, 2026 gives the seven stations an average of more than 80%.
 - **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): The note is backed by Daily Tribune (Mar 7, 2026): four of 19 station sites cleared, as of March 2026, and construction under way. The segment name Manila to Calamba and the label South Commuter are the tracker's own names; the article calls it the southern section.
 - **North-South Commuter Railway > station Clark International Airport > components > civil** (`line:nscr/station/nscr-clark-airport/components/civil`): Daily Tribune (Feb 2) puts the first girder 'on the Clark Segment' under Contract Package N-04, along the alignment 'near Clark International Airport'. It does not say civil work is ongoing at the airport station itself. Tying the N-04 girder to this station needs Wikipedia's package list (not approved), so the station-level 'ongoing' flag is a conclusion drawn from two sources, and the claim has no package basis. The proposed note change is kept because it now matches the source.
 - **North-South Commuter Railway > station Malolos > components > trackwork** (`line:nscr/station/nscr-malolos/components/trackwork`): Daily Tribune (Dec 7) says only 'He added that track installation is underway.' It does not say where, and does not name Malolos station. The station-level 'ongoing' flag is the tracker's reading of a segment-wide remark, and the claim has no segment or group basis.
@@ -73,14 +72,14 @@ All 1523 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Video > #UlatOnTheSpot | DOTr Sec. Vince Dizon, ininspeksyon ang West Valenzuela Station ng NSCR project** (`video:yHo1GW6gH2c`): The video says West Valenzuela station. That it is the station we list as Valenzuela (Malanday) is our own match.
 - **Video > Paghuhukay gamit ang tunnel boring machine sa North-Edsa Station ng Metro Manila Subway,... | BT** (`video:wKOmM_k68Rs`): The video says North-Edsa station. That it is North Avenue station is our own match.
 
-## Unconfirmed (537)
+## Unconfirmed (538)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (418)
+### From a source that is not on the approved list, such as Wikipedia (419)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
@@ -112,6 +111,7 @@ All 1523 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **ref:lrt1-w13** (`ref:lrt1-w13`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:lrt1-w14** (`ref:lrt1-w14`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:lrt1-w15** (`ref:lrt1-w15`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
+- **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): 'PNR Clark Phase 1' and '38 km' rest on Wikipedia (nscr-1), which is not on the publishers list. Its page text matches: 'PNR Clark 1 involves the 38-kilometer (24-mile) Tutuban–Malolos railway'. The depot and the seven Valenzuela to Malolos stations at 'nearly 90 percent' is stated by Context.ph on Nov 29, 2026 (nscr-6, approved): 'construction on both the depot and the seven stations linking Valenzuela to Malolos, Bulacan, has reached nearly 90 percent completion'. An approved Manila Bulletin report from 2019 (nscr-28, not attached here) gives the length as 37.6 kilometers.
 - **North-South Commuter Railway > station New Clark City > name** (`line:nscr/station/nscr-new-clark-city/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station New Clark City > city** (`line:nscr/station/nscr-new-clark-city/city`): Rests only on Wikipedia, which is not on the approved list.
 - **North-South Commuter Railway > station New Clark City > status** (`line:nscr/station/nscr-new-clark-city/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
@@ -1488,3 +1488,7 @@ All 1523 claims. Every verdict was recorded by `node factcheck-tools.js record`,
   - added: "Bids to operate and maintain the line are due in January 2027, moved from May 2026 (Philippine Star, Nov 23, 2026)."
   - source: "Dizon said the Department of Transportation (DOTr) has granted the request, and has pushed the submission deadline to January 2027, from an original schedule of May 2026." https://www.philstar.com/business/2026/11/23/2571918/japanese-bidders-line-philippines-longest-railway
 - Publishers added (src/data/news.js): Context.ph and Malaya Business Insight. References nscr-6, nscr-7 and nscr-10 and five Solis and Tutuban station details moved from Unconfirmed to Confirmed.
+- `line:nscr/segment/nscr-p1` (src/data/nscr.js)
+  - old: no sources linked
+  - new: sourceIds nscr-6 and nscr-1. The text is unchanged
+  - source: "construction on both the depot and the seven stations linking Valenzuela to Malolos, Bulacan, has reached nearly 90 percent completion" https://context.ph/2026/11/29/fast-tracked-nscr-nears-completion-promising-25-minute-valenzuela-to-malolos-trips-by-2028/

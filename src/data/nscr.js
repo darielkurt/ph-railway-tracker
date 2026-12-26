@@ -68,7 +68,7 @@ module.exports = {
       { id: P2, name: 'Malolos to Clark', note: 'PNR Clark Phase 2. 53 km', status: 'Under construction',
         completion: { value: 70.06, asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] },
         targetOpening: { text: 'Oct to Dec 2028', sourceIds: ['nscr-8', 'nscr-14'] } },
-      { id: P1, name: 'Tutuban to Malolos', note: 'PNR Clark Phase 1. 38 km. Depot and seven Valenzuela to Malolos stations "nearly 90 percent" (Nov 2026)', status: 'Under construction',
+      { id: P1, name: 'Tutuban to Malolos', note: 'PNR Clark Phase 1. 38 km. Depot and seven Valenzuela to Malolos stations "nearly 90 percent" (Nov 2026)', status: 'Under construction', sourceIds: ['nscr-6', 'nscr-1'],
         completion: { value: null, sourceIds: [] },
         targetOpening: { text: 'Valenzuela to Malolos: Dec 2027 to Apr 2028. Clark to Solis: Oct to Dec 2031', sourceIds: ['nscr-8', 'nscr-3', 'nscr-6'] } },
       { id: SC, name: 'Manila to Calamba', note: 'South Commuter. 4 of 19 station sites cleared as of Mar 2026', status: 'Under construction', sourceIds: ['nscr-17'],
