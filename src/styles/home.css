@@ -61,8 +61,8 @@ main h1{margin-bottom:32px}
 .stop.na i{width:10px;height:10px;margin:3px 3px 15px;border:2px solid var(--g-na)}
 /* One pale band behind the stations that share one figure (a group of stations or a contract package). */
 .stop.shared::before{content:"";position:absolute;left:0;right:0;top:6px;height:28px;background:color-mix(in srgb,var(--g) 16%,transparent)}
-.stop.shared.sf::before{left:calc(50% - 18px)}
-.stop.shared.sl::before{right:calc(50% - 18px)}
+.stop.shared.band-first::before{left:calc(50% - 18px)}
+.stop.shared.band-last::before{right:calc(50% - 18px)}
 .stop.shared i{box-shadow:none}
 .stop:active i{transform:scale(.9)}
 .stop:focus-visible{outline-offset:-3px}

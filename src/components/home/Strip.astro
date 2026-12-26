@@ -19,7 +19,7 @@ const tip = s => pct(s.completion) == null ? stationTxt(s) : shared(s) ? SCOPE[s
   <div class="strip-scroll"><div class="strip-map">
     {segs.map(({ sts, branch }) => <div class:list={['strip-seg', branch && 'branch']} style={'flex:' + sts.length + ' 0 ' + sts.length * 104 + 'px'}>
       {sts.map((s, i) => { const under = stationShort(s), sh = shared(s); return (
-        <a class:list={['stop', look(s), sh && 'shared', sh && !same(sts[i - 1], s) && 'sf', sh && !same(s, sts[i + 1]) && 'sl']} href={panelHref(L, s)} title={tip(s)} aria-label={s.name + ', ' + stationTxt(s)}><i></i><span class="stop-name">{s.name}</span>{under && <span class="stop-pc">{under}</span>}</a>); })}
+        <a class:list={['stop', look(s), sh && 'shared', sh && !same(sts[i - 1], s) && 'band-first', sh && !same(s, sts[i + 1]) && 'band-last']} href={panelHref(L, s)} title={tip(s)} aria-label={s.name + ', ' + stationTxt(s)}><i></i><span class="stop-name">{s.name}</span>{under && <span class="stop-pc">{under}</span>}</a>); })}
     </div>)}
   </div></div>
   <Cap dir={1} to={last.name} />
