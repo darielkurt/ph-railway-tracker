@@ -1,14 +1,14 @@
 # Fact-check report, 2026-12-26
 
-All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 925 | An approved source states every fact |
-| Our reading | 61 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 538 | The check could not be done. Not a sign the claim is wrong |
+| Confirmed | 936 | An approved source states every fact |
+| Our reading | 60 | The tracker's own conclusion; no source says it in those words |
+| Unconfirmed | 529 | The check could not be done. Not a sign the claim is wrong |
 
-## Our reading (61)
+## Our reading (60)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
 - **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): The note is backed by Daily Tribune (Mar 7, 2026): four of 19 station sites cleared, as of March 2026, and construction under way. The segment name Manila to Calamba and the label South Commuter are the tracker's own names; the article calls it the southern section.
@@ -30,8 +30,7 @@ All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Metro Manila Subway > station Bicutan > contractor** (`line:mmsp/station/mmsp-bicutan/contractor`): The ADB report puts the NSCR Bicutan station in S-03c, built by the Adhi Karya and PP joint venture. No source says the subway part of Bicutan is in the same package.
 - **LRT-1 Cavite Extension > rollingStock** (`line:lrt1-cavite/rollingStock`): The detail text (30 four-car trains, 120 cars; rolling stock at 100%) is in the LRTA report, but the status 'Delivered' is our reading of a 100% accomplishment figure. The report never says the trains were delivered.
 - **LRT-1 Cavite Extension > segment Phase 1: Redemptorist-Aseana to Dr. Santos > targetOpening** (`line:lrt1-cavite/segment/lrt1-p1/targetOpening`): The claim dates Phase 1's opening to Nov 16, 2024. The LRTA gives that date for 'Package 1 Operation'; GMA says Phase 1 is operating but gives no date. That Package 1 is Phase 1 is our own link; neither cited approved source states it.
-- **LRT-1 Cavite Extension > segment Phase 2: Las Piñas and Zapote** (`line:lrt1-cavite/segment/lrt1-p2`): This segment cites no source. The LRTA report as of Aug 31, 2026 (readable PDF) gives Phase 2 at 0% and says LRMC has yet to acquire the construction contractor for Packages 2 & 3, but it is not linked here and does not name stations. 'Right-of-way under 70% (Feb 2026)' is in a Newswav copy (not approved). No approved source says Phase 2 covers exactly Las Piñas and Zapote: GMA and Manila Bulletin group Las Piñas, Zapote and Niog together as Phases 2 and 3.
-- **LRT-1 Cavite Extension > segment Phase 3: to Niog** (`line:lrt1-cavite/segment/lrt1-p3`): This segment cites no source. "Includes Talaba, added in 2025" appears only on Wikipedia (not approved). "Niog right-of-way 100% acquired" appears only in a Newswav copy (not approved). No approved source says Phase 3 is the part to Niog.
+- **LRT-1 Cavite Extension > segment Phase 2: Las Piñas and Zapote** (`line:lrt1-cavite/segment/lrt1-p2`): The Manila Times (Feb 26, 2026) backs the right-of-way figure and the stations, but for 'package 2': 'For package 2, the agency has secured less than 70 percent of the required ROW' and 'package 2 involves the construction of the Las Piñas and Zapote stations'. The LRTA report as of Aug 31, 2026 says the concessionaire has yet to acquire a construction contractor for Packages 2 & 3 and gives Phase 2 at 0%. No source says Phase 2 is exactly Las Piñas and Zapote, and 'Pre-construction' is the tracker's own word.
 - **LRT-1 Cavite Extension > station Redemptorist-Aseana > packageId** (`line:lrt1-cavite/station/lrt1-redemptorist/packageId`): No cited source says this station is in 'Package 1'. GMA News puts it in Phase 1, and the LRTA's August 2026 report says 'Package 1 Operation: November 16, 2024'. Reading Phase 1 as Package 1 joins the two; neither lists the stations of Package 1.
 - **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > civil** (`line:lrt1-cavite/station/lrt1-redemptorist/components/civil`): The LRTA gives only a Phase 1 figure (100%). No source says this station's civil work is complete, or that the station has civil works at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
 - **LRT-1 Cavite Extension > station Redemptorist-Aseana > components > roofing** (`line:lrt1-cavite/station/lrt1-redemptorist/components/roofing`): The LRTA gives only a Phase 1 figure (100%). No source says this station's roofing work is complete, or that the station has a roof at all. A component has no basis field, so the group figure cannot verify a per-station component status; 'Completed' is our reading. (The note text itself, after the change, is stated by the LRTA.)
@@ -72,14 +71,14 @@ All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Video > #UlatOnTheSpot | DOTr Sec. Vince Dizon, ininspeksyon ang West Valenzuela Station ng NSCR project** (`video:yHo1GW6gH2c`): The video says West Valenzuela station. That it is the station we list as Valenzuela (Malanday) is our own match.
 - **Video > Paghuhukay gamit ang tunnel boring machine sa North-Edsa Station ng Metro Manila Subway,... | BT** (`video:wKOmM_k68Rs`): The video says North-Edsa station. That it is North Avenue station is our own match.
 
-## Unconfirmed (538)
+## Unconfirmed (529)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (419)
+### From a source that is not on the approved list, such as Wikipedia (410)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
@@ -101,7 +100,6 @@ All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **ref:mrt7-w9** (`ref:mrt7-w9`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:mrt7-w10** (`ref:mrt7-w10`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:mrt7-w11** (`ref:mrt7-w11`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
-- **ref:lrt1-8** (`ref:lrt1-8`): Newswav (newswav.com) is not on the publishers list, even though it credits The Manila Times. The page text does match: 'In package 3, we [have acquired] 100-percent RoW' and 'less than 70 percent' for package 2 (Las Piñas and Zapote; package 3 is Niog), dated 26 Feb 2026.
 - **ref:lrt1-w5** (`ref:lrt1-w5`): Rests only on Wikipedia, which is not on the publishers list. The page text does say Talaba was announced on June 16, 2025 and lists 2031 for Phases 2 and 3.
 - **ref:lrt1-w7** (`ref:lrt1-w7`): Rests only on Wikipedia, which is not on the publishers list. The Dr. Santos page does say it is elevated and opened on November 16, 2024.
 - **ref:lrt1-w9** (`ref:lrt1-w9`): Rests only on Wikipedia, which is not on the publishers list. The page does say Zapote is in Bacoor, at the Zapote Satellite Depot, and built at grade.
@@ -322,6 +320,7 @@ All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **MRT Line 7 > station Tala > structure** (`line:mrt7/station/mrt7-tala/structure`): DZRH and Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **MRT Line 7 > station Tala > interchanges** (`line:mrt7/station/mrt7-tala/interchanges`): Rests only on Wikipedia, which is not on the approved list. The page text matches: it names the Tala Intermodal Transportation Terminal. DZRH and Daily Tribune do not mention it. The data said 'Tala bus terminal', a name no source gives, and was changed.
 - **MRT Line 7 > station San Jose del Monte > structure** (`line:mrt7/station/mrt7-sjdm/structure`): DZRH and Daily Tribune does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
+- **LRT-1 Cavite Extension > segment Phase 3: to Niog** (`line:lrt1-cavite/segment/lrt1-p3`): 'Includes Talaba, added in 2025' rests on Wikipedia (lrt1-w5), not on the publishers list. Its text matches: 'On June 16, 2025, Transportation Secretary Vince Dizon announced a ninth station, Talaba, to be constructed between Zapote and Niog'. 'Niog right-of-way 100% acquired' is backed by The Manila Times (Feb 26, 2026) for package 3, which ends at Niog Station; Malaya says the same stretch is fully secured. No source calls the part to Niog Phase 3; that and 'Pre-construction' are the tracker's own words.
 - **LRT-1 Cavite Extension > station Redemptorist-Aseana > city** (`line:lrt1-cavite/station/lrt1-redemptorist/city`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Redemptorist-Aseana > structure** (`line:lrt1-cavite/station/lrt1-redemptorist/structure`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Redemptorist-Aseana > contractor** (`line:lrt1-cavite/station/lrt1-redemptorist/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
@@ -341,27 +340,18 @@ All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **LRT-1 Cavite Extension > station Dr. Santos > contractor** (`line:lrt1-cavite/station/lrt1-dr-santos/contractor`): GMA News does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Dr. Santos > landmarks** (`line:lrt1-cavite/station/lrt1-dr-santos/landmarks`): Rests only on the station's Wikipedia article, which is not on the publishers list. Read 2026-12-22: the article names each of these places as near, adjacent or close to the station.
 - **LRT-1 Cavite Extension > station Las Piñas > city** (`line:lrt1-cavite/station/lrt1-las-pinas/city`): LRTA does not state this. It rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **LRT-1 Cavite Extension > station Las Piñas > packageId** (`line:lrt1-cavite/station/lrt1-las-pinas/packageId`): Only the Newswav copy of a Manila Times story (lrt1-8, newswav.com not on the approved list) states it: 'The LRT 1 Cavite Extension package 2 involves the construction of the Las Piñas and Zapote stations'. Wikipedia, the LRTA pages and GMA do not use the words Package 2 for this station.
-- **LRT-1 Cavite Extension > station Las Piñas > contractor** (`line:lrt1-cavite/station/lrt1-las-pinas/contractor`): The LRTA's report as of Aug 31, 2026 lists 'Delay in the construction works for Packages 2 & 3' with the action 'The Concessionaire (LRMC) to acquire Engineering, Procurement, Construction Contractor (EPCC)'. Only the Newswav copy of a Manila Times story (not approved) puts this station in Package 2.
 - **LRT-1 Cavite Extension > station Las Piñas > status** (`line:lrt1-cavite/station/lrt1-las-pinas/status`): LRTA does not state this. It rests only on Wikipedia, which is not on the approved list.
-- **LRT-1 Cavite Extension > station Zapote > name** (`line:lrt1-cavite/station/lrt1-zapote/name`): Rests on Wikipedia and a Newswav copy of a Manila Times story, neither on the approved list. The page text matches. The LRTA report does not name the station.
 - **LRT-1 Cavite Extension > station Zapote > city** (`line:lrt1-cavite/station/lrt1-zapote/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Zapote > structure** (`line:lrt1-cavite/station/lrt1-zapote/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
-- **LRT-1 Cavite Extension > station Zapote > packageId** (`line:lrt1-cavite/station/lrt1-zapote/packageId`): Only the Newswav copy of a Manila Times story (lrt1-8, newswav.com not on the approved list) states it: 'The LRT 1 Cavite Extension package 2 involves the construction of the Las Piñas and Zapote stations'. Wikipedia, the LRTA pages and GMA do not use the words Package 2 for this station.
-- **LRT-1 Cavite Extension > station Zapote > contractor** (`line:lrt1-cavite/station/lrt1-zapote/contractor`): The LRTA's report as of Aug 31, 2026 lists 'Delay in the construction works for Packages 2 & 3' with the action 'The Concessionaire (LRMC) to acquire Engineering, Procurement, Construction Contractor (EPCC)'. Only the Newswav copy of a Manila Times story (not approved) puts this station in Package 2.
 - **LRT-1 Cavite Extension > station Zapote > status** (`line:lrt1-cavite/station/lrt1-zapote/status`): Rests only on Wikipedia, which is not on the approved list.
 - **LRT-1 Cavite Extension > station Talaba > name** (`line:lrt1-cavite/station/lrt1-talaba/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Talaba > city** (`line:lrt1-cavite/station/lrt1-talaba/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Talaba > status** (`line:lrt1-cavite/station/lrt1-talaba/status`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **LRT-1 Cavite Extension > station Talaba > note** (`line:lrt1-cavite/station/lrt1-talaba/note`): Rests only on Wikipedia, which is not on the approved list.
-- **LRT-1 Cavite Extension > station Niog > name** (`line:lrt1-cavite/station/lrt1-niog/name`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
-- **LRT-1 Cavite Extension > station Niog > city** (`line:lrt1-cavite/station/lrt1-niog/city`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
-- **LRT-1 Cavite Extension > station Niog > structure** (`line:lrt1-cavite/station/lrt1-niog/structure`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
-- **LRT-1 Cavite Extension > station Niog > packageId** (`line:lrt1-cavite/station/lrt1-niog/packageId`): Rests only on Wikipedia and Newswav, which are not on the approved list. The page text matches.
-- **LRT-1 Cavite Extension > station Niog > contractor** (`line:lrt1-cavite/station/lrt1-niog/contractor`): The LRTA's report as of Aug 31, 2026 lists 'Delay in the construction works for Packages 2 & 3' with the action 'The Concessionaire (LRMC) to acquire Engineering, Procurement, Construction Contractor (EPCC)'. Only the Newswav copy of a Manila Times story (not approved) puts Niog in Package 3.
-- **LRT-1 Cavite Extension > station Niog > interchanges** (`line:lrt1-cavite/station/lrt1-niog/interchanges`): Rests only on Wikipedia and Newswav, which are not on the approved list.
-- **LRT-1 Cavite Extension > station Niog > status** (`line:lrt1-cavite/station/lrt1-niog/status`): Rests only on Wikipedia and Newswav, which are not on the approved list.
-- **LRT-1 Cavite Extension > station Niog > note** (`line:lrt1-cavite/station/lrt1-niog/note`): Rests only on Wikipedia and Newswav, which are not on the approved list.
+- **LRT-1 Cavite Extension > station Niog > city** (`line:lrt1-cavite/station/lrt1-niog/city`): The Manila Times says 'Niog Station in Bacoor' but not the province. 'Bacoor, Cavite' in full rests on Wikipedia, which is not on the publishers list. The Wikipedia page text matches.
+- **LRT-1 Cavite Extension > station Niog > structure** (`line:lrt1-cavite/station/lrt1-niog/structure`): That the station is elevated: The approved sources attached do not state it. It rests on Wikipedia, which is not on the publishers list. The Wikipedia page text matches.
+- **LRT-1 Cavite Extension > station Niog > interchanges** (`line:lrt1-cavite/station/lrt1-niog/interchanges`): The proposed LRT-6 transfer: The approved sources attached do not state it. It rests on Wikipedia, which is not on the publishers list. The Wikipedia page text matches.
+- **LRT-1 Cavite Extension > station Niog > status** (`line:lrt1-cavite/station/lrt1-niog/status`): The status 'Pre-construction': Wikipedia calls it a proposed station. The approved sources attached do not state it. It rests on Wikipedia, which is not on the publishers list. The Wikipedia page text matches.
 - **LRT-1 Cavite Extension > station Niog > landmarks** (`line:lrt1-cavite/station/lrt1-niog/landmarks`): Rests only on the station's Wikipedia article, which is not on the publishers list. Read 2026-12-22: the article names each of these places as near, adjacent or close to the station.
 - **FAQ > maker-cp101** (`faq:maker-cp101`): tunnellingjournal.com states this, but it is not on the publishers list and the claim is about the subway itself, so the FAQ list cannot confirm it.
 - **FAQ > type-cp101** (`faq:type-cp101`): tunnellingjournal.com states this, but it is not on the publishers list and the claim is about the subway itself, so the FAQ list cannot confirm it.
@@ -1492,3 +1482,8 @@ All 1524 claims. Every verdict was recorded by `node factcheck-tools.js record`,
   - old: no sources linked
   - new: sourceIds nscr-6 and nscr-1. The text is unchanged
   - source: "construction on both the depot and the seven stations linking Valenzuela to Malolos, Bulacan, has reached nearly 90 percent completion" https://context.ph/2026/11/29/fast-tracked-nscr-nears-completion-promising-25-minute-valenzuela-to-malolos-trips-by-2028/
+- `ref:lrt1-8` (src/data/lrt1.js)
+  - old: source "The Manila Times via Newswav", https://newswav.com/article/lrt-line-1-cavite-extension-right-of-way-almost-complete-A2602_rvWszr
+  - new: source "The Manila Times", the original article. The claim text is unchanged
+  - source: "For package 2, the agency has secured less than 70 percent of the required ROW." https://www.manilatimes.net/2026/02/26/business/top-business/lrtline-1-cavite-extension-right-of-way-almost-complete/2285094
+- New reference lrt1-10 (Malaya Business Insight, Feb 26, 2026), attached to Niog station and to the Phase 2 and Phase 3 segments. Those two segments had no sources linked; they now cite lrt1-1, lrt1-8 and lrt1-10 (Phase 2) and lrt1-8, lrt1-10 and lrt1-w5 (Phase 3). No shown text changed.

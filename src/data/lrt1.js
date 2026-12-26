@@ -26,7 +26,8 @@ module.exports = {
     'lrt1-2': { claim: 'Land donation agreement signed for the Las Piñas station site', source: 'LRTA', date: '2026-09-14', type: 'Official report', url: 'https://www.lrta.gov.ph/lrta-villar-group-sign-moa-for-right-of-way-donation-for-lrt-1-las-pinas-station/' },
     'lrt1-4': { claim: 'LRTA committed to finish the whole extension before the Marcos administration ends its term in 2028; five Phase 1 stations operating; Las Piñas, Zapote and Niog pending', source: 'GMA News', date: '2026-09-10', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/1001958/lrta-villars-sign-moa-on-right-of-way-to-build-lrt-1-las-pi-as-station/story/' },
     'lrt1-7': { claim: 'DOTr to Congress: Phase 2 construction to start before the end of 2026', source: 'Manila Bulletin', date: '2026-09-03', type: 'News article', url: 'https://mb.com.ph/2026/09/03/cavite-leg-of-lrt-1-extension-to-break-ground-before-years-end-lopez-assures-solons' },
-    'lrt1-8': { claim: 'Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%', source: 'The Manila Times via Newswav', date: '2026-02-26', type: 'News article', url: 'https://newswav.com/article/lrt-line-1-cavite-extension-right-of-way-almost-complete-A2602_rvWszr' },
+    'lrt1-8': { claim: 'Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%', source: 'The Manila Times', date: '2026-02-26', type: 'News article', url: 'https://www.manilatimes.net/2026/02/26/business/top-business/lrtline-1-cavite-extension-right-of-way-almost-complete/2285094' },
+    'lrt1-10': { claim: 'Right-of-way fully secured for Package 3, Zapote to Niog; probably less than 70 percent for Package 2, held up in the Las Piñas Station area; construction expected to begin in 2027', source: 'Malaya Business Insight', date: '2026-02-26', type: 'News article', url: 'https://malaya.com.ph/business/corporate/work-on-remaining-segments-of-lrt-1-cavite-extension-expected-to-start-in-2027/' },
     'lrt1-9': { claim: 'LRMC reopened the ground-floor gates at LRT-1 PITX Station (Northbound), giving direct access for commuters transferring from the PITX bus terminal', source: 'Light Rail Manila Corporation', date: '2026-11-12', type: 'Official report', url: 'https://lrmc.ph/2026/11/12/lrmc-reopens-ground-floor-access-gates-of-lrt-1-pitx-station-for-added-passenger-convenience/' },
     'lrt1-w5': { claim: 'Extension station order; Talaba station announced Jun 16, 2025; contractors; 2031 listed for Phases 2 and 3', source: 'Wikipedia: LRT Line 1 (Metro Manila)', date: '2026-12-12', type: 'Reference', url: 'https://en.wikipedia.org/wiki/LRT_Line_1_(Metro_Manila)' },
     'lrt1-w7': { claim: 'Phase 1 stations: elevated, opened Nov 16, 2024, map positions', source: 'Wikipedia: station articles', date: '2026-11-10', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Dr._Santos_station' },
@@ -50,9 +51,9 @@ module.exports = {
     segments: [
       { id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational', sourceIds: ['lrt1-4'],
         completion: p1, targetLabel: 'Opened', targetOpening: { text: 'Nov 16, 2024', sourceIds: ['lrt1-1', 'lrt1-4'] } },
-      { id: B, name: 'Phase 2: Las Piñas and Zapote', note: 'No contractor appointed. Right-of-way under 70% (Feb 2026)', status: 'Pre-construction',
+      { id: B, name: 'Phase 2: Las Piñas and Zapote', note: 'No contractor appointed. Right-of-way under 70% (Feb 2026)', status: 'Pre-construction', sourceIds: ['lrt1-1', 'lrt1-8', 'lrt1-10'],
         completion: p2, targetOpening: { text: null, sourceIds: [] } },
-      { id: C, name: 'Phase 3: to Niog', note: 'Includes Talaba, added in 2025. Niog right-of-way 100% acquired', status: 'Pre-construction',
+      { id: C, name: 'Phase 3: to Niog', note: 'Includes Talaba, added in 2025. Niog right-of-way 100% acquired', status: 'Pre-construction', sourceIds: ['lrt1-8', 'lrt1-10', 'lrt1-w5'],
         completion: { value: null, sourceIds: [] }, targetOpening: { text: null, sourceIds: [] } },
     ],
     stations: [
@@ -64,7 +65,7 @@ module.exports = {
       st('las-pinas', 'Las Piñas', 'Las Piñas', B, null, 'Package 2', 'None appointed (as of Aug 2026)', [], null, null, { status: 'Pre-construction', completion: p2, note: 'Land donation agreement for the station site signed Sep 2026.', sourceIds: ['lrt1-w5', 'lrt1-2', 'lrt1-1', 'lrt1-8'] }),
       st('zapote', 'Zapote', 'Bacoor, Cavite', B, 'At grade', 'Package 2', 'None appointed (as of Aug 2026)', [], 14.472026, 120.96748, { status: 'Pre-construction', completion: p2, sourceIds: ['lrt1-w5', 'lrt1-w9', 'lrt1-1', 'lrt1-8'] }),
       st('talaba', 'Talaba', 'Bacoor, Cavite', C, null, null, null, [], null, null, { status: 'Planned', note: 'A ninth station announced Jun 16, 2025.' }),
-      st('niog', 'Niog', 'Bacoor, Cavite', C, 'Elevated', 'Package 3', 'None appointed (as of Aug 2026)', ['LRT-6 (proposed)'], null, null, { status: 'Pre-construction', note: 'The Manila Times reported the right-of-way 100% acquired (Feb 2026).', sourceIds: ['lrt1-w5', 'lrt1-w10', 'lrt1-8', 'lrt1-1'], ...near('lrt1-w15', 'Hotel Sogo', 'St. Dominic College of Asia') }),
+      st('niog', 'Niog', 'Bacoor, Cavite', C, 'Elevated', 'Package 3', 'None appointed (as of Aug 2026)', ['LRT-6 (proposed)'], null, null, { status: 'Pre-construction', note: 'The Manila Times reported the right-of-way 100% acquired (Feb 2026).', sourceIds: ['lrt1-w5', 'lrt1-w10', 'lrt1-8', 'lrt1-10', 'lrt1-1'], ...near('lrt1-w15', 'Hotel Sogo', 'St. Dominic College of Asia') }),
     ],
   },
 };
