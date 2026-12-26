@@ -7,9 +7,11 @@
 //   node news-tools.js feed <since> [until]  railway articles in the government (PCO) news feed, as candidates
 //   node news-tools.js article <id|link>     plain text of one feed article
 // "Verify" downloads the page and confirms: it opens, the headline is on it, the date on it
-// matches, and for a progress link the quoted sentence is on it word for word.
+// matches, every number in the summary is on it, and for a progress link the quoted sentence
+// is on it word for word. An unchecked link passes only if its page does not open.
+// `add` also stops if a line data file has changes that are not committed.
 const fs = require('fs');
-const { execFile } = require('child_process');
+const { execFile, execFileSync } = require('child_process');
 const path = require('path');
 const dir = __dirname;
 const NEWS_JSON = path.join(dir, 'src/data/news.json');
@@ -148,6 +150,27 @@ function dateSpellings(d) {
   days.forEach(D => [M, m3, m3 + '.', mo === 9 ? 'sept.' : m3].forEach(mm => out.push(mm + ' ' + D + ', ' + y, mm + ' ' + D + ' ' + y, D + ' ' + mm + ' ' + y, D + ' ' + mm + ', ' + y)));
   return out;
 }
+// The numbers in a piece of normalised text, written one way: 1,170 and 1170 match, as do 06 and 6, 67.40 and 67.4.
+// Railway Gazette writes a decimal point as a raised dot (11·7 km).
+function numbersOf(t) {
+  const found = String(t || '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)\u00b7(?=\d)/g, '$1.').match(/\d+(?:\.\d+)?/g) || [];
+  return new Set(found.map(n => n.replace(/^0+(?=\d)/, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')));
+}
+// Numbers in a summary that the article does not have. Line names such as MRT-7 are ours, so they are skipped.
+// The whole page is searched, so a small round number can match text outside the article.
+function strayNumbers(summary, pageText) {
+  const page = numbersOf(pageText);
+  return [...numbersOf(norm(String(summary || '').replace(/\b(?:MRT|LRT)[- ]?\d+\b/gi, ' ')))].filter(n => !page.has(n));
+}
+const strayMsg = ns => 'summary has ' + (ns.length > 1 ? 'numbers' : 'a number') + ' not found in the article: ' + ns.join(', ') + '. Write each figure the way the article does, or leave it out';
+// An unchecked link is for a page that cannot be read. If the page opens, it can be checked like any other.
+async function verifyUnchecked(it) {
+  const { code, html } = await fetchPage(it.url);
+  const pdf = /^\s*%PDF/.test(html);
+  const wall = html.length < 20000 && /just a moment|attention required|access denied|verify you are human|captcha/i.test(html);
+  if (code === 200 && html.length >= 2000 && !pdf && !wall) return ['this page opens, so it cannot be unchecked. Read it and give its headline, date and summary, or leave it out'];
+  return [];
+}
 async function verifyFeed(it, id) {
   const a = await feedJson(FEED + '/' + id);
   if (!a || !a.id) return ['article ' + id + ' not found in the government news feed'];
@@ -158,9 +181,12 @@ async function verifyFeed(it, id) {
   const d = feedDate(a.publish_date || a.created_at);
   if (d !== it.date) probs.push('date does not match the feed, which gives ' + d);
   if (it.category === 'progress' && it.quote && !norm(a.body).includes(norm(it.quote))) probs.push('quote not found in the article word for word');
+  const stray = strayNumbers(it.summary, norm(a.description + ' ' + a.body + ' ' + d));
+  if (stray.length) probs.push(strayMsg(stray));
   return probs;
 }
 async function verifyOne(it) {
+  if (it.unchecked) return verifyUnchecked(it);
   const id = feedId(it.url);
   if (id) return verifyFeed(it, id);
   const probs = [];
@@ -174,6 +200,8 @@ async function verifyOne(it) {
   if (found.size) { if (!found.has(it.date)) probs.push('date does not match the page, which gives ' + [...found].slice(0, 3).join(' or ')); }
   else if (!dateSpellings(it.date).some(x => hay.includes(x) || it.url.includes(x))) probs.push('date not found on the page or in its address');
   if (it.category === 'progress' && it.quote && !hay.includes(norm(it.quote))) probs.push('quote not found on the page word for word');
+  const stray = strayNumbers(it.summary, hay);
+  if (stray.length) probs.push(strayMsg(stray));
   return probs;
 }
 // Sites are checked side by side, but each site gets one request at a time with a pause,
@@ -194,13 +222,21 @@ async function verifyAll(items) {
   return errs;
 }
 
+// Line data files with changes that are not committed. A news run only adds links, so there should be none.
+function lineFilesChanged() {
+  try {
+    const out = execFileSync('git', ['status', '--porcelain', '--'].concat(LINE_FILES.map(n => 'src/data/' + n + '.js')), { cwd: dir, encoding: 'utf8' });
+    return out.split('\n').filter(Boolean).map(l => l.slice(3));
+  } catch (e) { return []; }
+}
+
 function load() {
   const cfg = require(path.join(dir, 'src/data/news.js'));
   const parts = LINE_FILES.map(n => require(path.join(dir, 'src/data', n + '.js')));
   return { cfg, parts, lineIds: parts.map(p => p.line.id) };
 }
 
-module.exports = { urlKey, publisherOf, check, fetchPage, norm, plain, feedId, feedJson, FEED };
+module.exports = { urlKey, publisherOf, check, fetchPage, norm, plain, feedId, feedJson, FEED, strayNumbers };
 
 
 if (require.main === module) (async () => {
@@ -221,13 +257,15 @@ if (require.main === module) (async () => {
     if (errs.length) stop(errs.concat(errs.length + ' problem(s).'));
     console.log('All ' + incoming.length + ' verified.');
   } else if (cmd === 'add' && file) {
+    const changed = lineFilesChanged();
+    if (changed.length) stop(['These line data files have changes that are not committed: ' + changed.join(', ') + '.', 'A news run only adds links, so nothing was added. Commit or undo those changes, then run add again.']);
     const incoming = JSON.parse(fs.readFileSync(file, 'utf8'));
     const have = new Set(cfg.items.map(it => urlKey(it.url)));
     let fresh0 = incoming.filter(it => !have.has(urlKey(it.url)));
     const errs = check(cfg.items.concat(fresh0), cfg, lineIds);
     if (errs.length) stop(errs.concat('Nothing was added.'));
     // A link that fails the live check is left out; the rest still go in.
-    const failed = await verifyAll(fresh0.filter(it => !it.unchecked));
+    const failed = await verifyAll(fresh0);
     const badUrl = new Set(fresh0.filter(it => failed.some(e => e.startsWith(it.url + ': '))).map(it => it.url));
     const fresh = fresh0.filter(it => !badUrl.has(it.url));
     const keep = ['url', 'title', 'source', 'date', 'category', 'lines', 'summary', 'quote', 'added', 'verified', 'unchecked'];

@@ -129,7 +129,7 @@ These rules matter more than anything else in the project.
 node news-tools.js add <file.json>
 ```
 
-This opens each link and adds it only if the page opens, shows the headline, gives the same date and, for a progress link, contains the quoted sentence word for word.
+This opens each link and adds it only if the page opens, shows the headline, gives the same date, has every number in the summary and, for a progress link, contains the quoted sentence word for word. A link marked `unchecked` is added only if its page does not open. `add` stops if `nscr.js`, `mmsp.js`, `mrt7.js` or `lrt1.js` has changes that are not committed, since a news run only adds links.
 
 Other commands:
 
