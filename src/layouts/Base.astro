@@ -17,6 +17,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : nu
 const ogImage = image && Astro.site ? new URL(image, Astro.site).href : null;
 // Cloudflare Web Analytics (visits and page speed). Set only in the Cloudflare build, so local builds are not counted.
 const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
+// Codes that prove to Google Search Console and Bing Webmaster Tools that the site is ours.
+const googleCode = process.env.GOOGLE_SITE_VERIFICATION, bingCode = process.env.BING_SITE_VERIFICATION;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -34,6 +36,8 @@ const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
 {canonical && <link rel="canonical" href={canonical}>}
 {canonical && <meta property="og:url" content={canonical}>}
 {ogImage && <meta property="og:image" content={ogImage}>}
+{googleCode && <meta name="google-site-verification" content={googleCode}>}
+{bingCode && <meta name="msvalidate.01" content={bingCode}>}
 <link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin>
 <slot name="head" />
 </head>

@@ -85,7 +85,9 @@ The site is hosted on Cloudflare (Workers, static files only). Every push to `ma
 
 `npm run build` writes a `dist` folder holding only the pages and the station photos. Notes, tools and source files are not published.
 
-Set `SITE_URL` to the site's address (for example `https://example.ph`) in the Cloudflare build settings. Link previews on Facebook and Messenger need it to show each page's address and photo.
+Set `SITE_URL` to the site's address (for example `https://example.ph`) in the Cloudflare build settings. Link previews on Facebook and Messenger need it to show each page's address and photo. The list of pages for search engines (`/sitemap-index.xml`) is made only when it is set, and `/robots.txt` then points to that list.
+
+To prove the site is yours in Google Search Console or Bing Webmaster Tools, pick the HTML tag method there and set the code from the tag as `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` in the same place. A site with its own domain on Cloudflare can use the DNS method in Search Console instead, and Bing can import a site from Search Console, so neither code is needed then.
 
 Set `CF_ANALYTICS_TOKEN` in the same place to turn on Cloudflare Web Analytics (visits and page speed). The token is in the snippet Cloudflare shows under Web Analytics > Manage site. It ends up in every page, so it is not a secret. Without it the site builds with no analytics. In Manage site, leave automatic setup off, or a page could load the script twice.
 
